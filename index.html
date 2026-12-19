@@ -343,10 +343,114 @@ body[data-back=stars] .face.back{background:radial-gradient(circle at 20% 25%,#f
 body[data-back=waves] .face.back{background:repeating-radial-gradient(circle at 50% 120%,#1b6a8a 0 10px,#0f3f58 10px 20px)}
 body[data-back=check] .face.back{background:conic-gradient(#7a1f3a 25%,#2b0c16 0 50%,#7a1f3a 0 75%,#2b0c16 0) 0 0/28px 28px}
 body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76a 40%,#a77c14 60%,#ffe9a3)}
+
+/* ===================== HUB : la boutique du démon lièvre ===================== */
+#hub{display:none}
+body[data-view=hub] #hub{display:block}
+body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,body[data-view=hub] #backupBar{display:none!important}
+#hub{min-height:100vh;background:radial-gradient(ellipse at 30% 0%,#4a1630 0%,#1a0a18 45%,#0b0710 100%);color:#f3e9ee;padding:18px 14px 60px}
+.hub-wrap{max-width:1180px;margin:0 auto}
+.hub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:#ffd9a0}
+.hub-top .sp{flex:1}
+.hub-pill{background:#00000055;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hub-pill b{color:#ffd25a}
+.hub-scene{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f22cc,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
+.demon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px #000a)}
+.demon{animation:dsway 6s ease-in-out infinite}
+@keyframes dsway{50%{transform:translateY(-4px) rotate(-.6deg)}}
+.bubble{position:relative;background:#fff6ea;color:#2a1420;border-radius:16px;padding:14px 16px;font:16px/1.5 Georgia,serif;box-shadow:0 10px 30px #0008}
+.bubble::before{content:"";position:absolute;left:-12px;top:34px;border:12px solid transparent;border-right-color:#fff6ea;border-left:0}
+.bubble .who{display:block;font:700 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8a2a4a;margin-bottom:6px}
+.bubble .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#hub button{min-height:40px}
+#hub button.gold{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border:0;font-weight:700}
+#hub button.blood{background:linear-gradient(180deg,#c8264f,#7a0f2c);color:#fff;border:0;font-weight:700}
+.hub-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.hub-card{background:#1b0d18e6;border:1px solid #ffffff1c;border-radius:14px;padding:14px}
+.hub-card h3{margin:0 0 6px;font:700 17px/1.2 Georgia,serif;color:#ffd9a0}
+.hub-card .sub{color:#c9b3bf;font-size:13px;line-height:1.45}
+.hub-card.event{border-color:#ffd25a88;box-shadow:0 0 0 1px #ffd25a33,0 0 30px #ffd25a22}
+.hub-card.tourn{border-color:#c8264f99}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.door{position:relative;border-radius:16px;padding:16px;background:linear-gradient(160deg,#2b1430,#140a14);border:1px solid #ffffff22;overflow:hidden}
+.door::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,var(--dc,#b57cff33),transparent 60%);pointer-events:none}
+.door .ico{font-size:34px}.door b{display:block;font:700 18px/1.2 Georgia,serif;margin:6px 0 2px}
+.door .prog{height:6px;border-radius:99px;background:#ffffff1a;margin:8px 0;overflow:hidden}.door .prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd25a,#ff7bd5)}
+.door .acts{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.door[data-g=ws]{--dc:#5aa9ff44}.door[data-g=mlp]{--dc:#c58bff44}.door[data-g=kc]{--dc:#ffb86b44}
+.tlog{margin-top:8px;font-size:14px;line-height:1.7}
+.tlog .w{color:#7dffb0}.tlog .l{color:#ff7b95}
+.prize{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #ffffff14}
+.prize:first-of-type{border-top:0}
+#btnHub{font-size:18px}
+@media(max-width:640px){.hub-scene{grid-template-columns:1fr}.demon{max-width:220px;margin:0 auto}.bubble::before{display:none}}
+@media(prefers-reduced-motion:reduce){.demon{animation:none}}
 </style>
 </head>
-<body data-game="ws">
+<body data-game="ws" data-view="hub">
+<section id="hub" aria-label="Boutique du démon">
+<div class="hub-wrap">
+  <div class="hub-top">
+    <h1>La Boutique du Lièvre</h1>
+    <span class="sp"></span>
+    <span class="hub-pill">🪙 <b id="hubCoins">0</b> pièces</span>
+    <span class="hub-pill" id="hubTimer">🎴 boosters offerts</span>
+    <button id="hubDaily" class="gold">Bonus du jour</button>
+  </div>
+  <div class="hub-scene">
+    <div class="demon"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le démon à tête de lièvre, en costume">
+<defs>
+<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c38"/><stop offset="1" stop-color="#1c141c"/></linearGradient>
+<linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1030"/><stop offset="1" stop-color="#0d0610"/></linearGradient>
+<radialGradient id="eye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2a8"/><stop offset=".45" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5a0010"/></radialGradient>
+<linearGradient id="card1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#b57cff"/></linearGradient>
+</defs>
+<!-- oreilles -->
+<path d="M112 120 C90 60 92 10 112 4 C128 0 134 50 132 112Z" fill="url(#fur)"/>
+<path d="M114 108 C102 64 104 24 114 18 C122 16 126 56 125 104Z" fill="#7a2a44"/>
+<path d="M176 116 C182 56 202 8 222 14 C240 22 214 76 194 124Z" fill="url(#fur)"/>
+<path d="M182 108 C190 64 204 30 216 30 C226 34 206 78 192 114Z" fill="#7a2a44"/>
+<!-- cornes -->
+<path d="M120 112 C104 98 98 82 104 70 C110 86 120 96 132 104Z" fill="#d9c7a0"/>
+<path d="M182 108 C200 96 208 80 204 68 C196 84 186 94 172 100Z" fill="#d9c7a0"/>
+<!-- tête -->
+<ellipse cx="152" cy="150" rx="52" ry="56" fill="url(#fur)"/>
+<ellipse cx="152" cy="178" rx="30" ry="22" fill="#4a3a46"/>
+<ellipse cx="132" cy="146" rx="11" ry="9" fill="url(#eye)"/><ellipse cx="172" cy="146" rx="11" ry="9" fill="url(#eye)"/>
+<path d="M132 141 v10 M172 141 v10" stroke="#1a0006" stroke-width="3" stroke-linecap="round"/>
+<path d="M120 134 l22 6 M184 134 l-22 6" stroke="#120a10" stroke-width="4" stroke-linecap="round"/>
+<!-- monocle -->
+<circle cx="172" cy="146" r="15" fill="none" stroke="#ffd76a" stroke-width="2.5"/><path d="M186 152 C196 170 194 196 186 214" fill="none" stroke="#ffd76a" stroke-width="1.5"/>
+<ellipse cx="152" cy="168" rx="6" ry="4" fill="#ff6b8a"/>
+<!-- sourire -->
+<path d="M128 182 C140 198 164 198 176 182" fill="#12060c" stroke="#12060c" stroke-width="2"/>
+<path d="M134 186 l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6" fill="none" stroke="#fff6ea" stroke-width="2" stroke-linejoin="round"/>
+<path d="M120 172 l-26 -4 M120 178 l-24 4 M184 172 l26 -4 M184 178 l24 4" stroke="#8a7a86" stroke-width="1.2"/>
+<!-- haut-de-forme -->
+<rect x="118" y="78" width="66" height="10" rx="4" fill="#0d0610"/><rect x="128" y="34" width="46" height="48" rx="4" fill="#120814"/><rect x="128" y="70" width="46" height="8" fill="#c8264f"/>
+<!-- corps / costume -->
+<path d="M70 380 C70 290 96 236 152 230 C208 236 234 290 234 380Z" fill="url(#suit)"/>
+<path d="M152 232 L124 300 L152 380 L180 300Z" fill="#f3e6e9"/>
+<path d="M152 236 L138 262 L152 276 L166 262Z" fill="#c8264f"/>
+<path d="M140 246 L152 258 L164 246 L152 252Z" fill="#8a0f2c"/>
+<path d="M152 230 L110 252 L124 300 Z" fill="#1d0a22"/><path d="M152 230 L194 252 L180 300 Z" fill="#1d0a22"/>
+<circle cx="152" cy="316" r="4" fill="#ffd76a"/><circle cx="152" cy="340" r="4" fill="#ffd76a"/>
+<path d="M196 274 l14 -4" stroke="#ffd76a" stroke-width="3"/><path d="M200 270 C208 280 214 290 216 304" stroke="#ffd76a" stroke-width="1.2" fill="none"/>
+<!-- main gantée avec éventail de cartes -->
+<g transform="translate(212 300) rotate(-18)"><rect x="-22" y="-44" width="30" height="42" rx="4" fill="url(#card1)" stroke="#fff" stroke-width="2" transform="rotate(-16)"/><rect x="-14" y="-48" width="30" height="42" rx="4" fill="#2a1030" stroke="#ffd76a" stroke-width="2"/><rect x="-4" y="-46" width="30" height="42" rx="4" fill="url(#card1)" stroke="#fff" stroke-width="2" transform="rotate(16)"/></g>
+<ellipse cx="214" cy="308" rx="16" ry="12" fill="#f3e6e9"/>
+<!-- queue de flamme -->
+<path d="M84 340 C60 330 56 300 74 290 C70 306 84 312 92 306Z" fill="#c8264f" opacity=".85"/>
+</svg></div>
+    <div class="bubble" id="hubBubble"></div>
+  </div>
+  <div class="hub-row" id="hubEvents"></div>
+  <div class="doors" id="hubDoors"></div>
+</div>
+</section>
 <header>
+  <button id="btnHub" title="Retour à la boutique du démon">🏠</button>
   <h1 id="h1">Booster Sim</h1>
   <div class="gsw" id="gsw"></div>
   <select id="setSel"></select>
@@ -1150,9 +1254,33 @@ function loadSave(id){
   const fresh=DEFAULTS(id);lsSet(g.storageKey,JSON.stringify(fresh));
   return fresh;
 }
-const persist=id=>lsSet(GAMES[id].storageKey,JSON.stringify(SAVES[id]));
+const persist=id=>{lsSet(GAMES[id].storageKey,JSON.stringify(SAVES[id]));if(typeof saveHub==='function')saveHub()};
 const save=()=>persist(G.id);
 GAME_IDS.forEach(id=>{SAVES[id]=loadSave(id)});
+
+/* ===================== HUB : portefeuille, timer et bonus du jour communs ===================== */
+const HUB_KEY='booster_sim_hub';
+const HUB_SHARED=['coins','timer','lastDaily','dailyN'];
+let HUB=null;
+const saveHub=()=>{if(HUB)lsSet(HUB_KEY,JSON.stringify(HUB))};
+function loadHub(){
+  try{HUB=JSON.parse(lsGet(HUB_KEY)||'null')}catch(e){HUB=null}
+  if(!HUB||typeof HUB.coins!=='number'){                 // première fois : on réunit les trois portefeuilles
+    const sv=GAME_IDS.map(id=>SAVES[id]),d0=new Date(),td=d0.getFullYear()+'-'+(d0.getMonth()+1)+'-'+d0.getDate();
+    HUB={v:1,coins:sv.reduce((a,s)=>a+(+s.coins||0),0),
+      timer:{charges:Math.max(0,...sv.map(s=>(s.timer&&+s.timer.charges)||0)),lastRechargeAt:Date.now()},
+      lastDaily:sv.some(s=>s.lastDaily===td)?td:'',dailyN:Math.max(0,...sv.map(s=>+s.dailyN||0)),
+      pact:false,prizes:[],tourn:{},gifts:{},merged:Date.now()};
+    saveHub();
+  }
+  HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};
+  if(!HUB.timer||typeof HUB.timer!=='object')HUB.timer={charges:0,lastRechargeAt:Date.now()};
+}
+function bindHub(id){                                     // les champs communs de chaque sauvegarde pointent vers le hub
+  const s=SAVES[id];if(!s||!HUB)return;
+  HUB_SHARED.forEach(f=>Object.defineProperty(s,f,{configurable:true,enumerable:true,get:()=>HUB[f],set:v=>{HUB[f]=v;saveHub()}}));
+}
+loadHub();GAME_IDS.forEach(bindHub);
 
 const flash=()=>{const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
 function bestVariantOf(id){
@@ -1501,11 +1629,12 @@ function resetStage(){
   $('pack').onclick=()=>startOpen(1);
   updStats();
 }
-function startOpen(n){
+function startOpen(n,opts={}){
   const k=sel.value,set=G.SETS[k];if(!set||!set.openable){toast('Ce set n\'est pas un booster.');return}
   const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;
-  const count=n===1?1:C.multi;
-  if(S.econ){
+  const count=opts.count||(n===1?1:C.multi);
+  if(opts.paid){}
+  else if(S.econ){
     const cost=n===1?C.packCost:C.multiCost;
     if(S.coins<cost){toast(`Pas assez de pièces (${cost} 🪙 nécessaires) — bonus quotidien, doublons, succès…`);return}
     S.coins-=cost;save();updStats();
@@ -1519,6 +1648,10 @@ function startOpen(n){
     updateTimerBadge();
   }
   queue=Array.from({length:count},()=>genPack(k));qi=0;boxHits=[];boxAll=[];
+  if(opts.reflet&&queue[0]){                              // cadeau du démon : au moins une carte avec reflet
+    const p0=queue[0];p0.isGodPack=false;p0.event='shiny';p0.coins=0;
+    if(!p0.items.some(i=>i.variant)){let j=p0.items.length-1;while(j>0&&p0.items[j].bonus)j--;p0.items[j].variant=pickVariantForCard(p0.items[j].card,{forceVariant:true})}
+  }
   $('boxPanel').classList.add('hidden');
   const ep=epoch,pk=$('pack');
   if(count>1)boxIntro(count,ep);                                  // box / display : animation d'ouverture
@@ -1786,7 +1919,7 @@ $('sellCur').onclick=()=>sellDupes(true);$('sellAll').onclick=()=>sellDupes(fals
 $('optEcon').onchange=e=>{S.econ=e.target.checked;save();updateTimerBadge();resetStage()};
 $('optLocal').onchange=e=>{S.localImg=e.target.checked;save();resetStage();refreshView()};
 $('btnExp').onclick=()=>{
-  const out={format:'booster-sim-bundle',version:1};
+  const out={format:'booster-sim-bundle',version:1,hub:HUB};
   GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
   const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
@@ -1806,13 +1939,16 @@ function applyImport(o){
     const ids=GAME_IDS.filter(id=>o[id]&&typeof o[id].col==='object');
     if(!ids.length)throw 0;
     if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
-    ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);persist(id)});
+    const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
+    ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
+    if(o.hub&&typeof o.hub.coins==='number'){Object.assign(HUB,o.hub);HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{}}else HUB.coins=sum;
+    saveHub();
   }else{
     if(!o||typeof o.col!=='object')throw 0;
     const id=detectGame(o)||G.id;
     if(!GAMES[id]){toast('Cette sauvegarde concerne une série absente de ce fichier');return false}
     if(!confirm(`Remplacer la progression ${GAMES[id].icon} ${GAMES[id].short} par cette sauvegarde ?`))return false;
-    SAVES[id]=migrateSave(id,o);persist(id);
+    SAVES[id]=migrateSave(id,o);bindHub(id);persist(id);
   }
   return true;
 }
@@ -1830,7 +1966,7 @@ const b64u=bytes=>{let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromC
 const unb64u=str=>{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 async function pipeBytes(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
 async function makeSaveCode(){
-  const out={format:'booster-sim-bundle',version:1};GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
+  const out={format:'booster-sim-bundle',version:1,hub:HUB};GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
   const raw=new TextEncoder().encode(JSON.stringify(out));
   if(typeof CompressionStream==='function'){try{return CODE_PREFIX+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
   return CODE_PREFIX_RAW+b64u(raw);
@@ -1877,7 +2013,7 @@ $('codeApply').onclick=async()=>{
 $('codeClose').onclick=()=>{$('codeBox').classList.add('hidden');$('codeTxt').value=''};
 $('btnReset').onclick=()=>{
   if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, pièces, succès) ? L'autre série n'est pas touchée.`)){
-    SAVES[G.id]=DEFAULTS(G.id);persist(G.id);setGame(G.id);
+    SAVES[G.id]=DEFAULTS(G.id);bindHub(G.id);persist(G.id);setGame(G.id);
   }
 };
 
@@ -1914,9 +2050,10 @@ $('gsw').classList.toggle('hidden',GAME_IDS.length<2);
 
 window.addEventListener('storage',e=>{          // deux onglets ouverts : on suit la sauvegarde la plus récente
   for(const id of GAME_IDS){
+    if(e.key===HUB_KEY&&e.newValue){try{Object.assign(HUB,JSON.parse(e.newValue))}catch(_){}}
     if(e.key===GAMES[id].storageKey&&e.newValue){
       try{
-        SAVES[id]=migrateSave(id,JSON.parse(e.newValue));
+        SAVES[id]=migrateSave(id,JSON.parse(e.newValue));bindHub(id);
         if(G.id===id){S=SAVES[id];updStats();updateTimerBadge();refreshView()}
       }catch(_){}
     }
@@ -2692,6 +2829,161 @@ applyLook();
   const saved=lsGet(GAME_KEY);
   setGame(GAMES[saved]?saved:GAME_IDS[0]);
 }
+
+/* ===================== HUB : la boutique du démon lièvre ===================== */
+/* Jours d'événement : booster reflet garanti à la 1re visite du jour. md = mois-jour ; g = jeu (facultatif) ; k = set conseillé (facultatif). */
+const EVENT_DAYS=[
+  {md:'10-10',name:'Anniversaire de My Little Pony : Friendship is Magic',g:'mlp'},
+  {md:'10-31',name:'Nightmare Night (Halloween)',g:'mlp',k:'BP03'},
+  {md:'12-25',name:"Hearth's Warming Eve (Noël)",g:'mlp',k:'BP04'},
+  {md:'01-01',name:'Nouvel an'}
+];
+const TOURNEY={day:6,fee:300,rounds:4};                 // tournoi local : samedi (0 = dimanche … 6 = samedi), inscription, nombre de rondes
+const RIVALS=['Gérard le collectionneur','Mélodie aux sleeves roses','Kevin du magasin','La reine des boosters','Un enfant de 9 ans très sûr de lui','Le type qui lit les règles à voix haute','Sophie « juste pour le fun »','Un vieux joueur en cape','Le champion du quartier','Une âme damnée, comme toi'];
+const DLINES={
+  hello:['Ah, mon âme préférée ! Déjà en manque ?','Entre, entre… Les cartes ne vont pas s\'ouvrir toutes seules.','Ton âme brille un peu moins aujourd\'hui. Un booster pour te remonter ?','Je t\'ai gardé quelques paquets bien au chaud. Gratuitement… ou presque.','Le parfum d\'un booster neuf… rien ne vaut ça, n\'est-ce pas ?'],
+  broke:['Plus une pièce ? Quel dommage. Reviens quand le sablier aura tourné.','Les poches vides, mais l\'âme pleine d\'envie. Je connais ça.'],
+  sat:['C\'est samedi ! Le tournoi du quartier t\'attend. J\'ai misé sur toi… enfin, sur ton âme.']
+};
+const pickLine=a=>a[Math.floor(Math.random()*a.length)];
+const todayMD=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const todayEvent=()=>EVENT_DAYS.find(e=>e.md===todayMD()&&(!e.g||GAMES[e.g]))||null;
+function hubSyncTimer(){                                 // même calcul que syncTimer, sans dépendre du jeu affiché
+  const c=GCFG(GAME_IDS[0]),max=Math.max(1,c.timerMaxCharges|0),int=Math.max(1000,c.timerIntervalMs),tm=HUB.timer,now=Date.now();
+  if(tm.charges>=max){tm.lastRechargeAt=now;return {max,int,left:0}}
+  const n=Math.floor((now-tm.lastRechargeAt)/int);
+  if(n>0){tm.charges=Math.min(max,tm.charges+n);tm.lastRechargeAt+=n*int;if(tm.charges>=max)tm.lastRechargeAt=now;saveHub()}
+  return {max,int,left:tm.charges>=max?0:Math.max(0,int-(now-tm.lastRechargeAt))};
+}
+function gameDaySet(g){
+  const G0=GAMES[g],keys=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable);if(!keys.length)return null;
+  const rng=seededRng(todayStr()+'|day|'+g);return keys[Math.floor(rng()*keys.length)];
+}
+function promoPool(g){
+  const G0=GAMES[g];
+  return Object.values(G0.SETS).filter(s=>!s.openable&&/(^|\b)PR\b|Promo/i.test(s.k+' '+(s.name||s.n||''))).flatMap(s=>s.ids).map(id=>G0.CARD[id]).filter(Boolean);
+}
+function strengthOf(g){                                  // force de ta collection : part des cartes RR/top possédées
+  const G0=GAMES[g],sv=SAVES[g],best=Object.values(G0.CARD).filter(c=>c.t==='rr'||c.t==='top');
+  if(!best.length)return 0;
+  const own=best.filter(c=>(sv.col[c.id]||0)>0||(sv.ownedVariants[c.id]&&Object.values(sv.ownedVariants[c.id]).some(n=>n>0))).length;
+  return Math.min(1,own/best.length*3);
+}
+let hubTick=null;
+function showHub(){
+  closeLB&&closeLB();
+  document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
+  renderHub();
+  clearInterval(hubTick);hubTick=setInterval(()=>{if(document.body.dataset.view==='hub')renderHubTimer();else clearInterval(hubTick)},1000);
+  window.scrollTo(0,0);
+}
+function enterGame(id,after){
+  delete document.body.dataset.view;clearInterval(hubTick);
+  if(G!==GAMES[id])setGame(id);else{updStats();updateTimerBadge();resetStage()}
+  tab('open');
+  if(after)setTimeout(after,60);
+}
+function renderHubTimer(){
+  const t=hubSyncTimer();
+  $('hubCoins').textContent=HUB.coins.toLocaleString('fr-FR');
+  $('hubTimer').innerHTML=`🎴 <b>${HUB.timer.charges}/${t.max}</b> boosters offerts${t.left?` · prochain dans ${fmtMs(t.left)}`:' · stock plein'}`;
+  const d=$('hubDaily'),done=HUB.lastDaily===todayStr();
+  d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
+}
+function say(html,acts=''){$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
+function renderHub(){
+  renderHubTimer();
+  const ev=todayEvent(),td=todayStr(),sat=new Date().getDay()===TOURNEY.day;
+  /* bulle */
+  if(!HUB.pact){
+    say(`Tiens, tiens… une âme qui tremble devant les boosters. Je connais ce regard : tu as besoin de cartes, toujours plus de cartes.<br>Je peux t'en fournir, chaque jour, sans fin. Mon prix ? Presque rien. <i>Ton âme.</i>`,
+      `<button class="blood" id="hubPact">✍️ Signer le pacte</button>`);
+    $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Désormais, mes boosters sont tes boosters. Reviens souvent, mon âme.');setTimeout(renderHub,2600)};
+  }else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`);
+  else if(sat&&GAME_IDS.some(g=>!(HUB.tourn[td]||{})[g]))say(pickLine(DLINES.sat));
+  else if(HUB.coins<100&&!HUB.timer.charges)say(pickLine(DLINES.broke));
+  else say(pickLine(DLINES.hello));
+  /* événements */
+  const box=[];
+  if(ev&&!HUB.gifts[td]){
+    const gs=ev.g?[ev.g]:GAME_IDS;
+    box.push(`<div class="hub-card event"><h3>🎁 ${esc(ev.name)}</h3><div class="sub">Cadeau du jour : un booster avec un reflet garanti${ev.g?` (${esc(GAMES[ev.g].short)})`:', dans le jeu de ton choix'}.</div><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${gs.map(g=>`<button class="gold" data-gift="${g}">${GAMES[g].icon} Ouvrir mon cadeau</button>`).join('')}</div></div>`);
+  }
+  if(sat){
+    const done=HUB.tourn[td]||{};
+    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Inscription ${TOURNEY.fee} 🪙 par jeu, ${TOURNEY.rounds} rondes simulées. Plus ta collection compte de cartes rares, plus tu as de chances. Lots : boosters du set du jour${GAME_IDS.some(g=>promoPool(g).length)?' et cartes promo (quand le jeu en a)':''}.</div>
+      ${GAME_IDS.map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.w} victoire${r.w>1?'s':''}, ${r.l} défaite${r.l>1?'s':''}`:''}</span>${r?'<span class="sub">Terminé</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
+      <div class="tlog" id="tlog"></div></div>`);
+  }else{
+    const d=new Date(),n=(TOURNEY.day-d.getDay()+7)%7||7;
+    box.push(`<div class="hub-card"><h3>🏆 Tournoi local</h3><div class="sub">Le prochain a lieu samedi (dans ${n} jour${n>1?'s':''}). Prépare ta collection : les cartes rares comptent.</div></div>`);
+  }
+  if(HUB.prizes.length){
+    box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
+  }
+  $('hubEvents').innerHTML=box.join('');
+  /* portes */
+  $('hubDoors').innerHTML=GAME_IDS.map(g=>{
+    const G0=GAMES[g],sv=SAVES[g],all=Object.keys(G0.CARD),own=all.filter(id=>(sv.col[id]||0)>0).length,pc=all.length?own/all.length*100:0;
+    const cost=G0.cfg.multiCost;
+    return `<div class="door" data-g="${g}"><div class="ico">${G0.icon}</div><b>${esc(G0.short)}</b><div class="sub">${own.toLocaleString('fr-FR')} / ${all.length.toLocaleString('fr-FR')} cartes · ${sv.packs||0} boosters ouverts</div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div>
+      <div class="acts"><button class="main" data-enter="${g}">Entrer</button><button data-display="${g}" title="Le démon te vend une display du set choisi">📦 Display · ${cost.toLocaleString('fr-FR')} 🪙</button></div></div>`;
+  }).join('');
+  /* actions */
+  $('hub').querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>enterGame(b.dataset.enter));
+  $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>enterGame(b.dataset.display,()=>{
+    const cost=C.multiCost;
+    if(S.coins<cost){toast(`Le démon secoue la tête : il te manque ${cost-S.coins} 🪙`);return}
+    S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true});
+  }));
+  $('hub').querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.gift;HUB.gifts[td]=g;saveHub();
+    openPrize({g,k:ev&&ev.g===g?ev.k:null,n:1,reflet:true});
+  });
+  $('hub').querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{const p=HUB.prizes.splice(+b.dataset.prize,1)[0];saveHub();if(p)openPrize(p)});
+  $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.onclick=()=>runTourney(b.dataset.tourn));
+}
+function openPrize(p){
+  if(!GAMES[p.g])return;
+  enterGame(p.g,()=>{
+    const k=p.k&&G.SETS[p.k]&&G.SETS[p.k].openable?p.k:(G.SETS[sel.value]&&G.SETS[sel.value].openable?sel.value:gameDaySet(p.g));
+    if(k&&sel.value!==k){sel.value=k;sel.dispatchEvent(new Event('change'))}
+    setTimeout(()=>startOpen(p.n>1?2:1,{paid:true,count:p.n,reflet:!!p.reflet}),80);
+  });
+}
+function runTourney(g){
+  const td=todayStr();HUB.tourn[td]=HUB.tourn[td]||{};
+  if(HUB.tourn[td][g])return;
+  if(HUB.coins<TOURNEY.fee){toast(`Il te manque ${TOURNEY.fee-HUB.coins} 🪙 pour l'inscription`);return}
+  HUB.coins-=TOURNEY.fee;
+  const s=strengthOf(g),p=0.38+0.45*Math.sqrt(s),foes=shuffle([...RIVALS]).slice(0,TOURNEY.rounds);
+  const rounds=foes.map(f=>({f,win:Math.random()<p}));
+  const w=rounds.filter(r=>r.win).length,l=rounds.length-w;
+  HUB.tourn[td][g]={w,l};saveHub();
+  $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.disabled=true);
+  const log=$('tlog');log.innerHTML=`<div>${GAMES[g].icon} <b>${esc(GAMES[g].short)}</b> — force de ta collection : ${Math.round(s*100)} %</div>`;
+  rounds.forEach((r,i)=>setTimeout(()=>{log.insertAdjacentHTML('beforeend',`<div>Ronde ${i+1} contre ${esc(r.f)} : <span class="${r.win?'w':'l'}">${r.win?'victoire':'défaite'}</span></div>`);beep(r.win?[523,784]:[220,165])},700*(i+1)));
+  setTimeout(()=>{
+    const k=gameDaySet(g),setName=k?(GAMES[g].SETS[k].name||k):'',lots=[];let coins=0,promo=null;
+    const nb=w>=4?3:w===3?2:w===2?1:0;
+    if(nb){HUB.prizes.push({g,k,n:nb,label:`${nb} booster${nb>1?'s':''} ${setName} (tournoi)`});lots.push(`${nb} booster${nb>1?'s':''} ${esc(setName)}`)}
+    if(w>=3){const pool=promoPool(g);if(pool.length){promo=pool[Math.floor(Math.random()*pool.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);lots.push(`la carte promo « ${esc(promo.nm)} »`)}else coins+=150}
+    coins+=w>=4?200:w===1?50:0;
+    if(coins){HUB.coins+=coins;lots.push(`${coins} 🪙`)}
+    saveHub();
+    log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${w}–${l}</b> : ${lots.length?'tu gagnes '+lots.join(', ')+' !':'rien cette fois…'}</div>`);
+    say(w>=4?'Invaincue ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':w>=2?'Pas mal du tout. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Aïe. Le quartier a été cruel… Mon comptoir, lui, reste ouvert.');
+    setTimeout(renderHub,2400);
+  },700*(rounds.length+1));
+}
+$('hubDaily').onclick=()=>{
+  if(HUB.lastDaily===todayStr())return;
+  const c=GCFG(GAME_IDS[0]);HUB.lastDaily=todayStr();HUB.dailyN=(HUB.dailyN||0)+1;HUB.coins+=c.daily;saveHub();
+  toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);renderHub();
+};
+$('btnHub').onclick=showHub;
+showHub();
+
 
 </script>
 </body>
