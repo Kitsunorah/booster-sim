@@ -1,0 +1,56 @@
+BOOSTER SIM — Weiss Schwarz 🎴 + My Little Pony (jeu de cartes) 🦄 + MLP Kayou (cartes à collectionner) 🌈 (une seule page)
+
+Utilisation : ouvre index.html dans ton navigateur (aucun serveur). Garde le dossier complet :
+les images MLP sont dans cards/ et packs/ (elles marchent hors ligne).
+
+Changer de série : les trois boutons 🎴 / 🦄 / 🌈 en haut. Chaque série a sa collection, ses pièces,
+son timer et ses succès. L'export de l'onglet Options contient les trois séries.
+
+Images Weiss Schwarz : chargées depuis le site officiel. Pour jouer hors ligne :
+  python3 download_images.py                  (tout : plusieurs Go)
+  python3 download_images.py --sets P3_SE46   (certains sets seulement, jokers * acceptés)
+puis cocher « Images locales » dans Options (série 🎴).
+
+Mettre à jour les données : git pull dans WeissSchwarz-ENG-DB et/ou MLP-DB, puis
+  python3 build.py --ws chemin/WeissSchwarz-ENG-DB/DB --mlp chemin/MLP-DB
+(sans option, build.py cherche ces dossiers à côté de lui ; chaque série est facultative).
+
+Réglages (taux, prix, timer, variantes, événements) : bloc CFG_SHARED / CFG_GAME en haut du script de template.html.
+
+NOUVEAUTÉS (v3)
+- Missions du jour (3 par série, récompenses en pièces), chasse à une carte (clic sur une carte manquante > 🎯),
+  onglet Stats (réel vs attendu, record, historique), onglet Vitrine (tes favoris en grand),
+  atelier de fusion dans la Boutique, rappel de sauvegarde.
+- Options : « Caisse scellée » (MLP : 640 boosters aux quantités exactes du tableau) et
+  « Compteur de malchance » (carte top garantie après N boosters, désactivé par défaut).
+- Les statistiques sont comptées à partir de cette version.
+
+
+MLP KAYOU 🌈 (cartes à collectionner)
+- 11 sets. Recettes OFFICIELLES (tes tableaux) : Moon 003B, Moon 004A, Fun Moments 004A, Rainbow 002A.
+  Recettes tirées d'une SOURCE NON OFFICIELLE (texte fourni, détails invérifiables) : Moon 001 (box de 18), Moon 002,
+  Rainbow 001, Star 001 (cette dernière largement inventée). Recettes ESTIMÉES par moi : Fun Moments 001 à 003.
+  Remplace-les dès que tu as les vrais tableaux (kc_recipes.json puis build.py). Le champ "weights" d'un produit
+  permet de rendre une rareté plus ou moins fréquente dans les slots à choix (ex. {"◇ZR":0.02}).
+- Dans un slot « A/B/C », la répartition entre raretés est ESTIMÉE (proportionnelle au nombre de cartes de chaque rareté).
+  Pour la forcer, modifie les recettes dans kc_recipes.json puis relance build.py.
+- Rainbow 002A : les SSR (15) et UR (19) ne sont dans aucune recette : elles s'achètent en boutique.
+- Cartes en paysage : détectées automatiquement au chargement de l'image (et mémorisées).
+- Les images viennent de data.mlpmerch.com (Blogger/Google) : il faut du réseau. Pour jouer hors ligne :
+    python3 download_images.py --sets 'kc_*'      puis cocher « Images locales » (série 🌈)
+- Mettre à jour les cartes : python3 fetch_kayou.py (4 requêtes) puis python3 build.py.
+- Les cartes communes à plusieurs produits (ex. les R/SR Moon présentes dans Fun Moments et Rainbow) comptent comme une seule carte.
+
+
+NOUVEAUTÉS (v4)
+- Options > « Taux des belles cartes » : chance globale (×0,25 / ×1 / ×2 / ×5) pour les 3 séries, et en série 🌈
+  un curseur par rareté et par set (×0,01 à ×10, avec la fréquence attendue par box). Un box en cours est abandonné
+  quand tu changes un réglage. La chance favorise, dans chaque slot à choix, les raretés plus hautes que la plus basse.
+- Collection et Classeur : filtre par personnage (séries 🦄 et 🌈), avec la case « tous les sets » pour un classeur
+  complet d'un personnage (ex. tout Rainbow Dash).
+- Téléphone : balayage gauche/droite pour retourner la carte suivante, vibration sur les belles cartes (Android,
+  désactivable dans Options), en-tête compact, pas d'inclinaison 3D au toucher.
+- Mode installable / hors ligne : manifest.webmanifest, sw.js et les icônes sont à côté de index.html.
+  ATTENTION : un service worker exige une adresse HTTPS ou localhost. Avec Tailscale, utilise « tailscale serve 8000 »
+  (adresse https://…ts.net) ; en simple http://100.x.y.z:8000 tu peux seulement ajouter un raccourci à l'écran d'accueil.
+  Garde ces fichiers dans le dossier avec index.html, cards/ et packs/.

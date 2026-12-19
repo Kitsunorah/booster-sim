@@ -1,0 +1,797 @@
+{
+ "_doc": "Recettes officielles (tableaux de probabilité d'apparition). boxPacks = packs par box ; n = nombre de packs de ce type par box (la somme vaut boxPacks) ; chaque slot est une liste de raretés possibles (un seul élément = rareté fixe). Les poids à l'intérieur d'un slot « A/B/C » sont proportionnels au nombre de cartes de chaque rareté dans la série (estimation) ; ajoute \"weights\":{\"UR\":3,\"SGR\":0.5} à un produit : multiplicateurs appliqués au nombre de cartes de chaque rareté dans les slots à choix. \"est\":1 = recette estimée par moi (pas de tableau officiel fourni).",
+ "moon1": {
+  "name": "Moon Edition — Série 1 · source non officielle",
+  "short": "Moon 001 (non officiel)",
+  "source": "moon1",
+  "colors": [
+   "#6d7bff",
+   "#1d2a7a"
+  ],
+  "boxPacks": 18,
+  "packSize": 8,
+  "est": 1,
+  "types": [
+   {
+    "n": 13,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "SSR",
+      "UR"
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "LSR",
+      "SGR",
+      "SC"
+     ]
+    ]
+   }
+  ]
+ },
+ "moon2": {
+  "name": "Moon Edition — Série 2 · source non officielle",
+  "short": "Moon 002 (non officiel)",
+  "source": "moon2",
+  "colors": [
+   "#6d7bff",
+   "#1d2a7a"
+  ],
+  "boxPacks": 12,
+  "packSize": 8,
+  "est": 1,
+  "types": [
+   {
+    "n": 8,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "HR",
+      "UR",
+      "LSR",
+      "SGR"
+     ],
+     [
+      "HR",
+      "UR",
+      "LSR",
+      "SGR"
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "LSR",
+      "ZR",
+      "SC",
+      "◇ZR"
+     ]
+    ]
+   }
+  ]
+ },
+ "moon3": {
+  "name": "Moon Edition — Série 3 (003B)",
+  "short": "Moon 003B",
+  "source": "moon3",
+  "colors": [
+   "#6d7bff",
+   "#1d2a7a"
+  ],
+  "boxPacks": 12,
+  "packSize": 8,
+  "types": [
+   {
+    "n": 6,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "LSR"
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "UR",
+      "SGR",
+      "ZR",
+      "SC",
+      "◇ZR"
+     ]
+    ]
+   }
+  ]
+ },
+ "moon4": {
+  "name": "Moon Edition — Série 4 (004A)",
+  "short": "Moon 004A",
+  "source": "moon4",
+  "colors": [
+   "#8a6bff",
+   "#2b1d78"
+  ],
+  "boxPacks": 12,
+  "packSize": 8,
+  "types": [
+   {
+    "n": 8,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "UR",
+      "SGR"
+     ],
+     [
+      "SR",
+      "LSR"
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "slots": [
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "HR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "UR",
+      "ZR",
+      "SC",
+      "◇ZR"
+     ]
+    ]
+   }
+  ]
+ },
+ "fun1": {
+  "name": "Fun Moments — Série 1 · recette estimée",
+  "short": "Fun Moments 001 (estimé)",
+  "source": "fun1",
+  "colors": [
+   "#ffb347",
+   "#c2410c"
+  ],
+  "boxPacks": 20,
+  "packSize": 7,
+  "est": 1,
+  "types": [
+   {
+    "n": 3,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "CR"
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "R",
+      "SSR",
+      "UR"
+     ]
+    ]
+   }
+  ]
+ },
+ "fun2": {
+  "name": "Fun Moments — Série 2 · recette estimée",
+  "short": "Fun Moments 002 (estimé)",
+  "source": "fun2",
+  "colors": [
+   "#ffb347",
+   "#c2410c"
+  ],
+  "boxPacks": 20,
+  "packSize": 7,
+  "est": 1,
+  "types": [
+   {
+    "n": 3,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "CR",
+      "UGR"
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "R",
+      "SSR",
+      "UR"
+     ]
+    ]
+   }
+  ]
+ },
+ "fun3": {
+  "name": "Fun Moments — Série 3 · recette estimée",
+  "short": "Fun Moments 003 (estimé)",
+  "source": "fun3",
+  "colors": [
+   "#ffb347",
+   "#c2410c"
+  ],
+  "boxPacks": 20,
+  "packSize": 7,
+  "est": 1,
+  "types": [
+   {
+    "n": 3,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "CR",
+      "◇CR",
+      "UGR"
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "R",
+      "SSR",
+      "UR"
+     ]
+    ]
+   }
+  ]
+ },
+ "fun4": {
+  "name": "Fun Moments Edition — Série 4 (004A)",
+  "short": "Fun Moments 004A",
+  "source": "fun4",
+  "colors": [
+   "#ffb347",
+   "#c2410c"
+  ],
+  "boxPacks": 20,
+  "packSize": 7,
+  "types": [
+   {
+    "n": 3,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "CR",
+      "◇CR",
+      "UGR"
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "slots": [
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "N",
+      "◇N"
+     ],
+     [
+      "R"
+     ],
+     [
+      "R"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "R",
+      "SSR",
+      "UR"
+     ]
+    ]
+   }
+  ]
+ },
+ "rainbow1": {
+  "name": "Rainbow Edition — Série 1 · source non officielle",
+  "short": "Rainbow 001 (non officiel)",
+  "source": "rainbow1",
+  "colors": [
+   "#ff6ec7",
+   "#3b82f6"
+  ],
+  "boxPacks": 20,
+  "packSize": 5,
+  "est": 1,
+  "types": [
+   {
+    "n": 10,
+    "slots": [
+     [
+      "MTR"
+     ],
+     [
+      "R"
+     ],
+     [
+      "TR",
+      "TGR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "SSR"
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "slots": [
+     [
+      "MTR"
+     ],
+     [
+      "R"
+     ],
+     [
+      "TR",
+      "TGR"
+     ],
+     [
+      "FR"
+     ],
+     [
+      "UR",
+      "USR",
+      "XR"
+     ]
+    ]
+   }
+  ]
+ },
+ "rainbow2": {
+  "name": "Rainbow Edition — Série 2 (002A)",
+  "short": "Rainbow 002A",
+  "source": "rainbow2",
+  "colors": [
+   "#ff6ec7",
+   "#3b82f6"
+  ],
+  "boxPacks": 20,
+  "packSize": 5,
+  "types": [
+   {
+    "n": 10,
+    "slots": [
+     [
+      "BASE"
+     ],
+     [
+      "ST"
+     ],
+     [
+      "TR",
+      "TGR"
+     ],
+     [
+      "SR"
+     ],
+     [
+      "FR"
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "slots": [
+     [
+      "BASE"
+     ],
+     [
+      "ST"
+     ],
+     [
+      "TR",
+      "TGR"
+     ],
+     [
+      "R"
+     ],
+     [
+      "USR",
+      "XR"
+     ]
+    ]
+   }
+  ]
+ },
+ "star1": {
+  "name": "Star Edition — Série 1 · source non officielle (recette largement inventée)",
+  "short": "Star 001 (non officiel)",
+  "source": "star1",
+  "colors": [
+   "#ffd25a",
+   "#7a2fb8"
+  ],
+  "boxPacks": 20,
+  "packSize": 5,
+  "est": 1,
+  "types": [
+   {
+    "n": 17,
+    "slots": [
+     [
+      "SSR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "SCR"
+     ],
+     [
+      "UR"
+     ],
+     [
+      "USR"
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "slots": [
+     [
+      "SSR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "SCR"
+     ],
+     [
+      "UR"
+     ],
+     [
+      "AR",
+      "◇AR"
+     ]
+    ]
+   },
+   {
+    "n": 1,
+    "slots": [
+     [
+      "SSR"
+     ],
+     [
+      "SSR"
+     ],
+     [
+      "SCR"
+     ],
+     [
+      "UR"
+     ],
+     [
+      "USR",
+      "BP",
+      "OR"
+     ]
+    ]
+   }
+  ],
+  "weights": {
+   "BP": 0.12,
+   "OR": 0.12
+  }
+ }
+}

@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1017">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boosters">
+<title>Booster Sim — Weiss Schwarz &amp; My Little Pony</title>
+<style>
+
+:root{--bg:#0e1017;--bg2:#1d2236;--panel:#171a24;--line:#262b3a;--txt:#e8eaf2;--dim:#8a90a6;--gold:#ffd25a;--rr:#b57cff;--r:#5aa9ff;--u:#58d6a0;--hdr:#11141dcc;
+ --cw0:clamp(86px,11.5vw,128px);--cwg:clamp(70px,9vw,100px);--ar:63/88;--m1:#6a4cff;--m2:#4a33c9;--mb:#7d63ff}
+/* thème My Little Pony : cartes plus grandes, ratio 780/1075, accent rose-violet */
+body[data-game=mlp]{--bg:#10111a;--bg2:#2a2150;--panel:#191b28;--line:#2a2e44;--dim:#9195b0;--rr:#c58bff;--r:#6cb4ff;--u:#6fe0b0;--hdr:#12131ecc;
+ --cw0:clamp(112px,15vw,170px);--cwg:clamp(76px,9vw,104px);--ar:780/1075;--m1:#e0509c;--m2:#8a5cff;--mb:#b07bff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),var(--bg));color:var(--txt);font:15px/1.4 system-ui,sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--hdr);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+h1{font-size:17px;margin:0 8px 0 0}
+select,button,input[type=number]{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}
+select{max-width:min(420px,90vw)}
+button{cursor:pointer}button:hover:not(:disabled){border-color:#4a5275}button:disabled{opacity:.4;cursor:default}
+button.main{background:linear-gradient(180deg,var(--m1),var(--m2));border-color:var(--mb);font-weight:600}
+.sp{flex:1}
+.stats{color:var(--dim);font-size:13px}.stats b{color:var(--txt)}
+.coins{font-weight:700;color:var(--gold);white-space:nowrap}
+.timer-badge{font-size:12px;font-weight:600;color:#c9d1ff;background:#1f2438;border:1px solid #394263;border-radius:99px;padding:5px 10px;white-space:nowrap}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button.on{border-color:var(--gold);color:var(--gold)}
+main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
+.hidden{display:none!important}
+
+/* ----- pack ----- */
+#stage{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.pack{width:190px;height:290px;border-radius:12px;cursor:pointer;position:relative;background:linear-gradient(160deg,var(--pc1,#3b2a8f),var(--pc2,#a03dc9));box-shadow:0 18px 50px #0009,inset 0 0 0 2px #ffffff30;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:14px;transition:transform .2s;animation:float 3s ease-in-out infinite;overflow:hidden}
+.pack:hover{transform:scale(1.05) rotate(-1.5deg)}
+.pack .art{position:absolute;left:10px;right:10px;top:22px;height:60%;border-radius:8px;background-size:200%;background-position:50% 22%;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px #fff4,0 6px 18px #0007}
+.pack .txt{position:relative;background:linear-gradient(transparent,#000a 40%);margin:0 -14px -14px;padding:26px 12px 14px}
+.pack small{opacity:.9;letter-spacing:2px;font-size:10px;display:block}.pack strong{font-size:14px;margin:6px 0;text-shadow:0 2px 8px #000;display:block;line-height:1.2}
+.pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#ffffff66 0 6px,transparent 6px 12px);z-index:2}
+.pack::before{top:0}.pack::after{bottom:0}
+.pack.tear{animation:tear .7s forwards}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes tear{30%{transform:scale(1.15) rotate(3deg)}60%{transform:scale(1.2) rotate(-3deg);filter:brightness(2)}100%{transform:scale(1.6);opacity:0;filter:brightness(4)}}
+.hint{color:var(--dim);font-size:14px;text-align:center;max-width:620px}
+.god-banner{font-weight:800;letter-spacing:2px;color:#111;background:linear-gradient(90deg,#ffd25a,#fff3b0,#ff9a3c,#ffd25a);padding:6px 18px;border-radius:99px;box-shadow:0 0 24px #ffd25aaa;animation:pop .7s}
+
+/* ----- cartes ----- */
+#cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;max-width:1150px}
+.card{--cw:var(--cw0);width:var(--cw);aspect-ratio:var(--ar);perspective:900px;cursor:pointer;position:relative;transition:transform .12s ease-out}
+.card.tilting{z-index:8;transition:transform .05s}
+.card .inner{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;overflow:hidden}
+.back{background:#2a2f6b}
+.back img{width:100%;height:100%;object-fit:cover;display:block}
+.back.wsback{background:repeating-linear-gradient(45deg,#2a2f6b 0 8px,#222659 8px 16px);border:2px solid #4b53a8;display:flex;align-items:center;justify-content:center;font-weight:800;color:#8f98ff;font-size:13px;letter-spacing:1px}
+.card.land{width:calc(var(--cw)*1.378);aspect-ratio:1075/780}
+.card.land .back img{transform:rotate(90deg) scale(1.378);transform-origin:center}
+.front{transform:rotateY(180deg);background:#1b1f2e;border:1px solid #3a4160}
+.front .fb{position:absolute;inset:0;padding:6px;font-size:11px;color:var(--dim);display:flex;flex-direction:column;justify-content:space-between}
+.front .fb b{color:var(--txt);font-size:12px}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:4px;bottom:4px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:#000b;z-index:2}
+.vbadge{position:absolute;left:4px;bottom:4px;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;background:#111d;border:1px solid #fff5;color:#fff;z-index:5;text-transform:uppercase;letter-spacing:.5px}
+.card.flipped:not(.missing){cursor:zoom-in}
+.card.flipped[data-t=u] .face.front{box-shadow:0 0 12px #58d6a055}
+.card.flipped[data-t=r] .face.front{box-shadow:0 0 18px #5aa9ffaa}
+.card.flipped[data-t=rr] .face.front{box-shadow:0 0 26px #b57cff}
+.card.flipped[data-t=top]{animation:pop .9s}
+.card.flipped[data-t=top] .face.front{box-shadow:0 0 34px 6px var(--gold);border-color:var(--gold)}
+.card.flipped[data-t=top] .face.front::after,.card.flipped[data-t=rr] .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff40 48%,transparent 66%);background-size:250% 100%;animation:shine 2.8s infinite;pointer-events:none;z-index:3}
+/* holo au survol */
+.card.flipped[data-t=rr] .face.front::before,.card.flipped[data-t=top] .face.front::before,#lbBox[data-t=rr] #lbWrap::after,#lbBox[data-t=top] #lbWrap::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .2s;border-radius:inherit;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fffb 0,#fff0 38%),linear-gradient(115deg,#ff0080,#ffd000,#00ffa2,#00a2ff,#b300ff,#ff0080);
+  background-size:100% 100%,300% 300%;background-position:0 0,var(--mx,50%) var(--my,50%)}
+.card.tilting .face.front::before,#lbWrap.tilting::after{opacity:.55!important}
+.card.flipped[data-t=top].tilting .face.front::before,#lbBox[data-t=top] #lbWrap.tilting::after{opacity:.8!important}
+
+/* suspense */
+.card.charge-top{animation:shake .12s infinite,auraT 1.3s forwards;z-index:9}
+.card.charge-rr{animation:shake .2s infinite,auraR .5s forwards;z-index:9}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px) rotate(-1.5deg)}40%{transform:translate(3px,-2px) rotate(1.5deg)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px) rotate(1deg)}}
+@keyframes auraT{from{box-shadow:0 0 0 0 #ffd25a00}to{box-shadow:0 0 60px 18px #ffd25acc}}
+@keyframes auraR{from{box-shadow:0 0 0 0 #b57cff00}to{box-shadow:0 0 36px 10px #b57cffcc}}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes pop{30%{transform:scale(1.25) rotate(-2deg)}}
+.tag-top{color:var(--gold)}.tag-rr{color:var(--rr)}.tag-r{color:var(--r)}.tag-u{color:var(--u)}
+.favmark{position:absolute;right:3px;top:2px;z-index:6;color:var(--gold);font-size:15px;text-shadow:0 0 4px #000}
+.cnt{position:absolute;left:3px;top:3px;background:#000c;border-radius:99px;font-size:10px;padding:0 6px;z-index:6;font-weight:700}
+.price{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#000e;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:11px;padding:1px 8px;z-index:7;white-space:nowrap;font-weight:700}
+.price.no{border-color:#555;color:#777}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.flash{position:fixed;inset:0;background:radial-gradient(circle,#ffe9a8,#ffd25a00 70%);pointer-events:none;opacity:0;z-index:50}
+.flash.go{animation:fl .9s}@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px auto;max-width:1100px}
+.panel h3{margin:0 0 8px;font-size:14px;color:var(--dim);font-weight:600}
+.hits{display:flex;gap:8px;flex-wrap:wrap}
+.hit{font-size:13px;background:#0003;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.bar{height:8px;background:#0006;border-radius:99px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--m1),var(--m2),var(--gold))}
+.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding-bottom:10px}
+.grid .card{--cw:var(--cwg)}
+.grid .card .inner,.page .card .inner{transition:none}
+.card.missing{opacity:.22;filter:grayscale(1)}
+
+/* ----- classeur ----- */
+.spread{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.spread.next{animation:sn .35s}.spread.prev{animation:sp .35s}
+@keyframes sn{from{opacity:0;transform:translateX(40px)}}@keyframes sp{from{opacity:0;transform:translateX(-40px)}}
+.page{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-items:center;padding:14px;background:linear-gradient(160deg,#141826,#0f121b);border:1px solid #2b3250;border-radius:10px;width:min(100%,400px);box-shadow:inset 0 0 30px #0008}
+.page .card,.page .card.land{width:100%}
+.slot{aspect-ratio:var(--ar);border:2px dashed #2b3147;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#3a4260;font-size:12px;text-align:center;padding:2px}
+.pgnum{text-align:center;color:var(--dim);font-size:12px;margin-top:6px}
+input[type=number]{width:80px}
+
+/* ----- succès ----- */
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.a{border:1px solid var(--line);background:#0003;border-radius:10px;padding:10px 12px;opacity:.5}
+.a.ok{opacity:1;border-color:var(--gold);background:#ffd25a14}
+.a b{display:block}.a span{color:var(--dim);font-size:13px}.a em{float:right;font-style:normal;color:var(--gold);font-size:13px}
+.toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:200;align-items:center;pointer-events:none}
+.toast{background:#222a45;border:1px solid var(--gold);color:var(--txt);padding:9px 16px;border-radius:10px;box-shadow:0 8px 30px #000a;animation:ti .3s}
+@keyframes ti{from{opacity:0;transform:translateY(12px)}}
+label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}label.sw input{margin-top:4px}
+.opt-sub{color:var(--dim);font-size:13px}
+
+/* ----- lightbox ----- */
+#lb{position:fixed;inset:0;background:#05060bee;z-index:100;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px}
+#lb .lbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(92vw,620px)}
+#lbWrap{position:relative;display:inline-block;border-radius:12px;transition:transform .08s ease-out;line-height:0}
+#lb img{max-height:70vh;max-width:100%;border-radius:12px;box-shadow:0 20px 70px #000}
+#lbBox[data-t=top] #lbWrap{box-shadow:0 0 50px 8px var(--gold)}#lbBox[data-t=rr] #lbWrap{box-shadow:0 0 40px 4px var(--rr)}#lbBox[data-t=r] #lbWrap{box-shadow:0 0 30px var(--r)}
+#lbFb{width:min(80vw,360px);aspect-ratio:var(--ar);border-radius:12px;background:#1b1f2e;border:1px solid #3a4160;padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;color:var(--dim)}
+#lbFb b{color:var(--txt);font-size:20px}
+#lbCap{text-align:center;color:var(--dim);font-size:14px}#lbCap b{color:var(--txt)}
+#lbVariants{gap:6px;flex-wrap:wrap;justify-content:center}
+#lbVariants button{font-size:12px;padding:4px 9px;border-radius:99px}
+#lbVariants button.on{border-color:var(--gold);color:var(--gold);background:#252113}
+#lbVariants button.locked{opacity:.42;filter:grayscale(1)}
+#lb .nav{font-size:30px;padding:10px 16px;background:#0008}
+#lbX{position:absolute;top:12px;right:12px}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
+
+/* ===== variantes : élément .vfx dédié (indépendant du holo et de la brillance des raretés) ===== */
+.vfx{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit}
+#lbBox:not([data-variant]) #lbVfx{display:none}
+.vbadge{border-color:var(--vc,#fff5)!important;color:var(--vc,#fff)!important}
+[data-variant=holo]{--vc:#7fe3ff}[data-variant=etched]{--vc:#e6e6e6}[data-variant=noir]{--vc:#aab0c6}[data-variant=sakura]{--vc:#ff9ccf}
+[data-variant=negatif]{--vc:#7dffb0}[data-variant=cosmos]{--vc:#b9a6ff}[data-variant=neon]{--vc:#39ffd5}[data-variant=glitch]{--vc:#ff4d6d}
+[data-variant=aurora]{--vc:#7affc2}[data-variant=prismatic]{--vc:#ff7bd5}[data-variant=gold]{--vc:#ffd700}
+/* holo : reflet qui suit la souris */
+[data-variant=holo] .vfx{mix-blend-mode:screen;opacity:.9;background:linear-gradient(115deg,transparent 25%,rgba(140,230,255,.45) 45%,rgba(255,255,255,.5) 50%,rgba(255,170,240,.35) 56%,transparent 75%);background-size:300% 300%;background-position:var(--mx,40%) var(--my,40%)}
+/* gravée : stries fines + reflet */
+[data-variant=etched] .vfx{mix-blend-mode:screen;background:repeating-linear-gradient(45deg,rgba(255,255,255,.17) 0 2px,transparent 2px 6px),linear-gradient(120deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%)}
+/* noir : noir & blanc + vignette */
+[data-variant=noir] .front img,#lbBox[data-variant=noir] #lbImg{filter:grayscale(1) contrast(1.15) brightness(.95)}
+[data-variant=noir] .vfx{background:radial-gradient(circle at 50% 40%,transparent 40%,rgba(0,0,0,.6) 100%)}
+/* sakura : pétales qui tombent */
+[data-variant=sakura] .vfx{background:radial-gradient(ellipse 4px 6px at 12% 10%,#ffc2dc 0 60%,transparent 70%),radial-gradient(ellipse 3px 5px at 38% 32%,#ffd6e8 0 60%,transparent 70%),radial-gradient(ellipse 5px 7px at 66% 18%,#ffb3d1 0 60%,transparent 70%),radial-gradient(ellipse 3px 5px at 84% 46%,#ffd0e4 0 60%,transparent 70%),radial-gradient(ellipse 4px 6px at 52% 70%,#ffc2dc 0 60%,transparent 70%),radial-gradient(ellipse 3px 4px at 20% 82%,#ffd6e8 0 60%,transparent 70%);background-size:100% 130%;background-repeat:repeat-y;animation:petal 7s linear infinite;box-shadow:inset 0 0 18px rgba(255,150,200,.35)}
+@keyframes petal{to{background-position:0 130%}}
+/* négatif : couleurs inversées */
+[data-variant=negatif] .front img,#lbBox[data-variant=negatif] #lbImg{filter:invert(1) hue-rotate(180deg) saturate(1.2)}
+[data-variant=negatif] .vfx{box-shadow:inset 0 0 0 2px rgba(125,255,176,.55)}
+/* cosmos : étoiles qui scintillent */
+[data-variant=cosmos] .vfx{background:radial-gradient(circle at 25% 30%,rgba(255,255,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 70% 65%,rgba(180,220,255,.9) 0 2px,transparent 3px),radial-gradient(circle at 48% 82%,rgba(255,255,255,.8) 0 1.5px,transparent 3px),radial-gradient(circle at 82% 22%,rgba(255,220,255,.9) 0 1.5px,transparent 3px),linear-gradient(135deg,rgba(255,100,200,.22),rgba(80,200,255,.22));mix-blend-mode:screen;animation:twinkle 2.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+/* néon : liseré qui pulse */
+[data-variant=neon] .vfx{box-shadow:inset 0 0 0 2px #39ffd5,inset 0 0 14px #39ffd5aa;animation:neonp 1.4s ease-in-out infinite alternate}
+@keyframes neonp{to{box-shadow:inset 0 0 0 3px #ff4dff,inset 0 0 26px #ff4dffcc}}
+/* glitch : bandes RGB + saccades */
+[data-variant=glitch] .vfx{mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,0,80,.14) 0 2px,rgba(0,255,255,.14) 2px 4px);animation:glitchfx 3s steps(1) infinite}
+@keyframes glitchfx{0%,90%,100%{transform:none;opacity:.8}92%{transform:translate(-3px,0);opacity:1}94%{transform:translate(3px,1px)}96%{transform:translate(-2px,-1px)}}
+[data-variant=glitch] .front img,#lbBox[data-variant=glitch] #lbImg{animation:glitchimg 3s steps(1) infinite}
+@keyframes glitchimg{0%,90%,100%{transform:none;filter:none}92%{transform:translate(-3px,1px) skewX(3deg);filter:hue-rotate(90deg)}94%{transform:translate(3px,-1px);filter:saturate(2)}96%{transform:translate(-1px,0)}}
+/* aurore : voile qui ondule */
+[data-variant=aurora] .vfx{mix-blend-mode:screen;opacity:.85;background:linear-gradient(120deg,rgba(0,255,170,.4),rgba(120,80,255,.4),rgba(255,80,200,.35),rgba(0,255,170,.4));background-size:300% 100%;animation:auroramove 5s linear infinite}
+@keyframes auroramove{to{background-position:300% 0}}
+/* prismatique : arc-en-ciel qui tourne */
+[data-variant=prismatic] .vfx{mix-blend-mode:screen;opacity:.9;background:conic-gradient(from 0deg,rgba(255,0,128,.38),rgba(0,255,200,.38),rgba(255,230,0,.38),rgba(120,80,255,.38),rgba(255,0,128,.38));animation:huespin 4s linear infinite}
+@keyframes huespin{to{filter:hue-rotate(360deg)}}
+/* dorée : liseré or + reflet qui balaie */
+[data-variant=gold] .vfx{box-shadow:inset 0 0 0 3px rgba(255,215,0,.95),inset 0 0 22px rgba(255,200,0,.45);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%),linear-gradient(135deg,rgba(255,215,0,.30),transparent 55%,rgba(255,240,150,.25));background-size:250% 100%,100% 100%;animation:goldsweep 2.4s linear infinite}
+@keyframes goldsweep{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
+/* étiquettes et surprises */
+.newtag{position:absolute;left:4px;top:4px;z-index:9;font-size:10px;font-weight:800;background:#ff4d6d;color:#fff;padding:1px 7px;border-radius:99px;animation:pop .6s;box-shadow:0 2px 8px #0008}
+.bonus-tag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:9;font-size:10px;font-weight:800;background:#ff9ccf;color:#3a0f26;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.card:not(.flipped) .bonus-tag{display:none}
+.god-banner.ev-bonus{background:linear-gradient(90deg,#ff9ccf,#fff0f7,#ff9ccf);box-shadow:0 0 24px #ff9ccfaa}
+.god-banner.ev-shiny{background:linear-gradient(90deg,#7fe3ff,#fff,#ffb3f0,#7fe3ff);box-shadow:0 0 24px #7fe3ffaa}
+.god-banner.ev-coins{background:linear-gradient(90deg,#ffd25a,#ffe9a8,#ffd25a)}
+.vk{font-size:13px;border:1px solid var(--vc,#444);color:var(--vc,#aaa);border-radius:99px;padding:3px 11px;background:#0003}
+.vk.no{opacity:.4;filter:grayscale(1)}
+#lbVariants{max-width:520px}
+
+/* ===== éléments propres à la version 2 jeux ===== */
+.gsw{display:flex;gap:4px;background:#0006;border:1px solid var(--line);border-radius:99px;padding:3px}
+.gsw button{border:0;background:transparent;border-radius:99px;padding:5px 12px;font-size:15px;display:flex;gap:6px;align-items:center;opacity:.55}
+.gsw button .lb{font-size:12px;font-weight:600}
+.gsw button.on{opacity:1;background:var(--panel);box-shadow:0 0 0 1px var(--gold),0 0 14px #ffd25a55}
+@media(max-width:760px){.gsw button .lb{display:none}}
+.pack.img{width:158px;height:auto;padding:0;background:none;box-shadow:none;overflow:visible;display:block}
+.pack.img::before,.pack.img::after{display:none}
+.pack.img img{display:block;width:100%;border-radius:8px;filter:drop-shadow(0 18px 28px #000b)}
+table.rates{border-collapse:collapse;width:100%;font-size:13px}
+table.rates td,table.rates th{padding:5px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.rates th{color:var(--dim);font-weight:600}
+details summary{cursor:pointer;color:var(--dim)}
+#lbFb.land{aspect-ratio:1075/780;width:min(88vw,520px)}
+#lbCap{max-width:560px}
+#lbCap .ab{display:block;margin-top:6px;font-size:13px;color:#c9cce6;white-space:pre-line}
+
+/* ===== bonus : bandeau de sauvegarde, chasse, missions, stats, vitrine, fusion ===== */
+.backup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px 14px;background:#2a2410;border-bottom:1px solid #6a5a20;font-size:13px}
+.chase{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-color:var(--mb)}
+.chase.hidden{display:none}
+.mission{display:grid;grid-template-columns:1fr 120px auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.mission.ok{opacity:.6}
+.mbar{height:6px;background:#0006;border-radius:99px;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--m1),var(--gold))}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stat{background:#0003;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px}.stat span{color:var(--dim);font-size:12px}
+.cmp{display:grid;grid-template-columns:110px 1fr 230px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.cbar{display:flex;flex-direction:column;gap:3px}.cbar i{display:block;height:7px;border-radius:99px;min-width:2px}
+.cbar .a{background:var(--gold)}.cbar .e{background:#6a7090}
+.hist{display:flex;align-items:flex-end;gap:2px;height:70px}.hist i{flex:1;min-width:3px;border-radius:2px 2px 0 0}
+.vitrine{gap:24px;padding:22px 10px 30px}
+.vitrine .card{--cw:clamp(150px,19vw,240px)}
+.god-banner.ev-pity{background:linear-gradient(90deg,#8dffb0,#e9fff0,#8dffb0);box-shadow:0 0 24px #8dffb0aa}
+#lb .row{justify-content:center}
+.tag-c{color:#9aa0bd}
+
+/* ===== téléphone ===== */
+@media(max-width:640px){
+  header{padding:8px 10px;gap:6px}
+  h1{font-size:15px}
+  select{max-width:100%;flex:1 1 100%}
+  main{padding:12px 6px 40px}
+  nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  nav button{white-space:nowrap}
+  .panel{padding:10px}
+  .spread{gap:10px}
+  .page{padding:8px;gap:6px}
+  .mission{grid-template-columns:1fr;gap:4px}
+  .cmp{grid-template-columns:78px 1fr}
+  .cmp>.stats:last-child{grid-column:1/-1}
+  #lb{padding:6px;gap:4px}
+  #lb .nav{padding:8px 10px;font-size:22px}
+  .grid .card{--cw:clamp(64px,26vw,100px)}
+  .vitrine .card{--cw:clamp(130px,42vw,200px)}
+  .stats{font-size:12px}
+}
+
+/* ===== thème MLP Kayou (cartes à collectionner) ===== */
+body[data-game=kc]{--bg:#0d1420;--bg2:#17305a;--panel:#152033;--line:#26395a;--dim:#8fa5c9;--rr:#ffb86b;--r:#62c4ff;--u:#76e3b5;--hdr:#0e1626cc;
+ --cw0:clamp(112px,15vw,170px);--cwg:clamp(76px,9vw,104px);--ar:780/1075;--m1:#2fb4ff;--m2:#7a5cff;--mb:#58c9ff}
+.back.kcback{background:repeating-linear-gradient(135deg,#17305a 0 9px,#112447 9px 18px);border:2px solid #3f6bb8;display:flex;align-items:center;justify-content:center;font-weight:800;color:#7fb4ff;font-size:14px;letter-spacing:2px}
+
+/* ===== v4 : réglage des taux, personnages, mobile ===== */
+.rrow{display:grid;grid-template-columns:62px 1fr 56px 130px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rrow .rn{font-weight:700}.rrow .rv{text-align:right;font-variant-numeric:tabular-nums}.rrow .rp{font-size:12px;color:var(--dim)}
+.rrow input[type=range]{width:100%}
+.charbar select{max-width:100%}
+@media(max-width:640px){.rrow{grid-template-columns:48px 1fr 50px;}.rrow .rp{grid-column:1/-1;margin:-4px 0 2px 58px}}
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:max(0px,env(safe-area-inset-top))}
+@media(pointer:coarse){button,select{min-height:40px}.card{touch-action:manipulation}}
+
+/* ===== téléphone : en-tête compact ===== */
+@media(max-width:640px){
+  header h1{flex:1 0 100%;order:0;margin:0}
+  .gsw{order:1}
+  #btnMute{order:2;margin-left:auto}
+  #setSel{order:3}
+  #btnPack{order:4;flex:1 1 40%}
+  #btnBox{order:5;flex:1 1 40%;font-size:13px;padding:8px 8px}
+  .timer-badge{order:6}
+  .sp{display:none}
+  .coins{order:7}
+  #stats{order:8;font-size:12px}
+  nav{order:9}
+}
+</style>
+</head>
+<body data-game="ws">
+<header>
+  <h1 id="h1">Booster Sim</h1>
+  <div class="gsw" id="gsw"></div>
+  <select id="setSel"></select>
+  <button class="main" id="btnPack">Ouvrir un booster</button>
+  <button id="btnBox">Ouvrir un box</button>
+  <span class="timer-badge" id="packTimerBadge">5/5 • Prêt</span>
+  <span class="sp"></span>
+  <span class="coins" id="coins"></span>
+  <span class="stats" id="stats"></span>
+  <nav id="nav"></nav>
+  <button id="btnMute" title="Son">🔊</button>
+</header>
+<div id="backupBar" class="backup hidden"><span id="backupTxt"></span><button id="backupNow" class="main">💾 Exporter maintenant</button><button id="backupLater">Plus tard</button></div>
+<main>
+  <section id="s_open">
+    <div class="panel chase hidden" id="chaseBar"></div>
+    <div id="stage"></div>
+    <div class="panel hidden" id="boxPanel"><h3 id="boxTitle">Bilan</h3><div class="hits" id="boxHits"></div></div>
+    <div class="panel"><h3>Dernières belles cartes</h3><div class="hits" id="log"><span class="stats">Rien pour l'instant…</span></div></div>
+    <div class="panel" id="missionsPanel"></div>
+    <div class="panel hidden" id="casePanel"></div>
+    <div class="panel hidden" id="ratesPanel"><details><summary>Taux de drop de ce booster (calculés depuis la config)</summary><div id="ratesBox" style="margin-top:10px"></div></details></div>
+  </section>
+
+  <section id="s_coll" class="hidden">
+    <div class="panel"><h3 id="collTitle"></h3><div class="bar"><i id="collBar"></i></div>
+      <div class="row" style="margin-bottom:12px">
+        <button data-f="all" class="on">Toutes</button><button data-f="own">Possédées</button><button data-f="miss">Manquantes</button><button data-f="fav">★ Favoris (tous sets)</button>
+      </div>
+      <div class="row charbar" data-charbar style="margin-bottom:12px"><select class="charSel"></select><label class="stats"><input type="checkbox" class="charAll"> tous les sets</label></div>
+      <div class="grid" id="collGrid"></div></div>
+  </section>
+
+  <section id="s_binder" class="hidden">
+    <div class="panel"><h3 id="bTitle"></h3>
+      <div class="row" style="margin-bottom:12px">
+        <button id="bPrev">◀ Page précédente</button>
+        <span class="stats">Aller à la double-page <input type="number" id="bGo" min="1" value="1"></span>
+        <button id="bNext">Page suivante ▶</button>
+      </div>
+      <div class="row charbar" data-charbar style="margin-bottom:12px"><select class="charSel"></select><label class="stats"><input type="checkbox" class="charAll"> tous les sets</label></div>
+      <div class="spread" id="spread"></div><div class="pgnum" id="pgnum"></div></div>
+  </section>
+
+  <section id="s_vit" class="hidden">
+    <div class="panel"><h3 id="vitTitle">Vitrine</h3>
+      <div class="opt-sub" id="vitInfo" style="margin-bottom:12px"></div>
+      <div class="grid vitrine" id="vitGrid"></div></div>
+  </section>
+
+  <section id="s_stats" class="hidden">
+    <div id="statsBody"></div>
+  </section>
+
+  <section id="s_shop" class="hidden">
+    <div class="panel"><h3>Boutique</h3>
+      <div class="row" style="justify-content:flex-start;margin-bottom:10px">
+        <span class="coins" id="shopCoins"></span>
+        <button id="btnDaily"></button>
+      </div>
+      <div class="row" style="justify-content:flex-start">
+        <span>Revendre les doublons en gardant</span>
+        <select id="keepN"><option>1</option><option>2</option><option>3</option><option>4</option></select><span>exemplaire(s) :</span>
+        <button id="sellCur"></button><button id="sellAll"></button>
+      </div>
+      <div class="opt-sub" style="margin-top:8px" id="sellInfo"></div>
+    </div>
+    <div class="panel"><h3>Atelier de fusion</h3>
+      <div class="opt-sub" id="fuseInfo" style="margin-bottom:10px"></div>
+      <div class="row" style="justify-content:flex-start;margin-bottom:8px">
+        <span>Reflet garanti :</span><select id="fuseTier"></select><button id="btnFuseA"></button>
+      </div>
+      <div class="row" style="justify-content:flex-start;margin-bottom:8px">
+        <span>Monter d'un cran :</span><select id="fuseVar"></select><button id="btnFuseB"></button>
+      </div>
+      <div class="row" id="fuseRes" style="justify-content:flex-start;margin-top:12px"></div>
+    </div>
+    <div class="panel"><h3 id="buyTitle"></h3><div class="opt-sub" style="margin-bottom:10px" id="buyInfo"></div><div class="grid" id="buyGrid" style="padding-bottom:20px"></div></div>
+  </section>
+
+  <section id="s_ach" class="hidden">
+    <div class="panel"><h3>Reflets découverts</h3><div class="hits" id="varKinds"></div></div>
+    <div class="panel"><h3 id="achTitle"></h3><div class="ach" id="achList"></div></div>
+  </section>
+
+  <section id="s_opt" class="hidden">
+    <div class="panel"><h3 id="optTitle">Options</h3>
+      <label class="sw"><input type="checkbox" id="optEcon"><span><b>Mode économie</b><br><span class="opt-sub" id="econInfo"></span></span></label>
+      <label class="sw hidden" id="lblCase"><input type="checkbox" id="optCase"><span><b>Caisse / box scellé</b><br><span class="opt-sub" id="caseInfo"></span></span></label>
+      <label class="sw"><input type="checkbox" id="optPity"><span><b>Compteur de malchance</b><br><span class="opt-sub" id="pityInfo"></span></span></label>
+      <label class="sw" id="lblLocal"><input type="checkbox" id="optLocal"><span><b>Images locales</b><br><span class="opt-sub">Charge les images depuis le dossier <code>images/</code> (voir <code>download_images.py</code>) ; retombe sur le site officiel si une image manque.</span></span></label>
+      <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne (appareil, pas série).</span></span></label>
+      <div class="opt-sub">Ces réglages sont propres à la série affichée (🎴, 🦄 et 🌈 ont chacune leurs pièces, leur timer et leurs succès).</div>
+    </div>
+    <div class="panel" id="ratePanel"><h3>🎚 Taux des belles cartes</h3>
+      <div class="opt-sub" id="luckInfo"></div>
+      <div class="row" style="justify-content:flex-start;margin:10px 0"><span class="stats">Chance globale :</span>
+        <select id="luckSel"><option value="0.25">Plus rare (×0,25)</option><option value="1">Normal (×1)</option><option value="2">Généreux (×2)</option><option value="5">Dopamine (×5)</option></select></div>
+      <div id="rateAdv" class="hidden">
+        <div class="opt-sub" style="margin:12px 0 6px"><b>Réglage fin par rareté</b> (série 🌈, raretés des slots à choix). Les curseurs vont de ×0,01 à ×10 et s'ajoutent à la chance globale.</div>
+        <div class="row" style="justify-content:flex-start"><select id="rateSet"></select><button id="rateReset">↺ Remettre ce set par défaut</button></div>
+        <div id="rateRows"></div>
+      </div>
+    </div>
+    <div class="panel"><h3>📱 Téléphone</h3><div class="opt-sub" id="pwaInfo"></div>
+      <div class="opt-sub" style="margin-top:6px">Sur l'écran d'ouverture, balaie à gauche ou à droite pour retourner la carte suivante.</div></div>
+    <div class="panel"><h3>Sauvegarde</h3>
+      <div class="row" style="justify-content:flex-start">
+        <button id="btnExp">💾 Exporter ma collection</button>
+        <button id="btnImp">📂 Importer une sauvegarde</button>
+        <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
+        <button id="btnReset" style="margin-left:20px">Réinitialiser cette série</button>
+      </div>
+      <div class="opt-sub" style="margin-top:8px">L'export contient les trois séries ; l'import accepte aussi les anciens fichiers d'une seule série. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div class="flash" id="flash"></div>
+<div class="toasts" id="toasts"></div>
+<div id="lb" class="hidden">
+  <button class="nav" id="lbPrev">‹</button>
+  <div class="lbc" id="lbBox">
+    <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbChase"></button></div>
+  </div>
+  <button class="nav" id="lbNext">›</button>
+  <button id="lbX">✕ Fermer</button>
+</div>
+<script>
+const DATA = /*DATA*/null;
+
+/* ===== RÉGLAGES (à modifier à ta guise) ===== */
+/* Réglages communs aux séries ; chaque série peut les surcharger dans CFG_GAME. */
+const CFG_SHARED = {
+  startCoins: 1200, daily: 120,
+  godPackChance: 0.0005,
+  timerMaxCharges: 5,
+  timerIntervalMs: 600_000,       // 1 charge de booster gratuit toutes les 10 min
+  boxCharges: 5,                  // charges consommées par un lot (box) en mode gratuit (plafonné au stock max)
+  variantUnlocksBase: true,       // posséder une variante compte aussi comme posséder la carte
+  otherCardsVariantScale: 0.10,   // chance de variante des cartes autres que la meilleure du pack (1 = autant que la meilleure)
+  shinyScale: 1,                  // chance de variante de chaque carte dans un « booster scintillant »
+  events: { bonusCard: 0.03, shiny: 0.02, coinRain: 0.04 },   // surprises par booster (une seule à la fois)
+  coinRain: [50, 250],
+  fuseA: 6,                       // atelier de fusion : doublons d'un même niveau -> 1 carte avec reflet
+  fuseB: 3                        // doublons d'un même reflet -> reflet du cran supérieur
+};
+const CFG_GAME = {
+  ws: {
+    multi: 20,                                  // taille d'un box
+    packCost: 150, multiCost: 2800,             // mode économie
+    chase: 0.07, rUpgrade: 0.08,
+    slots: {rr:1, r:3, u:4, c:8},
+    exSize: 8,                                  // cartes d'un Premium Booster EX (valeur supposée)
+    pityAfter: 30,                              // compteur de malchance (option) : carte « top » garantie après N boosters
+    buy:  {c:6, u:12, r:35, rr:140, top:700},
+    sell: {c:1, u:2,  r:6,  rr:28,  top:140}
+  },
+  mlp: {
+    multi: 10,                                  // taille du bouton « plusieurs boosters » (taille réelle d'une boîte inconnue)
+    packCost: 80, multiCost: 760,
+    pityAfter: 100,
+    otherCardsVariantScale: 0.30,               // un pack MLP n'a que 5 cartes : plus de chance de reflet sur les autres
+    buy:  {c:5, u:8, r:30, rr:120, top:600},
+    sell: {c:1, u:2, r:6,  rr:25,  top:120}
+  },
+  kc: {
+    multi: 12, multiCost: 1000,                 // remplacés à l'exécution : un lot = 1 box complet du set choisi (12 ou 20 packs)
+    packCost: 100,
+    pityAfter: 100,
+    otherCardsVariantScale: 0.22,
+    buy:  {c:5, u:10, r:35, rr:130, top:650},
+    sell: {c:1, u:2,  r:6,  rr:26,  top:130}
+  }
+};
+const GCFG = id => Object.assign({}, CFG_SHARED, CFG_GAME[id]);
+
+/* Variantes, de la moins rare à la plus rare : [clé, nom affiché, couleur, multiplicateur de revente, bonus de 1re découverte (🪙)] */
+const VARIANTS=[
+  ['holo','Holo','#7fe3ff',2,5],
+  ['etched','Gravée','#e6e6e6',3,10],
+  ['noir','Noir','#aab0c6',3,10],
+  ['sakura','Sakura','#ff9ccf',4,15],
+  ['negatif','Négatif','#7dffb0',4,15],
+  ['cosmos','Cosmos','#b9a6ff',6,30],
+  ['neon','Néon','#39ffd5',8,40],
+  ['glitch','Glitch','#ff4d6d',12,60],
+  ['aurora','Aurore','#7affc2',20,100],
+  ['prismatic','Prismatique','#ff7bd5',40,200],
+  ['gold','Dorée','#ffd700',60,300]
+];
+const ALL_VARIANTS=VARIANTS.map(v=>v[0]);
+const VLABEL=Object.fromEntries(VARIANTS.map(v=>[v[0],v[1]]));
+const VMULT=Object.fromEntries(VARIANTS.map(v=>[v[0],v[3]]));
+const VBONUS=Object.fromEntries(VARIANTS.map(v=>[v[0],v[4]]));
+const TOP_VARIANTS=['aurora','prismatic','gold'];       // la carte tremble longuement avant de se retourner
+const MID_VARIANTS=['cosmos','neon','glitch'];          // petit suspense
+
+/* Poids (sur 1000) des variantes pour la MEILLEURE carte d'un pack ; le reste = carte standard.
+   Les autres cartes utilisent ces poids × otherCardsVariantScale. Clés = niveaux de rareté (c, u, r, rr, top). */
+const VARIANT_TABLES_BY_RARITY = {
+  c:   { holo:55,  noir:15, sakura:10, negatif:8,  etched:6,  neon:3,  glitch:2,  cosmos:1 },
+  u:   { holo:85,  etched:15, noir:12, sakura:10, negatif:8,  cosmos:4, neon:3,  glitch:2,  aurora:1 },
+  r:   { holo:120, etched:40, noir:15, sakura:14, negatif:11, cosmos:10, neon:5, glitch:3,  aurora:1, prismatic:1 },
+  rr:  { holo:150, etched:70, noir:20, sakura:20, negatif:15, cosmos:18, neon:10, glitch:8, aurora:4, prismatic:3, gold:4 },
+  top: { holo:130, etched:80, noir:22, sakura:22, negatif:18, cosmos:35, neon:25, glitch:20, aurora:12, prismatic:15, gold:10 }
+};
+/* God Pack : toutes les cartes sont des variantes, tirées avec ces poids */
+const GOD_PACK_VARIANT_WEIGHTS = {
+  holo:450, etched:220, noir:70, sakura:60, negatif:50, cosmos:60, neon:40, glitch:25, aurora:12, prismatic:8, gold:5
+};
+/* ============================================ */
+
+const luckM=()=>{const v=typeof S!=='undefined'&&S&&S.luck;return v>0?v:1};   // réglage « chance des belles cartes » (Options)
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const TIERS=['c','u','r','rr','top'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const randInt=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
+const GAME_KEY='booster_sim_game';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+function pickWeighted(weights){
+  const entries=Object.entries(weights).filter(([,w])=>w>0);
+  const total=entries.reduce((sum,[,w])=>sum+w,0);
+  let roll=Math.random()*total;
+  for(const [k,w] of entries){roll-=w;if(roll<=0)return k}
+  return entries.length?entries[entries.length-1][0]:'base';
+}
+function pickVariantForCard(card,{forceVariant=false,scale=1}={}){
+  if(forceVariant)return pickWeighted(GOD_PACK_VARIANT_WEIGHTS);
+  const t=VARIANT_TABLES_BY_RARITY[card.t]||{};
+  const w={};let sum=0;
+  for(const k in t){w[k]=t[k]*scale;sum+=w[k]}
+  w.base=Math.max(0,1000-sum);
+  const picked=pickWeighted(w);
+  return picked==='base'?null:picked;
+}
+
+/* =====================================================================
+   LES JEUX
+   Carte normalisée : {id, nm, r (rareté), t (niveau c/u/r/rr/top), land (paysage), code, set, raw}
+   ===================================================================== */
+const GAMES={};
+
+/* ---------- Weiss Schwarz ---------- */
+if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
+  const D=DATA.ws,IMG_BASE='https://en.ws-tcg.com/cardlist/cardimages/';
+  const tierWS=r=>/SP|SR|RRR|RR\+/.test(r)?'top':r==='RR'?'rr':(r==='R'||r==='CR')?'r':r==='U'?'u':'c';
+  const SETS={},CARD={};
+  const keys=Object.keys(D).sort((a,b)=>D[a].n.localeCompare(D[b].n));
+  keys.forEach(k=>{
+    const seen=new Set(),ids=[];
+    D[k].c.forEach(row=>{
+      const id=row[0]+'|'+row[2];
+      if(!CARD[id])CARD[id]={id,nm:row[1],r:row[2],t:tierWS(row[2]),land:0,code:row[0],set:k,raw:row};
+      if(!seen.has(id)){seen.add(id);ids.push(id)}
+    });
+    SETS[k]={k,name:D[k].n,n:`${D[k].n} (${k})`,ids,openable:true,x:D[k].x?1:0};
+  });
+  const remote=c=>{const im=c.raw[3];return !im?'':(im.startsWith('http')?im:IMG_BASE+im)};
+  const localU=c=>{const u=remote(c);return 'images/'+(u.includes('cardimages/')?u.split('cardimages/').pop():u.split('/').pop()).split('/').join('_')};
+  const PCOL={Y:['#f2c230','#b9770e'],G:['#3fbf6a','#1b6b3a'],R:['#e5484d','#7f1727'],B:['#4a8dff','#23358f']};
+  const cfg=GCFG('ws');
+  const packSize=k=>SETS[k].x?cfg.exSize:(cfg.slots.rr+cfg.slots.r+cfg.slots.u+cfg.slots.c);
+  GAMES.ws={
+    id:'ws',icon:'🎴',short:'Weiss Schwarz',h1:'WS Booster Sim',title:'Booster Sim — Weiss Schwarz',
+    storageKey:'ws_sim_v2',legacy:['wsSim'],setStoreKey:'wsSimSet',
+    SETS,CARD,setKeys:keys,cfg,hasLocalImg:true,
+    footer:'Données : CCondeluci/WeissSchwarz-ENG-DB · Simulateur non officiel, probabilités approximatives · Images © Bushiroad',
+    tierLabels:{c:'C',u:'U',r:'R',rr:'RR',top:'RR+/SP…'},tierOfR:tierWS,
+    multiNoun:n=>`un box (${n})`,boxTitle:()=>'Bilan du box',
+    txt:{
+      boxName:'Box complet',boxDesc:'Ouvrir un box de 20',
+      rr1:'Obtenir une carte RR ou mieux',top1:'Obtenir une RR+/RRR/SR/SP',
+      top10Name:'Chasseur de SP',top10Desc:'Obtenir 10 cartes RR+/RRR/SR/SP'
+    },
+    uniq:[[100,'u100','Petit collectionneur',100],[500,'u500','Collectionneur',300],[1000,'u1000','Archiviste',800]],
+    cmp:(a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||a.r.localeCompare(b.r),
+    slotLabel:c=>c.code.split('-').pop()+' '+c.r,
+    rarLabel:c=>esc(c.r),
+    capExtra:()=>'',
+    backHtml:()=>'<div class="face back wsback">WS</div>',
+    imgs(c){const rem=remote(c);if(!rem)return[];return S.localImg?[localU(c),rem]:[rem]},
+    packSize,
+    /* tirage d'un pack standard : renvoie [{card, bonus}] trié du moins rare au plus rare */
+    draw(k,wantBonus){
+      const set=SETS[k];let items=[];
+      if(set.x){
+        const all=set.ids.map(i=>CARD[i]);
+        const picked=[...all].sort(()=>Math.random()-.5).slice(0,cfg.exSize);
+        items=picked.map(card=>({card,bonus:false}));
+        if(wantBonus){const rest=all.filter(c=>!picked.includes(c));if(rest.length)items.push({card:rnd(rest),bonus:true})}
+        return items;
+      }
+      const p=pools(k),used=new Set();
+      const draw=(tier,bonus=false)=>{
+        let t=TIERS.indexOf(tier);
+        while(t>0&&!p[TIERS[t]].length)t--;
+        const arr=p[TIERS[t]];if(!arr.length)return;
+        let c,tries=0;do{c=rnd(arr);tries++}while(used.has(c.id)&&tries<12);
+        used.add(c.id);items.push({card:c,bonus});
+      };
+      if(p.top.length&&Math.random()<Math.min(.9,cfg.chase*luckM()))draw('top');else draw(p.rr.length?'rr':'r');
+      for(let i=0;i<cfg.slots.r;i++)draw(Math.random()<Math.min(.9,cfg.rUpgrade*luckM())&&p.rr.length?'rr':'r');
+      for(let i=0;i<cfg.slots.u;i++)draw('u');
+      for(let i=0;i<cfg.slots.c;i++)draw('c');
+      if(wantBonus)draw(Math.random()<.35&&p.rr.length?'rr':'r',true);
+      items.sort((a,b)=>TIERS.indexOf(a.card.t)-TIERS.indexOf(b.card.t)||Math.random()-.5);
+      return items;
+    },
+    mountPack(k){
+      const set=SETS[k],p=pools(k),arr=p.top.length?p.top:p.rr.length?p.rr:p.r.length?p.r:set.ids.map(i=>CARD[i]);
+      let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;
+      const art=arr.length?arr[h%arr.length]:null,col=(art&&PCOL[art.raw[4]])||['#6a4cff','#a03dc9'];
+      stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${col[0]};--pc2:${col[1]}"><div class="art"></div><div class="txt"><small>WEISS SCHWARZ</small><strong>${esc(set.name)}</strong><small>BOOSTER · ${packSize(k)} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir</div>`;
+      if(art){const probe=new Image();probe.onload=()=>{const el=document.querySelector('#pack .art');if(el)el.style.backgroundImage=`url("${probe.src}")`};loadImg(probe,art,()=>{})}
+    }
+  };
+}
+
+/* ---------- My Little Pony (jeu de cartes à jouer Kayou) ---------- */
+if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
+  const D=DATA.mlp;
+  const ID=0,NAME=1,RAR=2,TYPE=3,COST=4,POW=5,ABIL=6,SUB=7,LAND=8,DECK=9;
+  const RN={C:'Common',U:'Uncommon',SPR:'Sapphire Rare',ER:'Emerald Rare',SR:'Silver Rare',GR:'Gold Rare',CR:'Colorful Rare',RR:'Ruby Rare',PR:'Promo'};
+  const rarName=r=>r.startsWith('※')?'Shining '+(RN[r.slice(1)]||r.slice(1)):(RN[r]||r);
+  const tierMLP=r=>{
+    if(r==='C')return'c';
+    if(r==='U'||r==='SPR'||r==='ER')return'u';
+    if(r==='SR')return'r';
+    if(r==='※SPR'||r==='※CR'||r==='※RR'||r==='※PR')return'top';
+    return'rr';                                       // GR, CR, RR, ※GR, ※ER, PR
+  };
+  const CARD={},byDeckRar={};
+  D.cards.forEach(row=>{
+    const c={id:row[ID],nm:row[NAME],r:row[RAR],t:tierMLP(row[RAR]),land:row[LAND]?1:0,code:row[ID],set:row[DECK],raw:row};
+    CARD[c.id]=c;(byDeckRar[row[DECK]+'|'+row[RAR]]=byDeckRar[row[DECK]+'|'+row[RAR]]||[]).push(c);
+  });
+  const fn=id=>id.replace('※','a_');
+  const keyOf=c=>c.id.replace('※','')+(c.id.startsWith('※')?'~':'');
+  const cfg=GCFG('mlp');
+  /* --- moteur de tirage : pools + slots pondérés (même logique que MLP-DB) --- */
+  const namedPool=(pk,name)=>{
+    const def=pk.pools[name];if(!def)return[];
+    if(def.explicitIds)return def.explicitIds.map(i=>CARD[i]).filter(Boolean);
+    return byDeckRar[def.deck+'|'+def.rarity]||[];
+  };
+  const slotPool=(pk,ref)=>ref.poolUnion?ref.poolUnion.flatMap(n=>namedPool(pk,n)):namedPool(pk,ref.pool);
+  const optTier=(pk,o)=>{const pl=slotPool(pk,o);return pl.length?pl[0].t:'c'};
+  const optW=(pk,o,opts)=>o.weight*(TIERS.indexOf(optTier(pk,o))>Math.min(...opts.map(x=>TIERS.indexOf(optTier(pk,x))))?luckM():1);
+  const pickOpt=(pk,opts)=>{const t=opts.reduce((s,o)=>s+optW(pk,o,opts),0);let r=Math.random()*t;for(const o of opts){const w=optW(pk,o,opts);if(r<w)return o;r-=w}return opts[opts.length-1]};
+  const drawRaw=pk=>{
+    const out=[];
+    for(const slot of pk.slots){
+      const ref=slot.type==='weighted'?pickOpt(pk,slot.options):slot;
+      const pool=slotPool(pk,ref);if(pool.length)out.push(rnd(pool));
+    }
+    return out;
+  };
+  /* --- sets --- */
+  const SETS={};
+  Object.keys(D.packs).forEach(k=>{
+    const pk=D.packs[k],ids=new Set();
+    pk.slots.forEach(s=>(s.type==='weighted'?s.options:[s]).forEach(o=>slotPool(pk,o).forEach(c=>ids.add(c.id))));
+    SETS[k]={k,name:pk.name,n:`${k} — ${pk.name}`,ids:[...ids],openable:true,pk};
+  });
+  const decksOf=ds=>D.cards.filter(r=>ds.includes(r[DECK])).map(r=>r[ID]);
+  [['SD01','SD01 — Friendships Begin (cartes communes)',['SD01']],
+   ['SDX','SD01A–F — Friendships Begin (decks de départ)',['SD01A','SD01B','SD01C','SD01D','SD01E','SD01F']],
+   ['PR','PR — Promos',['PR']]].forEach(([k,n,ds])=>{const ids=decksOf(ds);if(ids.length)SETS[k]={k,name:n,n,ids,openable:false}});
+  const cmp=(a,b)=>keyOf(a).localeCompare(keyOf(b),undefined,{numeric:true});
+  Object.values(SETS).forEach(s=>s.ids.sort((a,b)=>cmp(CARD[a],CARD[b])));
+  /* --- taux calculés depuis la config --- */
+  const rates=k=>{
+    const pk=SETS[k].pk,exp={};
+    for(const slot of pk.slots){
+      const opts=slot.type==='weighted'?slot.options:[Object.assign({weight:1},slot)];
+      const tot=opts.reduce((s,o)=>s+optW(pk,o,opts),0);
+      for(const o of opts){const pool=slotPool(pk,o);pool.forEach(c=>{exp[c.r]=(exp[c.r]||0)+(optW(pk,o,opts)/tot)/pool.length})}
+    }
+    if(exp.U!==undefined||exp.SPR!==undefined){exp['U/SPR']=(exp.U||0)+(exp.SPR||0);delete exp.U;delete exp.SPR}
+    const order=['C','U/SPR','ER','SR','GR','CR','RR','※GR','※ER','※SPR','※CR','※RR'];
+    return Object.keys(exp).sort((a,b)=>{const i=order.indexOf(a),j=order.indexOf(b);return (i<0?99:i)-(j<0?99:j)}).map(r=>[r,exp[r]]);
+  };
+  const abilityOf=c=>{
+    let a=c.raw[ABIL]||'';
+    if(a.startsWith('(')){const base=CARD[c.id.replace('※','').replace(/[DN]$/,'')];if(base&&base.raw[ABIL])a=base.raw[ABIL]}
+    return a;
+  };
+  GAMES.mlp={
+    id:'mlp',icon:'🦄',short:'My Little Pony',h1:'MLP Booster Sim',title:'Booster Sim — My Little Pony',
+    storageKey:'mlp_sim_v1',legacy:['mlpSim'],setStoreKey:'mlpSimSet',
+    SETS,CARD,setKeys:Object.keys(SETS),cfg,hasLocalImg:false,groups:true,
+    caseSize:640,slotPool,optW,                      // caisse scellée : 640 boosters (taille du tableau de taux)
+    footer:'Données et images : oleg4016/MLP-DB · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
+    tierLabels:{c:'C',u:'U/SPR/ER',r:'SR',rr:'GR/CR/RR/※GR/※ER',top:'※SPR/※CR/※RR'},tierOfR:tierMLP,
+    multiNoun:n=>`${n} boosters`,boxTitle:n=>`Bilan des ${n} boosters`,
+    txt:{
+      boxName:'Gros lot',boxDesc:'Ouvrir 10 boosters d\'un coup',
+      rr1:'Obtenir une carte GR, CR, RR, ※GR ou ※ER (ou mieux)',top1:'Obtenir une ※SPR, ※CR ou ※RR',
+      top10Name:'Chasseur d\'alt arts',top10Desc:'Obtenir 10 cartes ※SPR/※CR/※RR'
+    },
+    uniq:[[50,'u50','Petit collectionneur',60],[150,'u150','Collectionneur',200],[300,'u300','Archiviste',500]],
+    cmp,
+    slotLabel:c=>c.id.replace(/^※?[A-Z0-9]+-/,'')+' '+c.r,
+    rarLabel:c=>`${esc(c.r)} — ${esc(rarName(c.r))}`,
+    capExtra(c){
+      const r=c.raw;
+      const stats=[r[TYPE],r[COST]!=null?`Coût ${r[COST]}`:'',r[POW]!=null?`Puissance ${r[POW]}`:'',r[SUB]].filter(Boolean).join(' · ');
+      const ab=abilityOf(c);
+      return `<br>${esc(stats)}${ab?`<span class="ab">${esc(ab)}</span>`:''}`;
+    },
+    backHtml:c=>`<div class="face back"><img alt="" src="cards/${c.land?'back_scene':'back_main'}.webp"></div>`,
+    imgs:c=>['cards/'+fn(c.id)+'.webp'],
+    packSize:k=>SETS[k].pk.slots.length,
+    draw(k,wantBonus){
+      const pk=SETS[k].pk;
+      let cards=drawRaw(pk);
+      const items=cards.map(card=>({card,bonus:false}));
+      if(wantBonus){                     // carte bonus : une carte « non commune » d'un pack tiré en plus
+        const alt=drawRaw(pk),good=alt.filter(c=>c.t!=='c');
+        const b=rnd(good.length?good:alt);if(b)items.push({card:b,bonus:true});
+      }
+      items.sort((a,b)=>TIERS.indexOf(a.card.t)-TIERS.indexOf(b.card.t)||Math.random()-.5);
+      return items;
+    },
+    mountPack(k){
+      const set=SETS[k],pk=set.pk,cols=pk.colors||['#8a6bff','#4631b8'];
+      if(pk.artUrl){
+        stage.innerHTML=`<div class="pack img" id="pack"><img src="${pk.artUrl}" alt="${esc(pk.name)}"></div><div class="hint">Clique sur le booster pour l'ouvrir — ${pk.slots.length} cartes par pack${pk.assumed?' — taux estimés (recette de BP01)':''}</div>`;
+        $('pack').querySelector('img').onerror=function(){this.parentNode.classList.remove('img');this.remove();$('pack').innerHTML=`<div class="txt"><strong>${esc(pk.name)}</strong></div>`};
+      }else{
+        // pas d'illustration officielle : on utilise la carte la plus rare du set
+        const best=set.ids.map(i=>CARD[i]).filter(c=>!c.land).sort((a,b)=>TIERS.indexOf(b.t)-TIERS.indexOf(a.t))[0];
+        stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art" ${best?`style="background-image:url('cards/${fn(best.id)}.webp')"`:''}></div><div class="txt"><small>MY LITTLE PONY CARD GAME</small><strong>${esc(pk.name)}</strong><small>BOOSTER ${esc(k)} · ${pk.slots.length} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir${pk.assumed?' — taux estimés (recette de BP01)':''}</div>`;
+      }
+    },
+    renderRates(k){
+      const b=$('ratesBox'),set=SETS[k];
+      if(!set||!set.pk){b.innerHTML='<span class="opt-sub">Ce set n\'est pas un booster.</span>';return}
+      const fmt=e=>e>=1?`${(Math.round(e*100)/100)}:1`:`1:${(1/e).toFixed(2).replace(/\.?0+$/,'')}`;
+      b.innerHTML=(set.pk.assumed?'<div class="opt-sub" style="margin-bottom:8px">⚠ Pas de config officielle pour ce set : recette de BP01 réutilisée (elle correspond au tableau de taux fourni).</div>':'')+
+        `<table class="rates"><tr><th>Rareté</th><th>Taux</th><th>Par case (640 packs)</th></tr>`+
+        rates(k).map(([r,e])=>`<tr><td class="tag-${tierMLP(r==='U/SPR'?'U':r)}">${esc(r)}</td><td>${fmt(e)}</td><td>~${Math.round(e*640).toLocaleString('fr-FR')}</td></tr>`).join('')+'</table>';
+    }
+  };
+}
+
+/* ---------- MLP Friendship Eternal (cartes à collectionner Kayou) ---------- */
+if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
+  const D=DATA.kc.sets;
+  const TIER_OF={N:'c','◇N':'c',BASE:'c',ST:'c',R:'c',SR:'u',TR:'u',HR:'r',SSR:'r',LSR:'r',FR:'r',TGR:'r',
+    UR:'rr',SGR:'rr',CR:'rr','◇CR':'rr',USR:'rr',XR:'rr',UGR:'top',ZR:'top',SC:'top','◇ZR':'top',
+    MTR:'c',BP:'top',SCR:'r',AR:'rr','◇AR':'rr',OR:'top'};
+  const tierKC=r=>TIER_OF[r]||'r';
+  const ORDER=['BASE','ST','MTR','N','◇N','R','TR','SR','BP','FR','HR','SSR','LSR','SCR','TGR','UR','SGR','CR','◇CR','AR','◇AR','USR','XR','UGR','ZR','SC','OR','◇ZR'];
+  const ordOf=r=>{const i=ORDER.indexOf(r);return i<0?99:i};
+  const RN={ZR:'Zenith Rare','◇ZR':'Zenith Card'};
+  const sz=(u,s)=>u.replace('/s1600/','/'+s+'/');
+  let landMap={};try{landMap=JSON.parse(lsGet('kc_land')||'{}')||{}}catch(e){}
+  const CARD={},SETS={},byRar={},keys=Object.keys(D);
+  keys.forEach(k=>{
+    const d=D[k],ids=[];
+    d.cards.forEach(row=>{
+      const id=row[0];
+      if(!CARD[id])CARD[id]={id,nm:row[1],r:row[2],t:tierKC(row[2]),land:landMap[id]?1:0,code:id,set:k,raw:row};
+      ids.push(id);(byRar[k+'|'+row[2]]=byRar[k+'|'+row[2]]||[]).push(CARD[id]);
+    });
+    SETS[k]={k,name:d.name,n:d.name,ids,openable:true,pk:d};
+  });
+  const cmp=(a,b)=>ordOf(a.r)-ordOf(b.r)||a.code.localeCompare(b.code,undefined,{numeric:true});
+  Object.values(SETS).forEach(s=>s.ids.sort((a,b)=>cmp(CARD[a],CARD[b])));
+  const cfg=GCFG('kc');
+  const curK=()=>{try{const v=sel.value;if(SETS[v])return v}catch(e){}return keys[0]};
+  Object.defineProperty(cfg,'multi',{get:()=>SETS[curK()].pk.boxPacks,enumerable:true,configurable:true});
+  Object.defineProperty(cfg,'multiCost',{get:()=>Math.round(cfg.packCost*SETS[curK()].pk.boxPacks*0.9),enumerable:true,configurable:true});
+  /* --- tirage : type de pack pondéré, puis chaque slot (rareté fixe ou « A/B/C » pondéré par le nombre de cartes) --- */
+  const effM=(k,r,mi)=>{
+    const mw=SETS[k].pk.weights||{};let m=mw[r]!==undefined?mw[r]:1;
+    const rw=typeof S!=='undefined'&&S&&S.rw;if(rw&&rw[k+'|'+r]!==undefined)m*=rw[k+'|'+r];
+    if(TIERS.indexOf(tierKC(r))>mi)m*=luckM();           // la chance favorise les raretés plus hautes que la plus basse du slot
+    return m;
+  };
+  const wOpts=(k,opts)=>{const mi=Math.min(...opts.map(r=>TIERS.indexOf(tierKC(r))));return opts.map(r=>(byRar[k+'|'+r]||[]).length*effM(k,r,mi))};
+  const pickRar=(k,opts)=>{
+    if(opts.length===1)return opts[0];
+    const w=wOpts(k,opts),t=w.reduce((a,b)=>a+b,0);if(!t)return opts[0];
+    let x=Math.random()*t;for(let i=0;i<opts.length;i++){if(x<w[i])return opts[i];x-=w[i]}return opts[opts.length-1];
+  };
+  const pickType=pk=>{let x=Math.random()*pk.boxPacks;for(const t of pk.types){if(x<t.n)return t;x-=t.n}return pk.types[pk.types.length-1]};
+  const drawRaw=k=>{
+    const t=pickType(SETS[k].pk),used=new Set(),out=[];
+    t.slots.forEach(opts=>{
+      const pool=byRar[k+'|'+pickRar(k,opts)]||[];if(!pool.length)return;
+      let c,tries=0;do{c=rnd(pool);tries++}while(used.has(c.id)&&tries<15);
+      used.add(c.id);out.push(c);
+    });
+    return out;
+  };
+  /* box scellé : répartition exacte des types de pack et des raretés de chaque slot */
+  const genBox=k=>{
+    const pk=SETS[k].pk,N=pk.boxPacks,tix=[];
+    pk.types.forEach((t,i)=>{for(let j=0;j<t.n;j++)tix.push(i)});
+    shuffle(tix);
+    const packs=Array.from({length:N},()=>[]),bags={};
+    const take=r=>{const pool=byRar[k+'|'+r]||[];if(!pool.length)return null;if(!bags[r]||!bags[r].length)bags[r]=shuffle([...pool]);return bags[r].pop()};
+    pk.types.forEach((t,ti)=>{
+      const idxs=tix.map((x,i)=>x===ti?i:-1).filter(i=>i>=0);
+      t.slots.forEach(opts=>{
+        const w=wOpts(k,opts),tot=w.reduce((a,b)=>a+b,0)||1;
+        const raw=w.map(x=>x/tot*idxs.length),cnt=raw.map(Math.floor);
+        let rest=idxs.length-cnt.reduce((a,b)=>a+b,0);
+        const fr=raw.map((x,i)=>[x-Math.floor(x),i]);          // arrondi aléatoire proportionnel aux restes : les raretés très rares peuvent tomber
+        while(rest>0&&fr.length){
+          const tf=fr.reduce((a,b)=>a+b[0],0);let x=Math.random()*(tf||1),j=0;
+          if(tf>0){for(;j<fr.length-1;j++){if(x<fr[j][0])break;x-=fr[j][0]}}
+          cnt[fr[j][1]]++;rest--;fr.splice(j,1);
+        }
+        const rs=[];opts.forEach((r,i)=>{for(let j=0;j<cnt[i];j++)rs.push(r)});
+        shuffle(rs).forEach((r,j)=>{const c=take(r);if(c)packs[idxs[j]].push(c.id)});
+      });
+    });
+    return packs;
+  };
+  /* --- taux calculés depuis la recette --- */
+  const rates=k=>{
+    const pk=SETS[k].pk,exp={};
+    pk.types.forEach(t=>{
+      const f=t.n/pk.boxPacks;
+      t.slots.forEach(opts=>{const w=wOpts(k,opts),tot=w.reduce((a,b)=>a+b,0)||1;opts.forEach((r,i)=>{exp[r]=(exp[r]||0)+f*w[i]/tot})});
+    });
+    return Object.entries(exp).sort((a,b)=>ordOf(a[0])-ordOf(b[0]));
+  };
+  const recipeTxt=t=>{
+    const parts=[];
+    t.slots.forEach(o=>{const s=o.join('/'),l=parts[parts.length-1];if(l&&l[0]===s)l[1]++;else parts.push([s,1])});
+    return parts.map(([s,n])=>(n>1?n+'×':'')+s).join(' + ');
+  };
+  const PACKCOL=['#6d7bff','#1d2a7a'];
+  GAMES.kc={
+    id:'kc',icon:'🌈',short:'MLP Kayou',h1:'MLP Kayou — Cartes à collectionner',title:'Booster Sim — MLP Kayou (cartes à collectionner)',
+    storageKey:'kc_sim_v1',legacy:[],setStoreKey:'kcSimSet',
+    SETS,CARD,setKeys:keys,cfg,hasLocalImg:true,groups:false,
+    caseSize:Math.max(...keys.map(k=>SETS[k].pk.boxPacks)),
+    caseN:k=>SETS[k].pk.boxPacks,
+    genCaseIds:genBox,rates,ordOf,
+    caseNote:'Au lieu de tirages indépendants, tu ouvres un vrai box scellé (12 ou 20 packs selon le produit) : les recettes de ton tableau y sont respectées exactement (par exemple 8 packs de type A et 4 de type B). Le contenu restant s\'affiche sous le booster.',
+    footer:'Listes de cartes : data.mlpmerch.com · Taux : tableaux de probabilité officiels · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
+    tierLabels:{c:'N/BASE/ST/MTR/R',u:'SR/TR',r:'HR/SSR/LSR/FR/TGR/SCR',rr:'UR/SGR/CR/USR/XR/AR…',top:'UGR/ZR/SC/◇ZR/BP/OR'},tierOfR:tierKC,
+    multiNoun:n=>`un box (${n} packs)`,boxTitle:n=>`Bilan du box (${n} packs)`,
+    txt:{
+      boxName:'Box complet',boxDesc:'Ouvrir un box entier',
+      rr1:'Obtenir une carte UR, SGR, CR, USR, XR (ou mieux)',top1:'Obtenir une ZR, SC, ◇ZR ou UGR',
+      top10Name:'Chasseur de Zenith',top10Desc:'Obtenir 10 cartes ZR/SC/◇ZR/UGR'
+    },
+    uniq:[[80,'u80','Petit collectionneur',80],[250,'u250','Collectionneur',250],[500,'u500','Archiviste',600]],
+    cmp,
+    slotLabel:c=>c.code.split('-').pop()+' '+c.r,
+    rarLabel:c=>RN[c.r]?`${esc(c.r)} — ${esc(RN[c.r])}`:esc(c.r),
+    capExtra:()=>'',
+    backHtml:()=>'<div class="face back kcback">MLP</div>',
+    imgs(c){const u=c.raw[3];if(!u)return[];const rem=sz(u,'s640');return S.localImg?['images/'+u.split('/').pop(),rem]:[rem]},
+    onImg(c,im){                                   // orientation détectée au chargement (certaines cartes sont en paysage)
+      if(!im.naturalWidth||landMap[c.id]!==undefined)return;
+      const l=im.naturalWidth>im.naturalHeight?1:0;landMap[c.id]=l;
+      lsSet('kc_land',JSON.stringify(landMap));
+      if(l!==c.land){
+        c.land=l;
+        const el=im.closest&&im.closest('.card');if(el)el.classList.toggle('land',!!l);
+        const fb=im.closest&&im.closest('#lbFb');if(fb)fb.classList.toggle('land',!!l);
+      }
+    },
+    packSize:k=>SETS[k].pk.packSize,
+    draw(k,wantBonus){
+      const items=drawRaw(k).map(card=>({card,bonus:false}));
+      if(wantBonus){const alt=drawRaw(k),good=alt.filter(c=>c.t!=='c'),b=rnd(good.length?good:alt);if(b)items.push({card:b,bonus:true})}
+      items.sort((a,b)=>TIERS.indexOf(a.card.t)-TIERS.indexOf(b.card.t)||Math.random()-.5);
+      return items;
+    },
+    mountPack(k){
+      const set=SETS[k],pk=set.pk,cols=pk.colors||PACKCOL;
+      const all=set.ids.map(i=>CARD[i]);
+      const arr=['top','rr','r'].map(t=>all.filter(c=>c.t===t)).find(a=>a.length)||all;
+      let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;
+      const art=arr.length?arr[h%arr.length]:null;
+      stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art"></div><div class="txt"><small>MLP FRIENDSHIP ETERNAL</small><strong>${esc(pk.short)}</strong><small>BOOSTER · ${pk.packSize} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir — box de ${pk.boxPacks} packs${pk.est?' — recette estimée':''}</div>`;
+      if(art){const probe=new Image();probe.onload=()=>{const el=document.querySelector('#pack .art');if(el){el.style.backgroundImage=`url("${probe.src}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center'}};loadImg(probe,art,()=>{})}
+    },
+    renderRates(k){
+      const b=$('ratesBox'),set=SETS[k],pk=set.pk,N=pk.boxPacks;
+      const fmt=e=>e>=1?`${Math.round(e*100)/100}:1`:`1:${(1/e).toFixed(1).replace(/\.0$/,'')}`;
+      const recipes=pk.types.map((t,i)=>`<div class="opt-sub" style="margin-bottom:4px"><b>Type ${String.fromCharCode(65+i)}</b> — ${t.n} pack${t.n>1?'s':''} sur ${N} : ${esc(recipeTxt(t))}</div>`).join('');
+      const off=Object.entries(pk.off||{});
+      b.innerHTML=recipes+
+        `<table class="rates" style="margin-top:8px"><tr><th>Rareté</th><th>Par pack</th><th>Par box (${N} packs)</th></tr>`+
+        rates(k).map(([r,e])=>`<tr><td class="tag-${tierKC(r)}">${esc(r)}</td><td>${fmt(e)}</td><td>~${(Math.round(e*N*10)/10).toLocaleString('fr-FR')}</td></tr>`).join('')+'</table>'+
+        `<div class="opt-sub" style="margin-top:8px">${pk.est?'⚠ <b>Recette estimée</b> (pas de tableau officiel pour ce produit : construite d\'après les produits voisins).':'Recettes issues des tableaux officiels.'} Dans un slot « A/B/C », la répartition entre raretés est estimée proportionnellement au nombre de cartes de chaque rareté.`+
+        (off.length?`<br>Hors recette (jamais dans un pack, donc boutique uniquement) : ${off.map(([r,n])=>`${esc(r)} (${n})`).join(', ')}.`:'')+`</div>`;
+    }
+  };
+}
+
+const GAME_IDS=Object.keys(GAMES);
+if(!GAME_IDS.length){document.body.innerHTML='<p style="padding:30px;color:#fff">Aucune donnée : lance <code>python3 build.py</code> pour générer ce fichier.</p>';throw new Error('no data')}
+
+/* pools par niveau de rareté, pour un set de la série courante */
+const poolCache={};
+function pools(k){
+  const ck=G.id+'|'+k;if(poolCache[ck])return poolCache[ck];
+  const p={c:[],u:[],r:[],rr:[],top:[]};
+  G.SETS[k].ids.forEach(id=>{const c=G.CARD[id];p[c.t].push(c)});
+  return poolCache[ck]=p;
+}
+
+/* =====================================================================
+   SAUVEGARDES (une par série), TIMER, ÉTAT COURANT
+   ===================================================================== */
+let revealNextFn=null;                // balayage tactile : retourne la carte suivante
+let G=null,S=null,C=null;            // série courante, sa sauvegarde, sa config
+const SAVES={};
+const DEFAULTS=id=>{const c=GCFG(id);return {
+  version:3,
+  col:{},ownedVariants:{},
+  packs:0,boxes:0,tops:0,rrs:0,godPacks:0,variantsPulled:0,
+  variantKinds:{},events:{bonus:0,shiny:0,coins:0},
+  coins:c.startCoins,fav:{},ach:{},lastDaily:'',dailyN:0,sold:0,bought:0,
+  econ:false,localImg:false,log:[],
+  timer:{charges:c.timerMaxCharges,lastRechargeAt:Date.now()},  // intervalle et stock max viennent toujours de CFG
+  caseMode:false,cases:{},casesDone:0,pity:false,fused:0,
+  chase:null,chaseDone:0,chaseHist:[],missions:null,missionAll:0,
+  st:newSt()
+}};
+function migrateSave(id,raw){
+  const c=GCFG(id),base=DEFAULTS(id);
+  if(!raw||typeof raw!=='object')return base;
+  const m=Object.assign(base,raw);
+  m.version=3;
+  m.col=raw.col&&typeof raw.col==='object'?{...raw.col}:{};
+  m.ownedVariants=raw.ownedVariants&&typeof raw.ownedVariants==='object'?JSON.parse(JSON.stringify(raw.ownedVariants)):{};
+  m.variantKinds=Object.assign({},raw.variantKinds||{});
+  for(const cid in m.ownedVariants)for(const v in m.ownedVariants[cid])if(m.ownedVariants[cid][v]>0)m.variantKinds[v]=1;
+  m.events=Object.assign({bonus:0,shiny:0,coins:0},raw.events||{});
+  m.fav=Object.assign({},raw.fav||{});
+  m.ach=Object.assign({},raw.ach||{});
+  m.log=Array.isArray(raw.log)?raw.log.slice(0,30):[];
+  m.st=fixSt(raw.st);
+  m.cases=raw.cases&&typeof raw.cases==='object'?raw.cases:{};
+  m.chaseHist=Array.isArray(raw.chaseHist)?raw.chaseHist.slice(0,20):[];
+  if(raw.multis&&!raw.boxes)m.boxes=raw.multis;          // anciens fichiers MLP (avant l'unification)
+  delete m.multis;
+  if(m.ach.multi&&!m.ach.box)m.ach.box=1;
+  const rt=raw.timer||{};
+  m.timer={
+    charges:Math.max(0,Math.min(Number.isFinite(rt.charges)?rt.charges:c.timerMaxCharges,c.timerMaxCharges)),
+    lastRechargeAt:Number.isFinite(rt.lastRechargeAt)?rt.lastRechargeAt:Date.now()
+  };
+  return m;
+}
+function loadSave(id){
+  const g=GAMES[id];
+  for(const key of [g.storageKey,...g.legacy]){
+    try{
+      const str=localStorage.getItem(key);
+      if(!str)continue;
+      const migrated=migrateSave(id,JSON.parse(str));
+      lsSet(g.storageKey,JSON.stringify(migrated));
+      return migrated;
+    }catch(e){}
+  }
+  const fresh=DEFAULTS(id);lsSet(g.storageKey,JSON.stringify(fresh));
+  return fresh;
+}
+const persist=id=>lsSet(GAMES[id].storageKey,JSON.stringify(SAVES[id]));
+const save=()=>persist(G.id);
+GAME_IDS.forEach(id=>{SAVES[id]=loadSave(id)});
+
+const flash=()=>{const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+function bestVariantOf(id){
+  const m=S.ownedVariants[id];if(!m)return null;
+  for(let i=ALL_VARIANTS.length-1;i>=0;i--)if(m[ALL_VARIANTS[i]]>0)return ALL_VARIANTS[i];
+  return null;
+}
+
+const tMax=()=>Math.max(1,C.timerMaxCharges|0),tInt=()=>Math.max(1000,C.timerIntervalMs);
+const boxNeed=()=>Math.min(Math.max(1,C.boxCharges|0),tMax());
+const fmtMs=ms=>{const m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);return m+':'+String(s).padStart(2,'0')};
+const timerRemaining=()=>Math.max(0,tInt()-(Date.now()-S.timer.lastRechargeAt));
+function syncTimer(now=Date.now()){
+  const tm=S.timer,max=tMax(),int=tInt();
+  if(tm.charges>max)tm.charges=max;
+  if(tm.charges>=max){tm.lastRechargeAt=now;return}
+  const elapsed=now-tm.lastRechargeAt;
+  if(elapsed<0){tm.lastRechargeAt=now;return}            // horloge reculée : on repart de maintenant
+  if(elapsed>=int){
+    const gained=Math.floor(elapsed/int);
+    tm.charges=Math.min(max,tm.charges+gained);
+    tm.lastRechargeAt=tm.charges>=max?now:tm.lastRechargeAt+gained*int;
+    save();
+  }
+}
+function consumeTimerCharge(n=1){
+  syncTimer();
+  if(S.timer.charges<n)return false;
+  if(S.timer.charges>=tMax())S.timer.lastRechargeAt=Date.now();
+  S.timer.charges-=n;
+  save();
+  return true;
+}
+function updateTimerBadge(){
+  if(!S)return;
+  syncTimer();
+  const el=$('packTimerBadge');
+  if(S.econ)el.classList.add('hidden');
+  else{
+    el.classList.remove('hidden');
+    const {charges}=S.timer,max=tMax();
+    el.textContent=charges>=max?`${charges}/${max} • Prêt`:`${charges}/${max} • ${fmtMs(timerRemaining())}`;
+  }
+  updBtns();
+}
+setInterval(updateTimerBadge,1000);
+
+function hasVariant(id){const v=S.ownedVariants[id];return v?Object.values(v).some(n=>n>0):false}
+function isOwnedBase(id){return (S.col[id]||0)>0||(C.variantUnlocksBase&&hasVariant(id))}
+function variantSummary(){
+  let slots=0,copies=0;
+  for(const id in S.ownedVariants){
+    for(const n of Object.values(S.ownedVariants[id]||{})){if(n>0){slots++;copies+=n}}
+  }
+  return {slots,copies};
+}
+function uniqCount(){
+  const ids=new Set([...Object.keys(S.col),...Object.keys(S.ownedVariants)]);
+  let n=0;ids.forEach(id=>{if(G.CARD[id]&&isOwnedBase(id))n++});return n;
+}
+
+/* ---- son ---- */
+let muted=false,ac=null;
+function beep(freqs,dur=.12,vol=.08){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+      const t=ac.currentTime+i*dur*.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*2);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*2)})}catch(e){}
+}
+const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319]};
+const RISE={rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
+$('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊'};
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
+
+/* ---- images : on essaie chaque source dans l'ordre ---- */
+function loadImg(im,c,fail){
+  const urls=G.imgs(c).slice();
+  if(G.onImg)im.addEventListener('load',()=>G.onImg(c,im));
+  const next=()=>{const u=urls.shift();if(!u){im.onerror=null;fail&&fail();return}im.onerror=next;im.src=u};
+  next();
+}
+
+/* ---- effet holo / inclinaison 3D ---- */
+function addTilt(el,needFlip){
+  if(window.matchMedia&&!matchMedia('(hover:hover)').matches)return;   // tactile : pas d'inclinaison (évite une carte « collée » inclinée après un tap)
+  el.addEventListener('mousemove',e=>{
+    if(needFlip&&!el.classList.contains('flipped'))return;
+    const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
+    el.style.transform=`perspective(700px) rotateX(${(.5-py)*18}deg) rotateY(${(px-.5)*18}deg) scale(1.06)`;
+    el.classList.add('tilting');
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';el.classList.remove('tilting')});
+}
+
+/* ---- carte ---- */
+function cardEl(c,variant=null,opts={}){
+  const t=c.t,el=document.createElement('div');
+  el.className='card'+(c.land?' land':'');el.dataset.t=t;
+  if(variant)el.dataset.variant=variant;
+  el.innerHTML=`<div class="inner">${G.backHtml(c)}<div class="face front">
+    <div class="fb"><b>${esc(c.nm)}</b><span>${esc(c.code)}</span></div>
+    ${variant?`<span class="vfx"></span><span class="vbadge">${esc(VLABEL[variant]||variant)}</span>`:''}
+    <span class="badge tag-${t}">${esc(c.r)}</span></div></div>`;
+  const front=el.querySelector('.front');
+  const im=document.createElement('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';
+  front.insertBefore(im,front.querySelector('.badge'));
+  loadImg(im,c,()=>im.remove());
+  const bk=el.querySelector('.back img');if(bk)bk.onerror=()=>bk.remove();
+  if(S.fav[c.id])el.insertAdjacentHTML('beforeend','<span class="favmark">★</span>');
+  if(opts.bonus)el.insertAdjacentHTML('beforeend','<span class="bonus-tag">🎁 BONUS</span>');
+  addTilt(el,true);
+  return el;
+}
+
+/* ---- sélecteur de set ---- */
+const sel=$('setSel'),stage=$('stage');
+function fillSel(){
+  sel.innerHTML='';
+  const add=(parent,k)=>{const o=document.createElement('option');o.value=k;o.textContent=G.SETS[k].n;parent.appendChild(o)};
+  if(G.groups){
+    const mk=(label,ks)=>{if(!ks.length)return;const g=document.createElement('optgroup');g.label=label;ks.forEach(k=>add(g,k));sel.appendChild(g)};
+    mk('Boosters',G.setKeys.filter(k=>G.SETS[k].openable));
+    mk('Hors booster (boutique uniquement)',G.setKeys.filter(k=>!G.SETS[k].openable));
+  }else G.setKeys.forEach(k=>add(sel,k));
+  const l=lsGet(G.setStoreKey);if(l&&G.SETS[l])sel.value=l;
+}
+sel.onchange=()=>{lsSet(G.setStoreKey,sel.value);bi=0;resetStage();refreshView()};
+
+/* ---- boutons / stats ---- */
+const updCoins=()=>{$('coins').textContent='🪙 '+S.coins;const sc=$('shopCoins');if(sc)sc.textContent='🪙 '+S.coins+' pièces'};
+function labels(){
+  const noun=G.multiNoun(C.multi);
+  if(S.econ)return {pack:`Ouvrir un booster (${C.packCost} 🪙)`,box:`Ouvrir ${noun} (${C.multiCost} 🪙)`};
+  const need=boxNeed();
+  return {pack:S.timer.charges>=1?'Ouvrir un booster':`Prochain booster dans ${fmtMs(timerRemaining())}`,
+          box:`Ouvrir ${noun} · ${need} charge${need>1?'s':''}`};
+}
+function updBtns(){
+  const bp=$('btnPack'),bb=$('btnBox');if(!S)return;
+  const set=G.SETS[sel.value],ok=!!(set&&set.openable),L=labels();
+  bp.textContent=L.pack;bb.textContent=L.box;
+  if(S.econ){bp.disabled=bb.disabled=!ok;return}
+  const t=S.timer,need=boxNeed();
+  bp.disabled=!ok||t.charges<1;bb.disabled=!ok||t.charges<need;
+}
+function updStats(){
+  const vs=variantSummary();
+  $('stats').innerHTML=`Boosters : <b>${S.packs}</b> · Uniques : <b>${uniqCount()}</b> · ★ <b>${vs.slots}</b> var. · types <b>${Object.keys(S.variantKinds||{}).length}/${ALL_VARIANTS.length}</b>`;
+  updCoins();
+}
+
+/* ---- succès ---- */
+let ACH=[];
+function buildAch(){
+  const T=G.txt,nV=ALL_VARIANTS.length;
+  ACH=[
+    ['first','Premier déchirement','Ouvrir ton 1er booster',30,s=>s.packs>=1],
+    ['p10','Habitué','Ouvrir 10 boosters',50,s=>s.packs>=10],
+    ['p100','Accro','Ouvrir 100 boosters',200,s=>s.packs>=100],
+    ['p500','Légende de la boutique','Ouvrir 500 boosters',600,s=>s.packs>=500],
+    ['box',T.boxName,T.boxDesc,100,s=>s.boxes>=1],
+    ['rr1','Ça brille !',T.rr1,40,s=>s.rrs>=1],
+    ['top1','Jackpot',T.top1,150,s=>s.tops>=1],
+    ['top10',T.top10Name,T.top10Desc,500,s=>s.tops>=10],
+    ['god1','Miracle !','Ouvrir un God Pack',500,s=>s.godPacks>=1],
+    ['var1','Reflet spécial','Obtenir ta 1re variante',40,s=>s.variantsPulled>=1],
+    ['kinds5','Reflets variés','Obtenir 5 types de variantes différents',150,s=>Object.keys(s.variantKinds||{}).length>=5],
+    ['kindsAll','Arc-en-ciel complet','Obtenir les '+nV+' types de variantes',1500,s=>Object.keys(s.variantKinds||{}).length>=nV],
+    ['vglitch','Bug dans la matrice','Obtenir une variante Glitch',150,s=>!!(s.variantKinds||{}).glitch],
+    ['vaurora','Aurore boréale','Obtenir une variante Aurore',250,s=>!!(s.variantKinds||{}).aurora],
+    ['vgold','Pépite','Obtenir une variante Dorée',300,s=>!!(s.variantKinds||{}).gold],
+    ['evbonus','Cadeau !','Recevoir une carte bonus',80,s=>(s.events||{}).bonus>=1],
+    ['evshiny','Scintillant','Ouvrir un booster scintillant',100,s=>(s.events||{}).shiny>=1],
+    ['evcoins','Pluie d\'or','Déclencher une pluie de pièces',60,s=>(s.events||{}).coins>=1],
+    ...G.uniq.map(([n,id,name,rw])=>[id,name,`${n} cartes différentes`,rw,(s,x)=>x.uniq>=n]),
+    ['s25','Bien parti','Un set complété à 25 %',60,(s,x)=>x.best>=.25],
+    ['s50','À mi-chemin','Un set complété à 50 %',150,(s,x)=>x.best>=.5],
+    ['s100','Master set','Compléter un set à 100 %',500,(s,x)=>x.done>=1],
+    ['s3','Triple master','Compléter 3 sets à 100 %',1000,(s,x)=>x.done>=3],
+    ['fav1','Coup de cœur','Mettre une carte en favori',20,(s,x)=>x.favs>=1],
+    ['fav10','Vitrine','10 cartes favorites',80,(s,x)=>x.favs>=10],
+    ['buy1','Première emplette','Acheter une carte en boutique',20,s=>s.bought>=1],
+    ['sell1','Vide-grenier','Revendre des doublons',20,s=>s.sold>=1],
+    ['daily7','Fidèle','Récupérer 7 bonus quotidiens',100,s=>s.dailyN>=7],
+    ['rich','Trésorier','Avoir 3000 pièces en même temps',100,s=>s.coins>=3000],
+    ['fuse1','Alchimiste','Réaliser une fusion',50,s=>(s.fused||0)>=1],
+    ['fuse10','Maître alchimiste','Réaliser 10 fusions',200,s=>(s.fused||0)>=10],
+    ['chase1','Mission accomplie','Obtenir une carte-cible de la chasse',100,s=>(s.chaseDone||0)>=1],
+    ['chase5','Chasseur de légende','Réussir 5 chasses',400,s=>(s.chaseDone||0)>=5],
+    ['mis1','Assidu','Terminer les 3 missions du jour',60,s=>(s.missionAll||0)>=1],
+    ['mis7','Routine bien rodée','Terminer les missions du jour 7 fois',300,s=>(s.missionAll||0)>=7],
+    ...(G.caseSize?[['case1',G.caseN?'Box vidé':'Caisse vidée',G.caseN?'Ouvrir tous les packs d\'un box scellé':'Ouvrir les '+G.caseSize+' boosters d\'une caisse scellée',800,s=>(s.casesDone||0)>=1]]:[])
+  ];
+}
+function checkAch(){
+  let best=0,done=0;
+  for(const k in G.SETS){
+    const ids=G.SETS[k].ids,n=ids.filter(isOwnedBase).length,p=ids.length?n/ids.length:0;
+    if(p>best)best=p;if(ids.length&&n>=ids.length)done++;
+  }
+  const x={uniq:uniqCount(),best,done,favs:Object.keys(S.fav).filter(i=>S.fav[i]).length};
+  let any=false;
+  ACH.forEach(([id,name,desc,rw,t])=>{
+    if(!S.ach[id]&&t(S,x)){S.ach[id]=1;S.coins+=rw;any=true;toast(`🏆 ${name} — +${rw} 🪙`);beep([660,880,1100])}
+  });
+  if(any){save();updStats()}
+}
+function renderAch(){
+  const n=ACH.filter(a=>S.ach[a[0]]).length;
+  $('achTitle').textContent=`Succès ${G.icon} ${G.short} — ${n} / ${ACH.length}`;
+  const kinds=S.variantKinds||{};
+  $('varKinds').innerHTML=VARIANTS.map(([k,l,col])=>`<span class="vk ${kinds[k]?'':'no'}" style="--vc:${col}">${kinds[k]?'✓':'🔒'} ${esc(l)}</span>`).join('');
+  $('achList').innerHTML=ACH.map(([id,name,desc,rw])=>`<div class="a ${S.ach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${S.ach[id]?'🏆':'🔒'} ${esc(name)}</b><span>${esc(desc)}</span></div>`).join('');
+}
+
+/* ---- zoom (lightbox) ---- */
+let lbList=[],lbVars=[],lbI=0,lbActiveVar='';
+function openLB(list,i,vars=[],forceBase=false){
+  lbList=list;lbVars=vars;lbI=Math.max(0,i);
+  const c=lbList[lbI],ownedMap=S.ownedVariants[c.id]||{};
+  lbActiveVar=forceBase?'':(lbVars[lbI]||'');
+  if(!forceBase&&!lbActiveVar&&!(S.col[c.id]>0)){
+    lbActiveVar=ALL_VARIANTS.find(v=>(ownedMap[v]||0)>0)||'';
+  }
+  showLB();$('lb').classList.remove('hidden');
+}
+function closeLB(){$('lb').classList.add('hidden')}
+function renderLBVariants(id){
+  const box=$('lbVariants'),ownedMap=S.ownedVariants[id]||{},baseQty=S.col[id]||0;
+  box.classList.remove('hidden');box.innerHTML='';
+  const entries=[
+    {key:'',label:`Standard (${baseQty})`,owned:baseQty>0},
+    ...ALL_VARIANTS.map(v=>{const q=ownedMap[v]||0;return {key:v,label:`${VLABEL[v]} (${q})`,owned:q>0}})
+  ];
+  entries.forEach(item=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.textContent=item.label;
+    btn.classList.toggle('on',lbActiveVar===item.key);
+    btn.classList.toggle('locked',!item.owned);
+    btn.onclick=e=>{e.stopPropagation();lbActiveVar=item.key;showLB()};
+    box.appendChild(btn);
+  });
+}
+function showLB(){
+  const c=lbList[lbI],t=c.t,id=c.id,n=S.col[id]||0,vars=S.ownedVariants[id]||{};
+  const vList=Object.entries(vars).filter(([,q])=>q>0).map(([v,q])=>`${VLABEL[v]||v} x${q}`).join(', ');
+  $('lbBox').dataset.t=t;
+  if(lbActiveVar)$('lbBox').dataset.variant=lbActiveVar;
+  else delete $('lbBox').dataset.variant;
+  const im=$('lbImg'),fb=$('lbFb'),wrap=$('lbWrap');
+  fb.className=c.land?'land hidden':'hidden';
+  fb.innerHTML=`<b>${esc(c.nm)}</b><span>${esc(c.code)} · ${esc(c.r)}</span>`;
+  const bad=()=>{wrap.classList.add('hidden');fb.classList.remove('hidden')};
+  wrap.classList.remove('hidden');im.removeAttribute('src');
+  loadImg(im,c,bad);
+  const curState=lbActiveVar?` · aperçu : ${esc(VLABEL[lbActiveVar]||lbActiveVar)} (${vars[lbActiveVar]?'possédée':'non possédée'})`:' · aperçu : standard';
+  $('lbCap').innerHTML=`<b>${esc(c.nm)}</b><br>${esc(c.code)} · <span class="tag-${t}">${G.rarLabel(c)}</span>${n?` · base x${n}`:''}${vList?`<br>★ ${esc(vList)}`:''}${curState} · ${lbI+1}/${lbList.length}${G.capExtra(c)}`;
+  renderLBVariants(id);
+  const fv=$('lbFav');fv.classList.toggle('hidden',!isOwnedBase(id));fv.textContent=S.fav[id]?'★ Favori (retirer)':'☆ Ajouter aux favoris';
+  const ch=$('lbChase'),isTarget=!!(S.chase&&S.chase.id===id);
+  ch.classList.toggle('hidden',isOwnedBase(id)&&!isTarget||!G.SETS[sel.value]);
+  ch.textContent=isTarget?'🎯 Cible actuelle (annuler)':'🎯 Chasser cette carte';
+  const multi=lbList.length>1;$('lbPrev').style.visibility=$('lbNext').style.visibility=multi?'visible':'hidden';
+}
+const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;showLB()};
+$('lbPrev').onclick=e=>{e.stopPropagation();lbStep(-1)};$('lbNext').onclick=e=>{e.stopPropagation();lbStep(1)};
+$('lbX').onclick=closeLB;$('lb').onclick=e=>{if(!e.target.closest('.lbc')&&!e.target.closest('.nav'))closeLB()};
+$('lbFav').onclick=()=>{const id=lbList[lbI].id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();showLB();checkAch();refreshView()};
+$('lbChase').onclick=()=>{const c=lbList[lbI];if(S.chase&&S.chase.id===c.id)clearChase();else setChase(c);showLB()};
+addTilt($('lbWrap'),false);
+document.addEventListener('keydown',e=>{
+  if(!$('lb').classList.contains('hidden')){
+    if(e.key==='Escape')closeLB();else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='ArrowRight')lbStep(1);return}
+  if(!$('s_binder').classList.contains('hidden')){if(e.key==='ArrowLeft')binderGo(-1);else if(e.key==='ArrowRight')binderGo(1)}
+});
+
+/* =====================================================================
+   OUVERTURE DES BOOSTERS
+   ===================================================================== */
+let queue=[],qi=0,boxHits=[],cur=null,epoch=0;
+
+function buildGodPack(k,size){
+  const p=pools(k),avail=TIERS.filter(t=>p[t].length>0);
+  const used=new Set(),out=[];
+  for(let i=0;i<size;i++){
+    const arr=p[rnd(avail)];
+    let c,tries=0;do{c=rnd(arr);tries++}while(used.has(c.id)&&tries<12);
+    used.add(c.id);out.push(c);
+  }
+  return out.sort((a,b)=>TIERS.indexOf(a.t)-TIERS.indexOf(b.t)||Math.random()-.5);
+}
+function genPack(k){
+  const st=S.st,set=G.SETS[k];
+  st.sinceTop=(st.sinceTop||0)+1;
+  if(Math.random()<C.godPackChance){
+    const cs=buildGodPack(k,G.packSize(k));
+    if(cs.some(c=>c.t==='top'))st.sinceTop=0;
+    return {k,isGodPack:true,event:null,pity:false,coins:0,items:cs.map(card=>({card,bonus:false,variant:pickVariantForCard(card,{forceVariant:true})}))};
+  }
+  // surprise éventuelle (une seule par booster)
+  const ev=C.events,roll=Math.random();
+  const event=roll<ev.bonusCard?'bonus':roll<ev.bonusCard+ev.shiny?'shiny':roll<ev.bonusCard+ev.shiny+ev.coinRain?'coins':null;
+  let items;
+  if(S.caseMode&&G.caseSize&&set.pk){                 // caisse scellée : le contenu vient de la caisse en cours
+    items=casePack(k).map(card=>({card,bonus:false}));
+    if(event==='bonus'){const b=G.draw(k,true).find(i=>i.bonus);if(b)items.push(b)}
+    items.sort(byTierAsc);
+  }else items=G.draw(k,event==='bonus');
+  let pity=false;                                      // compteur de malchance (option)
+  if(S.pity&&st.sinceTop>=C.pityAfter&&!items.some(i=>i.card.t==='top')){
+    const tp=pools(k).top;
+    if(tp.length){
+      let idx=items.length-1;while(idx>0&&items[idx].bonus)idx--;
+      items[idx]={card:rnd(tp),bonus:false,pity:true};pity=true;items.sort(byTierAsc);
+    }
+  }
+  if(items.some(i=>i.card.t==='top'))st.sinceTop=0;
+  const lastIdx=items.length-1;
+  const scaleFor=i=>event==='shiny'?C.shinyScale:(i===lastIdx?1:C.otherCardsVariantScale);
+  return {
+    k,isGodPack:false,event,pity,
+    coins:event==='coins'?randInt(C.coinRain):0,
+    items:items.map((it,i)=>({card:it.card,bonus:it.bonus,pity:!!it.pity,variant:pickVariantForCard(it.card,{scale:scaleFor(i)})}))
+  };
+}
+
+function resetStage(){
+  epoch++;revealNextFn=null;
+  queue=[];qi=0;boxHits=[];cur=null;$('boxPanel').classList.add('hidden');
+  const k=sel.value,set=G.SETS[k];
+  updBtns();
+  $('ratesPanel').classList.toggle('hidden',!G.renderRates);
+  if(G.renderRates)G.renderRates(k);
+  if(!set){stage.innerHTML='<div class="hint">Aucun set disponible.</div>';return}
+  if(!set.openable){
+    stage.innerHTML=`<div class="hint" style="font-size:16px">« ${esc(set.n)} » n'est pas un booster.<br>Ces ${set.ids.length} cartes s'obtiennent dans l'onglet <b>Boutique</b> (ou consulte-les dans Collection / Classeur).</div>`;
+    updStats();return;
+  }
+  G.mountPack(k);
+  $('pack').onclick=()=>startOpen(1);
+  updStats();
+}
+function startOpen(n){
+  const k=sel.value,set=G.SETS[k];if(!set||!set.openable){toast('Ce set n\'est pas un booster.');return}
+  const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;
+  const count=n===1?1:C.multi;
+  if(S.econ){
+    const cost=n===1?C.packCost:C.multiCost;
+    if(S.coins<cost){toast(`Pas assez de pièces (${cost} 🪙 nécessaires) — bonus quotidien, doublons, succès…`);return}
+    S.coins-=cost;save();updStats();
+  }else{
+    const need=n===1?1:boxNeed();
+    if(!consumeTimerCharge(need)){
+      toast(n===1?`Prochain booster gratuit dans ${fmtMs(timerRemaining())}`
+                 :`Un lot demande ${need} charge${need>1?'s':''} — tu en as ${S.timer.charges} (prochaine dans ${fmtMs(timerRemaining())})`);
+      return;
+    }
+    updateTimerBadge();
+  }
+  queue=Array.from({length:count},()=>genPack(k));qi=0;boxHits=[];
+  $('boxPanel').classList.add('hidden');
+  const ep=epoch,pk=$('pack');
+  if(pk){pk.classList.add('tear');beep([200,150],.1,.06);setTimeout(()=>{if(ep===epoch)showPack()},650)}else showPack();
+}
+
+function grantCard(c,variant){
+  const id=c.id,info={newBase:!isOwnedBase(id),newVariant:false,firstKind:false,bonus:0};
+  if(variant){
+    S.ownedVariants[id]=S.ownedVariants[id]||{};
+    info.newVariant=!(S.ownedVariants[id][variant]>0);
+    S.ownedVariants[id][variant]=(S.ownedVariants[id][variant]||0)+1;
+    S.variantsPulled=(S.variantsPulled||0)+1;
+    if(!S.variantKinds[variant]){
+      S.variantKinds[variant]=1;info.firstKind=true;
+      const b=VBONUS[variant]||0;if(b){S.coins+=b;info.bonus=b}
+    }
+  }else{
+    S.col[id]=(S.col[id]||0)+1;
+  }
+  return info;
+}
+
+function showPack(){
+  cur=queue[qi];
+  if(!cur)return;
+  const ep=epoch;
+  const EVT={bonus:['ev-bonus','🎁 CARTE BONUS ! (+1 carte)'],shiny:['ev-shiny','🌈 BOOSTER SCINTILLANT !'],coins:['ev-coins',`💰 PLUIE DE PIÈCES ! +${cur.coins} 🪙`]};
+  const banner=cur.isGodPack?'<div class="god-banner">✨ GOD PACK ! ✨</div>'
+    :(cur.event?`<div class="god-banner ${EVT[cur.event][0]}">${EVT[cur.event][1]}</div>`:'');
+  const pityBanner=cur.pity?'<div class="god-banner ev-pity">🍀 COMPTEUR DE MALCHANCE : carte top garantie !</div>':'';
+  stage.innerHTML=`${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
+  if(cur.isGodPack){flash();S.godPacks=(S.godPacks||0)+1}
+  else if(cur.event){
+    S.events[cur.event]=(S.events[cur.event]||0)+1;
+    if(cur.event==='coins'){S.coins+=cur.coins;toast(`💰 +${cur.coins} 🪙`);beep([784,988,1175])}
+    else if(cur.event==='shiny'){flash();beep([659,880,1175])}
+    else beep([659,784,988]);
+  }
+  const wrap=$('cards');let flipped=0;
+  const doFlip=(el,item)=>{
+    if(ep!==epoch)return;
+    const {card:c,variant}=item;
+    el.classList.remove('charge-top','charge-rr');delete el.dataset.busy;
+    el.classList.add('flipped');flipped++;
+    const t=c.t;beep(SND[t]);haptic(t,variant);
+    if(t==='top'){flash();S.tops++}
+    if(t==='top'||t==='rr'||variant){
+      if(t==='top'||t==='rr')S.rrs++;
+      S.log.unshift([c.code,c.nm,c.r,sel.value,variant||'']);
+      S.log=S.log.slice(0,30);
+      if(queue.length>1)boxHits.push({card:c,variant});
+    }
+    const info=grantCard(c,variant);
+    statsFlip(item,cur);
+    if(S.chase&&S.chase.id===c.id)chaseHit(c,'pack');
+    if(variant)missionAdd('variant');
+    if(t==='rr'||t==='top')missionAdd('rr');
+    if(info.newBase||info.newVariant)missionAdd('new');
+    if(variant){
+      beep([880,1109,1319],.08);
+      if(TOP_VARIANTS.includes(variant))flash();
+      if(info.firstKind)toast(`✨ Premier reflet « ${VLABEL[variant]} » ! +${info.bonus} 🪙`);
+    }
+    if(info.newBase||info.newVariant)el.insertAdjacentHTML('beforeend',`<span class="newtag">${variant?'NEW ★':'NEW'}</span>`);
+    save();updStats();renderLog();
+    if(flipped===cur.items.length)finish();
+  };
+  const chargeOf=item=>{
+    const t=item.card.t;
+    if(item.variant&&TOP_VARIANTS.includes(item.variant))return 'top';
+    if(t==='top'||t==='rr')return t;
+    if(item.variant&&MID_VARIANTS.includes(item.variant))return 'rr';
+    return null;
+  };
+  const flip=(el,item)=>{
+    if(ep!==epoch||el.classList.contains('flipped')||el.dataset.busy)return;
+    const ch=chargeOf(item);
+    if(ch){
+      el.dataset.busy=1;el.classList.add('charge-'+ch);beep(RISE[ch],.1,.07);haptic('charge');
+      setTimeout(()=>doFlip(el,item),ch==='top'?1300:500);
+    }else doFlip(el,item);
+  };
+  cur.items.forEach(item=>{
+    const el=cardEl(item.card,item.variant,{bonus:item.bonus});
+    el.onclick=()=>{
+      if(el.classList.contains('flipped')){
+        const fl=[],flVars=[];
+        [...wrap.children].forEach((e,i)=>{if(e.classList.contains('flipped')){fl.push(cur.items[i].card);flVars.push(cur.items[i].variant||'')}});
+        openLB(fl,fl.indexOf(item.card),flVars,false);
+      }else flip(el,item);
+    };
+    wrap.appendChild(el);
+  });
+  const els=[...wrap.children];
+  const bAll=document.createElement('button');bAll.textContent='Tout révéler';
+  bAll.onclick=()=>{els.forEach((el,i)=>setTimeout(()=>flip(el,cur.items[i]),i*110))};
+  const bNext=document.createElement('button');bNext.textContent='Retourner la suivante';
+  bNext.onclick=()=>{const i=els.findIndex(e=>!e.classList.contains('flipped')&&!e.dataset.busy);if(i>=0)flip(els[i],cur.items[i])};
+  $('ctrl').append(bNext,bAll);
+  $('hint').textContent=cur.isGodPack
+    ?'Toutes les cartes de ce booster sont des variantes !'
+    :(queue.length>1?`Booster ${qi+1} / ${queue.length} — n'importe quelle carte peut cacher un reflet !`:'Clique sur les cartes pour les retourner — la meilleure est en dernier, et n\'importe laquelle peut cacher un reflet ! (clic sur une carte retournée = zoom)');
+  revealNextFn=()=>bNext.onclick();
+  if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
+  S.packs++;packStarted(cur);save();updStats();
+  function finish(){
+    revealNextFn=null;
+    $('ctrl').innerHTML='';
+    const more=qi<queue.length-1;
+    const b=document.createElement('button');b.className='main';
+    if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;showPack()}}
+    else{
+      b.textContent='Ouvrir un autre booster'+(S.econ?` (${C.packCost} 🪙)`:'');b.onclick=()=>startOpen(1);
+      if(queue.length>1){S.boxes++;save();showBox()}
+    }
+    $('ctrl').appendChild(b);
+    if(!more){const b2=document.createElement('button');b2.textContent=labels().box;b2.onclick=()=>startOpen(C.multi);$('ctrl').appendChild(b2)}
+    statsPackDone(cur);
+    checkAch();
+  }
+}
+function showBox(){
+  $('boxPanel').classList.remove('hidden');$('boxTitle').textContent=G.boxTitle(queue.length);
+  $('boxHits').innerHTML=boxHits.length?[...boxHits].sort((a,b)=>TIERS.indexOf(b.card.t)-TIERS.indexOf(a.card.t)).map(h=>`<span class="hit tag-${h.card.t}">${esc(h.card.r)}${h.variant?' ['+esc(VLABEL[h.variant]||h.variant)+']':''} · ${esc(h.card.nm)}</span>`).join(''):'<span class="stats">Aucune belle carte ni variante… le prochain sera le bon.</span>';
+}
+function renderLog(){
+  if(!S.log.length){$('log').innerHTML='<span class="stats">Rien pour l\'instant…</span>';return}
+  $('log').innerHTML=S.log.slice(0,12).map(x=>`<span class="hit tag-${G.tierOfR(x[2])}">${esc(x[2])}${x[4]?' ['+esc(VLABEL[x[4]]||x[4])+']':''} · ${esc(x[1])} <span class="stats">${esc(x[0])}</span></span>`).join('');
+}
+
+/* =====================================================================
+   COLLECTION, CLASSEUR, BOUTIQUE
+   ===================================================================== */
+let filt='all';
+const byTierDesc=(a,b)=>TIERS.indexOf(b.t)-TIERS.indexOf(a.t);
+function renderColl(){
+  const k=sel.value,g=$('collGrid');g.innerHTML='';
+  const set=G.SETS[k];if(!set)return;
+  let cards;
+  if(filt==='fav'){
+    cards=Object.keys(S.fav).filter(i=>S.fav[i]&&G.CARD[i]&&isOwnedBase(i)).map(i=>G.CARD[i]);
+    $('collTitle').textContent=`Favoris — ${cards.length} carte(s), tous sets confondus`;$('collBar').style.width='0%';
+  }else{
+    cards=set.ids.map(i=>G.CARD[i]);
+    const own=cards.filter(c=>isOwnedBase(c.id)).length;
+    const vCount=cards.reduce((sum,c)=>sum+Object.values(S.ownedVariants[c.id]||{}).filter(q=>q>0).length,0);
+    $('collTitle').textContent=`${set.n} — ${own} / ${cards.length} (${Math.round(own/(cards.length||1)*100)}%) · ★ ${vCount} variante(s)`;
+    $('collBar').style.width=(own/(cards.length||1)*100)+'%';
+  }
+  if(charFilter&&filt!=='fav'){
+    cards=charCards(set);
+    const own=cards.filter(c=>isOwnedBase(c.id)).length;
+    $('collTitle').textContent=`${charFilter} — ${own} / ${cards.length} ${charAll?'(tous les sets)':'('+set.n+')'}`;
+    $('collBar').style.width=(own/(cards.length||1)*100)+'%';
+  }
+  const order=[...cards].sort((a,b)=>byTierDesc(a,b)||G.cmp(a,b));
+  const shown=[];
+  order.forEach(c=>{
+    const id=c.id,owned=isOwnedBase(id),n=S.col[id]||0;
+    if(filt==='own'&&!owned||filt==='miss'&&owned)return;
+    shown.push(c);
+    const el=cardEl(c,bestVariantOf(id));el.classList.add('flipped');if(!owned)el.classList.add('missing');
+    el.onclick=()=>openLB(shown,shown.indexOf(c),[],true);
+    if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);
+    g.appendChild(el);
+  });
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
+  filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));renderColl()});
+
+let bi=0;const binderCache={};
+const binderList=k=>binderCache[G.id+'|'+k]||(binderCache[G.id+'|'+k]=G.SETS[k].ids.map(i=>G.CARD[i]).sort(G.cmp));
+function renderBinder(dir){
+  const k=sel.value,set=G.SETS[k];if(!set)return;
+  const list=curBinderList(k),pages=Math.ceil(list.length/9),spreads=Math.max(1,Math.ceil(pages/2));
+  bi=Math.max(0,Math.min(bi,spreads-1));
+  const owned=list.filter(c=>isOwnedBase(c.id));
+  $('bTitle').textContent=charFilter?`Classeur — ${charFilter} ${charAll?'(tous les sets)':'— '+set.n} — ${owned.length} / ${list.length}`:`Classeur — ${set.n} — ${owned.length} / ${list.length}`;
+  $('bGo').max=spreads;$('bGo').value=bi+1;
+  const sp=$('spread');sp.className='spread'+(dir?(dir>0?' next':' prev'):'');sp.innerHTML='';
+  for(let p=bi*2;p<bi*2+2&&p<pages;p++){
+    const pg=document.createElement('div');pg.className='page';
+    list.slice(p*9,p*9+9).forEach(c=>{
+      const id=c.id,ok=isOwnedBase(id),n=S.col[id]||0;
+      if(ok){const el=cardEl(c,bestVariantOf(id));el.classList.add('flipped');el.onclick=()=>openLB(owned,owned.indexOf(c),[],false);
+        if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);pg.appendChild(el)}
+      else{const s=document.createElement('div');s.className='slot';s.style.cursor='pointer';s.textContent=G.slotLabel(c);s.onclick=()=>openLB(list,list.indexOf(c),[],true);pg.appendChild(s)}
+    });
+    sp.appendChild(pg);
+  }
+  $('pgnum').textContent=`Pages ${bi*2+1}${bi*2+2<=pages?'–'+(bi*2+2):''} sur ${pages}`;
+  $('bPrev').disabled=bi<=0;$('bNext').disabled=bi>=spreads-1;
+}
+function binderGo(d){bi+=d;renderBinder(d)}
+$('bPrev').onclick=()=>binderGo(-1);$('bNext').onclick=()=>binderGo(1);
+$('bGo').onchange=()=>{const v=parseInt($('bGo').value)||1;const d=v-1-bi;bi=v-1;renderBinder(d)};
+
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const sellValue=(c,v)=>C.sell[c.t]*(v?(VMULT[v]||1):1);
+/* doublons à vendre : onlyCur = seulement les cartes du set affiché */
+function scanDupes(onlyCur,keep,apply){
+  const inSet=onlyCur?new Set(G.SETS[sel.value].ids):null;
+  let n=0,val=0;
+  for(const id in S.col){
+    const c=G.CARD[id];if(!c||(inSet&&!inSet.has(id)))continue;
+    const extra=S.col[id]-keep;if(extra>0){n+=extra;val+=extra*sellValue(c,null);if(apply)S.col[id]=keep}
+  }
+  for(const id in S.ownedVariants){
+    const c=G.CARD[id];if(!c||(inSet&&!inSet.has(id)))continue;
+    const vars=S.ownedVariants[id];
+    for(const v in vars){const extra=vars[v]-keep;if(extra>0){n+=extra;val+=extra*sellValue(c,v);if(apply)vars[v]=keep}}
+  }
+  return {n,val};
+}
+function sellDupes(onlyCur){
+  const keep=parseInt($('keepN').value)||1;
+  const r=scanDupes(onlyCur,keep,true);
+  if(!r.n){toast('Aucun doublon à vendre.');return}
+  S.coins+=r.val;S.sold+=r.n;save();toast(`${r.n} doublon(s) vendu(s) : +${r.val} 🪙`);beep([523,659]);missionAdd('sell',r.n);updStats();checkAch();renderShop();
+}
+const priceLine=tbl=>TIERS.map(t=>`${G.tierLabels[t]} ${tbl[t]}`).join(' · ');
+function renderShop(){
+  updCoins();
+  $('sellInfo').textContent=`Les favoris ne sont jamais vendus sous 1 exemplaire. Prix de vente : ${priceLine(C.sell)} 🪙. Une variante vaut le prix de sa carte × ${VARIANTS.map(v=>v[1]+' '+v[3]).join(' · ')}.`;
+  $('buyInfo').textContent=`Clique sur une carte manquante pour l'acheter. Prix : ${priceLine(C.buy)} 🪙.`;
+  const claimed=S.lastDaily===todayStr();
+  $('btnDaily').textContent=claimed?'Bonus du jour déjà récupéré':`🎁 Récupérer le bonus du jour (+${C.daily} 🪙)`;$('btnDaily').disabled=claimed;
+  const keep=parseInt($('keepN').value)||1,a=scanDupes(true,keep),b=scanDupes(false,keep);
+  $('sellCur').textContent=`Ce set : ${a.n} doublon(s) → ${a.val} 🪙`;$('sellAll').textContent=`Tous les sets : ${b.n} → ${b.val} 🪙`;
+  $('sellCur').disabled=!a.n;$('sellAll').disabled=!b.n;
+  const k=sel.value,set=G.SETS[k];if(!set)return;
+  const miss=set.ids.map(i=>G.CARD[i]).filter(c=>!isOwnedBase(c.id));
+  $('buyTitle').textContent=`Acheter une carte manquante — ${set.n} (${miss.length} manquante(s))`;
+  const g=$('buyGrid');g.innerHTML='';
+  [...miss].sort((x,y)=>byTierDesc(x,y)||G.cmp(x,y)).forEach(c=>{
+    const p=C.buy[c.t],el=cardEl(c);el.classList.add('flipped');
+    el.insertAdjacentHTML('beforeend',`<span class="price ${S.coins<p?'no':''}">${p} 🪙</span>`);
+    el.onclick=()=>buyCard(c,p);g.appendChild(el);
+  });
+  if(!miss.length)g.innerHTML='<span class="stats">Set complet, bravo ! 🎉</span>';
+  renderFuse();
+}
+function buyCard(c,p){
+  if(S.coins<p){toast(`Il te manque ${p-S.coins} 🪙`);return}
+  if(p>=C.buy.rr&&!confirm(`Acheter « ${c.nm} » (${c.r}) pour ${p} 🪙 ?`))return;
+  S.coins-=p;S.col[c.id]=(S.col[c.id]||0)+1;S.bought++;save();
+  toast(`Acheté : ${c.nm} (${c.r})`);beep(SND[c.t]);
+  if(S.chase&&S.chase.id===c.id)chaseHit(c,'achat');
+  missionAdd('buy');updStats();checkAch();renderShop();
+}
+$('btnDaily').onclick=()=>{
+  if(S.lastDaily===todayStr())return;
+  S.lastDaily=todayStr();S.dailyN++;S.coins+=C.daily;save();toast(`Bonus du jour : +${C.daily} 🪙`);beep([523,659,784]);updStats();checkAch();renderShop()};
+$('sellCur').onclick=()=>sellDupes(true);$('sellAll').onclick=()=>sellDupes(false);$('keepN').onchange=renderShop;
+
+/* =====================================================================
+   OPTIONS, SAUVEGARDE, EXPORT / IMPORT
+   ===================================================================== */
+$('optEcon').onchange=e=>{S.econ=e.target.checked;save();updateTimerBadge();resetStage()};
+$('optLocal').onchange=e=>{S.localImg=e.target.checked;save();resetStage();refreshView()};
+$('btnExp').onclick=()=>{
+  const out={format:'booster-sim-bundle',version:1};
+  GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
+  const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  const d=new Date();a.download=`booster-sim-sauvegarde-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;
+  document.body.appendChild(a);a.click();a.remove();markExported();toast('Sauvegarde exportée (toutes les séries)');
+};
+$('btnImp').onclick=()=>$('fileImp').click();
+/* ancien fichier d'une seule série : on devine la série d'après les identifiants de cartes (WS contient « | ») */
+function detectGame(o){
+  const ids=[...Object.keys(o.col||{}),...Object.keys(o.ownedVariants||{})];
+  if(ids.some(i=>i.includes('|')))return 'ws';
+  if(ids.some(i=>/^[A-Z]+\d{2}-[^-]+-\d{3}L\d/.test(i)))return GAMES.kc?'kc':null;
+  return ids.length?'mlp':null;
+}
+function applyImport(o){
+  if(o&&o.format==='booster-sim-bundle'){
+    const ids=GAME_IDS.filter(id=>o[id]&&typeof o[id].col==='object');
+    if(!ids.length)throw 0;
+    if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
+    ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);persist(id)});
+  }else{
+    if(!o||typeof o.col!=='object')throw 0;
+    const id=detectGame(o)||G.id;
+    if(!GAMES[id]){toast('Cette sauvegarde concerne une série absente de ce fichier');return false}
+    if(!confirm(`Remplacer la progression ${GAMES[id].icon} ${GAMES[id].short} par cette sauvegarde ?`))return false;
+    SAVES[id]=migrateSave(id,o);persist(id);
+  }
+  return true;
+}
+$('fileImp').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{
+    try{
+      if(applyImport(JSON.parse(r.result))){toast('Sauvegarde importée');setGame(G.id)}
+    }catch(err){toast('Fichier de sauvegarde invalide')}
+  };r.readAsText(f);e.target.value='';
+};
+$('btnReset').onclick=()=>{
+  if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, pièces, succès) ? L'autre série n'est pas touchée.`)){
+    SAVES[G.id]=DEFAULTS(G.id);persist(G.id);setGame(G.id);
+  }
+};
+
+/* =====================================================================
+   NAVIGATION ET CHANGEMENT DE SÉRIE
+   ===================================================================== */
+const TABS=[['open','Ouverture'],['coll','Collection'],['binder','Classeur'],['vit','Vitrine'],['shop','Boutique'],['stats','Stats'],['ach','Succès'],['opt','Options']];
+let curTab='open';
+TABS.forEach(([id,label])=>{const b=document.createElement('button');b.id='tab_'+id;b.textContent=label;b.onclick=()=>tab(id);$('nav').appendChild(b)});
+function tab(w){
+  curTab=w;
+  TABS.forEach(([id])=>{$('s_'+id).classList.toggle('hidden',id!==w);$('tab_'+id).classList.toggle('on',id===w)});
+  $('btnPack').classList.toggle('hidden',w!=='open');$('btnBox').classList.toggle('hidden',w!=='open');
+  sel.classList.toggle('hidden',w==='ach'||w==='opt'||w==='vit');
+  refreshView();
+}
+function refreshView(){
+  if(curTab==='coll')renderColl();else if(curTab==='binder')renderBinder();
+  else if(curTab==='shop')renderShop();else if(curTab==='ach')renderAch();
+  else if(curTab==='vit')renderVit();else if(curTab==='stats')renderStats();
+  else if(curTab==='opt'){$('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;pwaStatus()}
+}
+$('btnPack').onclick=()=>startOpen(1);
+$('btnBox').onclick=()=>startOpen(C.multi);
+
+/* boutons 🎴 / 🦄 */
+GAME_IDS.forEach(id=>{
+  const b=document.createElement('button');b.dataset.g=id;b.title=GAMES[id].short;
+  b.innerHTML=`<span class="ic">${GAMES[id].icon}</span><span class="lb">${esc(GAMES[id].short)}</span>`;
+  b.onclick=()=>{if(G.id!==id)setGame(id)};
+  $('gsw').appendChild(b);
+});
+$('gsw').classList.toggle('hidden',GAME_IDS.length<2);
+
+window.addEventListener('storage',e=>{          // deux onglets ouverts : on suit la sauvegarde la plus récente
+  for(const id of GAME_IDS){
+    if(e.key===GAMES[id].storageKey&&e.newValue){
+      try{
+        SAVES[id]=migrateSave(id,JSON.parse(e.newValue));
+        if(G.id===id){S=SAVES[id];updStats();updateTimerBadge();refreshView()}
+      }catch(_){}
+    }
+  }
+});
+
+function setGame(id){
+  if(!GAMES[id])return;
+  closeLB();
+  G=GAMES[id];S=SAVES[id];C=G.cfg;
+  document.body.dataset.game=id;document.title=G.title;
+  lsSet(GAME_KEY,id);
+  $('h1').textContent=G.h1;$('foot').textContent=G.footer;
+  document.querySelectorAll('#gsw button').forEach(b=>b.classList.toggle('on',b.dataset.g===id));
+  fillSel();
+  filt='all';document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
+  bi=0;buildAch();
+  $('lblLocal').classList.toggle('hidden',!G.hasLocalImg);
+  $('optTitle').textContent=`Options — ${G.icon} ${G.short}`;
+  const noun=G.multiNoun(C.multi),iv=Math.round(tInt()/6000)/10;
+  $('econInfo').textContent=`Les boosters coûtent des pièces (${C.packCost} / ${noun} ${C.multiCost}). Décoché : boosters gratuits soumis au timer (1 charge / ${iv} min, stock max ${tMax()} ; ${noun} consomme ${boxNeed()} charges).`;
+  $('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;
+  syncTimer();
+  afterGameSwitch();
+  updateTimerBadge();resetStage();renderLog();updStats();checkAch();tab(curTab);
+}
+
+/* =====================================================================
+   BONUS : caisse scellée, chasse, missions, stats, vitrine, fusion, rappel de sauvegarde
+   ===================================================================== */
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byTierAsc=(a,b)=>TIERS.indexOf(a.card.t)-TIERS.indexOf(b.card.t)||Math.random()-.5;
+function newSt(){return {tiers:{c:0,u:0,r:0,rr:0,top:0},sets:{},vars:{},cardsSeen:0,streakNoRare:0,maxNoRare:0,sinceTop:0,hist:[],best:null}}
+function fixSt(raw){
+  const st=Object.assign(newSt(),raw&&typeof raw==='object'?raw:{});
+  st.tiers=Object.assign({c:0,u:0,r:0,rr:0,top:0},(raw&&raw.tiers)||{});
+  st.sets=Object.assign({},(raw&&raw.sets)||{});
+  st.vars=Object.assign({},(raw&&raw.vars)||{});
+  st.hist=Array.isArray(raw&&raw.hist)?raw.hist.slice(-60):[];
+  return st;
+}
+
+/* ---------- caisse scellée (MLP) : répartition exacte des raretés ---------- */
+function genCase(k){
+  if(G.genCaseIds)return G.genCaseIds(k);
+  const pk=G.SETS[k].pk,N=G.caseSize;
+  const cols=pk.slots.map(slot=>{
+    const opts=slot.type==='weighted'?slot.options:[Object.assign({weight:1},slot)];
+    const ow=o=>G.optW?G.optW(pk,o,opts):o.weight;
+    const tot=opts.reduce((s,o)=>s+ow(o),0);
+    const raw=opts.map(o=>ow(o)/tot*N),cnt=raw.map(Math.floor);
+    let rest=N-cnt.reduce((a,b)=>a+b,0);
+    raw.map((x,i)=>[x-Math.floor(x)+Math.random()*1e-6,i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(rest>0){cnt[i]++;rest--}});
+    const draws=[];
+    opts.forEach((o,i)=>{
+      const pool=G.slotPool(pk,o);if(!pool.length||!cnt[i])return;
+      let bag=[];for(let j=0;j<cnt[i];j++){if(!bag.length)bag=shuffle([...pool]);draws.push(bag.pop())}   // pioche équilibrée dans le pool
+    });
+    return shuffle(draws);
+  });
+  return Array.from({length:N},(_,i)=>cols.map(c=>c[i]).filter(Boolean).map(c=>c.id));
+}
+function casePack(k){
+  let cs=S.cases[k];
+  if(!cs||cs.i>=cs.packs.length){
+    if(cs){S.casesDone=(S.casesDone||0)+1;toast(G.caseN?'📦 Box terminé ! Un nouveau box scellé est ouvert.':'📦 Caisse terminée ! Une nouvelle caisse scellée est ouverte.')}
+    cs=S.cases[k]={packs:genCase(k),i:0};
+  }
+  return cs.packs[cs.i++].map(id=>G.CARD[id]).filter(Boolean);
+}
+function renderCase(){
+  const p=$('casePanel'),k=sel.value,set=G.SETS[k];
+  const show=!!(G.caseSize&&S.caseMode&&set&&set.openable);
+  p.classList.toggle('hidden',!show);if(!show)return;
+  const cs=S.cases[k],N=G.caseN?G.caseN(k):G.caseSize,i=cs?cs.i:0;
+  let h=`<h3>📦 ${G.caseN?'Box scellé':'Caisse scellée'} — ${esc(set.name)}</h3>`;
+  if(!cs)h+=`<div class="opt-sub">Une caisse de ${N} boosters sera scellée à ton prochain booster : elle contient exactement les quantités du tableau de taux (cartes tirées dans le désordre).</div>`;
+  else{
+    const rem={};
+    for(let j=cs.i;j<cs.packs.length;j++)cs.packs[j].forEach(id=>{const c=G.CARD[id];if(c)rem[c.r]=(rem[c.r]||0)+1});
+    const rs=Object.keys(rem).sort((a,b)=>TIERS.indexOf(G.tierOfR(b))-TIERS.indexOf(G.tierOfR(a))||rem[a]-rem[b]);
+    h+=`<div class="bar"><i style="width:${i/N*100}%"></i></div><div class="opt-sub">${i} / ${N} boosters ouverts · ${N-i} restants. Contenu restant de la caisse :</div><div class="hits" style="margin-top:8px">${rs.map(r=>`<span class="hit tag-${G.tierOfR(r)}">${esc(r)} × ${rem[r]}</span>`).join('')}</div>`;
+  }
+  p.innerHTML=h;
+}
+
+/* ---------- chasse à une carte ---------- */
+function setChase(c){S.chase={id:c.id,packs:0,since:Date.now()};save();renderChaseBar();toast(`🎯 Cible : ${c.nm} (${c.r})`)}
+function clearChase(){S.chase=null;save();renderChaseBar()}
+function chaseHit(c,how){
+  const n=S.chase?S.chase.packs:0;
+  S.chaseDone=(S.chaseDone||0)+1;
+  S.chaseHist.unshift({id:c.id,nm:c.nm,r:c.r,packs:n,how,ts:Date.now()});S.chaseHist=S.chaseHist.slice(0,20);
+  S.chase=null;
+  toast(how==='pack'?`🎯 Cible obtenue : ${c.nm} — en ${n} booster${n>1?'s':''} !`:`🎯 Cible obtenue en boutique : ${c.nm}`);
+  flash();beep([784,988,1175,1568]);
+  save();renderChaseBar();
+}
+function renderChaseBar(){
+  const b=$('chaseBar');
+  if(!S.chase||!G.CARD[S.chase.id]){b.classList.add('hidden');return}
+  const c=G.CARD[S.chase.id],n=S.chase.packs;
+  b.classList.remove('hidden');
+  b.innerHTML=`<span>🎯 <b>Chasse en cours</b> : ${esc(c.nm)} <span class="tag-${c.t}">${esc(c.r)}</span> <span class="stats">${esc(c.code)}</span> — <b>${n}</b> booster${n>1?'s':''} ouvert${n>1?'s':''} depuis le début</span><span class="row"><button id="chView">Voir</button><button id="chStop">Abandonner</button></span>`;
+  $('chView').onclick=()=>openLB([c],0,[],true);
+  $('chStop').onclick=()=>{if(confirm('Abandonner cette chasse ?'))clearChase()};
+}
+
+/* ---------- missions du jour ---------- */
+const ALL_BONUS=80;
+const MISSION_DEFS=[
+  {id:'packs3',text:'Ouvre 3 boosters',kind:'packs',target:3,reward:40},
+  {id:'packs6',text:'Ouvre 6 boosters',kind:'packs',target:6,reward:70},
+  {id:'var1',text:'Obtiens 1 carte avec un reflet',kind:'variant',target:1,reward:60},
+  {id:'var3',text:'Obtiens 3 cartes avec un reflet',kind:'variant',target:3,reward:110},
+  {id:'rr1',text:'Obtiens une carte GR, CR, RR (ou mieux)',kind:'rr',target:1,reward:50,games:['mlp']},
+  {id:'new5',text:'Découvre 5 nouvelles cartes',kind:'new',target:5,reward:50},
+  {id:'new12',text:'Découvre 12 nouvelles cartes',kind:'new',target:12,reward:100},
+  {id:'sell3',text:'Revends 3 doublons',kind:'sell',target:3,reward:30},
+  {id:'buy1',text:'Achète une carte en boutique',kind:'buy',target:1,reward:30},
+  {id:'fuse1',text:'Réalise une fusion',kind:'fuse',target:1,reward:60}
+];
+const MISSION_BY_ID=Object.fromEntries(MISSION_DEFS.map(d=>[d.id,d]));
+function seededRng(str){
+  let h=1779033703^str.length;
+  for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return ((h^=h>>>16)>>>0)/4294967296};
+}
+function ensureMissions(){
+  const day=todayStr();
+  if(S.missions&&S.missions.day===day&&S.missions.ids.every(id=>MISSION_BY_ID[id]))return S.missions;
+  const rng=seededRng(day+'|'+G.id);
+  const pool=MISSION_DEFS.filter(d=>!d.games||d.games.includes(G.id));
+  const order=pool.map(d=>[rng(),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const ids=[],kinds=new Set();
+  order.forEach(d=>{if(ids.length<3&&!kinds.has(d.kind)){kinds.add(d.kind);ids.push(d.id)}});
+  S.missions={day,ids,prog:{},done:{},all:0};
+  save();
+  return S.missions;
+}
+function missionAdd(kind,n=1){
+  const m=ensureMissions();let changed=false;
+  m.ids.forEach(id=>{
+    const d=MISSION_BY_ID[id];if(d.kind!==kind||m.done[id])return;
+    m.prog[id]=(m.prog[id]||0)+n;changed=true;
+    if(m.prog[id]>=d.target){m.done[id]=1;S.coins+=d.reward;toast(`✅ Mission : ${d.text} — +${d.reward} 🪙`);beep([660,880])}
+  });
+  if(changed&&!m.all&&m.ids.every(id=>m.done[id])){
+    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`);beep([784,988,1175]);
+  }
+  if(changed){save();updCoins();renderMissions()}
+}
+function renderMissions(){
+  const m=ensureMissions();
+  $('missionsPanel').innerHTML=`<h3>🎯 Missions du jour ${G.icon}</h3>`+m.ids.map(id=>{
+    const d=MISSION_BY_ID[id],pr=Math.min(m.prog[id]||0,d.target),done=!!m.done[id];
+    return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text)}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · +${d.reward} 🪙</span></div>`;
+  }).join('')+`<div class="opt-sub" style="margin-top:8px">${m.all?`Toutes les missions sont terminées (+${ALL_BONUS} 🪙 de bonus récupérés). Reviens demain !`:`Terminer les 3 missions rapporte ${ALL_BONUS} 🪙 de plus. Elles changent chaque jour.`}</div>`;
+}
+
+/* ---------- statistiques : crochets appelés pendant l'ouverture ---------- */
+function packStarted(pack){
+  const st=S.st;
+  if(!pack.isGodPack){const o=st.sets[pack.k]=st.sets[pack.k]||{p:0,c:0,u:0,r:0,rr:0,top:0};o.p++}
+  if(S.chase&&G.SETS[pack.k].ids.includes(S.chase.id))S.chase.packs++;
+  missionAdd('packs');
+  renderChaseBar();renderCase();
+}
+function statsFlip(item,pack){
+  const c=item.card,st=S.st;
+  st.cardsSeen=(st.cardsSeen||0)+1;
+  if(!pack.isGodPack&&!item.bonus&&!item.pity){
+    st.tiers[c.t]++;
+    const o=st.sets[pack.k]=st.sets[pack.k]||{p:0,c:0,u:0,r:0,rr:0,top:0};
+    o[c.t]++;
+  }
+  if(item.variant)st.vars[item.variant]=(st.vars[item.variant]||0)+1;
+}
+const TSCORE={c:0,u:1,r:5,rr:20,top:100};
+function statsPackDone(pack){
+  const st=S.st;
+  let best=0,hasRare=false,hasVar=false,score=0;
+  pack.items.forEach(it=>{
+    const ti=TIERS.indexOf(it.card.t);if(ti>best)best=ti;
+    if(it.card.t==='rr'||it.card.t==='top')hasRare=true;
+    if(it.variant){hasVar=true;score+=(ALL_VARIANTS.indexOf(it.variant)+1)*5}
+    score+=TSCORE[it.card.t];
+  });
+  if(hasRare)st.streakNoRare=0;else{st.streakNoRare=(st.streakNoRare||0)+1;st.maxNoRare=Math.max(st.maxNoRare||0,st.streakNoRare)}
+  st.hist.push(best+(hasVar?10:0));st.hist=st.hist.slice(-60);
+  if(!st.best||score>st.best.score)st.best={score,set:pack.k,ts:Date.now(),cards:pack.items.map(it=>[it.card.nm,it.card.r,it.variant||''])};
+  save();renderCase();checkBackup();
+}
+const expCache={};
+function expectedTiers(k){
+  const ck=G.id+'|'+k;if(expCache[ck])return expCache[ck];
+  const N=3000,t={c:0,u:0,r:0,rr:0,top:0};
+  for(let i=0;i<N;i++)G.draw(k,false).forEach(it=>{t[it.card.t]++});
+  Object.keys(t).forEach(x=>t[x]/=N);
+  return expCache[ck]=t;
+}
+function renderStats(){
+  const st=S.st,k=sel.value,set=G.SETS[k],body=$('statsBody');
+  const sum=Object.values(st.tiers).reduce((a,b)=>a+b,0);
+  const box=(v,l)=>`<div class="stat"><b>${v}</b><span>${esc(l)}</span></div>`;
+  let h=`<div class="panel"><h3>Statistiques ${G.icon} ${esc(G.short)} <span class="opt-sub">(comptées depuis l'ajout de cette page)</span></h3><div class="statgrid">`+
+    box(S.packs,'boosters ouverts')+box(st.cardsSeen||0,'cartes retournées')+box(S.variantsPulled||0,'cartes avec reflet')+
+    box(S.tops||0,'cartes RR+/top')+box(S.godPacks||0,'God Packs')+
+    box((S.events.bonus||0)+'/'+(S.events.shiny||0)+'/'+(S.events.coins||0),'bonus / scintillants / pluies')+
+    box(S.fused||0,'fusions')+box(S.chaseDone||0,'chasses réussies')+(G.caseSize?box(S.casesDone||0,'caisses terminées'):'')+
+    `</div></div>`;
+  // réel vs attendu pour le set affiché
+  const o=st.sets[k];
+  h+=`<div class="panel"><h3>Tirages réels vs attendus — ${esc(set?set.name:'')}</h3>`;
+  if(!set||!set.openable)h+=`<div class="opt-sub">Ce set n'est pas un booster.</div>`;
+  else if(!o||o.p<1)h+=`<div class="opt-sub">Aucun booster ouvert dans ce set depuis l'ajout des statistiques.</div>`;
+  else{
+    const e=expectedTiers(k),mx=Math.max(.01,...TIERS.map(t=>Math.max(e[t],o[t]/o.p)));
+    h+=`<div class="opt-sub" style="margin-bottom:8px">${o.p} booster${o.p>1?'s':''} (hors God Packs et cartes bonus). Barre dorée : toi ; barre grise : attendu. Avec peu de boosters, l'écart est normal.</div>`;
+    h+=[...TIERS].reverse().map(t=>{
+      const a=o[t]/o.p;
+      return `<div class="cmp"><span class="tag-${t}">${esc(G.tierLabels[t])}</span><span class="cbar"><i class="a" style="width:${a/mx*100}%"></i><i class="e" style="width:${e[t]/mx*100}%"></i></span><span class="stats">toi ${a.toFixed(3)} · attendu ${e[t].toFixed(3)} / pack</span></div>`;
+    }).join('');
+  }
+  h+=`</div>`;
+  // variantes
+  const vTot=Object.values(st.vars).reduce((a,b)=>a+b,0),vmax=Math.max(1,...Object.values(st.vars));
+  h+=`<div class="panel"><h3>Reflets obtenus (${vTot})</h3>`+VARIANTS.map(([key,label,col])=>{
+    const n=st.vars[key]||0;
+    return `<div class="cmp"><span style="color:${col}">${esc(label)}</span><span class="cbar"><i class="a" style="width:${n/vmax*100}%;background:${col}"></i></span><span class="stats">${n}${S.packs&&n?` · 1 pack sur ${(S.packs/n).toFixed(0)}`:''}</span></div>`;
+  }).join('')+`</div>`;
+  // chance
+  const pityTxt=S.pity?` · garantie à ${C.pityAfter}`:'';
+  h+=`<div class="panel"><h3>Ta chance</h3><div class="statgrid">`+
+    box(st.streakNoRare||0,'boosters d\'affilée sans RR/GR…')+box(st.maxNoRare||0,'record sans belle carte')+
+    box((st.sinceTop||0)+(S.pity?' / '+C.pityAfter:''),'boosters depuis la dernière carte top'+pityTxt)+`</div>`;
+  if(st.hist.length){
+    const col=['#6b7194','var(--u)','var(--r)','var(--rr)','var(--gold)'];
+    h+=`<div class="opt-sub" style="margin:12px 0 6px">Meilleure carte de tes ${st.hist.length} derniers boosters (le trait doré en haut = au moins un reflet) :</div><div class="hist">`+
+      st.hist.map(v=>{const ti=v%10,hv=v>=10;return `<i title="${esc(G.tierLabels[TIERS[ti]])}${hv?' + reflet':''}" style="height:${25+ti*18}%;background:${col[ti]};${hv?'box-shadow:inset 0 3px 0 #ffd700':''}"></i>`}).join('')+`</div>`;
+  }
+  if(st.best){
+    h+=`<div class="opt-sub" style="margin:14px 0 6px">🏆 Ton meilleur booster (${esc((G.SETS[st.best.set]||{}).name||st.best.set)}, score ${st.best.score}) :</div><div class="hits">`+
+      st.best.cards.map(([nm,r,v])=>`<span class="hit tag-${G.tierOfR(r)}">${esc(r)}${v?' ['+esc(VLABEL[v]||v)+']':''} · ${esc(nm)}</span>`).join('')+`</div>`;
+  }
+  h+=`</div>`;
+  if(S.chaseHist.length)h+=`<div class="panel"><h3>Chasses réussies</h3><div class="hits">`+S.chaseHist.map(x=>`<span class="hit tag-${G.tierOfR(x.r)}">${esc(x.r)} · ${esc(x.nm)} — ${x.how==='pack'?x.packs+' booster'+(x.packs>1?'s':''):'boutique'}</span>`).join('')+`</div></div>`;
+  body.innerHTML=h;
+}
+
+/* ---------- vitrine ---------- */
+function renderVit(){
+  const favs=Object.keys(S.fav).filter(i=>S.fav[i]&&G.CARD[i]&&isOwnedBase(i)).map(i=>G.CARD[i]).sort((a,b)=>byTierDesc(a,b)||G.cmp(a,b));
+  $('vitTitle').textContent=`Vitrine ${G.icon} — ${favs.length} carte${favs.length>1?'s':''}`;
+  $('vitInfo').textContent=favs.length?'Survole une carte pour l\'incliner et faire bouger son reflet ; clique pour la voir en grand.':'Ta vitrine est vide : ouvre une carte en grand (clic dans la collection ou le classeur) et appuie sur « ☆ Ajouter aux favoris ».';
+  const g=$('vitGrid');g.innerHTML='';
+  const vars=favs.map(c=>bestVariantOf(c.id)||'');
+  favs.forEach((c,i)=>{
+    const el=cardEl(c,vars[i]||null);el.classList.add('flipped');
+    el.onclick=()=>openLB(favs,i,vars,false);
+    g.appendChild(el);
+  });
+}
+
+/* ---------- fusion de doublons ---------- */
+function dupEntries(k){
+  const out=[];
+  G.SETS[k].ids.forEach(id=>{
+    const c=G.CARD[id];if(!c)return;
+    const b=(S.col[id]||0)-1;if(b>0)out.push({id,v:null,extra:b,card:c});
+    const vs=S.ownedVariants[id]||{};
+    for(const v in vs){const e=vs[v]-1;if(e>0)out.push({id,v,extra:e,card:c})}
+  });
+  return out;
+}
+function takeDupes(entries,n){
+  const taken=[];
+  for(let i=0;i<n;i++){
+    const live=entries.filter(e=>e.extra>0),tot=live.reduce((s,e)=>s+e.extra,0);
+    let r=Math.random()*tot,pick=live[live.length-1];
+    for(const e of live){if(r<e.extra){pick=e;break}r-=e.extra}
+    pick.extra--;taken.push(pick);
+    if(pick.v)S.ownedVariants[pick.id][pick.v]--;else S.col[pick.id]--;
+  }
+  return taken;
+}
+function showFuseResult(card,variant,info,text){
+  const r=$('fuseRes');r.innerHTML='';
+  const el=cardEl(card,variant||null);el.classList.add('flipped');
+  if(info.newBase||info.newVariant)el.insertAdjacentHTML('beforeend',`<span class="newtag">${variant?'NEW ★':'NEW'}</span>`);
+  el.onclick=()=>openLB([card],0,[variant||''],false);
+  const t=document.createElement('div');t.className='opt-sub';t.style.maxWidth='420px';t.innerHTML=`<b style="color:var(--txt)">Résultat de la fusion</b><br>${esc(text)}<br>${esc(card.nm)} (${esc(card.r)})${variant?' — '+esc(VLABEL[variant]):''}`;
+  r.append(el,t);
+}
+function fuseDone(card,variant,text){
+  const info=grantCard(card,variant);
+  S.fused=(S.fused||0)+1;
+  if(info.firstKind)toast(`✨ Premier reflet « ${VLABEL[variant]} » ! +${info.bonus} 🪙`);
+  flash();beep([523,659,784,1047]);
+  save();showFuseResult(card,variant,info,text);
+  missionAdd('fuse');updStats();checkAch();renderShop();
+}
+function fuseA(){
+  const k=sel.value,t=$('fuseTier').value,need=C.fuseA;
+  const ent=dupEntries(k).filter(e=>!e.v&&e.card.t===t);
+  if(ent.reduce((s,e)=>s+e.extra,0)<need){toast('Pas assez de doublons.');return}
+  const pool=pools(k)[t];if(!pool.length)return;
+  takeDupes(ent,need);
+  const variant=pickWeighted(VARIANT_TABLES_BY_RARITY[t]);
+  fuseDone(rnd(pool),variant,`${need} doublons ${G.tierLabels[t]} fusionnés :`);
+}
+function fuseB(){
+  const k=sel.value,v=$('fuseVar').value,need=C.fuseB,i=ALL_VARIANTS.indexOf(v);
+  if(i<0||i>=ALL_VARIANTS.length-1)return;
+  const ent=dupEntries(k).filter(e=>e.v===v);
+  if(ent.reduce((s,e)=>s+e.extra,0)<need){toast('Pas assez de doublons.');return}
+  const taken=takeDupes(ent,need);
+  const t=rnd(taken).card.t,pool=pools(k)[t];
+  fuseDone(rnd(pool.length?pool:taken.map(x=>x.card)),ALL_VARIANTS[i+1],`${need} « ${VLABEL[v]} » en double fusionnées :`);
+}
+function renderFuse(){
+  const k=sel.value,set=G.SETS[k];if(!set)return;
+  const ent=dupEntries(k);
+  $('fuseInfo').textContent=`Les doublons (au-delà du 1er exemplaire) du set affiché servent de matière première. ${C.fuseA} doublons d'un même niveau donnent 1 carte de ce niveau avec un reflet garanti ; ${C.fuseB} doublons d'un même reflet donnent 1 reflet du cran supérieur (sauf Doré).`;
+  const selA=$('fuseTier'),prevA=selA.value;selA.innerHTML='';
+  TIERS.filter(t=>pools(k)[t].length).forEach(t=>{
+    const n=ent.filter(e=>!e.v&&e.card.t===t).reduce((s,e)=>s+e.extra,0);
+    const o=document.createElement('option');o.value=t;o.textContent=`${G.tierLabels[t]} — ${n} doublon${n>1?'s':''}`;selA.appendChild(o);
+  });
+  if(prevA&&[...selA.options].some(o=>o.value===prevA))selA.value=prevA;
+  const availA=ent.filter(e=>!e.v&&e.card.t===selA.value).reduce((s,e)=>s+e.extra,0);
+  $('btnFuseA').textContent=`Fusionner ${C.fuseA} doublons → 1 carte avec reflet`;$('btnFuseA').disabled=!selA.value||availA<C.fuseA;
+  const selB=$('fuseVar'),prevB=selB.value;selB.innerHTML='';
+  ALL_VARIANTS.slice(0,-1).forEach(v=>{
+    const n=ent.filter(e=>e.v===v).reduce((s,e)=>s+e.extra,0);
+    const o=document.createElement('option');o.value=v;o.textContent=`${VLABEL[v]} → ${VLABEL[ALL_VARIANTS[ALL_VARIANTS.indexOf(v)+1]]} — ${n} doublon${n>1?'s':''}`;selB.appendChild(o);
+  });
+  if(prevB)selB.value=prevB;
+  const availB=ent.filter(e=>e.v===selB.value).reduce((s,e)=>s+e.extra,0);
+  $('btnFuseB').textContent=`Fusionner ${C.fuseB} reflets en double → cran supérieur`;$('btnFuseB').disabled=!selB.value||availB<C.fuseB;
+}
+$('btnFuseA').onclick=fuseA;$('btnFuseB').onclick=fuseB;$('fuseTier').onchange=renderFuse;$('fuseVar').onchange=renderFuse;
+
+/* ---------- rappel de sauvegarde ---------- */
+const META_KEY='booster_sim_meta';
+const metaGet=()=>{try{return JSON.parse(lsGet(META_KEY)||'{}')||{}}catch(e){return {}}};
+const metaSet=m=>lsSet(META_KEY,JSON.stringify(m));
+const totalPacks=()=>GAME_IDS.reduce((s,id)=>s+(SAVES[id].packs||0),0);
+function markExported(){const m=metaGet();m.lastExport=Date.now();m.packsAtExport=totalPacks();delete m.snooze;metaSet(m);checkBackup()}
+function checkBackup(){
+  const m=metaGet(),now=Date.now(),tp=totalPacks();
+  if(!m.baseAt){m.baseAt=now;m.basePacks=tp;metaSet(m)}
+  const lastAt=m.lastExport||m.baseAt,lastPacks=m.lastExport?m.packsAtExport:m.basePacks;
+  const days=(now-lastAt)/86400000,fresh=tp-lastPacks;
+  const due=fresh>=25&&days>=3&&(!m.snooze||now>m.snooze);
+  $('backupBar').classList.toggle('hidden',!due);
+  if(due)$('backupTxt').textContent=`💾 ${fresh} boosters ouverts depuis ${m.lastExport?'ta dernière sauvegarde (il y a '+Math.floor(days)+' j)':'le début'} : exporte un fichier pour ne rien perdre.`;
+}
+$('backupNow').onclick=()=>$('btnExp').click();
+$('backupLater').onclick=()=>{const m=metaGet();m.snooze=Date.now()+2*86400000;metaSet(m);checkBackup()};
+
+/* ---------- options ajoutées ---------- */
+$('optCase').onchange=e=>{S.caseMode=e.target.checked;save();renderCase()};
+$('optPity').onchange=e=>{S.pity=e.target.checked;save()};
+
+/* appelé à chaque changement de série / rechargement */
+function afterGameSwitch(){
+  S.st=fixSt(S.st);
+  $('lblCase').classList.toggle('hidden',!G.caseSize);
+  $('optCase').checked=!!S.caseMode;$('optPity').checked=!!S.pity;
+  if(G.caseSize)$('caseInfo').textContent=G.caseNote||`Au lieu de tirages indépendants, tu ouvres une vraie caisse de ${G.caseSize} boosters tirée une fois pour toutes avec les quantités exactes du tableau de taux (par set). Le contenu restant s'affiche sous le booster.`;
+  $('pityInfo').textContent=`Après ${C.pityAfter} boosters sans carte « top » (${G.tierLabels.top}), le booster suivant en contient une. Désactivé par défaut, car il retire un peu de suspense.`;
+  renderChaseBar();renderMissions();renderCase();checkBackup();initRatePanel();initCharBars();
+}
+
+/* =====================================================================
+   v4 : réglage des taux, filtre par personnage, confort mobile
+   ===================================================================== */
+
+/* ---------- réglage des taux ---------- */
+const LUCK_INFO={
+  ws:"Multiplie la chance d'avoir une carte RR+ à la place de la RR (7 % de base) et une RR à la place d'une R (8 %).",
+  mlp:"Dans chaque slot pondéré, multiplie le poids des raretés plus hautes que la plus basse du slot (GR, CR, RR, ※…). Les slots à rareté fixe ne changent pas.",
+  kc:"Dans chaque slot à choix « A/B/C », multiplie la fréquence des raretés plus hautes que la plus basse du slot (ex. ZR, SC, ◇ZR face à UR). Les raretés fixes (3 R…) ne changent pas."
+};
+const fmtMul=m=>'×'+(Math.round(m*100)/100).toString().replace('.',',');
+function initRatePanel(){
+  const kc=G.id==='kc';
+  $('luckInfo').textContent=(LUCK_INFO[G.id]||'')+' Un box ou une caisse en cours est abandonné quand tu changes ce réglage.';
+  const sv=String(S.luck>0?S.luck:1),so=$('luckSel');
+  if(![...so.options].some(o=>o.value===sv)){const o=document.createElement('option');o.value=sv;o.textContent='Perso ('+fmtMul(+sv)+')';so.appendChild(o)}
+  so.value=sv;
+  $('rateAdv').classList.toggle('hidden',!kc);
+  if(kc){
+    const rs=$('rateSet');rs.innerHTML='';
+    G.setKeys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=G.SETS[k].name;rs.appendChild(o)});
+    if(G.SETS[sel.value])rs.value=sel.value;
+    renderRateRows();
+  }
+}
+function renderRateRows(){
+  if(G.id!=='kc')return;
+  const k=$('rateSet').value,pk=G.SETS[k].pk,N=pk.boxPacks,rows=$('rateRows');
+  const rs=new Set();pk.types.forEach(t=>t.slots.forEach(o=>{if(o.length>1)o.forEach(r=>rs.add(r))}));
+  const list=[...rs].sort((a,b)=>G.ordOf(a)-G.ordOf(b));
+  rows.innerHTML=list.map(r=>{
+    const m=(S.rw&&S.rw[k+'|'+r])||1;
+    return `<div class="rrow"><span class="tag-${G.tierOfR(r)} rn">${esc(r)}</span><input type="range" min="-2" max="1" step="0.05" value="${Math.log10(m).toFixed(2)}" data-r="${esc(r)}"><span class="rv">${fmtMul(m)}</span><span class="rp" data-rp="${esc(r)}"></span></div>`;
+  }).join('')||'<div class="opt-sub">Ce set n\'a pas de slot à choix.</div>';
+  const upd=()=>{
+    const ex=Object.fromEntries(G.rates(k));
+    rows.querySelectorAll('[data-rp]').forEach(sp=>{const e=(ex[sp.dataset.rp]||0)*N;sp.textContent=e>=0.1?`≈ ${(Math.round(e*10)/10).toString().replace('.',',')} / box`:e>0?`≈ 1 box sur ${Math.round(1/e).toLocaleString('fr-FR')}`:'—'});
+  };
+  upd();
+  rows.querySelectorAll('input[type=range]').forEach(inp=>{
+    inp.oninput=()=>{
+      const m=Math.pow(10,+inp.value),r=inp.dataset.r;
+      S.rw=S.rw||{};if(Math.abs(+inp.value)<0.03)delete S.rw[k+'|'+r];else S.rw[k+'|'+r]=m;
+      inp.parentNode.querySelector('.rv').textContent=fmtMul(Math.abs(+inp.value)<0.03?1:m);
+      delete S.cases[k];save();upd();
+      if(sel.value===k)G.renderRates&&G.renderRates(k);
+    };
+  });
+}
+$('rateSet').onchange=renderRateRows;
+$('rateReset').onclick=()=>{const k=$('rateSet').value;for(const x in (S.rw||{}))if(x.startsWith(k+'|'))delete S.rw[x];delete S.cases[k];save();renderRateRows();if(sel.value===k)resetStage();toast('Taux de ce set remis par défaut')};
+$('luckSel').onchange=e=>{S.luck=+e.target.value;S.cases={};save();resetStage();renderCase();toast(`Chance des belles cartes : ${fmtMul(S.luck)}`);if(G.id==='kc')renderRateRows()};
+
+/* ---------- personnages ---------- */
+const CHAR_ALIAS={'Princess Twilight Sparkle':'Twilight Sparkle'};
+const CHAR_CACHE={};
+let charFilter='',charAll=false;
+function charInfo(){
+  if(CHAR_CACHE[G.id])return CHAR_CACHE[G.id];
+  const map={},cnt={};
+  if(G.id!=='ws'){
+    Object.values(G.CARD).forEach(c=>{
+      const ok=G.id==='mlp'?(c.raw[3]==='Character'||c.raw[3]==='Main Character'):!['N','◇N','BASE','ST'].includes(c.r);
+      if(!ok)return;
+      const n=CHAR_ALIAS[c.nm]||c.nm;map[c.id]=n;cnt[n]=(cnt[n]||0)+1;
+    });
+  }
+  const min=G.id==='mlp'?2:3;
+  const list=Object.keys(cnt).filter(n=>cnt[n]>=min).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b));
+  const keep=new Set(list);Object.keys(map).forEach(id=>{if(!keep.has(map[id]))delete map[id]});
+  return CHAR_CACHE[G.id]={map,list,cnt};
+}
+function initCharBars(){
+  const ch=charInfo();charFilter='';charAll=false;
+  document.querySelectorAll('.charSel').forEach(s=>{
+    s.innerHTML='<option value="">Tous les personnages</option>'+ch.list.map(n=>`<option value="${esc(n)}">${esc(n)} (${ch.cnt[n]})</option>`).join('');
+    s.value='';
+  });
+  document.querySelectorAll('.charAll').forEach(c=>c.checked=false);
+  document.querySelectorAll('[data-charbar]').forEach(b=>b.classList.toggle('hidden',!ch.list.length));
+}
+document.querySelectorAll('.charSel').forEach(s=>s.onchange=()=>{
+  charFilter=s.value;bi=0;
+  document.querySelectorAll('.charSel').forEach(o=>o.value=charFilter);
+  refreshView();
+});
+document.querySelectorAll('.charAll').forEach(c=>c.onchange=()=>{
+  charAll=c.checked;bi=0;
+  document.querySelectorAll('.charAll').forEach(o=>o.checked=charAll);
+  refreshView();
+});
+function charCards(set){
+  const ch=charInfo();
+  const src=charAll?Object.values(G.CARD):set.ids.map(i=>G.CARD[i]);
+  return src.filter(c=>ch.map[c.id]===charFilter);
+}
+function curBinderList(k){
+  if(!charFilter)return binderList(k);
+  const key=G.id+'|'+charFilter+'|'+(charAll?'*':k);
+  return binderCache[key]||(binderCache[key]=charCards(G.SETS[k]).sort(G.cmp));
+}
+
+/* ---------- confort mobile : vibration, balayage, installation ---------- */
+const COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const hapticOn=()=>lsGet('booster_sim_haptic')!=='0';
+function haptic(t,variant){
+  if(!hapticOn()||!navigator.vibrate)return;
+  try{
+    if(t==='charge')navigator.vibrate([18,40,18,40,18]);
+    else if(t==='top'||(variant&&TOP_VARIANTS.includes(variant)))navigator.vibrate([60,40,120,40,240]);
+    else if(t==='rr'||variant)navigator.vibrate([40,30,70]);
+    else navigator.vibrate(10);
+  }catch(e){}
+}
+(function(){
+  const so=$('s_open');let sx=0,sy=0,st=0;
+  so.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  so.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(revealNextFn&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<700)revealNextFn();
+  },{passive:true});
+})();
+$('optHaptic').checked=hapticOn();
+$('optHaptic').onchange=e=>{lsSet('booster_sim_haptic',e.target.checked?'1':'0');if(e.target.checked)haptic('rr')};
+if(!navigator.vibrate)$('hapticInfo').textContent+=' (Ce navigateur ne la supporte pas : c\'est le cas sur iPhone.)';
+function pwaStatus(){
+  const el=$('pwaInfo'),https=/^https?:$/.test(location.protocol);
+  el.textContent=!('serviceWorker' in navigator)?"Ce navigateur ne gère pas l'installation hors ligne.":
+    !https?"Ouvre la page depuis une adresse http(s) (serveur local, Tailscale…) pour pouvoir l'installer et l'utiliser hors ligne.":
+    navigator.serviceWorker.controller?'✔ Mode hors ligne actif : la page et les images déjà chargées restent disponibles sans réseau.':
+    "Le cache hors ligne se met en place : recharge la page une fois. Ensuite, utilise « Ajouter à l'écran d'accueil » du navigateur.";
+}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>setTimeout(pwaStatus,1500)).catch(()=>{}));
+}
+pwaStatus();
+{
+  const saved=lsGet(GAME_KEY);
+  setGame(GAMES[saved]?saved:GAME_IDS[0]);
+}
+
+</script>
+</body>
+</html>
