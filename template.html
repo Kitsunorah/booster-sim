@@ -602,6 +602,10 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
       return items;
     },
     mountPack(k){
+      if(packArt('ws',k,set=>set.name,()=>'Clique sur le booster pour l\'ouvrir',()=>this.mountPackCSS(k)))return;
+      this.mountPackCSS(k);
+    },
+    mountPackCSS(k){
       const set=SETS[k],p=pools(k),arr=p.top.length?p.top:p.rr.length?p.rr:p.r.length?p.r:set.ids.map(i=>CARD[i]);
       let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;
       const art=arr.length?arr[h%arr.length]:null,col=(art&&PCOL[art.raw[4]])||['#6a4cff','#a03dc9'];
@@ -609,6 +613,16 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
       if(art){const probe=new Image();probe.onload=()=>{const el=document.querySelector('#pack .art');if(el)el.style.backgroundImage=`url("${probe.src}")`};loadImg(probe,art,()=>{})}
     }
   };
+}
+
+/* ---------- photos / visuels de boosters (packs/ws/, packs/kc/) ---------- */
+function packArt(game,k,nameOf,hintOf,fallback){
+  const list=(DATA&&DATA.packArt&&DATA.packArt[game])||[];
+  if(!list.includes(k))return false;
+  const set=G.SETS[k];
+  stage.innerHTML=`<div class="pack img" id="pack"><img src="packs/${game}/${encodeURIComponent(k)}.webp" alt="${esc(nameOf(set))}"></div><div class="hint">${hintOf(set)}</div>`;
+  $('pack').querySelector('img').onerror=fallback;
+  return true;
 }
 
 /* ---------- My Little Pony (jeu de cartes à jouer Kayou) ---------- */
@@ -871,6 +885,10 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
       return items;
     },
     mountPack(k){
+      if(packArt('kc',k,set=>set.pk.short,set=>`Clique sur le booster pour l'ouvrir — box de ${set.pk.boxPacks} packs${set.pk.est?' — recette estimée':''}`,()=>this.mountPackCSS(k)))return;
+      this.mountPackCSS(k);
+    },
+    mountPackCSS(k){
       const set=SETS[k],pk=set.pk,cols=pk.colors||PACKCOL;
       const all=set.ids.map(i=>CARD[i]);
       const arr=['top','rr','r'].map(t=>all.filter(c=>c.t===t)).find(a=>a.length)||all;

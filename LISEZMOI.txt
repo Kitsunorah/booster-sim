@@ -54,3 +54,15 @@ NOUVEAUTÉS (v4)
   ATTENTION : un service worker exige une adresse HTTPS ou localhost. Avec Tailscale, utilise « tailscale serve 8000 »
   (adresse https://…ts.net) ; en simple http://100.x.y.z:8000 tu peux seulement ajouter un raccourci à l'écran d'accueil.
   Garde ces fichiers dans le dossier avec index.html, cards/ et packs/.
+
+
+NOUVEAUTÉS (v5) — visuels de boosters
+- MLP (jeu de cartes) : vraies photos des sachets BP02 Discord!!!, BP03 Nightmare Night et BP04 Hearth's Warming Eve
+  (packs/BP0x-a2.webp, redressées depuis les photos officielles Kayou/Asmodee, même silhouette que BP01).
+- Weiss Schwarz : il n'existe pas de photo officielle des sachets anglais. Chaque set a un sachet « improvisé »
+  (packs/ws/<set>.webp) fait à partir de l'image officielle de la boîte (en.ws-tcg.com) et de 3 cartes du set.
+  157 sets sur 159 (les deux sets de cartes PR gardent l'ancien visuel).
+- MLP Kayou : même principe avec les photos des boîtes (data.mlpmerch.com) et 3 belles cartes (packs/kc/<set>.webp).
+- Pour remplacer un visuel par une vraie photo : mets un webp de même nom dans packs/ws/ ou packs/kc/.
+  Pour un nouveau set : python3 gen_pack.py image_du_set.png packs/ws/CODE.webp "WEISS SCHWARZ" "Nom" "BOOSTER PACK" carte1 carte2 carte3
+  puis relance build.py (il liste automatiquement les visuels présents).

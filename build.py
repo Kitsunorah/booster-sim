@@ -121,6 +121,8 @@ if mlp_dir:
         p["name"] = NAMES.get(d, p.get("name", d))
         p["colors"] = COLORS.get(d, ["#8a6bff", "#4631b8"])
         p["artUrl"] = ("packs/" + os.path.basename(p["artUrl"])) if p.get("artUrl") else None
+        if not p["artUrl"] and os.path.exists(os.path.join(out, "packs", f"{d}-a2.webp")):
+            p["artUrl"] = f"packs/{d}-a2.webp"        # photo du sachet ajoutée à la main dans packs/
     data["mlp"] = {"cards": rows, "packs": packs, "decks": decks}
 
     os.makedirs(os.path.join(out, "cards"), exist_ok=True)
@@ -186,6 +188,10 @@ if os.path.isdir(pwa_dir):                       # manifest, service worker, ic�
 if img_lines:
     with open(os.path.join(out, "images.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(dict.fromkeys(img_lines)) + "\n")
+
+# visuels de boosters : packs/ws/<set>.webp et packs/kc/<set>.webp (générés ou photos), utilisés s'ils existent
+data["packArt"] = {g: sorted(f[:-5] for f in os.listdir(os.path.join(out, "packs", g)) if f.endswith(".webp"))
+                   if os.path.isdir(os.path.join(out, "packs", g)) else [] for g in ("ws", "kc")}
 
 tpl = open(os.path.join(here, "template.html"), encoding="utf-8").read()
 assert "/*DATA*/null" in tpl
