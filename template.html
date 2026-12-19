@@ -355,10 +355,10 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .hub-top .sp{flex:1}
 .hub-pill{background:#00000055;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
-.hub-scene{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f22cc,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
-.demon svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px #000a)}
-.demon{animation:dsway 6s ease-in-out infinite}
-@keyframes dsway{50%{transform:translateY(-4px) rotate(-.6deg)}}
+.hub-scene{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f22cc,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
+.demon img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);mask-composite:intersect}
+.demon{animation:dsway 7s ease-in-out infinite}
+@keyframes dsway{50%{transform:translateY(-3px)}}
 .bubble{position:relative;background:#fff6ea;color:#2a1420;border-radius:16px;padding:14px 16px;font:16px/1.5 Georgia,serif;box-shadow:0 10px 30px #0008}
 .bubble::before{content:"";position:absolute;left:-12px;top:34px;border:12px solid transparent;border-right-color:#fff6ea;border-left:0}
 .bubble .who{display:block;font:700 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8a2a4a;margin-bottom:6px}
@@ -384,7 +384,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .prize{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #ffffff14}
 .prize:first-of-type{border-top:0}
 #btnHub{font-size:18px}
-@media(max-width:640px){.hub-scene{grid-template-columns:1fr}.demon{max-width:220px;margin:0 auto}.bubble::before{display:none}}
+@media(max-width:640px){.hub-scene{grid-template-columns:1fr}.demon{max-width:280px;margin:0 auto}.bubble::before{display:none}}
 @media(prefers-reduced-motion:reduce){.demon{animation:none}}
 </style>
 </head>
@@ -399,50 +399,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
     <button id="hubDaily" class="gold">Bonus du jour</button>
   </div>
   <div class="hub-scene">
-    <div class="demon"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le démon à tête de lièvre, en costume">
-<defs>
-<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c38"/><stop offset="1" stop-color="#1c141c"/></linearGradient>
-<linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1030"/><stop offset="1" stop-color="#0d0610"/></linearGradient>
-<radialGradient id="eye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2a8"/><stop offset=".45" stop-color="#ff3b3b"/><stop offset="1" stop-color="#5a0010"/></radialGradient>
-<linearGradient id="card1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#b57cff"/></linearGradient>
-</defs>
-<!-- oreilles -->
-<path d="M112 120 C90 60 92 10 112 4 C128 0 134 50 132 112Z" fill="url(#fur)"/>
-<path d="M114 108 C102 64 104 24 114 18 C122 16 126 56 125 104Z" fill="#7a2a44"/>
-<path d="M176 116 C182 56 202 8 222 14 C240 22 214 76 194 124Z" fill="url(#fur)"/>
-<path d="M182 108 C190 64 204 30 216 30 C226 34 206 78 192 114Z" fill="#7a2a44"/>
-<!-- cornes -->
-<path d="M120 112 C104 98 98 82 104 70 C110 86 120 96 132 104Z" fill="#d9c7a0"/>
-<path d="M182 108 C200 96 208 80 204 68 C196 84 186 94 172 100Z" fill="#d9c7a0"/>
-<!-- tête -->
-<ellipse cx="152" cy="150" rx="52" ry="56" fill="url(#fur)"/>
-<ellipse cx="152" cy="178" rx="30" ry="22" fill="#4a3a46"/>
-<ellipse cx="132" cy="146" rx="11" ry="9" fill="url(#eye)"/><ellipse cx="172" cy="146" rx="11" ry="9" fill="url(#eye)"/>
-<path d="M132 141 v10 M172 141 v10" stroke="#1a0006" stroke-width="3" stroke-linecap="round"/>
-<path d="M120 134 l22 6 M184 134 l-22 6" stroke="#120a10" stroke-width="4" stroke-linecap="round"/>
-<!-- monocle -->
-<circle cx="172" cy="146" r="15" fill="none" stroke="#ffd76a" stroke-width="2.5"/><path d="M186 152 C196 170 194 196 186 214" fill="none" stroke="#ffd76a" stroke-width="1.5"/>
-<ellipse cx="152" cy="168" rx="6" ry="4" fill="#ff6b8a"/>
-<!-- sourire -->
-<path d="M128 182 C140 198 164 198 176 182" fill="#12060c" stroke="#12060c" stroke-width="2"/>
-<path d="M134 186 l4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6" fill="none" stroke="#fff6ea" stroke-width="2" stroke-linejoin="round"/>
-<path d="M120 172 l-26 -4 M120 178 l-24 4 M184 172 l26 -4 M184 178 l24 4" stroke="#8a7a86" stroke-width="1.2"/>
-<!-- haut-de-forme -->
-<rect x="118" y="78" width="66" height="10" rx="4" fill="#0d0610"/><rect x="128" y="34" width="46" height="48" rx="4" fill="#120814"/><rect x="128" y="70" width="46" height="8" fill="#c8264f"/>
-<!-- corps / costume -->
-<path d="M70 380 C70 290 96 236 152 230 C208 236 234 290 234 380Z" fill="url(#suit)"/>
-<path d="M152 232 L124 300 L152 380 L180 300Z" fill="#f3e6e9"/>
-<path d="M152 236 L138 262 L152 276 L166 262Z" fill="#c8264f"/>
-<path d="M140 246 L152 258 L164 246 L152 252Z" fill="#8a0f2c"/>
-<path d="M152 230 L110 252 L124 300 Z" fill="#1d0a22"/><path d="M152 230 L194 252 L180 300 Z" fill="#1d0a22"/>
-<circle cx="152" cy="316" r="4" fill="#ffd76a"/><circle cx="152" cy="340" r="4" fill="#ffd76a"/>
-<path d="M196 274 l14 -4" stroke="#ffd76a" stroke-width="3"/><path d="M200 270 C208 280 214 290 216 304" stroke="#ffd76a" stroke-width="1.2" fill="none"/>
-<!-- main gantée avec éventail de cartes -->
-<g transform="translate(212 300) rotate(-18)"><rect x="-22" y="-44" width="30" height="42" rx="4" fill="url(#card1)" stroke="#fff" stroke-width="2" transform="rotate(-16)"/><rect x="-14" y="-48" width="30" height="42" rx="4" fill="#2a1030" stroke="#ffd76a" stroke-width="2"/><rect x="-4" y="-46" width="30" height="42" rx="4" fill="url(#card1)" stroke="#fff" stroke-width="2" transform="rotate(16)"/></g>
-<ellipse cx="214" cy="308" rx="16" ry="12" fill="#f3e6e9"/>
-<!-- queue de flamme -->
-<path d="M84 340 C60 330 56 300 74 290 C70 306 84 312 92 306Z" fill="#c8264f" opacity=".85"/>
-</svg></div>
+    <div class="demon"><img src="images/demon.webp" width="864" height="1152" alt="Le démon à tête de lièvre, en costume, derrière son comptoir de boosters" decoding="async"></div>
     <div class="bubble" id="hubBubble"></div>
   </div>
   <div class="hub-row" id="hubEvents"></div>
