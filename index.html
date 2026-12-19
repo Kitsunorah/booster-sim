@@ -72,14 +72,27 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 .card.flipped[data-t=rr] .face.front{box-shadow:0 0 26px #b57cff}
 .card.flipped[data-t=top]{animation:pop .9s}
 .card.flipped[data-t=top] .face.front{box-shadow:0 0 34px 6px var(--gold);border-color:var(--gold)}
-.card.flipped[data-t=top] .face.front::after,.card.flipped[data-t=rr] .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff40 48%,transparent 66%);background-size:250% 100%;animation:shine 2.8s infinite;pointer-events:none;z-index:3}
-/* holo au survol */
-.card.flipped[data-t=rr] .face.front::before,.card.flipped[data-t=top] .face.front::before,#lbBox[data-t=rr] #lbWrap::after,#lbBox[data-t=top] #lbWrap::after{
-  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .2s;border-radius:inherit;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fffb 0,#fff0 38%),linear-gradient(115deg,#ff0080,#ffd000,#00ffa2,#00a2ff,#b300ff,#ff0080);
-  background-size:100% 100%,300% 300%;background-position:0 0,var(--mx,50%) var(--my,50%)}
-.card.tilting .face.front::before,#lbWrap.tilting::after{opacity:.55!important}
-.card.flipped[data-t=top].tilting .face.front::before,#lbBox[data-t=top] #lbWrap.tilting::after{opacity:.8!important}
+/* ===== reflets par rareté (data-foil, voir FOIL_BY_RARITY) ===== */
+[data-foil=shimmer]{--fg:linear-gradient(115deg,#ffffff00 20%,#cfe8ff 40%,#ffffff 50%,#e6d8ff 60%,#ffffff00 80%);--fs:#ffffff38;--fo:.22;--fc:#dff1ff99;--fc2:#bfe3ff40}
+[data-foil=silver]{--fg:linear-gradient(115deg,#8a96a8,#f4f7fb 25%,#9aa5b5 45%,#ffffff 60%,#7f8b9c 80%,#e9eef5);--fs:#ffffff55;--fo:.32;--fc:#e8eef6cc;--fc2:#cfd8e655}
+[data-foil=gold]{--fg:linear-gradient(115deg,#8a5a00,#ffe27a 22%,#c58a12 42%,#fff2b8 58%,#a8700a 78%,#ffd54a);--fs:#fff1a870;--fo:.36;--fc:#ffd54ae6;--fc2:#ffc62a66}
+[data-foil=sapphire]{--fg:linear-gradient(115deg,#0b2a8a,#5fb2ff 28%,#1d4fd6 48%,#bfe3ff 62%,#123a9e 82%,#62a8ff);--fs:#bfe3ff55;--fo:.36;--fc:#4f9dffe0;--fc2:#2f7bff66}
+[data-foil=emerald]{--fg:linear-gradient(115deg,#03553a,#4dffb0 28%,#0c8f5a 48%,#c6ffe6 62%,#066b45 82%,#45e6a0);--fs:#c6ffe655;--fo:.36;--fc:#2fe39ae0;--fc2:#11c97a66}
+[data-foil=ruby]{--fg:linear-gradient(115deg,#6e0018,#ff5a7a 28%,#b5002f 48%,#ffc2cf 62%,#8a0022 82%,#ff4d6d);--fs:#ffc2cf55;--fo:.36;--fc:#ff3f63e0;--fc2:#ff1f4a66}
+[data-foil=rainbow]{--fg:linear-gradient(115deg,#ff0080,#ffd000,#00ffa2,#00a2ff,#b300ff,#ff0080);--fs:#ffffff50;--fo:.32;--fc:#ff8ad8d0;--fc2:#8ad8ff55}
+[data-foil=starlight]{--fg:radial-gradient(circle at 20% 25%,#fff 0 1.5px,#fff0 2.5px),radial-gradient(circle at 70% 60%,#fff 0 1.5px,#fff0 2.5px),radial-gradient(circle at 45% 85%,#ffe9ff 0 1px,#fff0 2px),radial-gradient(circle at 85% 15%,#e0f0ff 0 1px,#fff0 2px),linear-gradient(115deg,#3b1d8f,#ff7ad9 30%,#5a3cff 50%,#7ae8ff 70%,#3b1d8f);--fs:#ffffff55;--fo:.34;--fc:#b9a0ffe0;--fc2:#7a5cff66}
+.card.flipped[data-foil] .face.front::before,#lbBox[data-foil] #lbWrap::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:overlay;border-radius:inherit;
+  opacity:var(--fo);transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#fff9 0,#fff0 40%),var(--fg);
+  background-size:100% 100%,260% 260%;background-position:0 0,var(--mx,30%) var(--my,30%);animation:foilpan 7s ease-in-out infinite alternate}
+.card.flipped[data-foil=starlight] .face.front::before,#lbBox[data-foil=starlight] #lbWrap::after{background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,260% 260%;mix-blend-mode:screen}
+.card.flipped[data-foil] .face.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,var(--fs) 48%,transparent 66%);background-size:250% 100%;animation:shine 3.2s infinite;pointer-events:none;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--fc,#fff6),inset 0 0 18px var(--fc2,#fff3)}
+.card.tilting[data-foil] .face.front::before,#lbWrap.tilting::after{opacity:calc(var(--fo) * 2.2)!important;animation:none}
+/* Shining (※) : paillettes en plus du reflet de la couleur */
+.card.flipped[data-shining] .face.front::after{background:linear-gradient(115deg,transparent 30%,var(--fs) 48%,transparent 66%),radial-gradient(circle at 15% 20%,#fff 0 1.5px,#fff0 3px),radial-gradient(circle at 60% 35%,#fff 0 1px,#fff0 2.5px),radial-gradient(circle at 35% 70%,#fff 0 1.5px,#fff0 3px),radial-gradient(circle at 80% 80%,#fff 0 1px,#fff0 2.5px),radial-gradient(circle at 88% 30%,#fff 0 1px,#fff0 2.5px);background-size:250% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:shine 3.2s infinite,twinkle 1.6s ease-in-out infinite alternate}
+@keyframes foilpan{from{background-position:0 0,20% 20%}to{background-position:0 0,80% 80%}}
+@media (prefers-reduced-motion:reduce){.card.flipped[data-foil] .face.front::before,.card.flipped[data-foil] .face.front::after,#lbBox[data-foil] #lbWrap::after{animation:none}}
 
 /* suspense */
 .card.charge-top{animation:shake .12s infinite,auraT 1.3s forwards;z-index:9}
@@ -190,9 +203,9 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
 [data-variant=aurora] .vfx{mix-blend-mode:screen;opacity:.85;background:linear-gradient(120deg,rgba(0,255,170,.4),rgba(120,80,255,.4),rgba(255,80,200,.35),rgba(0,255,170,.4));background-size:300% 100%;animation:auroramove 5s linear infinite}
 @keyframes auroramove{to{background-position:300% 0}}
 /* prismatique : facettes d'arc-en-ciel à arêtes nettes qui tournent + éclats blancs qui balaient */
-[data-variant=prismatic] .vfx{overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),inset 0 0 20px rgba(255,255,255,.35)}
-[data-variant=prismatic] .vfx::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,40,70,.36) 0 12deg,rgba(255,165,0,.36) 12deg 24deg,rgba(255,240,0,.36) 24deg 36deg,rgba(0,220,110,.36) 36deg 48deg,rgba(0,170,255,.36) 48deg 60deg,rgba(150,80,255,.36) 60deg 72deg);animation:prismspin 14s linear infinite}
-[data-variant=prismatic] .vfx::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.85) 47%,rgba(255,255,255,0) 50%,transparent 53%,rgba(255,255,255,.5) 60%,transparent 64%);background-size:260% 100%;animation:prismsweep 3.2s ease-in-out infinite}
+[data-variant=prismatic] .vfx{overflow:hidden;mix-blend-mode:hard-light;opacity:.7;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),inset 0 0 16px rgba(255,255,255,.15)}
+[data-variant=prismatic] .vfx::before{content:'';position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,40,70,.16) 0 12deg,rgba(255,165,0,.16) 12deg 24deg,rgba(255,240,0,.16) 24deg 36deg,rgba(0,220,110,.16) 36deg 48deg,rgba(0,170,255,.16) 48deg 60deg,rgba(150,80,255,.16) 60deg 72deg);animation:prismspin 26s linear infinite}
+[data-variant=prismatic] .vfx::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.42) 47%,rgba(255,255,255,0) 50%,transparent 53%,rgba(255,255,255,.22) 60%,transparent 64%);background-size:260% 100%;animation:prismsweep 5s ease-in-out infinite}
 @keyframes prismspin{to{transform:rotate(360deg)}}
 @keyframes prismsweep{from{background-position:130% 0}to{background-position:-30% 0}}
 /* dorée : liseré or + reflet qui balaie */
@@ -538,6 +551,20 @@ const VARIANTS=[
   ['prismatic','Prismatique','#ff6a3d',40,200],
   ['gold','Dorée','#ffd700',60,300]
 ];
+/* Reflet de base selon la rareté (toutes les cartes de cette rareté l'ont, en plus d'une éventuelle variante).
+   Reflets possibles : shimmer (léger), silver, gold, sapphire, emerald, ruby, rainbow, starlight. « ※ » = Shining : reflet + paillettes. */
+const FOIL_BY_RARITY={
+  ws:{RR:'shimmer','RR+':'silver',RRR:'gold',SR:'silver',SP:'rainbow','RR/SP':'rainbow','R/SP':'rainbow','U/SP':'rainbow','C/SP':'rainbow'},
+  mlp:{SPR:'sapphire',ER:'emerald',SR:'silver',GR:'gold',RR:'ruby',CR:'rainbow',PR:'shimmer'},
+  kc:{SR:'shimmer',TR:'shimmer',BP:'shimmer',FR:'shimmer',HR:'silver',SSR:'gold',TGR:'gold',SGR:'gold',UGR:'gold',LSR:'starlight',SCR:'starlight',USR:'starlight',ZR:'starlight','◇ZR':'starlight',
+      UR:'rainbow',CR:'rainbow','◇CR':'rainbow',AR:'rainbow','◇AR':'rainbow',XR:'rainbow',SC:'rainbow',OR:'rainbow'}
+};
+function foilOf(c){
+  const r=String(c.r||''),shining=r.startsWith('※'),base=shining?r.slice(1):r;
+  const m=(typeof G!=='undefined'&&G&&FOIL_BY_RARITY[G.id])||{};
+  const f=m[base]||((c.t==='rr'||c.t==='top')?'shimmer':null);
+  return {foil:f,shining:shining&&!!f};
+}
 const ALL_VARIANTS=VARIANTS.map(v=>v[0]);
 const VLABEL=Object.fromEntries(VARIANTS.map(v=>[v[0],v[1]]));
 const VMULT=Object.fromEntries(VARIANTS.map(v=>[v[0],v[3]]));
@@ -1171,7 +1198,7 @@ function addTilt(el,needFlip){
 /* ---- carte ---- */
 function cardEl(c,variant=null,opts={}){
   const t=c.t,el=document.createElement('div');
-  el.className='card'+(c.land?' land':'');el.dataset.t=t;
+  el.className='card'+(c.land?' land':'');el.dataset.t=t;{const f=foilOf(c);if(f.foil)el.dataset.foil=f.foil;if(f.shining)el.dataset.shining='1'}
   if(variant)el.dataset.variant=variant;
   el.innerHTML=`<div class="inner">${G.backHtml(c)}<div class="face front">
     <div class="fb"><b>${esc(c.nm)}</b><span>${esc(c.code)}</span></div>
@@ -1320,7 +1347,7 @@ function renderLBVariants(id){
 function showLB(){
   const c=lbList[lbI],t=c.t,id=c.id,n=S.col[id]||0,vars=S.ownedVariants[id]||{};
   const vList=Object.entries(vars).filter(([,q])=>q>0).map(([v,q])=>`${VLABEL[v]||v} x${q}`).join(', ');
-  $('lbBox').dataset.t=t;
+  $('lbBox').dataset.t=t;{const f=foilOf(c),b=$('lbBox');if(f.foil)b.dataset.foil=f.foil;else delete b.dataset.foil}
   if(lbActiveVar)$('lbBox').dataset.variant=lbActiveVar;
   else delete $('lbBox').dataset.variant;
   const im=$('lbImg'),fb=$('lbFb'),wrap=$('lbWrap');

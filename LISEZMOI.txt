@@ -66,3 +66,12 @@ NOUVEAUTÉS (v5) — visuels de boosters
 - Pour remplacer un visuel par une vraie photo : mets un webp de même nom dans packs/ws/ ou packs/kc/.
   Pour un nouveau set : python3 gen_pack.py image_du_set.png packs/ws/CODE.webp "WEISS SCHWARZ" "Nom" "BOOSTER PACK" carte1 carte2 carte3
   puis relance build.py (il liste automatiquement les visuels présents).
+
+NOUVEAUTÉS (v6.1) — reflets par rareté
+- Chaque rareté a son propre reflet (liseré coloré + reflet qui suit le doigt/la souris, et qui bouge tout seul sur téléphone).
+  MLP : Sapphire = bleu, Emerald = vert, Silver = argent, Gold = or, Ruby = rouge, Colorful = arc-en-ciel, « ※ » Shining = + paillettes.
+  WS : RR = reflet léger, RRR = or, SR = argent, SP = arc-en-ciel. Kayou : HR = argent, SSR/SGR/UGR/TGR = or,
+  UR/CR/AR/XR/SC/OR = arc-en-ciel, LSR/ZR/USR/SCR = ciel étoilé, SR/TR/FR/BP = reflet léger.
+  Réglable dans FOIL_BY_RARITY (template.html, juste après VARIANTS).
+- Variante Prismatique plus discrète.
+- template.html remis à jour depuis la dernière version de index.html (il était resté sur une version plus ancienne).
