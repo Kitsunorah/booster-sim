@@ -89,6 +89,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Nouvelle page d'accueil : un démon à tête de lièvre (sans nom pour l'instant) tient boutique. Bouton 🏠 pour y revenir depuis un jeu.
 - Portefeuille de pièces et timer de boosters offerts communs à tous les jeux. À la première ouverture, les pièces des jeux sont additionnées ; cartes, succès et stats ne bougent pas.
 - Displays achetés directement au démon, depuis chaque porte de jeu.
-- Tournoi local chaque samedi (simulé) : 300 pièces par jeu, 4 rondes, chances selon la force de la collection. Lots : boosters, cartes promo (si le jeu en a), pièces.
+- Tournoi local chaque samedi (simulé), un seul par semaine tous jeux confondus, MLP Kayou exclu : 300 pièces, 4 rondes, chances selon la force de la collection. Lots : boosters, cartes promo (si le jeu en a), pièces.
 - Jours d'événement (dates d'exemple : 10/10, 31/10, 25/12, 01/01) : booster reflet garanti à la 1re visite du jour.
 - La sauvegarde (fichier et code) contient le portefeuille commun.
+- Lorcana et Riftbound affichés « Arrive bientôt » (portes et tournoi).

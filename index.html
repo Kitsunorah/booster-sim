@@ -377,6 +377,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .door::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,var(--dc,#b57cff33),transparent 60%);pointer-events:none}
 .door .ico{font-size:34px}.door b{display:block;font:700 18px/1.2 Georgia,serif;margin:6px 0 2px}
 .door .prog{height:6px;border-radius:99px;background:#ffffff1a;margin:8px 0;overflow:hidden}.door .prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd25a,#ff7bd5)}
+.door.soon{opacity:.55;filter:grayscale(.6)}.prize.soon{opacity:.55}.soon-tag{display:inline-block;padding:6px 12px;border-radius:99px;border:1px dashed #ffffff55;font-size:13px;letter-spacing:.3px}
 .door .acts{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
 .door[data-g=ws]{--dc:#5aa9ff44}.door[data-g=mlp]{--dc:#c58bff44}.door[data-g=kc]{--dc:#ffb86b44}
 .tlog{margin-top:8px;font-size:14px;line-height:1.7}
@@ -2795,7 +2796,9 @@ const EVENT_DAYS=[
   {md:'12-25',name:"Hearth's Warming Eve (Noël)",g:'mlp',k:'BP04'},
   {md:'01-01',name:'Nouvel an'}
 ];
-const TOURNEY={day:6,fee:300,rounds:4};                 // tournoi local : samedi (0 = dimanche … 6 = samedi), inscription, nombre de rondes
+const TOURNEY={day:6,fee:300,rounds:4,exclude:['kc']};   // tournoi local : samedi, 1 seul par semaine (tous jeux confondus), jeux exclus
+const TOURN_GAMES=()=>GAME_IDS.filter(g=>!TOURNEY.exclude.includes(g));
+const COMING_SOON=[{icon:'✨',short:'Lorcana'},{icon:'⚔️',short:'Riftbound'}];   // affichés « Arrive bientôt »                 // tournoi local : samedi (0 = dimanche … 6 = samedi), inscription, nombre de rondes
 const RIVALS=['Gérard le collectionneur','Mélodie aux sleeves roses','Kevin du magasin','La reine des boosters','Un enfant de 9 ans très sûr de lui','Le type qui lit les règles à voix haute','Sophie « juste pour le fun »','Un vieux joueur en cape','Le champion du quartier','Une âme damnée, comme toi'];
 const DLINES={
   hello:['Ah, mon âme préférée ! Déjà en manque ?','Entre, entre… Les cartes ne vont pas s\'ouvrir toutes seules.','Ton âme brille un peu moins aujourd\'hui. Un booster pour te remonter ?','Je t\'ai gardé quelques paquets bien au chaud. Gratuitement… ou presque.','Le parfum d\'un booster neuf… rien ne vaut ça, n\'est-ce pas ?'],
@@ -2857,7 +2860,7 @@ function renderHub(){
       `<button class="blood" id="hubPact">✍️ Signer le pacte</button>`);
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Désormais, mes boosters sont tes boosters. Reviens souvent, mon âme.');setTimeout(renderHub,2600)};
   }else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`);
-  else if(sat&&GAME_IDS.some(g=>!(HUB.tourn[td]||{})[g]))say(pickLine(DLINES.sat));
+  else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat));
   else if(HUB.coins<100&&!HUB.timer.charges)say(pickLine(DLINES.broke));
   else say(pickLine(DLINES.hello));
   /* événements */
@@ -2867,9 +2870,10 @@ function renderHub(){
     box.push(`<div class="hub-card event"><h3>🎁 ${esc(ev.name)}</h3><div class="sub">Cadeau du jour : un booster avec un reflet garanti${ev.g?` (${esc(GAMES[ev.g].short)})`:', dans le jeu de ton choix'}.</div><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${gs.map(g=>`<button class="gold" data-gift="${g}">${GAMES[g].icon} Ouvrir mon cadeau</button>`).join('')}</div></div>`);
   }
   if(sat){
-    const done=HUB.tourn[td]||{};
-    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Inscription ${TOURNEY.fee} 🪙 par jeu, ${TOURNEY.rounds} rondes simulées. Plus ta collection compte de cartes rares, plus tu as de chances. Lots : boosters du set du jour${GAME_IDS.some(g=>promoPool(g).length)?' et cartes promo (quand le jeu en a)':''}.</div>
-      ${GAME_IDS.map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.w} victoire${r.w>1?'s':''}, ${r.l} défaite${r.l>1?'s':''}`:''}</span>${r?'<span class="sub">Terminé</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
+    const done=HUB.tourn[td]||{},played=Object.keys(done).length>0;
+    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙, ${TOURNEY.rounds} rondes simulées. Plus ta collection compte de cartes rares, plus tu as de chances. Lots : boosters du set du jour${TOURN_GAMES().some(g=>promoPool(g).length)?' et cartes promo (quand le jeu en a)':''}.</div>
+      ${TOURN_GAMES().map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.w} victoire${r.w>1?'s':''}, ${r.l} défaite${r.l>1?'s':''}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
+      ${COMING_SOON.map(c=>`<div class="prize soon"><span>${c.icon} ${esc(c.short)}</span><span class="sub">Arrive bientôt</span></div>`).join('')}
       <div class="tlog" id="tlog"></div></div>`);
   }else{
     const d=new Date(),n=(TOURNEY.day-d.getDay()+7)%7||7;
@@ -2885,7 +2889,7 @@ function renderHub(){
     const cost=G0.cfg.multiCost;
     return `<div class="door" data-g="${g}"><div class="ico">${G0.icon}</div><b>${esc(G0.short)}</b><div class="sub">${own.toLocaleString('fr-FR')} / ${all.length.toLocaleString('fr-FR')} cartes · ${sv.packs||0} boosters ouverts</div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div>
       <div class="acts"><button class="main" data-enter="${g}">Entrer</button><button data-display="${g}" title="Le démon te vend une display du set choisi">📦 Display · ${cost.toLocaleString('fr-FR')} 🪙</button></div></div>`;
-  }).join('');
+  }).join('')+COMING_SOON.map(c=>`<div class="door soon"><div class="ico">${c.icon}</div><b>${esc(c.short)}</b><div class="sub">Le démon négocie encore avec ce fournisseur…</div><div class="acts"><span class="soon-tag">Arrive bientôt</span></div></div>`).join('');
   /* actions */
   $('hub').querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>enterGame(b.dataset.enter));
   $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>enterGame(b.dataset.display,()=>{
@@ -2910,7 +2914,7 @@ function openPrize(p){
 }
 function runTourney(g){
   const td=todayStr();HUB.tourn[td]=HUB.tourn[td]||{};
-  if(HUB.tourn[td][g])return;
+  if(Object.keys(HUB.tourn[td]).length||!TOURN_GAMES().includes(g))return;
   if(HUB.coins<TOURNEY.fee){toast(`Il te manque ${TOURNEY.fee-HUB.coins} 🪙 pour l'inscription`);return}
   HUB.coins-=TOURNEY.fee;
   const s=strengthOf(g),p=0.38+0.45*Math.sqrt(s),foes=shuffle([...RIVALS]).slice(0,TOURNEY.rounds);
