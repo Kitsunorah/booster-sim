@@ -189,9 +189,19 @@ if img_lines:
     with open(os.path.join(out, "images.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(dict.fromkeys(img_lines)) + "\n")
 
-# visuels de boosters : packs/ws/<set>.webp et packs/kc/<set>.webp (générés ou photos), utilisés s'ils existent
+# jeux supplémentaires décrits par des données : games/<id>.json (même format que les sets Kayou, voir LISEZMOI)
+games_dir = os.path.join(here, "games")
+if os.path.isdir(games_dir):
+    data["games"] = {}
+    for fn in sorted(os.listdir(games_dir)):
+        if fn.endswith(".json") and not fn.startswith("_"):
+            g = json.load(open(os.path.join(games_dir, fn), encoding="utf-8"))
+            data["games"][fn[:-5]] = g
+            print(f"JEU : {fn[:-5]} — {len(g.get('sets', {}))} sets")
+
+# visuels de boosters : packs/<jeu>/<set>.webp (générés ou photos), utilisés s'ils existent
 data["packArt"] = {g: sorted(f[:-5] for f in os.listdir(os.path.join(out, "packs", g)) if f.endswith(".webp"))
-                   if os.path.isdir(os.path.join(out, "packs", g)) else [] for g in ("ws", "kc")}
+                   if os.path.isdir(os.path.join(out, "packs", g)) else [] for g in ("ws", "kc", *data.get("games", {}))}
 
 tpl = open(os.path.join(here, "template.html"), encoding="utf-8").read()
 assert "/*DATA*/null" in tpl

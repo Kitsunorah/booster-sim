@@ -75,3 +75,12 @@ NOUVEAUTÉS (v6.1) — reflets par rareté
   Réglable dans FOIL_BY_RARITY (template.html, juste après VARIANTS).
 - Variante Prismatique plus discrète.
 - template.html remis à jour depuis la dernière version de index.html (il était resté sur une version plus ancienne).
+
+NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
+- Options > Sauvegarde : « Copier un code de sauvegarde » crée un texte (toutes les séries, compressé) à coller sur l'autre
+  appareil avec « Coller un code ». Pratique entre PC et téléphone, sans fichier.
+- Ajouter un jeu (Lorcana, Riftbound…) : plus besoin de toucher au code. Un jeu = un fichier games/<id>.json
+  (modèle commenté : games/_exemple.json) qui décrit ses raretés (niveau, ordre, nom, reflet), ses sets, ses recettes de
+  packs et ses cartes. build.py le charge, l'appli lui crée son onglet, sa sauvegarde, sa boutique, ses succès, ses taux,
+  le box scellé et les curseurs de taux. Visuel de booster : packs/<id>/<set>.webp (voir gen_pack.py).
+  MLP Kayou passe déjà par ce même mécanisme.

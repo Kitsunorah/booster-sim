@@ -473,6 +473,19 @@ body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76
         <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
         <button id="btnReset" style="margin-left:20px">Réinitialiser cette série</button>
       </div>
+      <div class="row" style="justify-content:flex-start;margin-top:10px">
+        <button id="btnCodeOut">📋 Copier un code de sauvegarde</button>
+        <button id="btnCodeIn">⌨️ Coller un code</button>
+      </div>
+      <div id="codeBox" class="hidden" style="margin-top:10px">
+        <div class="opt-sub" id="codeHelp"></div>
+        <textarea id="codeTxt" rows="4" spellcheck="false" autocomplete="off" style="width:100%;box-sizing:border-box;margin-top:6px;font:12px/1.4 ui-monospace,monospace;background:var(--bg2);color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;word-break:break-all"></textarea>
+        <div class="row" style="justify-content:flex-start;margin-top:6px">
+          <button id="codeCopy" class="main">Copier</button>
+          <button id="codeApply" class="main hidden">Importer ce code</button>
+          <button id="codeClose">Fermer</button>
+        </div>
+      </div>
       <div class="opt-sub" style="margin-top:8px">L'export contient les trois séries ; l'import accepte aussi les anciens fichiers d'une seule série. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
     </div>
   </section>
@@ -535,7 +548,14 @@ const CFG_GAME = {
     sell: {c:1, u:2,  r:6,  rr:26,  top:130}
   }
 };
-const GCFG = id => Object.assign({}, CFG_SHARED, CFG_GAME[id]);
+/* Jeux ajoutés plus tard (Lorcana, Riftbound…) : ces réglages servent tant que CFG_GAME n'a pas d'entrée à leur nom. */
+const CFG_RECIPE_DEFAULT = {
+  multi: 24, multiCost: 2000,                   // remplacés à l'exécution : un lot = 1 box complet du set choisi
+  packCost: 100, pityAfter: 100, otherCardsVariantScale: 0.22,
+  buy:  {c:5, u:10, r:35, rr:130, top:650},
+  sell: {c:1, u:2,  r:6,  rr:26,  top:130}
+};
+const GCFG = id => Object.assign({}, CFG_SHARED, CFG_GAME[id] || CFG_RECIPE_DEFAULT);
 
 /* Variantes, de la moins rare à la plus rare : [clé, nom affiché, couleur, multiplicateur de revente, bonus de 1re découverte (🪙)] */
 const VARIANTS=[
@@ -859,18 +879,25 @@ if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
   };
 }
 
-/* ---------- MLP Friendship Eternal (cartes à collectionner Kayou) ---------- */
-if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
-  const D=DATA.kc.sets;
-  const TIER_OF={N:'c','◇N':'c',BASE:'c',ST:'c',R:'c',SR:'u',TR:'u',HR:'r',SSR:'r',LSR:'r',FR:'r',TGR:'r',
-    UR:'rr',SGR:'rr',CR:'rr','◇CR':'rr',USR:'rr',XR:'rr',UGR:'top',ZR:'top',SC:'top','◇ZR':'top',
-    MTR:'c',BP:'top',SCR:'r',AR:'rr','◇AR':'rr',OR:'top'};
+/* ---------- jeux « à recettes » : fabrique commune (MLP Kayou, et les prochains jeux : Lorcana, Riftbound…) ----------
+   Un jeu se décrit entièrement par des données (voir LISEZMOI, « Ajouter un jeu ») :
+   def = { meta:{icon,short,h1,title,footer,packLabel,back,...},
+           rarities:{ CODE:{tier:'c'|'u'|'r'|'rr'|'top', order:n, name:'Nom long', foil:'gold'|...} },
+           sets:{ clé:{ name, short, packSize, boxPacks, types:[{n, slots:[[raretés possibles], ...]}],
+                        cards:[[id, nom, rareté, urlImage], ...], weights, alias, off, est, colors } } } */
+function registerRecipeGame(id,def){
+  const D=def.sets,M=def.meta||{},RAR=def.rarities||{};
+  const TIER_OF=Object.fromEntries(Object.entries(RAR).map(([r,x])=>[r,x.tier||'r']));
   const tierKC=r=>TIER_OF[r]||'r';
-  const ORDER=['BASE','ST','MTR','N','◇N','R','TR','SR','BP','FR','HR','SSR','LSR','SCR','TGR','UR','SGR','CR','◇CR','AR','◇AR','USR','XR','UGR','ZR','SC','OR','◇ZR'];
+  const ORDER=Object.keys(RAR).sort((a,b)=>(RAR[a].order||0)-(RAR[b].order||0));
   const ordOf=r=>{const i=ORDER.indexOf(r);return i<0?99:i};
-  const RN={ZR:'Zenith Rare','◇ZR':'Zenith Card'};
-  const sz=(u,s)=>u.replace('/s1600/','/'+s+'/');
-  let landMap={};try{landMap=JSON.parse(lsGet('kc_land')||'{}')||{}}catch(e){}
+  const RN=Object.fromEntries(Object.entries(RAR).filter(([,x])=>x.name).map(([r,x])=>[r,x.name]));
+  const foils=Object.fromEntries(Object.entries(RAR).filter(([,x])=>x.foil).map(([r,x])=>[r,x.foil]));
+  FOIL_BY_RARITY[id]=Object.assign({},foils,FOIL_BY_RARITY[id]||{});      // FOIL_BY_RARITY (réglages) garde le dernier mot
+  const sz=(u,s)=>M.imgResize?u.replace(M.imgResize,'/'+s+'/'):u;
+  const landKey=M.landKey||(id+'_land');
+  const byTier=t=>ORDER.filter(r=>tierKC(r)===t);
+  let landMap={};try{landMap=JSON.parse(lsGet(landKey)||'{}')||{}}catch(e){}
   const CARD={},SETS={},byRar={},keys=Object.keys(D);
   keys.forEach(k=>{
     const d=D[k],ids=[],al=d.alias||{};
@@ -886,7 +913,7 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
   });
   const cmp=(a,b)=>ordOf(a.r)-ordOf(b.r)||a.code.localeCompare(b.code,undefined,{numeric:true});
   Object.values(SETS).forEach(s=>s.ids.sort((a,b)=>cmp(CARD[a],CARD[b])));
-  const cfg=GCFG('kc');
+  const cfg=GCFG(id);
   const curK=()=>{try{const v=sel.value;if(SETS[v])return v}catch(e){}return keys[0]};
   Object.defineProperty(cfg,'multi',{get:()=>SETS[curK()].pk.boxPacks,enumerable:true,configurable:true});
   Object.defineProperty(cfg,'multiCost',{get:()=>Math.round(cfg.packCost*SETS[curK()].pk.boxPacks*0.9),enumerable:true,configurable:true});
@@ -955,34 +982,36 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
     t.slots.forEach(o=>{const s=o.join('/'),l=parts[parts.length-1];if(l&&l[0]===s)l[1]++;else parts.push([s,1])});
     return parts.map(([s,n])=>(n>1?n+'×':'')+s).join(' + ');
   };
-  const PACKCOL=['#6d7bff','#1d2a7a'];
-  GAMES.kc={
-    id:'kc',icon:'🌈',short:'MLP Kayou',h1:'MLP Kayou — Cartes à collectionner',title:'Booster Sim — MLP Kayou (cartes à collectionner)',
-    storageKey:'kc_sim_v1',legacy:[],setStoreKey:'kcSimSet',
-    SETS,CARD,setKeys:keys,cfg,hasLocalImg:true,groups:false,
+  const PACKCOL=M.colors||['#6d7bff','#1d2a7a'];
+  const lbl=t=>byTier(t).join('/')||'—';
+  GAMES[id]={
+    id,icon:M.icon||'🃏',short:M.short||id,h1:M.h1||M.short||id,title:M.title||('Booster Sim — '+(M.short||id)),
+    storageKey:M.storageKey||(id+'_sim_v1'),legacy:M.legacy||[],setStoreKey:M.setStoreKey||(id+'SimSet'),
+    recipe:true,charExclude:M.charExclude||[],luckInfo:M.luckInfo,
+    SETS,CARD,setKeys:keys,cfg,hasLocalImg:M.hasLocalImg!==false,groups:false,
     caseSize:Math.max(...keys.map(k=>SETS[k].pk.boxPacks)),
     caseN:k=>SETS[k].pk.boxPacks,
     genCaseIds:genBox,rates,ordOf,
-    caseNote:'Au lieu de tirages indépendants, tu ouvres un vrai box scellé (12 ou 20 packs selon le produit) : les recettes de ton tableau y sont respectées exactement (par exemple 8 packs de type A et 4 de type B). Le contenu restant s\'affiche sous le booster.',
-    footer:'Listes de cartes : data.mlpmerch.com · Taux : tableaux de probabilité officiels · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
-    tierLabels:{c:'N/BASE/ST/MTR/R',u:'SR/TR',r:'HR/SSR/LSR/FR/TGR/SCR',rr:'UR/SGR/CR/USR/XR/AR…',top:'UGR/ZR/SC/◇ZR/BP/OR'},tierOfR:tierKC,
+    caseNote:M.caseNote||'Au lieu de tirages indépendants, tu ouvres un vrai box scellé : les recettes de packs y sont respectées exactement. Le contenu restant s\'affiche sous le booster.',
+    footer:M.footer||'',
+    tierLabels:M.tierLabels||{c:lbl('c'),u:lbl('u'),r:lbl('r'),rr:lbl('rr'),top:lbl('top')},tierOfR:tierKC,
     multiNoun:n=>`un box (${n} packs)`,boxTitle:n=>`Bilan du box (${n} packs)`,
-    txt:{
+    txt:M.txt||{
       boxName:'Box complet',boxDesc:'Ouvrir un box entier',
-      rr1:'Obtenir une carte UR, SGR, CR, USR, XR (ou mieux)',top1:'Obtenir une ZR, SC, ◇ZR ou UGR',
-      top10Name:'Chasseur de Zenith',top10Desc:'Obtenir 10 cartes ZR/SC/◇ZR/UGR'
+      rr1:`Obtenir une carte ${byTier('rr').slice(0,5).join(', ')||'très rare'} (ou mieux)`,top1:`Obtenir une ${byTier('top').join(', ')||'carte ultime'}`,
+      top10Name:'Chasseur de légendes',top10Desc:`Obtenir 10 cartes ${byTier('top').join('/')||'ultimes'}`
     },
-    uniq:[[80,'u80','Petit collectionneur',80],[250,'u250','Collectionneur',250],[500,'u500','Archiviste',600]],
+    uniq:M.uniq||[[80,'u80','Petit collectionneur',80],[250,'u250','Collectionneur',250],[500,'u500','Archiviste',600]],
     cmp,
     slotLabel:c=>c.code.split('-').pop()+' '+c.r,
     rarLabel:c=>RN[c.r]?`${esc(c.r)} — ${esc(RN[c.r])}`:esc(c.r),
     capExtra:()=>'',
-    backHtml:()=>'<div class="face back kcback">MLP</div>',
+    backHtml:()=>`<div class="face back kcback">${esc(M.back||M.short||id)}</div>`,
     imgs(c){const u=c.raw[3];if(!u)return[];const rem=sz(u,'s640');return S.localImg?['images/'+u.split('/').pop(),rem]:[rem]},
     onImg(c,im){                                   // orientation détectée au chargement (certaines cartes sont en paysage)
       if(!im.naturalWidth||landMap[c.id]!==undefined)return;
       const l=im.naturalWidth>im.naturalHeight?1:0;landMap[c.id]=l;
-      lsSet('kc_land',JSON.stringify(landMap));
+      lsSet(landKey,JSON.stringify(landMap));
       if(l!==c.land){
         c.land=l;
         const el=im.closest&&im.closest('.card');if(el)el.classList.toggle('land',!!l);
@@ -997,7 +1026,7 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
       return items;
     },
     mountPack(k){
-      if(packArt('kc',k,set=>set.pk.short,set=>`Clique sur le booster pour l'ouvrir — box de ${set.pk.boxPacks} packs${set.pk.est?' — recette estimée':''}`,()=>this.mountPackCSS(k)))return;
+      if(packArt(id,k,set=>set.pk.short||set.name,set=>`Clique sur le booster pour l'ouvrir — box de ${set.pk.boxPacks} packs${set.pk.est?' — recette estimée':''}`,()=>this.mountPackCSS(k)))return;
       this.mountPackCSS(k);
     },
     mountPackCSS(k){
@@ -1006,7 +1035,7 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
       const arr=['top','rr','r'].map(t=>all.filter(c=>c.t===t)).find(a=>a.length)||all;
       let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;
       const art=arr.length?arr[h%arr.length]:null;
-      stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art"></div><div class="txt"><small>MLP FRIENDSHIP ETERNAL</small><strong>${esc(pk.short)}</strong><small>BOOSTER · ${pk.packSize} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir — box de ${pk.boxPacks} packs${pk.est?' — recette estimée':''}</div>`;
+      stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art"></div><div class="txt"><small>${esc(M.packLabel||M.short||id)}</small><strong>${esc(pk.short||pk.name)}</strong><small>BOOSTER · ${pk.packSize} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir — box de ${pk.boxPacks} packs${pk.est?' — recette estimée':''}</div>`;
       if(art){const probe=new Image();probe.onload=()=>{const el=document.querySelector('#pack .art');if(el){el.style.backgroundImage=`url("${probe.src}")`;el.style.backgroundSize='cover';el.style.backgroundPosition='center'}};loadImg(probe,art,()=>{})}
     },
     renderRates(k){
@@ -1022,6 +1051,31 @@ if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length){
     }
   };
 }
+/* MLP Kayou : description du jeu (raretés : niveau, ordre d'affichage, nom long) */
+const KC_RARITIES=(()=>{
+  const T={N:'c','◇N':'c',BASE:'c',ST:'c',R:'c',SR:'u',TR:'u',HR:'r',SSR:'r',LSR:'r',FR:'r',TGR:'r',
+    UR:'rr',SGR:'rr',CR:'rr','◇CR':'rr',USR:'rr',XR:'rr',UGR:'top',ZR:'top',SC:'top','◇ZR':'top',
+    MTR:'c',BP:'top',SCR:'r',AR:'rr','◇AR':'rr',OR:'top'};
+  const O=['BASE','ST','MTR','N','◇N','R','TR','SR','BP','FR','HR','SSR','LSR','SCR','TGR','UR','SGR','CR','◇CR','AR','◇AR','USR','XR','UGR','ZR','SC','OR','◇ZR'];
+  const N={ZR:'Zenith Rare','◇ZR':'Zenith Card'};
+  return Object.fromEntries(O.map((r,i)=>[r,{tier:T[r],order:i+1,...(N[r]?{name:N[r]}:{})}]));
+})();
+const KC_META={
+  icon:'🌈',short:'MLP Kayou',h1:'MLP Kayou — Cartes à collectionner',title:'Booster Sim — MLP Kayou (cartes à collectionner)',
+  storageKey:'kc_sim_v1',setStoreKey:'kcSimSet',landKey:'kc_land',imgResize:'/s1600/',packLabel:'MLP FRIENDSHIP ETERNAL',back:'MLP',
+  charExclude:['N','◇N','BASE','ST'],
+  caseNote:'Au lieu de tirages indépendants, tu ouvres un vrai box scellé (12 ou 20 packs selon le produit) : les recettes de ton tableau y sont respectées exactement (par exemple 8 packs de type A et 4 de type B). Le contenu restant s\'affiche sous le booster.',
+  footer:'Listes de cartes : data.mlpmerch.com · Taux : tableaux de probabilité officiels · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
+  tierLabels:{c:'N/BASE/ST/MTR/R',u:'SR/TR',r:'HR/SSR/LSR/FR/TGR/SCR',rr:'UR/SGR/CR/USR/XR/AR…',top:'UGR/ZR/SC/◇ZR/BP/OR'},
+  txt:{boxName:'Box complet',boxDesc:'Ouvrir un box entier',rr1:'Obtenir une carte UR, SGR, CR, USR, XR (ou mieux)',top1:'Obtenir une ZR, SC, ◇ZR ou UGR',
+       top10Name:'Chasseur de Zenith',top10Desc:'Obtenir 10 cartes ZR/SC/◇ZR/UGR'}
+};
+if(DATA&&DATA.kc&&DATA.kc.sets&&Object.keys(DATA.kc.sets).length)registerRecipeGame('kc',{meta:KC_META,rarities:KC_RARITIES,sets:DATA.kc.sets});
+/* jeux supplémentaires décrits uniquement par des données (DATA.games, écrit par build.py depuis games/<id>.json) */
+if(DATA&&DATA.games)Object.entries(DATA.games).forEach(([id,def])=>{
+  if(GAMES[id]||!def||!def.sets||!Object.keys(def.sets).length)return;
+  try{registerRecipeGame(id,def)}catch(e){console.error('Jeu',id,'ignoré :',e)}
+});
 
 const GAME_IDS=Object.keys(GAMES);
 if(!GAME_IDS.length){document.body.innerHTML='<p style="padding:30px;color:#fff">Aucune donnée : lance <code>python3 build.py</code> pour générer ce fichier.</p>';throw new Error('no data')}
@@ -1770,6 +1824,57 @@ $('fileImp').onchange=e=>{
     }catch(err){toast('Fichier de sauvegarde invalide')}
   };r.readAsText(f);e.target.value='';
 };
+/* ---- transfert par code (copier-coller entre deux appareils) : même contenu que l'export, compressé ---- */
+const CODE_PREFIX='BSIM1:',CODE_PREFIX_RAW='BSIM0:';
+const b64u=bytes=>{let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=str=>{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
+async function pipeBytes(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
+async function makeSaveCode(){
+  const out={format:'booster-sim-bundle',version:1};GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
+  const raw=new TextEncoder().encode(JSON.stringify(out));
+  if(typeof CompressionStream==='function'){try{return CODE_PREFIX+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
+  return CODE_PREFIX_RAW+b64u(raw);
+}
+async function readSaveCode(code){
+  code=String(code||'').replace(/\s+/g,'');
+  let bytes;
+  if(code.startsWith(CODE_PREFIX)){
+    if(typeof DecompressionStream!=='function')throw new Error('Ce navigateur ne sait pas lire ce code (trop ancien).');
+    bytes=await pipeBytes(unb64u(code.slice(CODE_PREFIX.length)),new DecompressionStream('deflate-raw'));
+  }else if(code.startsWith(CODE_PREFIX_RAW))bytes=unb64u(code.slice(CODE_PREFIX_RAW.length));
+  else throw new Error('Ce texte n\'est pas un code de sauvegarde Booster Sim.');
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const codeUI=mode=>{
+  $('codeBox').classList.remove('hidden');
+  $('codeCopy').classList.toggle('hidden',mode!=='out');$('codeApply').classList.toggle('hidden',mode!=='in');
+  $('codeTxt').readOnly=mode==='out';
+};
+$('btnCodeOut').onclick=async()=>{
+  codeUI('out');$('codeTxt').value='Préparation du code…';
+  try{
+    const c=await makeSaveCode();$('codeTxt').value=c;
+    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (toutes les séries). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ».`;
+    markExported();
+  }catch(e){$('codeTxt').value='';$('codeHelp').textContent='Impossible de créer le code : '+(e.message||e)}
+};
+$('codeCopy').onclick=async()=>{
+  const t=$('codeTxt');
+  try{await navigator.clipboard.writeText(t.value);toast('Code copié')}
+  catch(e){t.focus();t.select();try{document.execCommand('copy');toast('Code copié')}catch(e2){toast('Sélectionne le texte et copie-le à la main')}}
+};
+$('btnCodeIn').onclick=()=>{
+  codeUI('in');$('codeTxt').value='';
+  $('codeHelp').textContent='Colle ici le code copié sur ton autre appareil. Il remplace la progression des séries qu\'il contient (après confirmation).';
+  $('codeTxt').focus();
+};
+$('codeApply').onclick=async()=>{
+  try{
+    const o=await readSaveCode($('codeTxt').value);
+    if(applyImport(o)){toast('Sauvegarde importée');$('codeBox').classList.add('hidden');$('codeTxt').value='';setGame(G.id)}
+  }catch(e){toast(e&&e.message?e.message:'Code invalide ou incomplet')}
+};
+$('codeClose').onclick=()=>{$('codeBox').classList.add('hidden');$('codeTxt').value=''};
 $('btnReset').onclick=()=>{
   if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, pièces, succès) ? L'autre série n'est pas touchée.`)){
     SAVES[G.id]=DEFAULTS(G.id);persist(G.id);setGame(G.id);
@@ -2209,8 +2314,8 @@ const LUCK_INFO={
 };
 const fmtMul=m=>'×'+(Math.round(m*100)/100).toString().replace('.',',');
 function initRatePanel(){
-  const kc=G.id==='kc';
-  $('luckInfo').textContent=(LUCK_INFO[G.id]||'')+' Un box ou une caisse en cours est abandonné quand tu changes ce réglage.';
+  const kc=!!G.recipe;
+  $('luckInfo').textContent=(LUCK_INFO[G.id]||G.luckInfo||LUCK_INFO.kc||'')+' Un box ou une caisse en cours est abandonné quand tu changes ce réglage.';
   const sv=String(S.luck>0?S.luck:1),so=$('luckSel');
   if(![...so.options].some(o=>o.value===sv)){const o=document.createElement('option');o.value=sv;o.textContent='Perso ('+fmtMul(+sv)+')';so.appendChild(o)}
   so.value=sv;
@@ -2223,7 +2328,7 @@ function initRatePanel(){
   }
 }
 function renderRateRows(){
-  if(G.id!=='kc')return;
+  if(!G.recipe)return;
   const k=$('rateSet').value,pk=G.SETS[k].pk,N=pk.boxPacks,rows=$('rateRows');
   const rs=new Set();pk.types.forEach(t=>t.slots.forEach(o=>{if(o.length>1)o.forEach(r=>rs.add(r))}));
   const list=[...rs].sort((a,b)=>G.ordOf(a)-G.ordOf(b));
@@ -2248,7 +2353,7 @@ function renderRateRows(){
 }
 $('rateSet').onchange=renderRateRows;
 $('rateReset').onclick=()=>{const k=$('rateSet').value;for(const x in (S.rw||{}))if(x.startsWith(k+'|'))delete S.rw[x];delete S.cases[k];save();renderRateRows();if(sel.value===k)resetStage();toast('Taux de ce set remis par défaut')};
-$('luckSel').onchange=e=>{S.luck=+e.target.value;S.cases={};save();resetStage();renderCase();toast(`Chance des belles cartes : ${fmtMul(S.luck)}`);if(G.id==='kc')renderRateRows()};
+$('luckSel').onchange=e=>{S.luck=+e.target.value;S.cases={};save();resetStage();renderCase();toast(`Chance des belles cartes : ${fmtMul(S.luck)}`);if(G.recipe)renderRateRows()};
 
 /* ---------- personnages ---------- */
 const CHAR_ALIAS={'Princess Twilight Sparkle':'Twilight Sparkle'};
@@ -2261,7 +2366,7 @@ function charInfo(){
     const known=new Set();            // MLP : BP03/BP04 n'ont pas de type ; on les reconnaît par le nom d'un personnage déjà connu
     if(G.id==='mlp')Object.values(G.CARD).forEach(c=>{if(c.raw[3]==='Character'||c.raw[3]==='Main Character')known.add(c.nm)});
     Object.values(G.CARD).forEach(c=>{
-      const ok=G.id==='mlp'?(c.raw[3]==='Character'||c.raw[3]==='Main Character'||(!c.raw[3]&&known.has(c.nm))):!['N','◇N','BASE','ST'].includes(c.r);
+      const ok=G.id==='mlp'?(c.raw[3]==='Character'||c.raw[3]==='Main Character'||(!c.raw[3]&&known.has(c.nm))):!(G.charExclude||[]).includes(c.r);
       if(!ok)return;
       const n=CHAR_ALIAS[c.nm]||c.nm;map[c.id]=n;cnt[n]=(cnt[n]||0)+1;
     });

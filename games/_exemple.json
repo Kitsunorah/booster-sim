@@ -1,0 +1,35 @@
+{
+  "_doc": "Modèle pour ajouter un jeu (Lorcana, Riftbound…). Copie ce fichier en games/<id>.json (sans le _ devant), remplis-le, puis lance python3 build.py. tier = niveau commun aux trois jeux (c, u, r, rr, top) : il règle prix, succès, suspense et chance. foil = reflet (shimmer, silver, gold, sapphire, emerald, ruby, rainbow, starlight). Dans types, n = nombre de packs de ce type par box (somme = boxPacks) ; chaque slot liste les raretés possibles (une seule = rareté fixe ; plusieurs = tirage pondéré par le nombre de cartes, modifiable avec weights). Les cartes : [id unique, nom, rareté, url de l'image].",
+  "meta": {
+    "icon": "✨",
+    "short": "Mon jeu",
+    "h1": "Mon jeu — Booster Sim",
+    "packLabel": "MON JEU",
+    "back": "MON JEU",
+    "footer": "Listes de cartes : source · Taux : estimations · Simulateur non officiel de fan, usage personnel",
+    "charExclude": []
+  },
+  "rarities": {
+    "Common":    {"tier": "c",   "order": 1},
+    "Uncommon":  {"tier": "u",   "order": 2},
+    "Rare":      {"tier": "r",   "order": 3, "foil": "shimmer"},
+    "Super Rare":{"tier": "rr",  "order": 4, "foil": "gold"},
+    "Legendary": {"tier": "top", "order": 5, "foil": "rainbow", "name": "Légendaire"}
+  },
+  "sets": {
+    "set1": {
+      "name": "Premier set",
+      "short": "Set 1",
+      "packSize": 6,
+      "boxPacks": 24,
+      "est": 1,
+      "types": [
+        {"n": 24, "slots": [["Common"], ["Common"], ["Common"], ["Uncommon"], ["Uncommon"], ["Rare", "Super Rare", "Legendary"]]}
+      ],
+      "weights": {"Legendary": 0.5},
+      "cards": [
+        ["SET1-001", "Exemple", "Common", "https://exemple.org/carte1.png"]
+      ]
+    }
+  }
+}
