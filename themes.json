@@ -1,0 +1,342 @@
+[
+ {
+  "id": "p5_thieves",
+  "g": "ws",
+  "sets": [
+   "P5_S45"
+  ],
+  "name": "Voleurs Fantômes",
+  "desc": "Réunir un exemplaire de chaque membre des Voleurs Fantômes (Persona 5)",
+  "keys": 2,
+  "color": "#e0182d",
+  "m": [
+   [
+    "Joker",
+    "Protagonist"
+   ],
+   [
+    "Skull",
+    "Ryuji"
+   ],
+   [
+    "Mona",
+    "Morgana"
+   ],
+   [
+    "Panther",
+    "\\bAnn\\b"
+   ],
+   [
+    "Fox",
+    "Yusuke"
+   ],
+   [
+    "Queen",
+    "Makoto"
+   ],
+   [
+    "Oracle",
+    "Futaba"
+   ],
+   [
+    "Noir",
+    "\\bHaru\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ll_muse",
+  "g": "ws",
+  "sets": [
+   "LL_W24"
+  ],
+  "name": "µ's au complet",
+  "desc": "Réunir les 9 membres de µ's (Love Live!)",
+  "keys": 2,
+  "color": "#f06bb0",
+  "m": [
+   [
+    "Honoka",
+    "Honoka"
+   ],
+   [
+    "Eli",
+    "Eli\\b"
+   ],
+   [
+    "Kotori",
+    "Kotori"
+   ],
+   [
+    "Umi",
+    "Umi\\b"
+   ],
+   [
+    "Rin",
+    "Rin\\b"
+   ],
+   [
+    "Maki",
+    "Maki\\b"
+   ],
+   [
+    "Nozomi",
+    "Nozomi"
+   ],
+   [
+    "Hanayo",
+    "Hanayo"
+   ],
+   [
+    "Nico",
+    "Nico\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ks_party",
+  "g": "ws",
+  "sets": [
+   "KS_W49",
+   "KS2_W55",
+   "KS_W76"
+  ],
+  "name": "La bande de Kazuma",
+  "desc": "Réunir Kazuma, Aqua, Megumin et Darkness (KonoSuba)",
+  "keys": 2,
+  "color": "#4aa8ff",
+  "m": [
+   [
+    "Kazuma",
+    "Kazuma"
+   ],
+   [
+    "Aqua",
+    "Aqua"
+   ],
+   [
+    "Megumin",
+    "Megumin"
+   ],
+   [
+    "Darkness",
+    "Darkness"
+   ]
+  ]
+ },
+ {
+  "id": "spy_forger",
+  "g": "ws",
+  "sets": [
+   "SPY_S106"
+  ],
+  "name": "Famille Forger",
+  "desc": "Réunir Loid, Yor, Anya et Bond (SPY x FAMILY)",
+  "keys": 2,
+  "color": "#7ccf6a",
+  "m": [
+   [
+    "Loid",
+    "Loid"
+   ],
+   [
+    "Yor",
+    "Yor\\b"
+   ],
+   [
+    "Anya",
+    "Anya"
+   ],
+   [
+    "Bond",
+    "Bond\\b"
+   ]
+  ]
+ },
+ {
+  "id": "csm_div4",
+  "g": "ws",
+  "sets": [
+   "CSM_S96"
+  ],
+  "name": "Division spéciale 4",
+  "desc": "Réunir Denji, Power, Aki et Makima (Chainsaw Man)",
+  "keys": 2,
+  "color": "#ff7a1a",
+  "m": [
+   [
+    "Denji",
+    "Denji"
+   ],
+   [
+    "Power",
+    "Power"
+   ],
+   [
+    "Aki",
+    "Aki\\b"
+   ],
+   [
+    "Makima",
+    "Makima"
+   ]
+  ]
+ },
+ {
+  "id": "jj_gang",
+  "g": "ws",
+  "sets": [
+   "JJ_S66"
+  ],
+  "name": "Gang de Bucciarati",
+  "desc": "Réunir Giorno, Bucciarati, Mista, Narancia, Abbacchio et Fugo (JoJo Golden Wind)",
+  "keys": 2,
+  "color": "#d4a017",
+  "m": [
+   [
+    "Giorno",
+    "Giorno"
+   ],
+   [
+    "Bucciarati",
+    "Bucciarati|Bruno"
+   ],
+   [
+    "Mista",
+    "Mista"
+   ],
+   [
+    "Narancia",
+    "Narancia"
+   ],
+   [
+    "Abbacchio",
+    "Abbacchio"
+   ],
+   [
+    "Fugo",
+    "Fugo"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_mane6",
+  "g": "mlp",
+  "sets": null,
+  "name": "Éléments d'Harmonie",
+  "desc": "Réunir les Mane 6 : Twilight Sparkle, Rainbow Dash, Pinkie Pie, Rarity, Applejack et Fluttershy",
+  "keys": 2,
+  "color": "#b36bff",
+  "m": [
+   [
+    "Twilight Sparkle",
+    "^Twilight Sparkle$"
+   ],
+   [
+    "Rainbow Dash",
+    "^Rainbow Dash$"
+   ],
+   [
+    "Pinkie Pie",
+    "^Pinkie Pie$"
+   ],
+   [
+    "Rarity",
+    "^Rarity$"
+   ],
+   [
+    "Applejack",
+    "^Applejack$"
+   ],
+   [
+    "Fluttershy",
+    "^Fluttershy$"
+   ]
+  ]
+ },
+ {
+  "id": "kc_mane6",
+  "g": "kc",
+  "sets": null,
+  "name": "Amitié éternelle",
+  "desc": "Réunir les Mane 6 dans la collection Kayou",
+  "keys": 2,
+  "color": "#ff8fd8",
+  "m": [
+   [
+    "Twilight Sparkle",
+    "Twilight Sparkle"
+   ],
+   [
+    "Rainbow Dash",
+    "Rainbow Dash"
+   ],
+   [
+    "Pinkie Pie",
+    "Pinkie Pie"
+   ],
+   [
+    "Rarity",
+    "Rarity"
+   ],
+   [
+    "Applejack",
+    "Applejack"
+   ],
+   [
+    "Fluttershy",
+    "Fluttershy"
+   ]
+  ]
+ },
+ {
+  "id": "kc_princess",
+  "g": "kc",
+  "sets": null,
+  "name": "Couronne d'Equestria",
+  "desc": "Réunir les princesses Celestia, Luna, Cadance et Twilight",
+  "keys": 2,
+  "color": "#ffd25a",
+  "m": [
+   [
+    "Celestia",
+    "Celestia"
+   ],
+   [
+    "Luna",
+    "Princess Luna"
+   ],
+   [
+    "Cadance",
+    "Cadance"
+   ],
+   [
+    "Twilight",
+    "Princess Twilight"
+   ]
+  ]
+ },
+ {
+  "id": "kc_cmc",
+  "g": "kc",
+  "sets": null,
+  "name": "Croisés de la Marque de Beauté",
+  "desc": "Réunir Apple Bloom, Sweetie Belle et Scootaloo",
+  "keys": 2,
+  "color": "#ff6b6b",
+  "m": [
+   [
+    "Apple Bloom",
+    "Apple Bloom"
+   ],
+   [
+    "Sweetie Belle",
+    "Sweetie Belle"
+   ],
+   [
+    "Scootaloo",
+    "Scootaloo"
+   ]
+  ]
+ }
+]
