@@ -23,19 +23,25 @@ def IMG(c):
     return next((u for u in fs if u and not ALT.search(u.rsplit('/',1)[-1])),fs[0])
 row=lambda c,r:[c['code'],c['name_en'],r,IMG(c),'/'.join(EL.get(e,e) for e in (c.get('element') or [])),c.get('type_en') or '']
 PREM={'C':.52,'R':.30,'H':.13,'L':.05}      # carte Premium : rareté au hasard (estimation)
-HL={'H':.72,'L':.28}                        # emplacement Héros/Légende (estimation : ~10 Légendes par display de 36)
+HL={'H':.72,'L':.28}
+FA_RATE=1/6                                 # Full Art : 1 booster sur 6 en moyenne, à la place de la Premium (choix de Norah, 2026-12-20)
+FAIMG=lambda c:next((u for u in (c.get('images') or {}).get('full') or [] if '_FL' in u.rsplit('/',1)[-1]),None)                        # emplacement Héros/Légende (estimation : ~10 Légendes par display de 36)
 out={"meta":{"icon":"💎","short":"FFTCG","h1":"Final Fantasy TCG — Booster Sim","packLabel":"FINAL FANTASY","back":"FINAL FANTASY","backImg":"images/ff-back.webp",
   "footer":"Cartes et images : base officielle Square Enix (fftcg.square-enix-games.com) · Liste des promos : tradingcarddex (CC BY 4.0) · Recette officielle 12 cartes dont 1 Premium ; répartition des raretés et taux Héros/Légende NON publiés : estimations · FINAL FANTASY TRADING CARD GAME © SQUARE ENIX · Simulateur non officiel de fan, usage personnel"},
  "rarities":{"C":{"tier":"c","order":1,"name":"Commune"},"R":{"tier":"r","order":2,"foil":"shimmer","name":"Rare"},
-  "H":{"tier":"rr","order":3,"foil":"silver","name":"Héros"},"L":{"tier":"top","order":4,"foil":"gold","name":"Légende"}},"sets":{}}
+  "H":{"tier":"rr","order":3,"foil":"silver","name":"Héros"},"L":{"tier":"top","order":4,"foil":"gold","name":"Légende"},"FA":{"tier":"top","order":5,"foil":"rainbow","name":"Full Art"}},"sets":{}}
 for n,(name,rel) in SETS.items():
     rows=[row(c,c['rarity']) for k,c in C.items() if re.match(rf'^{n}-\d',k) and c['rarity'] in PREM and IMG(c)]
     rows.sort(key=lambda r:int(re.match(r'\d+-(\d+)',r[0]).group(1)))
+    rows+=[[c['code']+'-FA',c['name_en']+' (Full Art)','FA',FAIMG(c),'/'.join(EL.get(e,e) for e in (c.get('element') or [])),c.get('type_en') or ''] for k,c in sorted(C.items()) if re.match(rf'^{n}-\d',k) and c['rarity'] in PREM and FAIMG(c)]
     cnt={};[cnt.__setitem__(r[2],cnt.get(r[2],0)+1) for r in rows]
-    if not all(cnt.get(r) for r in 'CRHL'):print('ignoré',n,name,cnt);continue
+    if not all(cnt.get(r) for r in ('C','R','H','L')):print('ignoré',n,name,cnt);continue
     box=18 if n>=26 else 36
     els=[e for r in rows for e in r[4].split('/') if e];top=max(set(els),key=els.count) if els else 'Feu'
-    types=[{"n":round(box*p,5),"slots":[['C']]*7+[['R']]*3+[['H','L']]+[[pr]]} for pr,p in PREM.items()]
+    if cnt.get('FA',0)<10:rows=[r for r in rows if r[2]!='FA'];cnt.pop('FA',None)   # Opus anciens : quelques Full Art de réimpressions, pas dans ces boosters
+    fa=FA_RATE if cnt.get('FA') else 0
+    types=[{"n":round(box*p*(1-fa),5),"slots":[['C']]*7+[['R']]*3+[['H','L']]+[[pr]]} for pr,p in PREM.items()]
+    if fa:types.append({"n":round(box*fa,5),"slots":[['C']]*7+[['R']]*3+[['H','L']]+[['FA']]})
     out['sets'][str(n)]={"name":f"{name} (Opus {n})" if not name.startswith('Opus') else name,"short":name,"colors":[COL.get(top,'#5fb3e6'),'#141a33'],
         "boxPacks":box,"packSize":12,"types":types,"off":{},"est":1,"weights":{k:round(v/cnt[k],8) for k,v in HL.items()},"alias":{},"back":"images/ff-back.webp","released":rel,"cards":rows}
     print(n,name,len(rows),cnt)
