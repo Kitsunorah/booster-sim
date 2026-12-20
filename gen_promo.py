@@ -2,13 +2,18 @@ import json,re,os,sys,hashlib,subprocess,io
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 REPO='/home/user/booster-sim';D=json.load(open('/tmp/data.json'));TH=json.load(open(REPO+'/themes.json'))
 CACHE='/root/gen/cache';os.makedirs(CACHE,exist_ok=True);os.makedirs(REPO+'/images/promo',exist_ok=True)
-PRI0={'ws':['SP','SSP','SR','RRR','RR','R','U','C','CR','CC'],'mlp':['SPR','SR','R','U','C'],'kc':['UR','SSR','LSR','HR','SR','R'],'rb':['Alt Art','Special Alt','Overnumber','Epic','Rare','Uncommon','Common']}
+PRI0={'ws':['SP','SSP','SR','RRR','RR','R','U','C','CR','CC'],'mlp':['SPR','SR','R','U','C'],'kc':['UR','SSR','LSR','HR','SR','R'],'rb':['Alt Art','Special Alt','Overnumber','Epic','Rare','Uncommon','Common'],'lc':['Enchanted','Epic','Iconic','Legendary','Super Rare','Rare','Uncommon','Common']}
 def cards(g,sets):
     if g=='ws':
         for k in (sets or D['ws']):
             for c in D['ws'][k]['c']:yield c[1],c[2],c[3]
     elif g=='mlp':
         for c in D['mlp']['cards']:yield c[1],c[2],(c[10] or REPO+'/cards/'+c[0]+'.webp')
+    elif g=='lc':
+        LC=json.load(open(REPO+'/games/lc.json'))
+        for k,s in LC['sets'].items():
+            if sets and k not in sets:continue
+            for c in s['cards']:yield c[1],c[2],c[3]
     elif g=='rb':
         RB=json.load(open(REPO+'/games/rb.json'))
         for k,s in RB['sets'].items():
@@ -63,7 +68,7 @@ for th in TH:
     name=th['name'];sz=44
     while d.textlength(name,font=F('DejaVuSerif-Bold.ttf',sz))>W-80:sz-=2
     f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,640),name,font=f,fill=(255,240,215))
-    f=F('DejaVuSans.ttf',15);s={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound'}[g]+' · Récompense de collection'
+    f=F('DejaVuSans.ttf',15);s={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana'}[g]+' · Récompense de collection'
     d.text(((W-d.textlength(s,font=f))/2,700),s,font=f,fill=(235,205,215))
     f=F('DejaVuSans-Bold.ttf',13);s='EX · '+th['id'].upper().replace('_','-');d.text((40,784),s,font=f,fill=(255,210,90))
     s='🂠';f2=F('DejaVuSans.ttf',13);s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f2),784),s2,font=f2,fill=(255,210,90))

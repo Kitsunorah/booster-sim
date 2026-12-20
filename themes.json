@@ -491,5 +491,188 @@
     "^Daring Poro"
    ]
   ]
+ },
+ {
+  "id": "lc_dwarfs",
+  "g": "lc",
+  "sets": null,
+  "name": "Hé ho !",
+  "desc": "Réunir les Sept Nains : Doc, Grumpy, Happy, Sleepy, Bashful, Sneezy et Dopey",
+  "keys": 2,
+  "color": "#d9a441",
+  "m": [
+   [
+    "Doc",
+    "^Doc( - |$)"
+   ],
+   [
+    "Grumpy",
+    "^Grumpy( - |$)"
+   ],
+   [
+    "Happy",
+    "^Happy( - |$)"
+   ],
+   [
+    "Sleepy",
+    "^Sleepy( - |$)"
+   ],
+   [
+    "Bashful",
+    "^Bashful( - |$)"
+   ],
+   [
+    "Sneezy",
+    "^Sneezy( - |$)"
+   ],
+   [
+    "Dopey",
+    "^Dopey( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_princess",
+  "g": "lc",
+  "sets": null,
+  "name": "Il était une fois",
+  "desc": "Réunir 8 princesses : Ariel, Belle, Cendrillon, Aurore, Blanche-Neige, Jasmine, Mulan et Raiponce",
+  "keys": 2,
+  "color": "#ff8fc8",
+  "m": [
+   [
+    "Ariel",
+    "^Ariel( - |$)"
+   ],
+   [
+    "Belle",
+    "^Belle( - |$)"
+   ],
+   [
+    "Cendrillon",
+    "^Cinderella( - |$)"
+   ],
+   [
+    "Aurore",
+    "^Aurora( - |$)"
+   ],
+   [
+    "Blanche-Neige",
+    "^Snow White( - |$)"
+   ],
+   [
+    "Jasmine",
+    "^Jasmine( - |$)"
+   ],
+   [
+    "Mulan",
+    "^Mulan( - |$)"
+   ],
+   [
+    "Raiponce",
+    "^Rapunzel( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_villains",
+  "g": "lc",
+  "sets": null,
+  "name": "Le club des Méchants",
+  "desc": "Réunir Maléfique, Ursula, Jafar, Scar, Hadès et Cruella",
+  "keys": 2,
+  "color": "#7a3fd9",
+  "m": [
+   [
+    "Maléfique",
+    "^Maleficent( - |$)"
+   ],
+   [
+    "Ursula",
+    "^Ursula( - |$)"
+   ],
+   [
+    "Jafar",
+    "^Jafar( - |$)"
+   ],
+   [
+    "Scar",
+    "^Scar( - |$)"
+   ],
+   [
+    "Hadès",
+    "^Hades( - |$)"
+   ],
+   [
+    "Cruella",
+    "^Cruella De Vil( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_neverland",
+  "g": "lc",
+  "sets": null,
+  "name": "Le Pays imaginaire",
+  "desc": "Réunir Peter Pan, Clochette, Wendy, le Capitaine Crochet et Mouche",
+  "keys": 2,
+  "color": "#3fb27f",
+  "m": [
+   [
+    "Peter Pan",
+    "^Peter Pan( - |$)"
+   ],
+   [
+    "Clochette",
+    "^Tinker Bell( - |$)"
+   ],
+   [
+    "Wendy",
+    "^Wendy Darling( - |$)"
+   ],
+   [
+    "Crochet",
+    "^Captain Hook( - |$)"
+   ],
+   [
+    "Mouche",
+    "^Mr\\. Smee( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_fab6",
+  "g": "lc",
+  "sets": null,
+  "name": "La bande à Mickey",
+  "desc": "Réunir Mickey, Minnie, Donald, Daisy, Dingo et Pluto",
+  "keys": 2,
+  "color": "#e0464a",
+  "m": [
+   [
+    "Mickey",
+    "^Mickey Mouse( - |$)"
+   ],
+   [
+    "Minnie",
+    "^Minnie Mouse( - |$)"
+   ],
+   [
+    "Donald",
+    "^Donald Duck( - |$)"
+   ],
+   [
+    "Daisy",
+    "^Daisy Duck( - |$)"
+   ],
+   [
+    "Dingo",
+    "^Goofy( - |$)"
+   ],
+   [
+    "Pluto",
+    "^Pluto( - |$)"
+   ]
+  ]
  }
 ]

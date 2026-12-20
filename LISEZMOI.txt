@@ -113,3 +113,9 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Succès de la boutique (14) : portefeuille, fidélité, clefs, jeux débloqués, tournois, exclusivités, échanges. « Trésorier » et « Fidèle » ne sont plus comptés par jeu (pas de double récompense pour ceux déjà gagnés).
 - Démon : têtes « très heureux » (bonus du jour, échange, tournoi 4-0) et « surprise » (au retour après une carte de la plus haute rareté ou un God Pack).
 - Nouveau logo d'appli (icon-192/512, apple-touch-icon), fond de boutique tiré du logo, bannières des jeux (logo WS officiel, bannière Kayou de MLP Merch, logo du sachet BP01, illustration Riftbound), dos de carte Riftbound stylisé (images/rb-back.webp).
+
+=== v9 — Disney Lorcana ===
+- Lorcana branché (14 sets, The First Chapter → Hyperia City, 3 287 cartes). Source : API Lorcast (gen_lc.py DOSSIER).
+- Packs de 12 : 6 C, 3 U, 2 Rare+ (Rare 70 % / Super Rare 22 % / Légendaire 8 % par slot), 1 foil.
+  Slot foil : Enchantée ~1/96 packs, Épique ~1/24 (sets 9+), Iconique ~1/1000 (sets 9+). TAUX ESTIMÉS : Ravensburger n'en publie pas.
+- Sachets improvisés (3 Enchantées), dos de carte et bannière, 5 collections à thème, 16 dates au calendrier.
