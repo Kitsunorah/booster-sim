@@ -157,7 +157,7 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 #lbVariants button.on{border-color:var(--gold);color:var(--gold);background:#252113}
 #lbVariants button.locked{opacity:.42;filter:grayscale(1)}
 #lb .nav{font-size:30px;padding:10px 16px;background:#0008}
-#lbX{position:absolute;top:12px;right:12px}
+#lbX{position:absolute;top:12px;right:12px;z-index:20}
 footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
 
 /* ===== variantes : élément .vfx dédié (indépendant du holo et de la brillance des raretés) ===== */
@@ -2977,7 +2977,7 @@ function enterGame(id,after){
   if(!gameOpen(id)){toast('🔒 Ce jeu est verrouillé');return}
   delete document.body.dataset.view;clearInterval(hubTick);
   if(G!==GAMES[id])setGame(id);else{updStats();updateTimerBadge();resetStage()}
-  tab('open');
+  tab('open');window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
   if(after)setTimeout(after,60);
 }
 function renderHubTimer(){
