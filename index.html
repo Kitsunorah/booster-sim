@@ -2081,7 +2081,7 @@ function renderColl(){
     $('collTitle').textContent=`${charFilter} — ${own} / ${cards.length} ${charAll?'(tous les sets)':'('+set.n+')'}`;
     $('collBar').style.width=(own/(cards.length||1)*100)+'%';
   }
-  const order=[...cards].sort((a,b)=>byTierDesc(a,b)||G.cmp(a,b));
+  const order=[...cards].sort((a,b)=>-byTierDesc(a,b)||G.cmp(a,b));
   const shown=[];
   order.forEach(c=>{
     const id=c.id,owned=isOwnedBase(id),n=S.col[id]||0;
