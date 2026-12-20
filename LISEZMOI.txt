@@ -119,3 +119,9 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Packs de 12 : 6 C, 3 U, 2 Rare+ (Rare 70 % / Super Rare 22 % / Légendaire 8 % par slot), 1 foil.
   Slot foil : Enchantée ~1/96 packs, Épique ~1/24 (sets 9+), Iconique ~1/1000 (sets 9+). TAUX ESTIMÉS : Ravensburger n'en publie pas.
 - Sachets improvisés (3 Enchantées), dos de carte et bannière, 5 collections à thème, 16 dates au calendrier.
+
+=== v9.1 ===
+- Contrat de l'âme (boutique) : jauge commune = boosters ouverts dans tous les jeux, 12 paliers (10 → 3 000) avec pièces, clefs ou boosters reflet, et une réplique du démon.
+- Partage : « Carte de pull » et nouveau « Partager ma vitrine » ouvrent le menu de partage du téléphone (sinon téléchargement). Illustrations seulement pour les images qui l'autorisent (MLP TCG).
+- Ambiance sonore de la boutique (bouton 🎵/🔈) : bourdon, bougie, carillon, rire du démon. Coupée en entrant dans un jeu.
+- Hors ligne : images de cartes déjà vues gardées (700 max).

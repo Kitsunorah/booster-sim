@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v7';
+const V = 'booster-sim-v8';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const IMG_MAX = 700;                    // nombre max d'images de cartes externes gardées (les plus anciennes partent)
 const IMG_HOSTS = ['en.ws-tcg.com', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com'];
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
   if (u.origin !== location.origin) {
-    if (r.destination !== 'image' || !IMG_HOSTS.includes(u.hostname)) return;
+    if (r.destination !== 'image' || r.mode !== 'no-cors' || !IMG_HOSTS.includes(u.hostname)) return;
     // image de carte externe : cache d'abord (dispo hors ligne une fois vue), sinon réseau puis mise en cache
     e.respondWith(caches.open(IMG).then(c => c.match(r).then(m => m || fetch(r).then(res => {
       if (res.ok || res.type === 'opaque') {
