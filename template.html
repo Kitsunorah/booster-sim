@@ -1016,7 +1016,7 @@ function registerRecipeGame(id,def){
       const pr=al[row[2]]||row[2];
       ids.push(id);(byRar[k+'|'+pr]=byRar[k+'|'+pr]||[]).push(CARD[id]);
     });
-    SETS[k]={k,name:d.name,n:d.name,ids,openable:true,pk:d};
+    SETS[k]={k,name:d.name,n:d.name,ids,openable:!d.promo,pk:d};
   });
   const cmp=(a,b)=>ordOf(a.r)-ordOf(b.r)||a.code.localeCompare(b.code,undefined,{numeric:true});
   Object.values(SETS).forEach(s=>s.ids.sort((a,b)=>cmp(CARD[a],CARD[b])));
@@ -3281,8 +3281,8 @@ function renderHub(){
   }
   if(sat){
     const done=HUB.tourn[td]||{},played=Object.keys(done).length>0;
-    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙, ${TOURNEY.rounds} rondes simulées. Plus ta collection compte de cartes rares, plus tu as de chances. Lots : boosters du set du jour${TOURN_GAMES().some(g=>promoPool(g).length)?' et cartes promo (quand le jeu en a)':''}.</div>
-      ${TOURN_GAMES().filter(gameOpen).map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.w} victoire${r.w>1?'s':''}, ${r.l} défaite${r.l>1?'s':''}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
+    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙. Entre 4 et 16 joueurs se présentent, le classement se joue au hasard. Lots : au moins 1 booster du set du jour + 1 carte promo (quand le jeu en a) ; une display + une promo de prestige pour la 1re place d'un tournoi plein.</div>
+      ${TOURN_GAMES().filter(gameOpen).map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.rank?r.rank+(r.rank===1?'re':'e')+' sur '+r.n:r.w+'–'+r.l}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
       ${COMING_SOON.map(c=>`<div class="prize soon"><span>${c.icon} ${esc(c.short)}</span><span class="sub">Arrive bientôt</span></div>`).join('')}
       <div class="tlog" id="tlog"></div></div>`);
   }else{
@@ -3381,25 +3381,33 @@ function runTourney(g){
   if(Object.keys(HUB.tourn[td]).length||!TOURN_GAMES().includes(g)||!gameOpen(g))return;
   if(HUB.coins<TOURNEY.fee){toast(`Il te manque ${TOURNEY.fee-HUB.coins} 🪙 pour l'inscription`);return}
   HUB.coins-=TOURNEY.fee;
-  const s=strengthOf(g),p=0.38+0.45*Math.sqrt(s),foes=shuffle([...RIVALS]).slice(0,TOURNEY.rounds);
-  const rounds=foes.map(f=>({f,win:Math.random()<p}));
-  const w=rounds.filter(r=>r.win).length,l=rounds.length-w;
-  HUB.tourn[td][g]={w,l};saveHub();
+  /* nombre de joueurs au hasard (4 à 16), puis classement au hasard ; plus il y a de monde, plus les lots sont gros */
+  const N=4+Math.floor(Math.random()*13),rank=1+Math.floor(Math.random()*N),R=Math.ceil(Math.log2(N));
+  const w=Math.max(0,Math.min(R,R-Math.ceil(Math.log2(rank))+(rank===1?0:0))),l=R-w;
+  const res=shuffle([...Array(w).fill(1),...Array(l).fill(0)]),foes=shuffle([...RIVALS]).slice(0,R);
+  HUB.tourn[td][g]={w,l,rank,n:N};saveHub();
   $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.disabled=true);
-  const log=$('tlog');log.innerHTML=`<div>${GAMES[g].icon} <b>${esc(GAMES[g].short)}</b> — force de ta collection : ${Math.round(s*100)} %</div>`;
-  rounds.forEach((r,i)=>setTimeout(()=>{log.insertAdjacentHTML('beforeend',`<div>Ronde ${i+1} contre ${esc(r.f)} : <span class="${r.win?'w':'l'}">${r.win?'victoire':'défaite'}</span></div>`);beep(r.win?[523,784]:[220,165])},700*(i+1)));
+  const log=$('tlog');log.innerHTML=`<div>${GAMES[g].icon} <b>${esc(GAMES[g].short)}</b> — <b>${N} joueurs</b> inscrits ce samedi, ${R} rondes</div>`;
+  res.forEach((win,i)=>setTimeout(()=>{log.insertAdjacentHTML('beforeend',`<div>Ronde ${i+1} contre ${esc(foes[i])} : <span class="${win?'w':'l'}">${win?'victoire':'défaite'}</span></div>`);beep(win?[523,784]:[220,165])},700*(i+1)));
   setTimeout(()=>{
-    const k=gameDaySet(g),setName=k?(GAMES[g].SETS[k].name||k):'',lots=[];let coins=0,promo=null;
-    const nb=w>=4?3:w===3?2:w===2?1:0;
-    if(nb){HUB.prizes.push({g,k,n:nb,label:`${nb} booster${nb>1?'s':''} ${setName} (tournoi)`});lots.push(`${nb} booster${nb>1?'s':''} ${esc(setName)}`)}
-    if(w>=3){const pool=promoPool(g);if(pool.length){promo=pool[Math.floor(Math.random()*pool.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);lots.push(`la carte promo « ${esc(promo.nm)} »`)}else coins+=150}
-    coins+=w>=4?200:w===1?50:0;
-    if(coins){HUB.coins+=coins;lots.push(`${coins} 🪙`)}
+    const k=gameDaySet(g),setName=k?(GAMES[g].SETS[k].name||k):'',lots=[],multi=Math.max(2,GCFG(g).multi|0);
+    const score=N>1?(N-rank)/(N-1):1,size=(N-4)/12;                   // 1 = premier, 0 = dernier ; 0 = 4 joueurs, 1 = 16 joueurs
+    let nb=Math.max(1,Math.round(1+(multi-1)*Math.pow(score,2.5)*(0.25+0.75*size)));
+    if(rank===1&&N===16)nb=multi;
+    const isDisplay=nb>=multi;
+    HUB.prizes.push({g,k,n:nb,label:isDisplay?`Display ${setName} (${nb} boosters, 1re place sur ${N})`:`${nb} booster${nb>1?'s':''} ${setName} (tournoi, ${rank}e sur ${N})`});
+    lots.push(isDisplay?`une display ${esc(setName)}`:`${nb} booster${nb>1?'s':''} ${esc(setName)}`);
+    const pool=promoPool(g);
+    if(pool.length){
+      const top=pool.filter(c=>c.t==='top'),pr=rank===1||(rank<=Math.ceil(N/8)&&Math.random()<.5)?(top.length?top:pool):(pool.filter(c=>c.t!=='top').length?pool.filter(c=>c.t!=='top'):pool);
+      const promo=pr[Math.floor(Math.random()*pr.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);
+      lots.push(`la carte promo « ${esc(promo.nm)} »`);HUB.lastPromo={g,id:promo.id,at:Date.now()};
+    }else{const c=Math.round(100+300*score*(0.5+size/2));HUB.coins+=c;lots.push(`${c} 🪙 (ce jeu n'a pas encore de cartes promo)`)}
     saveHub();
-    log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${w}–${l}</b> : ${lots.length?'tu gagnes '+lots.join(', ')+' !':'rien cette fois…'}</div>`);
-    say(w>=4?'Invaincue ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':w>=2?'Pas mal du tout. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Aïe. Le quartier a été cruel… Mon comptoir, lui, reste ouvert.','',w>=4?'heureux':w>=3?'arrogant':w<=1?'triste':null);
+    log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${rank===1?'🥇 1re':rank===2?'🥈 2e':rank===3?'🥉 3e':rank+'e'} place sur ${N}</b> (${w}–${l}) : tu gagnes ${lots.join(' et ')} !</div>`);
+    say(rank===1?'Première place ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':rank<=Math.ceil(N/3)?'Belle place. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Le classement a été cruel… mais personne ne repart les mains vides de chez moi.','',rank===1?'heureux':rank<=Math.ceil(N/3)?'arrogant':'triste');
     setTimeout(renderHub,2400);
-  },700*(rounds.length+1));
+  },700*(R+1));
 }
 $('hubDaily').onclick=()=>{
   if(HUB.lastDaily===todayStr())return;
