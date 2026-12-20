@@ -394,6 +394,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .hub-card .sub{color:#c9b3bf;font-size:13px;line-height:1.45}
 .hub-card.event{border-color:#ffd25a88;box-shadow:0 0 0 1px #ffd25a33,0 0 30px #ffd25a22}
 .hub-card.tourn{border-color:#c8264f99}
+.coll-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}.coll-row[data-enter]:not([data-enter='']){cursor:pointer}.coll-row .bar{grid-column:1/-1;height:6px;margin:0}
 .hub-card.soul{border-color:#8a1c3c;background:linear-gradient(160deg,#2a0b16e6,#1b0d18e6)}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
 .door{position:relative;border-radius:16px;padding:16px;background:linear-gradient(160deg,#2b1430,#140a14);border:1px solid #ffffff22;overflow:hidden}
@@ -1276,6 +1277,46 @@ const SOUL_TIERS=[
  {n:2000,prize:3,keys:4,line:"Deux mille. Le contrat est presque rempli. Il ne reste plus qu'une signature… en bas, là, où c'est écrit très petit."},
  {n:3000,coins:12000,keys:5,line:"Trois mille. Ton âme est entièrement à moi, et pourtant tu restes. C'est ce qui fait de toi ma cliente préférée."}];
 const soulNext=()=>SOUL_TIERS[HUB.soulT||0]||null;
+/* ---------- booster mystère : un booster au hasard, tous jeux et sets confondus (même verrouillés) ---------- */
+const MYSTERY_COST=600;
+function buyMystery(){
+  if(HUB.coins<MYSTERY_COST){say(`Un booster mystère, c'est ${MYSTERY_COST} 🪙. Reviens quand ta bourse sera plus lourde.`,'','triste');return}
+  const pool=[];GAME_IDS.forEach(g=>Object.keys(GAMES[g].SETS).forEach(k=>{const s=GAMES[g].SETS[k];if(s.openable&&s.ids&&s.ids.length)pool.push([g,k])}));
+  const [g,k]=rnd(pool),s=GAMES[g].SETS[k];
+  HUB.coins-=MYSTERY_COST;HUB.trial={g,k};saveHub();if(typeof updCoins==='function'&&S)updCoins();
+  beep([262,330,392,523,392,523,659]);
+  say(`Ferme les yeux… tends la main… <b>${GAMES[g].icon} ${esc(s.name||s.n||k)}</b> ! ${setOpen(g,k)&&lockState().sets[g]&&lockState().sets[g][k]?'Un booster que tu connais déjà.':'Un avant-goût de ce qui est encore verrouillé, rien que pour toi.'}`,'','arrogant');
+  setTimeout(()=>openPrize({g,k,n:1}),1500);
+}
+/* ---------- missions de la semaine (tous jeux) ---------- */
+const WK_POOL=[
+  {id:'packs',n:40,txt:'Ouvrir 40 boosters',m:()=>HUB.soul},
+  {id:'games',n:3,txt:'Ouvrir des boosters dans 3 jeux différents',m:()=>Object.keys(HUB.wk.g).length,abs:1},
+  {id:'tops',n:3,txt:'Tirer 3 cartes de la plus haute rareté',m:()=>HUB.wk.top,abs:1},
+  {id:'trades',n:2,txt:'Faire 2 échanges avec le démon',m:()=>HUB.trades||0},
+  {id:'daily',n:5,txt:'Réclamer 5 bonus du jour',m:()=>HUB.dailyN||0},
+  {id:'mystery',n:2,txt:'Ouvrir 2 boosters mystère',m:()=>HUB.mysteryN||0},
+  {id:'packs2',n:80,txt:'Ouvrir 80 boosters',m:()=>HUB.soul}];
+const WK_REWARD={coins:500,keys:1},WK_ALL={prize:2};
+function wkTouch(){
+  const wk=weekKey();
+  if(!HUB.wk||HUB.wk.id!==wk){
+    let pick=WK_POOL.filter(x=>x.id!=='packs2');pick=pick.sort(()=>Math.random()-.5).slice(0,3);
+    if(Math.random()<.3)pick[0]=WK_POOL.find(x=>x.id==='packs2');
+    HUB.wk={id:wk,ids:pick.map(x=>x.id),base:{},claimed:{},all:0,g:{},top:0};
+    pick.forEach(x=>{if(!x.abs)HUB.wk.base[x.id]=+x.m()||0});
+    saveHub();
+  }
+  HUB.wk.g=HUB.wk.g||{};HUB.wk.top=HUB.wk.top||0;
+}
+function wkProg(x){return Math.min(x.n,Math.max(0,(+x.m()||0)-(HUB.wk.base[x.id]||0)))}
+function wkClaim(id){
+  const x=WK_POOL.find(y=>y.id===id);if(!x||HUB.wk.claimed[id]||wkProg(x)<x.n)return;
+  HUB.wk.claimed[id]=1;HUB.coins+=WK_REWARD.coins;saveHub();gainKeys(WK_REWARD.keys,'mission de la semaine');
+  let extra='';
+  if(!HUB.wk.all&&HUB.wk.ids.every(i=>HUB.wk.claimed[i])){HUB.wk.all=1;const og=GAME_IDS.filter(gameOpen);if(og.length){const g=og.includes(HUB.lastG)?HUB.lastG:og[0];HUB.prizes.push({g,k:null,n:WK_ALL.prize,reflet:true,label:`${WK_ALL.prize} boosters reflet (missions de la semaine)`})}saveHub();extra=' Et comme tu as tout fini, voilà deux boosters reflet en prime.'}
+  if(typeof updCoins==='function'&&S)updCoins();beep([523,659,784,1047]);renderHub();say(`Mission accomplie : <b>${esc(x.txt)}</b>. +${WK_REWARD.coins} 🪙 et une clef.${extra}`,'','heureux');
+}
 /* ---------- nouveautés : le démon annonce chaque jeu, booster ou carte ajouté depuis la dernière visite ---------- */
 function catalogSig(){const s={};GAME_IDS.forEach(g=>{const G0=GAMES[g];s[g]={};Object.keys(G0.SETS).forEach(k=>{const st=G0.SETS[k];if(st.openable)s[g][k]=(st.ids||[]).length})});return s}
 function checkNews(){
@@ -1325,8 +1366,9 @@ function lockState(){
   HUB.lock.games=HUB.lock.games||{};HUB.lock.sets=HUB.lock.sets||{};
   return HUB.lock;
 }
-const gameOpen=g=>!!lockState().games[g];
-const setOpen=(g,k)=>{const G0=GAMES[g],s=G0&&G0.SETS[k];if(!s||!s.openable)return true;return !!(lockState().sets[g]||{})[k]};
+const trialOk=(g,k)=>!!(HUB&&HUB.trial&&HUB.trial.g===g&&(k===undefined||HUB.trial.k===k));   // booster mystère : accès d'un seul booster à un set verrouillé
+const gameOpen=g=>!!lockState().games[g]||trialOk(g);
+const setOpen=(g,k)=>{const G0=GAMES[g],s=G0&&G0.SETS[k];if(!s||!s.openable)return true;return !!(lockState().sets[g]||{})[k]||trialOk(g,k)};
 const openSetsOf=g=>Object.keys(GAMES[g].SETS).filter(k=>GAMES[g].SETS[k].openable&&setOpen(g,k));
 function unlockSet(g,k,how){                              // how : 'free' | 'key' | 'coins'
   const L=lockState();
@@ -1890,8 +1932,8 @@ function showPack(){
     :(queue.length>1?`Booster ${qi+1} / ${queue.length} — n'importe quelle carte peut cacher un reflet !`:'Clique sur les cartes pour les retourner — la meilleure est en dernier, et n\'importe laquelle peut cacher un reflet ! (clic sur une carte retournée = zoom)');
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
-  S.packs++;packStarted(cur);save();updStats();if(HUB){HUB.lastG=G.id;soulGain(1)}
-  {const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}}
+  S.packs++;packStarted(cur);save();updStats();if(HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;soulGain(1)}
+  {const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
   if(Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   function finish(){
     revealNextFn=null;
@@ -3064,7 +3106,7 @@ function strengthOf(g){                                  // force de ta collecti
 }
 let hubTick=null;
 function showHub(){
-  closeLB&&closeLB();
+  closeLB&&closeLB();if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
   renderHub();if(HUB.amb){ambStart();chime()}
   clearInterval(hubTick);hubTick=setInterval(()=>{if(document.body.dataset.view==='hub')renderHubTimer();else clearInterval(hubTick)},1000);
@@ -3162,6 +3204,14 @@ function renderHub(){
     box.push(`<div class="hub-card"><h3>🔁 Échange avec le démon</h3><div class="sub">Donne-lui tes doublons (il garde toujours au moins 1 exemplaire de chaque carte, et tes favoris), il te rend une carte <b>manquante</b> de rareté supérieure, prise dans tes boosters débloqués.</div>
       <div style="margin:8px 0"><select id="tradeG">${og.map(g=>`<option value="${g}" ${g===tg?'selected':''}>${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select></div>
       ${TRADES.map((t,i)=>{const d=dupesOf(tg,t.from).n,m=missingOf(tg,t.to).length;return `<div class="trade-offer"><span>${t.n} doublons ${esc(tierLbl(tg,t.from))} → 1 ${esc(tierLbl(tg,t.to))} manquante<br><span class="sub">tu en as ${d} · ${m} à découvrir</span></span><button class="gold" data-trade="${i}" ${d<t.n||!m?'disabled':''}>Échanger</button></div>`}).join('')}</div>`);}}
+  {const tot=GAME_IDS.reduce((a,g)=>{const G0=GAMES[g],sv=SAVES[g],all=Object.keys(G0.CARD),own=all.filter(id=>(sv.col[id]||0)>0).length;a.o+=own;a.t+=all.length;a.rows.push([g,own,all.length,sv.packs||0]);return a},{o:0,t:0,rows:[]});
+    box.push(`<div class="hub-card"><h3>📚 Ma collection — ${tot.o.toLocaleString('fr-FR')} / ${tot.t.toLocaleString('fr-FR')} cartes</h3><div class="sub">Ta progression dans tous les jeux de la boutique.</div>
+      ${tot.rows.map(([g,o,t,p])=>{const pc=t?o/t*100:0;return `<div class="coll-row" data-enter="${gameOpen(g)?g:''}"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${gameOpen(g)?'':' 🔒'}</span><span class="sub">${o.toLocaleString('fr-FR')} / ${t.toLocaleString('fr-FR')} · ${pc<1&&o?pc.toFixed(1):Math.round(pc)} % · ${p} booster${p>1?'s':''}</span><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('')}
+      <div class="sub" style="margin-top:8px">🏅 ${THEMES.filter(t=>HUB.excl[t.id]).length} / ${THEMES.length} exclusivités · 📜 ${HUB.soul||0} booster${(HUB.soul||0)>1?"s":""} ouvert${(HUB.soul||0)>1?"s":""} au total</div></div>`);}
+  {box.push(`<div class="hub-card"><h3>🎲 Booster mystère</h3><div class="sub">Le démon plonge la main dans son sac sans fond : un booster au hasard parmi <b>tous</b> les jeux et tous les sets, même ceux que tu n'as pas encore débloqués. Le set reste verrouillé ensuite, mais les cartes sont à toi.</div><div class="acts" style="margin-top:10px"><button class="gold" id="hubMystery" ${HUB.coins<MYSTERY_COST?'disabled':''}>🎲 Tenter ma chance · ${MYSTERY_COST} 🪙</button></div></div>`);}
+  {wkTouch();const xs=HUB.wk.ids.map(i=>WK_POOL.find(y=>y.id===i)).filter(Boolean),dn=7-((new Date().getDay()+6)%7);
+    box.push(`<div class="hub-card"><h3>🗓️ Missions de la semaine</h3><div class="sub">Chacune rapporte ${WK_REWARD.coins} 🪙 et 1 🗝️. Les trois : ${WK_ALL.prize} boosters reflet en plus. Nouvelles missions dans ${dn} jour${dn>1?'s':''}.</div>
+      ${xs.map(x=>{const p=wkProg(x),ok=p>=x.n,cl=HUB.wk.claimed[x.id];return `<div class="trade-offer"><span>${cl?'✅ ':''}${esc(x.txt)}<br><span class="sub">${p} / ${x.n}</span></span>${cl?'<span class="sub">Réclamée</span>':`<button class="gold" data-wk="${x.id}" ${ok?'':'disabled'}>Réclamer</button>`}</div>`}).join('')}</div>`);}
   {const t=soulNext(),prev=(SOUL_TIERS[(HUB.soulT||0)-1]||{n:0}).n,pct=t?Math.min(100,(HUB.soul-prev)/(t.n-prev)*100):100,ready=t&&HUB.soul>=t.n;
     const total=Math.min(100,Math.round(HUB.soul/SOUL_TIERS[SOUL_TIERS.length-1].n*100));
     box.push(`<div class="hub-card soul${ready?' event':''}"><h3>📜 Contrat de l'âme — ${total} % cédé</h3><div class="sub">Chaque booster ouvert, dans n'importe quel jeu, grignote un peu ton âme. À chaque palier, le démon te fait un cadeau… et une confidence.</div>
@@ -3205,6 +3255,9 @@ function renderHub(){
   $('hub').querySelectorAll('[data-ugk]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugk,'key')){say('Une porte de plus s\'ouvre… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugk),1400)}});
   $('hub').querySelectorAll('[data-ugc]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugc,'coins')){say('Ah, le doux tintement des pièces… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugc),1400)}});
   const sc=$('soulClaim');if(sc)sc.onclick=soulClaim;
+  const hm=$('hubMystery');if(hm)hm.onclick=buyMystery;
+  $('hub').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>wkClaim(b.dataset.wk));
+  $('hub').querySelectorAll('.coll-row[data-enter]').forEach(r=>{if(r.dataset.enter)r.onclick=()=>enterGame(r.dataset.enter)});
   const am=$('hubAmb');if(am){am.textContent=HUB.amb?'🎵':'🔈';am.title=HUB.amb?'Couper l\'ambiance sonore':'Activer l\'ambiance sonore de la boutique';am.onclick=()=>{HUB.amb=!HUB.amb;saveHub();if(HUB.amb){if(muted){muted=false;$('btnMute').textContent='🔊'}ambStart();chime()}else ambStop();am.textContent=HUB.amb?'🎵':'🔈'}}
   const tgs=$('tradeG');if(tgs)tgs.onchange=()=>{HUB.tradeG=tgs.value;saveHub();renderHub()};
   $('hub').querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>doTrade(tgs.value,TRADES[+b.dataset.trade]));

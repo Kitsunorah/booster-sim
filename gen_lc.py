@@ -22,7 +22,8 @@ out={"meta":{"icon":"✨","short":"Lorcana","h1":"Disney Lorcana — Booster Sim
 FOIL={'Common':.46,'Uncommon':.26,'Rare':.14,'Super Rare':.06,'Legendary':.025,'Enchanted':1/80,'Epic':1/16,'Iconic':1/1500}
 ENCH={'12':1/48,'9':18/2942}
 RARE={'Rare':.705,'Super Rare':.22,'Legendary':.075}
-for n in range(1,15):
+NUMS=sorted(int(c) for c in NAMES if c.isdigit() and os.path.exists(os.path.join(D,f'set{c}.json')))
+for n in NUMS:
     code=str(n);name,rel=NAMES[code]
     d=json.load(open(os.path.join(D,f'set{n}.json'),encoding='utf-8'));d=d.get('results',d) if isinstance(d,dict) else d
     rows=[]
@@ -37,7 +38,7 @@ for n in range(1,15):
     f={k:(v if k in('Enchanted','Epic','Iconic') else v*rest/base) for k,v in f.items()}
     w={r:RARE[r]/cnt[r] for r in RARE}
     types=[{"n":round(24*p,5),"slots":[['Common']]*6+[['Uncommon']]*3+[['Rare','Super Rare','Legendary']]*2+[[fr]]} for fr,p in f.items()]
-    out["sets"][code]={"name":f"{name} (Set {n})","short":name,"colors":[COLORS[n-1],'#141a33'],"boxPacks":24,"packSize":12,
+    out["sets"][code]={"name":f"{name} (Set {n})","short":name,"colors":[COLORS[(n-1)%len(COLORS)],'#141a33'],"boxPacks":24,"packSize":12,
         "types":types,"off":{},"est":1,"weights":{k:round(v,8) for k,v in w.items()},"alias":{},"back":"images/lc-back.webp","released":rel,"cards":rows}
     print(n,name,len(rows),cnt)
 os.makedirs('games',exist_ok=True)

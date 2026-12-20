@@ -133,3 +133,10 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 
 === v9.3 ===
 - Les 20 cartes promo exclusives utilisent les visuels de Norah (gen_promo_art.py DOSSIER ; originaux dans le dossier du projet simulateur/exclusives/).
+
+=== v10 ===
+- Booster mystère (boutique, 600 pièces) : un booster au hasard parmi tous les jeux et sets, même verrouillés (accès d'un seul booster).
+- Missions de la semaine : 3 missions tirées chaque lundi (500 pièces + 1 clef chacune, 2 boosters reflet pour les trois).
+- Ma collection : progression des 5 jeux dans la boutique (clic = entrer dans le jeu).
+- inject_data.py : met à jour DATA (sets WS, games/<id>.json, packArt) sans reconstruire la page. gen_lc.py prend tous les sets numérotés présents.
+- Veilles WS et Lorcana : intègrent désormais les nouveaux sets automatiquement.
