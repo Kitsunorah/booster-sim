@@ -402,6 +402,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .theme img{width:74px;border-radius:7px;flex:none;cursor:zoom-in}.theme:not(.ok) img{filter:grayscale(1) brightness(.35) blur(1px)}
 .theme b{display:block}.theme .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.theme .chips span{font-size:12px;padding:2px 7px;border-radius:99px;background:#ffffff14;opacity:.55}.theme .chips span.ok{opacity:1;background:#3a8f5a55}
 #promoLB{position:fixed;inset:0;background:#05060bee;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;color:#fff}
+#promoLB .pcard{width:min(300px,70vw,calc(68vh*.716));animation:promoIn .8s ease-out;pointer-events:none}#promoLB .pcard .card{width:100%;height:auto;margin:0}#promoLB .tap{font-size:13px;opacity:.65}body:has(#promoLB) .toasts{opacity:0}
 #promoLB img{max-height:72vh;max-width:90vw;border-radius:16px;box-shadow:0 0 60px #ffd25a66;animation:promoIn .8s ease-out}
 @keyframes promoIn{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 .hub-card{background:#1b0d18e6;border:1px solid #ffffff1c;border-radius:14px;padding:14px}
@@ -1443,6 +1444,14 @@ function showPromo(th,isNew){
   o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.from?'🎄 Cadeau de fin d\'année ! 🎄':'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(document.body.dataset.view==='hub')renderHub()}};
   document.body.appendChild(o);if(isNew)beep([523,659,784,1047,1319]);
+}
+function showCardWin(c,variant,title){                    // gros plan d'une carte gagnée (promo de mission…) ; un clic ferme
+  let o=$('promoLB');if(o)o.remove();
+  o=document.createElement('div');o.id='promoLB';
+  o.innerHTML=`<div style="font:700 22px Georgia,serif;color:#ffd25a">${esc(title)}</div><div class="pcard"></div><div style="font:700 20px Georgia,serif">${esc(c.nm)}${c.t==='top'?' ★':''}</div><div class="tap">Touche l'écran pour fermer</div>`;
+  const el=cardEl(c,variant||null);el.classList.add('flipped');o.querySelector('.pcard').appendChild(el);
+  o.onclick=()=>o.remove();
+  document.body.appendChild(o);beep([523,659,784,1047,1319]);
 }
 function bindHub(id){                                     // les champs communs de chaque sauvegarde pointent vers le hub
   const s=SAVES[id];if(!s||!HUB)return;
@@ -2489,7 +2498,7 @@ function missionAdd(kind,n=1){
     if(m.prog[id]>=d.target){m.done[id]=1;S.coins+=d.reward;toast(`✅ Mission : ${d.text} — +${d.reward} 🪙`);beep([660,880])}
   });
   if(changed&&!m.all&&m.ids.every(id=>m.done[id])){
-    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;const mp=missionPromo();m.promo=mp?mp.id:null;toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`+(mp?` et la promo « ${mp.nm} »${mp.t==='top'?' ★':''}`:''));beep([784,988,1175]);
+    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;const mp=missionPromo();m.promo=mp?mp.id:null;if(mp)setTimeout(()=>showCardWin(mp,null,`Promo obtenue : ${mp.nm}`),400);toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`+(mp?` et la promo « ${mp.nm} »${mp.t==='top'?' ★':''}`:''));beep([784,988,1175]);
   }
   if(changed){save();updCoins();renderMissions()}
 }
