@@ -1,6 +1,12 @@
-/* Cache hors ligne du simulateur (même origine uniquement : pages, cards/, packs/, images/, icônes).
+/* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
+   + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v6';
+const V = 'booster-sim-v7';
+const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
+const IMG_MAX = 700;                    // nombre max d'images de cartes externes gardées (les plus anciennes partent)
+const IMG_HOSTS = ['en.ws-tcg.com', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com'];
+let puts = 0;
+const trim = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(k => c.delete(k)))));
 const NET_TIMEOUT = 2500;   // PC éteint ou injoignable : on bascule vite sur le cache au lieu d'attendre le délai réseau
 const withTimeout = (p, ms) => new Promise((ok, ko) => { const t = setTimeout(() => ko(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); ko(e); }); });
 self.addEventListener('install', e => {
@@ -8,11 +14,23 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png']).catch(() => {})));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  if (r.method !== 'GET') return;
+  if (u.origin !== location.origin) {
+    if (r.destination !== 'image' || !IMG_HOSTS.includes(u.hostname)) return;
+    // image de carte externe : cache d'abord (dispo hors ligne une fois vue), sinon réseau puis mise en cache
+    e.respondWith(caches.open(IMG).then(c => c.match(r).then(m => m || fetch(r).then(res => {
+      if (res.ok || res.type === 'opaque') {
+        const cp = res.clone();
+        e.waitUntil(c.put(r, cp).then(() => { if (++puts % 40 === 0) return trim(); }).catch(() => trim()));
+      }
+      return res;
+    }))));
+    return;
+  }
   const isPage = r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html');
   if (isPage) {
     e.respondWith(withTimeout(fetch(r), NET_TIMEOUT).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
