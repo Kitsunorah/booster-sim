@@ -2441,6 +2441,15 @@ function renderChaseBar(){
 
 /* ---------- missions du jour ---------- */
 const ALL_BONUS=80;
+const MISSION_PROMO_STAR=0.05;   // missions du jour terminées : 1 promo au hasard (★ prestige : 5 %), si le jeu a des promos (Norah 2026-12-20)
+function missionPromo(){
+  const pool=promoPool(G.id);if(!pool.length)return null;
+  const top=pool.filter(c=>c.t==='top'),low=pool.filter(c=>c.t!=='top');
+  const pr=(Math.random()<MISSION_PROMO_STAR&&top.length)||!low.length?top:low;
+  const c=pr[Math.floor(Math.random()*pr.length)];S.col[c.id]=(S.col[c.id]||0)+1;
+  if(typeof HUB!=='undefined'){HUB.lastPromo={g:G.id,id:c.id,at:Date.now()};saveHub()}
+  return c;
+}
 const MISSION_DEFS=[
   {id:'packs3',text:'Ouvre 3 boosters',kind:'packs',target:3,reward:40},
   {id:'packs6',text:'Ouvre 6 boosters',kind:'packs',target:6,reward:70},
@@ -2480,7 +2489,7 @@ function missionAdd(kind,n=1){
     if(m.prog[id]>=d.target){m.done[id]=1;S.coins+=d.reward;toast(`✅ Mission : ${d.text} — +${d.reward} 🪙`);beep([660,880])}
   });
   if(changed&&!m.all&&m.ids.every(id=>m.done[id])){
-    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`);beep([784,988,1175]);
+    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;const mp=missionPromo();m.promo=mp?mp.id:null;toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`+(mp?` et la promo « ${mp.nm} »${mp.t==='top'?' ★':''}`:''));beep([784,988,1175]);
   }
   if(changed){save();updCoins();renderMissions()}
 }
@@ -2489,7 +2498,7 @@ function renderMissions(){
   $('missionsPanel').innerHTML=`<h3>🎯 Missions du jour ${G.icon}</h3>`+m.ids.map(id=>{
     const d=MISSION_BY_ID[id],pr=Math.min(m.prog[id]||0,d.target),done=!!m.done[id];
     return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text)}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · +${d.reward} 🪙</span></div>`;
-  }).join('')+`<div class="opt-sub" style="margin-top:8px">${m.all?`Toutes les missions sont terminées (+${ALL_BONUS} 🪙 de bonus récupérés). Reviens demain !`:`Terminer les 3 missions rapporte ${ALL_BONUS} 🪙 de plus. Elles changent chaque jour.`}</div>`+weeklyHtml();
+  }).join('')+`<div class="opt-sub" style="margin-top:8px">${m.all?`Toutes les missions sont terminées (+${ALL_BONUS} 🪙${m.promo&&G.CARD[m.promo]?` et la promo « ${esc(G.CARD[m.promo].nm)} »`:''} récupérés). Reviens demain !`:`Terminer les 3 missions rapporte ${ALL_BONUS} 🪙 de plus${promoPool(G.id).length?' et une carte promo au hasard':''}. Elles changent chaque jour.`}</div>`+weeklyHtml();
 }
 
 /* ---------- statistiques : crochets appelés pendant l'ouverture ---------- */
