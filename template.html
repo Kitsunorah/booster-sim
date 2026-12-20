@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0e1017">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Boosters">
@@ -348,7 +349,7 @@ body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76
 #hub{display:none}
 body[data-view=hub] #hub{display:block}
 body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,body[data-view=hub] #backupBar{display:none!important}
-#hub{min-height:100vh;background:radial-gradient(ellipse at 30% 0%,#4a1630 0%,#1a0a18 45%,#0b0710 100%);color:#f3e9ee;padding:18px 14px 60px}
+#hub{min-height:100vh;background:linear-gradient(180deg,#0b071099,#0b0710e6 60%,#0b0710),url(images/hub-bg.webp) center top/cover no-repeat,#0b0710;color:#f3e9ee;padding:18px 14px 60px}
 .hub-wrap{max-width:1180px;margin:0 auto}
 .hub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:#ffd9a0}
@@ -370,6 +371,11 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 #gsw button.lk{opacity:.4}#gsw button.lk .lb::after{content:" 🔒"}
 .front .fb span{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){.hub-wrap{display:flex;flex-direction:column}.hub-wrap>.doors{order:3}.hub-wrap>#hubEvents{order:4}}
+.door .art{height:86px;border-radius:10px;overflow:hidden;background:#0b0a12;margin-bottom:4px;display:flex;align-items:center;justify-content:center}
+.door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
+.hub-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:8px}.hub-ach div{font-size:13px;padding:6px 8px;border-radius:8px;background:#ffffff0d;opacity:.6}.hub-ach div.ok{opacity:1;background:#3a8f5a33}.hub-ach em{float:right;font-style:normal;color:#ffd25a}
+.trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}
+#tradeLB img{max-height:62vh;max-width:86vw;border-radius:14px;box-shadow:0 0 50px #ffd25a55;animation:promoIn .7s ease-out}
 .lockpanel{max-width:460px;margin:20px auto;text-align:center;background:#00000055;border:1px solid #ffffff22;border-radius:16px;padding:18px}
 .lockpanel .big{font-size:42px}.lockpanel .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .lockpanel img{max-width:180px;border-radius:10px;margin:8px auto;display:block;filter:grayscale(.7) brightness(.6)}
@@ -1086,7 +1092,7 @@ function registerRecipeGame(id,def){
     slotLabel:c=>c.code.split('-').pop()+' '+c.r,
     rarLabel:c=>RN[c.r]?`${esc(c.r)} — ${esc(RN[c.r])}`:esc(c.r),
     capExtra:()=>'',
-    backHtml:()=>`<div class="face back kcback">${esc(M.back||M.short||id)}</div>`,
+    backHtml:()=>M.backImg?`<div class="face back"><img alt="" src="${esc(M.backImg)}"></div>`:`<div class="face back kcback">${esc(M.back||M.short||id)}</div>`,
     imgs(c){const u=c.raw[3];if(!u)return[];const rem=sz(u,'s640');return S.localImg?['images/'+u.split('/').pop(),rem]:[rem]},
     onImg(c,im){                                   // orientation détectée au chargement (certaines cartes sont en paysage)
       if(!im.naturalWidth||landMap[c.id]!==undefined)return;
@@ -1501,8 +1507,6 @@ function buildAch(){
     ['fav10','Vitrine','10 cartes favorites',80,(s,x)=>x.favs>=10],
     ['buy1','Première emplette','Acheter une carte en boutique',20,s=>s.bought>=1],
     ['sell1','Vide-grenier','Revendre des doublons',20,s=>s.sold>=1],
-    ['daily7','Fidèle','Récupérer 7 bonus quotidiens',100,s=>s.dailyN>=7],
-    ['rich','Trésorier','Avoir 3000 pièces en même temps',100,s=>s.coins>=3000],
     ['fuse1','Alchimiste','Réaliser une fusion',50,s=>(s.fused||0)>=1],
     ['fuse10','Maître alchimiste','Réaliser 10 fusions',200,s=>(s.fused||0)>=10],
     ['chase1','Mission accomplie','Obtenir une carte-cible de la chasse',100,s=>(s.chaseDone||0)>=1],
@@ -1810,6 +1814,7 @@ function showPack(){
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
   S.packs++;packStarted(cur);save();updStats();
+  {const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}}
   if(Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   function finish(){
     revealNextFn=null;
@@ -2934,7 +2939,8 @@ const allEvents=()=>[...EVENT_DAYS,...(HUB.cal||[]).map(e=>({...e,mine:1}))];
 const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAMES[e.g]));return l.find(e=>!e.g||gameOpen(e.g))||l[0]||null};
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeur du démon : neutre, arrogant, triste (images/demon-*.webp) */
-const MOODS={neutre:'images/demon.webp',arrogant:'images/demon-arrogant.webp',triste:'images/demon-triste.webp'};
+const MOODS={neutre:'images/demon.webp',arrogant:'images/demon-arrogant.webp',triste:'images/demon-triste.webp',heureux:'images/demon-heureux.webp',surpris:'images/demon-surpris.webp'};
+const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp']};
 Object.values(MOODS).forEach(u=>{const i=new Image();i.src=u});
 let moodUntil=0;
 function setMood(m,ms=9000){const im=$('demonImg');if(!im)return;if(m){moodUntil=ms?Date.now()+ms:0;im.src=MOODS[m]||MOODS.neutre}else if(Date.now()>moodUntil)im.src=MOODS.neutre}
@@ -2982,6 +2988,46 @@ function renderHubTimer(){
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
 function say(html,acts='',mood){setMood(mood);$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
+/* ---------- échange de doublons avec le démon ---------- */
+const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
+function tierLbl(g,t){const L=GAMES[g].tierLabels||{};return [].concat(t).map(x=>L[x]||x).join(' / ')}
+function dupesOf(g,tiers){const G0=GAMES[g],sv=SAVES[g],ids=[];let n=0;
+  Object.entries(sv.col).forEach(([id,k])=>{const c=G0.CARD[id];if(!c||!tiers.includes(c.t)||k<2)return;n+=k-1;ids.push(id)});return {n,ids}}
+function missingOf(g,tier){const G0=GAMES[g],sv=SAVES[g],sets=openSetsOf(g);const seen=new Set();
+  return sets.flatMap(k=>G0.SETS[k].ids).filter(id=>{if(seen.has(id))return false;seen.add(id);const c=G0.CARD[id];return c&&c.t===tier&&!((sv.col[id]||0)>0)}).map(id=>G0.CARD[id])}
+function doTrade(g,t){
+  const sv=SAVES[g],d=dupesOf(g,t.from),miss=missingOf(g,t.to);if(d.n<t.n||!miss.length)return;
+  let left=t.n;const ids=d.ids.sort((a,b)=>(sv.col[b]||0)-(sv.col[a]||0));
+  while(left>0){let moved=false;for(const id of ids){if(left<=0)break;if((sv.col[id]||0)>1){sv.col[id]--;left--;moved=true}}if(!moved)break}
+  const c=miss[Math.floor(Math.random()*miss.length)];sv.col[c.id]=(sv.col[c.id]||0)+1;
+  HUB.trades=(HUB.trades||0)+1;persist(g);saveHub();beep([392,523,659,784,1047]);
+  let o=$('tradeLB');if(o)o.remove();o=document.createElement('div');o.id='promoLB';o.setAttribute('data-trade','1');
+  let src='';try{src=(GAMES[g].imgs(c)||[])[0]||''}catch(e){}
+  o.innerHTML=`<div style="font:700 20px Georgia,serif;color:#ffd25a">Marché conclu !</div>${src?`<img src="${esc(src)}" alt="${esc(c.nm)}">`:''}<div style="font:700 18px Georgia,serif">${esc(c.nm)}</div><div style="opacity:.8;font-size:14px">${GAMES[g].icon} ${esc(GAMES[g].short)} · ${esc(c.r)} · contre ${t.n} doublons</div><button class="main">Fermer</button>`;
+  o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();renderHub()}};document.body.appendChild(o);
+  say('Un plaisir de faire affaire avec toi. Tes doublons iront… quelque part. Ne pose pas de questions.','','heureux');
+}
+/* ---------- succès de la boutique (communs à tous les jeux) ---------- */
+const HUB_ACH=[
+  ['rich','Trésorier','Avoir 3 000 pièces en même temps',100,h=>h.coins>=3000],
+  ['rich2','Coffre-fort','Avoir 10 000 pièces en même temps',300,h=>h.coins>=10000],
+  ['daily7','Fidèle','Récupérer 7 bonus du jour',100,h=>(h.dailyN||0)>=7],
+  ['daily30','Âme dévouée','Récupérer 30 bonus du jour',400,h=>(h.dailyN||0)>=30],
+  ['keys5','Trousseau','Avoir 5 clefs en même temps',100,h=>h.keys>=5],
+  ['games2','Curiosité','Débloquer 2 jeux',150,h=>Object.keys(lockState().games).length>=2],
+  ['gamesAll','Collectionneuse universelle','Débloquer tous les jeux',500,h=>GAME_IDS.every(gameOpen)],
+  ['tourn1','Premier tournoi','Participer à un tournoi local',50,h=>Object.values(h.tourn||{}).some(d=>Object.keys(d).length)],
+  ['tournWin','Invaincue','Finir un tournoi 4–0',300,h=>Object.values(h.tourn||{}).some(d=>Object.values(d).some(r=>r.w>=4))],
+  ['excl1','Exclusivité','Obtenir une carte promo exclusive',200,h=>Object.keys(h.excl||{}).length>=1],
+  ['excl5','Vitrine du démon','Obtenir 5 cartes promo exclusives',600,h=>Object.keys(h.excl||{}).length>=5],
+  ['trade1','Affaire conclue','Faire un échange avec le démon',50,h=>(h.trades||0)>=1],
+  ['trade10','Marchandage','Faire 10 échanges avec le démon',250,h=>(h.trades||0)>=10],
+  ['pact','Pacte signé','Signer le pacte du démon',20,h=>!!h.pact]
+];
+function checkHubAch(){
+  if(!HUB.hach){HUB.hach={};GAME_IDS.forEach(g=>{const a=(SAVES[g]||{}).ach||{};if(a.rich)HUB.hach.rich=1;if(a.daily7)HUB.hach.daily7=1})}   // déjà gagnés dans un jeu : pas de double récompense
+  HUB_ACH.forEach(([id,nm,ds,rw,t])=>{if(!HUB.hach[id]&&t(HUB)){HUB.hach[id]=1;HUB.coins+=rw;toast(`🏆 ${nm} — +${rw} 🪙`);beep([660,880,1100])}});saveHub();
+}
 function renderHub(){
   if(!$('promoLB'))checkThemes();
   renderHubTimer();
@@ -2991,7 +3037,8 @@ function renderHub(){
     say(`Tiens, tiens… une âme qui tremble devant les boosters. Je connais ce regard : tu as besoin de cartes, toujours plus de cartes.<br>Je peux t'en fournir, chaque jour, sans fin. Mon prix ? Presque rien. <i>Ton âme.</i>`,
       `<button class="blood" id="hubPact">✍️ Signer le pacte</button>`);
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
-  }else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`);
+  }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
+  else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`);
   else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat));
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
   else if(HUB.coins<100&&!HUB.timer.charges)say(pickLine(DLINES.broke),'','triste');
@@ -3012,6 +3059,13 @@ function renderHub(){
     const d=new Date(),n=(TOURNEY.day-d.getDay()+7)%7||7;
     box.push(`<div class="hub-card"><h3>🏆 Tournoi local</h3><div class="sub">Le prochain a lieu samedi (dans ${n} jour${n>1?'s':''}). Prépare ta collection : les cartes rares comptent.</div></div>`);
   }
+  checkHubAch();
+  {const og=GAME_IDS.filter(gameOpen);if(og.length){const tg=og.includes(HUB.tradeG)?HUB.tradeG:og[0];
+    box.push(`<div class="hub-card"><h3>🔁 Échange avec le démon</h3><div class="sub">Donne-lui tes doublons (il garde toujours au moins 1 exemplaire de chaque carte, et tes favoris), il te rend une carte <b>manquante</b> de rareté supérieure, prise dans tes boosters débloqués.</div>
+      <div style="margin:8px 0"><select id="tradeG">${og.map(g=>`<option value="${g}" ${g===tg?'selected':''}>${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select></div>
+      ${TRADES.map((t,i)=>{const d=dupesOf(tg,t.from).n,m=missingOf(tg,t.to).length;return `<div class="trade-offer"><span>${t.n} doublons ${esc(tierLbl(tg,t.from))} → 1 ${esc(tierLbl(tg,t.to))} manquante<br><span class="sub">tu en as ${d} · ${m} à découvrir</span></span><button class="gold" data-trade="${i}" ${d<t.n||!m?'disabled':''}>Échanger</button></div>`}).join('')}</div>`);}}
+  {const n=HUB_ACH.filter(a=>HUB.hach[a[0]]).length;
+    box.push(`<div class="hub-card"><h3>🏆 Succès de la boutique — ${n} / ${HUB_ACH.length}</h3><div class="sub">Communs à tous les jeux : portefeuille, fidélité, clefs, tournois, échanges.</div><details><summary class="sub" style="cursor:pointer;margin-top:6px">Voir la liste</summary><div class="hub-ach">${HUB_ACH.map(([id,nm,ds,rw])=>`<div class="${HUB.hach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${HUB.hach[id]?'🏆':'🔒'} ${esc(nm)}</b><br>${esc(ds)}</div>`).join('')}</div></details></div>`);}
   {const up=allEvents().filter(e=>!e.g||GAMES[e.g]).map(e=>({...e,dn:daysUntil(e.md)})).sort((a,b)=>a.dn-b.dn).slice(0,6);
     const mdTxt=md=>{const [m,d]=md.split('-');return `${+d} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m-1]}`};
     box.push(`<div class="hub-card"><h3>📅 Calendrier des événements</h3><div class="sub">Chaque jour d'événement, le démon offre un booster avec un reflet garanti à ta première visite.</div>
@@ -3030,11 +3084,13 @@ function renderHub(){
     const cost=G0.cfg.multiCost;
     if(!gameOpen(g)){
       const nb=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable).length;
-      return `<div class="door locked" data-g="${g}"><div class="ico">${G0.icon}</div><b>${esc(G0.short)}</b><div class="sub">${all.length.toLocaleString('fr-FR')} cartes · ${nb} booster${nb>1?'s':''}</div><div class="lk">${firstPick?'Ton premier jeu est offert':'🔒 Verrouillé'}</div>
+      const art=GAME_ART[g];
+      return `<div class="door locked" data-g="${g}">${art?`<div class="art ${art[1]?'contain':''}"><img src="${art[0]}" alt="${esc(G0.short)}" loading="lazy"></div>`:`<div class="ico">${G0.icon}</div>`}<b>${esc(G0.short)}</b><div class="sub">${all.length.toLocaleString('fr-FR')} cartes · ${nb} booster${nb>1?'s':''}</div><div class="lk">${firstPick?'Ton premier jeu est offert':'🔒 Verrouillé'}</div>
         <div class="acts">${firstPick?`<button class="main" data-pick="${g}">✍️ Choisir ce jeu</button>`:`<button class="main" data-ugk="${g}" ${HUB.keys<LOCK.gameKeys?'disabled':''}>🗝️ ${LOCK.gameKeys} clefs</button><button data-ugc="${g}" ${HUB.coins<LOCK.gameCoins?'disabled':''}>🪙 ${LOCK.gameCoins.toLocaleString('fr-FR')}</button>`}</div></div>`;
     }
     const nOpen=openSetsOf(g).length,nAll=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable).length;
-    return `<div class="door" data-g="${g}"><div class="ico">${G0.icon}</div><b>${esc(G0.short)}</b><div class="sub">${own.toLocaleString('fr-FR')} / ${all.length.toLocaleString('fr-FR')} cartes · ${sv.packs||0} boosters ouverts · 🔓 ${nOpen}/${nAll} boosters</div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div>
+    const art=GAME_ART[g];
+    return `<div class="door" data-g="${g}">${art?`<div class="art ${art[1]?'contain':''}"><img src="${art[0]}" alt="${esc(G0.short)}" loading="lazy"></div>`:`<div class="ico">${G0.icon}</div>`}<b>${esc(G0.short)}</b><div class="sub">${own.toLocaleString('fr-FR')} / ${all.length.toLocaleString('fr-FR')} cartes · ${sv.packs||0} boosters ouverts · 🔓 ${nOpen}/${nAll} boosters</div><div class="prog"><i style="width:${pc.toFixed(1)}%"></i></div>
       <div class="acts"><button class="main" data-enter="${g}">Entrer</button><button data-display="${g}" title="Le démon te vend une display du set choisi">📦 Display · ${cost.toLocaleString('fr-FR')} 🪙</button></div></div>`;
   }).join('')+COMING_SOON.map(c=>`<div class="door soon"><div class="ico">${c.icon}</div><b>${esc(c.short)}</b><div class="sub">Le démon négocie encore avec ce fournisseur…</div><div class="acts"><span class="soon-tag">Arrive bientôt</span></div></div>`).join('');
   /* actions */
@@ -3042,6 +3098,8 @@ function renderHub(){
   $('hub').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const g=b.dataset.pick;if(unlockGame(g,'free')){toast(`${GAMES[g].icon} ${GAMES[g].short} : choisis maintenant ton premier booster`);enterGame(g)}});
   $('hub').querySelectorAll('[data-ugk]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugk,'key')){say('Une porte de plus s\'ouvre… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugk),1400)}});
   $('hub').querySelectorAll('[data-ugc]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugc,'coins')){say('Ah, le doux tintement des pièces… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugc),1400)}});
+  const tgs=$('tradeG');if(tgs)tgs.onchange=()=>{HUB.tradeG=tgs.value;saveHub();renderHub()};
+  $('hub').querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>doTrade(tgs.value,TRADES[+b.dataset.trade]));
   $('hub').querySelectorAll('[data-excl]').forEach(im=>im.onclick=()=>showPromo(THEMES.find(t=>t.id===im.dataset.excl),false));
   $('hub').querySelectorAll('[data-caldel]').forEach(b=>b.onclick=()=>{const [md,...n]=b.dataset.caldel.split('|');HUB.cal=HUB.cal.filter(e=>!(e.md===md&&e.name===n.join('|')));saveHub();renderHub()});
   const ca=$('calAdd');if(ca)ca.onclick=()=>{const v=$('calDate').value,n=$('calName').value.trim();if(!v||!n){toast('Indique une date et un nom');return}HUB.cal.push({md:v.slice(5),name:n,g:$('calGame').value||undefined});saveHub();toast('📅 Date ajoutée');renderHub()};
@@ -3086,14 +3144,14 @@ function runTourney(g){
     if(coins){HUB.coins+=coins;lots.push(`${coins} 🪙`)}
     saveHub();
     log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${w}–${l}</b> : ${lots.length?'tu gagnes '+lots.join(', ')+' !':'rien cette fois…'}</div>`);
-    say(w>=4?'Invaincue ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':w>=2?'Pas mal du tout. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Aïe. Le quartier a été cruel… Mon comptoir, lui, reste ouvert.','',w>=3?'arrogant':w<=1?'triste':null);
+    say(w>=4?'Invaincue ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':w>=2?'Pas mal du tout. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Aïe. Le quartier a été cruel… Mon comptoir, lui, reste ouvert.','',w>=4?'heureux':w>=3?'arrogant':w<=1?'triste':null);
     setTimeout(renderHub,2400);
   },700*(rounds.length+1));
 }
 $('hubDaily').onclick=()=>{
   if(HUB.lastDaily===todayStr())return;
   const c=GCFG(GAME_IDS[0]);HUB.lastDaily=todayStr();HUB.dailyN=(HUB.dailyN||0)+1;HUB.coins+=c.daily;saveHub();
-  toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);dailyKey();renderHub();setTimeout(renderHub,800);
+  toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);dailyKey();renderHub();say('Voilà ta ration du jour. Reviens demain… tu reviendras, je le sais.','','heureux');
 };
 $('btnHub').onclick=showHub;
 showHub();

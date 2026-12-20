@@ -107,3 +107,9 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Données : games/rb.json, généré par gen_rb.py depuis cards.json de github.com/LouisCourrian/riftbound-cards (MIT). Pour mettre à jour : télécharger la dernière release cards.json puis python3 gen_rb.py cards.json.
 - Packs de 14 cartes : 7 C, 3 U, 1 foil (C/U/R/E), 2 Rare ou mieux (Radiance : 1 Rare/Épique + 1 premium), 1 rune/jeton. Origins : taux publiés (Épique ~1/4 packs, Alt Art ~2/box, Overnumber ~1/3 box, Signature ~1/10 overnumbers). Autres sets, slot foil et slot rune : estimations. Ultime d'Unleashed (Baron Nashor) < 0,1 %. L'Ultime de Radiance n'est pas identifié dans les données.
 - Sachets improvisés : packs/rb/. 5 collections à thème (Piltover et Zaun, K/DA, Demacia, Noxus, Poros) et 7 dates au calendrier.
+
+=== v8.1 — Échanges, succès de la boutique, nouveaux visuels ===
+- Échange avec le démon (boutique) : 5 doublons C/U → 1 carte rare manquante ; 5 doublons R → 1 RR manquante ; 3 doublons RR → 1 carte de la plus haute rareté manquante. Toujours 1 exemplaire gardé ; cartes prises dans les boosters débloqués.
+- Succès de la boutique (14) : portefeuille, fidélité, clefs, jeux débloqués, tournois, exclusivités, échanges. « Trésorier » et « Fidèle » ne sont plus comptés par jeu (pas de double récompense pour ceux déjà gagnés).
+- Démon : têtes « très heureux » (bonus du jour, échange, tournoi 4-0) et « surprise » (au retour après une carte de la plus haute rareté ou un God Pack).
+- Nouveau logo d'appli (icon-192/512, apple-touch-icon), fond de boutique tiré du logo, bannières des jeux (logo WS officiel, bannière Kayou de MLP Merch, logo du sachet BP01, illustration Riftbound), dos de carte Riftbound stylisé (images/rb-back.webp).

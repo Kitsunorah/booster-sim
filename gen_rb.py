@@ -21,7 +21,7 @@ def rar(c):
     if m and int(m[1])>int(m[2]):return 'Overnumber'
     return c['rarity']
 FOIL={'Common':.55,'Uncommon':.30,'Rare':.12,'Epic':.03}
-out={"meta":{"icon":"⚔️","short":"Riftbound","h1":"Riftbound — Booster Sim","packLabel":"RIFTBOUND","back":"RIFTBOUND",
+out={"meta":{"icon":"⚔️","short":"Riftbound","h1":"Riftbound — Booster Sim","packLabel":"RIFTBOUND","back":"RIFTBOUND","backImg":"images/rb-back.webp",
   "footer":"Cartes : riftbound-cards (MIT) d'après la galerie officielle · Taux : Origins publiés, autres sets et slots foil/rune estimés · Riftbound © Riot Games · Simulateur non officiel de fan, usage personnel",
   "charExclude":["Rune","Alt Rune","Token"]},
  "rarities":{
@@ -58,7 +58,7 @@ for code,name,c1,c2 in SETS:
         slots=[['Common']]*7+[['Uncommon']]*3+[[fr]]+([prem,prem] if two else [['Rare','Epic'],prem])+([rune] if rune else [])
         types.append({"n":round(24*fp,4),"slots":slots})
     out["sets"][code]={"name":f"{name} ({code.upper()})","short":name,"colors":[c1,c2],"boxPacks":24,"packSize":14 if rune else 13,
-        "types":types,"off":{},"est":1,"weights":{k:round(v,8) for k,v in w.items()},"alias":{},"back":"","cards":rows}
+        "types":types,"off":{},"est":1,"weights":{k:round(v,8) for k,v in w.items()},"alias":{},"back":"images/rb-back.webp","cards":rows}
     print(code,len(rows),cnt)
 os.makedirs('games',exist_ok=True)
 json.dump(out,open('games/rb.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
