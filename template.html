@@ -3281,7 +3281,7 @@ function renderHub(){
   }
   if(sat){
     const done=HUB.tourn[td]||{},played=Object.keys(done).length>0;
-    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙. Entre 4 et 16 joueurs se présentent, le classement se joue au hasard. Lots : au moins 1 booster du set du jour + 1 carte promo (quand le jeu en a) ; une display + une promo de prestige pour la 1re place d'un tournoi plein.</div>
+    box.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙. Entre 4 et 16 joueurs se présentent, le classement se joue au hasard. Lots : au moins 1 booster du set du jour + 1 carte promo (Weiss Schwarz : une carte à reflet garantie à la place) ; une display + une promo de prestige pour la 1re place d'un tournoi plein.</div>
       ${TOURN_GAMES().filter(gameOpen).map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.rank?r.rank+(r.rank===1?'re':'e')+' sur '+r.n:r.w+'–'+r.l}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
       ${COMING_SOON.map(c=>`<div class="prize soon"><span>${c.icon} ${esc(c.short)}</span><span class="sub">Arrive bientôt</span></div>`).join('')}
       <div class="tlog" id="tlog"></div></div>`);
@@ -3395,14 +3395,14 @@ function runTourney(g){
     let nb=Math.max(1,Math.round(1+(multi-1)*Math.pow(score,2.5)*(0.25+0.75*size)));
     if(rank===1&&N===16)nb=multi;
     const isDisplay=nb>=multi;
-    HUB.prizes.push({g,k,n:nb,label:isDisplay?`Display ${setName} (${nb} boosters, 1re place sur ${N})`:`${nb} booster${nb>1?'s':''} ${setName} (tournoi, ${rank}e sur ${N})`});
+    HUB.prizes.push({g,k,n:nb,label:isDisplay?`Display ${setName} (${nb} boosters, 1re place sur ${N})`:`${nb} booster${nb>1?'s':''} ${setName} (tournoi, ${rank===1?"1re":rank+"e"} sur ${N})`});
     lots.push(isDisplay?`une display ${esc(setName)}`:`${nb} booster${nb>1?'s':''} ${esc(setName)}`);
     const pool=promoPool(g);
     if(pool.length){
       const top=pool.filter(c=>c.t==='top'),pr=rank===1||(rank<=Math.ceil(N/8)&&Math.random()<.5)?(top.length?top:pool):(pool.filter(c=>c.t!=='top').length?pool.filter(c=>c.t!=='top'):pool);
       const promo=pr[Math.floor(Math.random()*pr.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);
       lots.push(`la carte promo « ${esc(promo.nm)} »`);HUB.lastPromo={g,id:promo.id,at:Date.now()};
-    }else{const c=Math.round(100+300*score*(0.5+size/2));HUB.coins+=c;lots.push(`${c} 🪙 (ce jeu n'a pas encore de cartes promo)`)}
+    }else{HUB.prizes.push({g,k,n:1,reflet:true,label:`Booster reflet garanti ${setName} (à la place d'une promo)`});lots.push('un booster avec une carte à reflet garantie')}   // WS : pas de promos IRL, un reflet garanti à la place
     saveHub();
     log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${rank===1?'🥇 1re':rank===2?'🥈 2e':rank===3?'🥉 3e':rank+'e'} place sur ${N}</b> (${w}–${l}) : tu gagnes ${lots.join(' et ')} !</div>`);
     say(rank===1?'Première place ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':rank<=Math.ceil(N/3)?'Belle place. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Le classement a été cruel… mais personne ne repart les mains vides de chez moi.','',rank===1?'heureux':rank<=Math.ceil(N/3)?'arrogant':'triste');

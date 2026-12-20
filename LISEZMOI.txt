@@ -157,3 +157,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Vrais sachets Lorcana 1, 2, 5 et 9 (fournis par Norah) : les 14 sets Lorcana ont leur vraie photo.
 - Riftbound : 363 cartes promo (riftbound.org) dans « Promos Riftbound », hors boosters, gagnées en tournoi.
 - Tournoi refait : 4 à 16 joueurs tirés au hasard, classement au hasard ; au moins 1 booster + 1 promo, jusqu'à une display + une promo de prestige (1re place, 16 joueurs).
+- Lorcana : 216 cartes promo (sets promo Lorcast) dans « Promos Lorcana », gagnées en tournoi. WS : un booster à reflet garanti à la place d'une promo.
