@@ -1,0 +1,2345 @@
+{
+"source": "fftcg.fr/card/search?set[]=promo",
+"cards": [
+[
+"PR-A-001",
+"Cloud",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-A-1-711997388.jpeg",
+"",
+""
+],
+[
+"PR-A-002",
+"Nuage de Ténèbres/ Chevalier Oignon",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-A-2-781897622.jpeg",
+"",
+""
+],
+[
+"PR-A-003",
+"Final Fantasy XIV",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-A-3-1131726867.jpeg",
+"",
+""
+],
+[
+"PR-A-004",
+"Golbez/ Cecil",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-A-4-535786396.jpg",
+"",
+""
+],
+[
+"PR-A-005",
+"Grenat",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-A-5-1385887403.jpg",
+"",
+""
+],
+[
+"PR-001",
+"Séphiroth",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-1-969384967.png",
+"",
+""
+],
+[
+"PR-002",
+"Vincent",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-2-1843308312.jpg",
+"",
+""
+],
+[
+"PR-003",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-3-153391036.png",
+"",
+""
+],
+[
+"PR-004H",
+"Lann",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-4H-1301213079.png",
+"",
+""
+],
+[
+"PR-005R",
+"Laguna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-5R-1845781663.png",
+"",
+""
+],
+[
+"PR-006H",
+"Chevalier Oignon",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-6H-614525442.png",
+"",
+""
+],
+[
+"PR-007R",
+"Sazh",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-7R-2105643395.png",
+"",
+""
+],
+[
+"PR-008R",
+"Gabranth",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-8R-1456581703.png",
+"",
+""
+],
+[
+"PR-009H",
+"Kaïn",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-9H-546216597.png",
+"",
+""
+],
+[
+"PR-010H",
+"Cecil",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-10H-2014044825.png",
+"",
+""
+],
+[
+"PR-011R",
+"Bartz",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-11R-1332442671.png",
+"",
+""
+],
+[
+"PR-012R",
+"Ace",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-12R-563246116.png",
+"",
+""
+],
+[
+"PR-013R",
+"Tarask",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-13R-1086413292.png",
+"",
+""
+],
+[
+"PR-014C",
+"Kweena",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-14C-2093034567.png",
+"",
+""
+],
+[
+"PR-015R",
+"Steiner",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-15R-1477761091.png",
+"",
+""
+],
+[
+"PR-016R",
+"Rem",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-16R-1392082299.png",
+"",
+""
+],
+[
+"PR-017R",
+"Arecia Al-Rashia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-17R-1673046194.png",
+"",
+""
+],
+[
+"PR-018R",
+"Nine",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-18R-831618424.png",
+"",
+""
+],
+[
+"PR-019H",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-4-145H-285651482.png",
+"",
+""
+],
+[
+"PR-020R",
+"Guerrier de la lumière",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-20R-436775052.png",
+"",
+""
+],
+[
+"PR-021L",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-21L-665474534.png",
+"",
+""
+],
+[
+"PR-022H",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-22H-1948010563.png",
+"",
+""
+],
+[
+"PR-023R",
+"Yuna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-23R-126346712.png",
+"",
+""
+],
+[
+"PR-024H",
+"Golbez",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-24H-1758538676.png",
+"",
+""
+],
+[
+"PR-025H",
+"Machina",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-25H-1320098187.png",
+"",
+""
+],
+[
+"PR-026H",
+"Serah",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-26H-348720829.png",
+"",
+""
+],
+[
+"PR-027H",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-27H-2033274010.png",
+"",
+""
+],
+[
+"PR-028",
+"Guerrier de la lumière",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-28-1189135642.png",
+"",
+""
+],
+[
+"PR-029H",
+"Vincent",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-29H-2026747835.png",
+"",
+""
+],
+[
+"PR-030H",
+"Exdeath",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-30H-1477300339.png",
+"",
+""
+],
+[
+"PR-031H",
+"Guy",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-31H-631883830.png",
+"",
+""
+],
+[
+"PR-032H",
+"Wol",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-32H-1840881892.png",
+"",
+""
+],
+[
+"PR-033R",
+"March",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-33R-1518455296.png",
+"",
+""
+],
+[
+"PR-034H",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-34H-1883011725.png",
+"",
+""
+],
+[
+"PR-035H",
+"Refia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-35H-1894752413.png",
+"",
+""
+],
+[
+"PR-036H",
+"Yuri",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-36H-671277147.png",
+"",
+""
+],
+[
+"PR-037H",
+"Yang",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-37H-830561383.png",
+"",
+""
+],
+[
+"PR-038R",
+"Estinien",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-38R-2039803195.png",
+"",
+""
+],
+[
+"PR-039L",
+"Noctis",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-39L-135639936.png",
+"",
+""
+],
+[
+"PR-040H",
+"Lasswell",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-40H-1711167004.jpeg",
+"",
+""
+],
+[
+"PR-041H",
+"Yuna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-41H-1189427891.png",
+"",
+""
+],
+[
+"PR-042H",
+"Kam'lanaut",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-42H-1713987262.png",
+"",
+""
+],
+[
+"PR-043H",
+"Bahamut",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-43H-836240967.png",
+"",
+""
+],
+[
+"PR-044L",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-44L-1562347329.png",
+"",
+""
+],
+[
+"PR-045R",
+"Cagnazzo",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-45R-690081685.png",
+"",
+""
+],
+[
+"PR-046H",
+"Illua",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-46H-1967212144.png",
+"",
+""
+],
+[
+"PR-047L",
+"Y'shtola",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-47L-556409840.jpeg",
+"",
+""
+],
+[
+"PR-048L",
+"Hraesvelgr",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-48L-1743190539.png",
+"",
+""
+],
+[
+"PR-049H",
+"Raubahn",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-49H-1945182570.jpeg",
+"",
+""
+],
+[
+"PR-050H",
+"Bartz",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-50H-1874996234.png",
+"",
+""
+],
+[
+"PR-051",
+"Rydia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-51-8529554.png",
+"",
+""
+],
+[
+"PR-052L",
+"Nael",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-52L-2004276670.png",
+"",
+""
+],
+[
+"PR-053H",
+"Vincent",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-53H-422341013.png",
+"",
+""
+],
+[
+"PR-054H",
+"Galdes",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-54H-67214632.png",
+"",
+""
+],
+[
+"PR-055",
+"Yuri",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-55-1889566640.png",
+"",
+""
+],
+[
+"PR-056L",
+"Djidane",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-56L-517745705.jpeg",
+"",
+""
+],
+[
+"PR-057C",
+"Pampa",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-57C-414132219.png",
+"",
+""
+],
+[
+"PR-058H",
+"Alba",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-58H-348620109.png",
+"",
+""
+],
+[
+"PR-059H",
+"Glasya-labolas",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-59H-1454060295.png",
+"",
+""
+],
+[
+"PR-060L",
+"Squall",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-60L-2136809383.png",
+"",
+""
+],
+[
+"PR-061H",
+"Tidus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-61H-1221277365.png",
+"",
+""
+],
+[
+"PR-062H",
+"Arkh",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-62H-142975582.png",
+"",
+""
+],
+[
+"PR-063",
+"Tifa",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-63-2030766933.png",
+"",
+""
+],
+[
+"PR-064H",
+"Caetuna, l'Cie de l'Oiseau Vermillon",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-64H-1699128531.png",
+"",
+""
+],
+[
+"PR-065R",
+"March",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-65R-913635267.png",
+"",
+""
+],
+[
+"PR-066H",
+"Sibylle stellaire",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-66H-634465036.png",
+"",
+""
+],
+[
+"PR-067",
+"Aranea",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-67-1321046446.png",
+"",
+""
+],
+[
+"PR-068H",
+"Cindy",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-68H-764440013.png",
+"",
+""
+],
+[
+"PR-069H",
+"Princesse Zombie",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-69H-501896479.png",
+"",
+""
+],
+[
+"PR-070H",
+"Kain",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-70H-204101680.png",
+"",
+""
+],
+[
+"PR-071H",
+"Zack",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-70H-357128963.png",
+"",
+""
+],
+[
+"PR-072L",
+"Chelinka",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-72L-1995941638.png",
+"",
+""
+],
+[
+"PR-073H",
+"Djidane",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-73H-1538841390.png",
+"",
+""
+],
+[
+"PR-074R",
+"Cid du clan Hardi",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-74R-640548869.png",
+"",
+""
+],
+[
+"PR-075",
+"Yuna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-75-1382716649.png",
+"",
+""
+],
+[
+"PR-076H",
+"Emet-Selch",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-76H-1385562351.png",
+"",
+""
+],
+[
+"PR-077H",
+"Famfrit",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-77H-1384204342.png",
+"",
+""
+],
+[
+"PR-078H",
+"Yuri",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-78H-1341071446.png",
+"",
+""
+],
+[
+"PR-079S",
+"Aerith",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-79S-1546991798.png",
+"",
+""
+],
+[
+"PR-080L",
+"Vincent",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-80L-103992179.png",
+"",
+""
+],
+[
+"PR-081S",
+"Vincent",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-81S-2031573732.png",
+"",
+""
+],
+[
+"PR-082H",
+"Sephiroth",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-82H-216761819.jpeg",
+"",
+""
+],
+[
+"PR-083L",
+"Bartz",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-83L-1423350446.jpeg",
+"",
+""
+],
+[
+"PR-084L",
+"Jecht l'Ultime Chimère",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-84L-1282864426.png",
+"",
+""
+],
+[
+"PR-085",
+"Clan Hardi",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-85-1433084911.jpeg",
+"",
+""
+],
+[
+"PR-086H",
+"Tilika",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-86H-1926842031.png",
+"",
+""
+],
+[
+"PR-087H",
+"Edge",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-87H-1386599965.png",
+"",
+""
+],
+[
+"PR-088H",
+"Relm",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-88H-175367601.png",
+"",
+""
+],
+[
+"PR-089H",
+"Ifrita",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-89H-729455626.png",
+"",
+""
+],
+[
+"PR-090L",
+"Golbez",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-90L-180709046.png",
+"",
+""
+],
+[
+"PR-091R",
+"Bhunivelze",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-91R-1921894089.png",
+"",
+""
+],
+[
+"PR-092R",
+"Glauca",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-92R-1451610525.png",
+"",
+""
+],
+[
+"PR-093H",
+"Zaléra",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-93H-462390781.png",
+"",
+""
+],
+[
+"PR-094R",
+"Cyan",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-94R-791626534.png",
+"",
+""
+],
+[
+"PR-095H",
+"Nyx",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-95H-1932473205.png",
+"",
+""
+],
+[
+"PR-096L",
+"Barret",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-96L-483867920.png",
+"",
+""
+],
+[
+"PR-097H",
+"Tifa",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-97H-1604067528.png",
+"",
+""
+],
+[
+"PR-098H",
+"Merlwyb",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-98H-300877140.png",
+"",
+""
+],
+[
+"PR-099R",
+"L'exarque du Cristal",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-99R-542650804.png",
+"",
+""
+],
+[
+"PR-100S",
+"Minfilia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-100S-586701233.png",
+"",
+""
+],
+[
+"PR-101H",
+"Kunshira",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-101H-205329851.png",
+"",
+""
+],
+[
+"PR-102",
+"Noctis",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-102-933218270.png",
+"",
+""
+],
+[
+"PR-103",
+"Bartz",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-103-650912581.png",
+"",
+""
+],
+[
+"PR-104R",
+"Norschtalen",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-104R-1771944843.png",
+"",
+""
+],
+[
+"PR-105H",
+"Rain",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-105H-864520622.png",
+"",
+""
+],
+[
+"PR-106R",
+"Sarah (MOBIUS)",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-106R-622297837.png",
+"",
+""
+],
+[
+"PR-107H",
+"Empereur d'Aldore",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-107H-408022824.png",
+"",
+""
+],
+[
+"PR-108",
+"Squall",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-108-401292309.jpg",
+"",
+""
+],
+[
+"PR-109",
+"Yuna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-109-1328064296.jpg",
+"",
+""
+],
+[
+"PR-110",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-110-719816551.jpg",
+"",
+""
+],
+[
+"PR-111",
+"Yuna & Tidus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-111-1968413413.jpeg",
+"",
+""
+],
+[
+"PR-112L",
+"Aerith",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-112L-765161165.jpg",
+"",
+""
+],
+[
+"PR-113H",
+"Serah",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-113H-123327241.jpg",
+"",
+""
+],
+[
+"PR-114R",
+"Yang",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-114R-143932184.jpg",
+"",
+""
+],
+[
+"PR-115H",
+"Lilisette",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-115H-146570668.jpg",
+"",
+""
+],
+[
+"PR-116R",
+"Terra",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-116R-1172424836.png",
+"",
+""
+],
+[
+"PR-117R",
+"Regis",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-117R-203601552.png",
+"",
+""
+],
+[
+"PR-118",
+"Noel",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-118-1682569352.jpg",
+"",
+""
+],
+[
+"PR-119H",
+"Aphmau",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-119H-870484646.png",
+"",
+""
+],
+[
+"PR-120H",
+"Pénélo",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-120H-1507948925.jpg",
+"",
+""
+],
+[
+"PR-121H",
+"Linoa",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-121H-302169608.jpg",
+"",
+""
+],
+[
+"PR-122H",
+"Djidane",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-122H-943205384.png",
+"",
+""
+],
+[
+"PR-123S",
+"Sin",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-123S-1317014465.jpg",
+"",
+""
+],
+[
+"PR-124H",
+"Amaterasu",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-124H-1843926227.png",
+"",
+""
+],
+[
+"PR-125L",
+"Sonon",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-125L-1774393710.jpg",
+"",
+""
+],
+[
+"PR-126H",
+"Squall",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-126H-1806336431.png",
+"",
+""
+],
+[
+"PR-127H",
+"Tifa",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-127H-1759304640.png",
+"",
+""
+],
+[
+"PR-128H",
+"Typhon",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-128H-1537000268.jpg",
+"",
+""
+],
+[
+"PR-129S",
+"Auron",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-129S-849654613.png",
+"",
+""
+],
+[
+"PR-130H",
+"Susano, le Kami de la fougue",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-130H-383544143.jpg",
+"",
+""
+],
+[
+"PR-131H",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-131H-794347437.jpg",
+"",
+""
+],
+[
+"PR-132L",
+"Yuna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-132L-1527545125.jpg",
+"",
+""
+],
+[
+"PR-133H",
+"Arkh",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-133H-1668704090.png",
+"",
+""
+],
+[
+"PR-134S",
+"Jessie",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-134S-274329139.jpg",
+"",
+""
+],
+[
+"PR-135R",
+"Ixion",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-135R-2088907427.png",
+"",
+""
+],
+[
+"PR-136H",
+"Madame Edel",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-136H-572691067.png",
+"",
+""
+],
+[
+"PR-137S",
+"Prompto",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-137S-1467240854.png",
+"",
+""
+],
+[
+"PR-138",
+"Zenos",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-138-973585325.png",
+"",
+""
+],
+[
+"PR-139H",
+"Alisaie",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-139H-1063215288.png",
+"",
+""
+],
+[
+"PR-140R",
+"Tyro",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-140R-1602980652.png",
+"",
+""
+],
+[
+"PR-141L",
+"Graziella Wezett",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-141L-41544787.png",
+"",
+""
+],
+[
+"PR-142L",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-142L-2088450405.png",
+"",
+""
+],
+[
+"PR-143",
+"Grenat",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-143-996602827.jpg",
+"",
+""
+],
+[
+"PR-144R",
+"Lakshmi, la Béatificatrice onirique",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-144R-1420786018.jpg",
+"",
+""
+],
+[
+"PR-145H",
+"Agrias",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-145H-786179077.png",
+"",
+""
+],
+[
+"PR-146S",
+"Vanille",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-146S-860903853.png",
+"",
+""
+],
+[
+"PR-147H",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-147H-301561964.png",
+"",
+""
+],
+[
+"PR-148L",
+"Princesse Sarah",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-148L-967415274.jpg",
+"",
+""
+],
+[
+"PR-149H",
+"Darkness Manifest",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-149H-1068955066.jpg",
+"",
+""
+],
+[
+"PR-150",
+"The Scions of the Seventh Dawn",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-150-1968569306.png",
+"",
+""
+],
+[
+"PR-151R",
+"Reeve",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-151R-44555765.png",
+"",
+""
+],
+[
+"PR-152H",
+"Arciela",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-152H-1413952481.png",
+"",
+""
+],
+[
+"PR-154R",
+"Fenrir",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-154R-1226975540.jpg",
+"",
+""
+],
+[
+"PR-155",
+"Laguna",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-155-1921290731.jpg",
+"",
+""
+],
+[
+"PR-156",
+"Zack",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-156-308302652.jpg",
+"",
+""
+],
+[
+"PR-157",
+"Aerith",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-157-837010909.jpg",
+"",
+""
+],
+[
+"PR-158",
+"Snow & Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-158-438809217.jpg",
+"",
+""
+],
+[
+"PR-159L",
+"Kurasame",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-159L-294106327.jpg",
+"",
+""
+],
+[
+"PR-160H",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-160H-1014109957.png",
+"",
+""
+],
+[
+"PR-161R",
+"Fina",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-161R-525670420.jpg",
+"",
+""
+],
+[
+"PR-162R",
+"Locke",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-162R-1221579979.jpg",
+"",
+""
+],
+[
+"PR-163H",
+"Marthym",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-163H-605478903.jpg",
+"",
+""
+],
+[
+"PR-164H",
+"Ashe",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-164H-1351708569.jpg",
+"",
+""
+],
+[
+"PR-165L",
+"Venat",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-165L-1665019673.png",
+"",
+""
+],
+[
+"PR-166H",
+"Lunafreya",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-166H-1877054195.jpg",
+"",
+""
+],
+[
+"PR-167H",
+"Dragon des brumes",
+"Promo ★",
+"https://www.fftcg.fr/img/cards/card-PR-167H-619118984.png",
+"",
+""
+],
+[
+"PR-168L",
+"Rufus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-168L-605677662.png",
+"",
+""
+],
+[
+"PR-169L",
+"Y'shtola",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-169L-743465556.jpg",
+"",
+""
+],
+[
+"PR-170L",
+"Terra",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-170L-387650250.png",
+"",
+""
+],
+[
+"PR-171",
+"Guerrier de la lumière",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-171-872053334.jpg",
+"",
+""
+],
+[
+"PR-172C",
+"Cùchulainn, l'Impure",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-172C-1745563250.jpg",
+"",
+""
+],
+[
+"PR-173R",
+"Alphinaud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-173R-374354275.jpg",
+"",
+""
+],
+[
+"PR-174S",
+"Tseng",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-174S-443239348.jpg",
+"",
+""
+],
+[
+"PR-175R",
+"Locke",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-175R-2035172334.jpg",
+"",
+""
+],
+[
+"PR-176L",
+"Ifrit (XVI)",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-176L-334101119.png",
+"",
+""
+],
+[
+"PR-177H",
+"L'Empereur",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-177H-804769974.jpg",
+"",
+""
+],
+[
+"PR-178H",
+"Ifrit",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-178H-1764441591.png",
+"",
+""
+],
+[
+"PR-179H",
+"Rughadjeen, Général du Serpent Céleste",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-179H-480113292.png",
+"",
+""
+],
+[
+"PR-180R",
+"Ignis",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-180R-266872251.jpg",
+"",
+""
+],
+[
+"PR-181R",
+"Zack",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-181R-1424755964.png",
+"",
+""
+],
+[
+"PR-182L",
+"Zack",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-182L-1591134681.png",
+"",
+""
+],
+[
+"PR-183H",
+"Rouge XIII",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-183H-1589010749.png",
+"",
+""
+],
+[
+"PR-184R",
+"Odin",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-184R-824320830.jpg",
+"",
+""
+],
+[
+"PR-185R",
+"Serjes",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-185R-90820855.jpg",
+"",
+""
+],
+[
+"PR-186H",
+"Garland",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-186H-1594998303.jpg",
+"",
+""
+],
+[
+"PR-187H",
+"Emet-Selch",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-187H-329279201.jpg",
+"",
+""
+],
+[
+"PR-188L",
+"Vincent",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-188L-94315921.jpg",
+"",
+""
+],
+[
+"PR-189H",
+"Eiko",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-189H-910983751.png",
+"",
+""
+],
+[
+"PR-190R",
+"Alphinaud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-190R-563189836.png",
+"",
+""
+],
+[
+"PR-191R",
+"Leo",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-191R-1899205145.png",
+"",
+""
+],
+[
+"PR-192L",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-192L-1641100414.png",
+"",
+""
+],
+[
+"PR-193L",
+"Thancred",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-193L-1782163489.png",
+"",
+""
+],
+[
+"PR-194L",
+"Akstar",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-194L-203933834.png",
+"",
+""
+],
+[
+"PR-195L",
+"Vaan",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-195L-957182802.png",
+"",
+""
+],
+[
+"PR-196",
+"Balthier & Fran",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-196-5959871.jpg",
+"",
+""
+],
+[
+"PR-197C",
+"Leviathan",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-197C-13302985.jpg",
+"",
+""
+],
+[
+"PR-198R",
+"Emina",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-198R-355628512.jpg",
+"",
+""
+],
+[
+"PR-199R",
+"Djidane",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-199R-824532096.jpg",
+"",
+""
+],
+[
+"PR-200R",
+"Guerrier de la Lumière",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-200R-1639080926.jpg",
+"",
+""
+],
+[
+"PR-201H",
+"Erenville",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-201H-750112557.png",
+"",
+""
+],
+[
+"PR-202H",
+"Ultima Arma",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-202H-846065816.jpg",
+"",
+""
+],
+[
+"PR-203H",
+"Physalis",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-203H-1429634927.png",
+"",
+""
+],
+[
+"PR-204L",
+"Cécil",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-204L-40621670.jpg",
+"",
+""
+],
+[
+"PR-205H",
+"Golbez",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-205H-836463038.jpg",
+"",
+""
+],
+[
+"PR-206H",
+"Lightning",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-206H-349550943.png",
+"",
+""
+],
+[
+"PR-207",
+"Aerith",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-207-1165256554.png",
+"",
+""
+],
+[
+"PR-208H",
+"Tifa",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-208H-864837889.png",
+"",
+""
+],
+[
+"PR-209R",
+"Shiva (FFXVI)",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-209R-1185239788.jpg",
+"",
+""
+],
+[
+"PR-210H",
+"G'raha Tia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-210H-1907761626.png",
+"",
+""
+],
+[
+"PR-211R",
+"Celes",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-211R-1138504674.jpg",
+"",
+""
+],
+[
+"PR-212H",
+"Ramuh (XVI)",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-212H-1267217913.png",
+"",
+""
+],
+[
+"PR-213H",
+"Alisaie",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-213H-1714903986.png",
+"",
+""
+],
+[
+"PR-214R",
+"Alphinaud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-214R-42376771.png",
+"",
+""
+],
+[
+"PR-215S",
+"Urianger",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-215S-2001672357.png",
+"",
+""
+],
+[
+"PR-216R",
+"Estinien",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-216R-1082736962.png",
+"",
+""
+],
+[
+"PR-217H",
+"G'raha Tia",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-217H-725493672.png",
+"",
+""
+],
+[
+"PR-218R",
+"Krile (XIV)",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-218R-1923551219.png",
+"",
+""
+],
+[
+"PR-219L",
+"Thancred",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-219L-1364782820.png",
+"",
+""
+],
+[
+"PR-220H",
+"Tataru",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-220H-1490906367.png",
+"",
+""
+],
+[
+"PR-221L",
+"Y'shtola",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-221L-363391659.png",
+"",
+""
+],
+[
+"PR-222H",
+"Seymour",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-222H-1597851174.png",
+"",
+""
+],
+[
+"PR-223L",
+"Fran",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-223L-702778393.png",
+"",
+""
+],
+[
+"PR-224L",
+"Selh'teus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-224L-349211640.png",
+"",
+""
+],
+[
+"PR-225L",
+"Locke",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-225L-1088867428.png",
+"",
+""
+],
+[
+"PR-226L",
+"Tidus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-226L-1780733403.png",
+"",
+""
+],
+[
+"PR-227",
+"Tidus",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-227-1134850226.png",
+"",
+""
+],
+[
+"PR-228L",
+"Aerith",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-228L-651881442.jpg",
+"",
+""
+],
+[
+"PR-229S",
+"Lulu",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-229S-575123245.jpg",
+"",
+""
+],
+[
+"PR-231C",
+"Krile",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-231C-1734823846.jpg",
+"",
+""
+],
+[
+"PR-232R",
+"Fina",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-232R-34418050.jpg",
+"",
+""
+],
+[
+"PR-233L",
+"Fina obscure",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-233L-539143600.png",
+"",
+""
+],
+[
+"PR-234",
+"Cloud",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-234-1629882972.png",
+"",
+""
+],
+[
+"PR-235H",
+"Ravana",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-235H-2066263614.png",
+"",
+""
+],
+[
+"PR-236H",
+"Taivas",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-236H-258053258.jpg",
+"",
+""
+],
+[
+"PR-237R",
+"Jénova SYNTHÈSE",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-237R-1492499287.jpg",
+"",
+""
+],
+[
+"PR-238H",
+"Balthier",
+"Promo",
+"https://www.fftcg.fr/img/cards/card-PR-238H-1729464024.jpg",
+"",
+""
+]
+],
+"dup": {
+"PR-153H": "PR-124H"
+},
+"h": {
+"PR-A-001": "0111000011111111000000000000000010000000000000000111100001111111111110000011111111111100001111111111110000111111111111001110111100110000000100000111100000000000111000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111110111111111111111000000000000000000000000000000000000000000000000",
+"PR-A-002": "0001000000000000000000000000000000000000000000001111110111100110111111001100111011111100001110001001011000111100100111110111111111100001111111111111000111111000111001110111111111101101000110100000100011000000111111111111111100011111111111000000000000000110000000011000000000000000000000001100000000000000111111111100000011000001100000000000000000000000",
+"PR-A-003": "0000010001111111000001000111111100000100011111110000000001111111000011110111111100111111111100001011001111100000101000001110000000100000011000001000000001100000000000000111000100000000111111010000000011111110000000101111111000000000011111110000000001111011000000001111001110000001110000111011111110000111001111110000001100101111000000110010011100001011",
+"PR-A-004": "0000001000000000000111111000001101111111100011111111111111111111000110111101111100000001100011110010000001100111001110001111111001111111000111110011001000111111000000001111111100000001111111110000100110011111000000000001111110110000000000001111000000000000001100011000000000011101100000000000010000000000111111111100000011000001000000000000000000000000",
+"PR-A-005": "1100000000000000110000000000000000000000000000000110000011000011011000011100011101100011100011001100000110001000111000010000001001100111110000001111111111000000011011111100000001101000001100000110111111110000111111111111111111111111111111111111111111111111000001001111111010000100111111111000011111111111110011111111011101111111101111111100000110101000",
+"PR-001": "0000000000000111010000000000000101000000000000111111000000000111111110000000111111111000000011111111110000001111111110000001111111111000000011111111100000001111111110000000111111111000000011111111100000001111000000011000000000000000000000000000000110000000000000011000000000000001110000000000000000000000111111110011111111111111111111111111111111111111",
+"PR-002": "0111111111110000111111111111111011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111100101111111110000000000111100000000000011110000000000001110000000011111111001111011111111100111101111100110000000",
+"PR-003": "0100000000000000011111111011100001100111111100000100111111110000000011111111000000000011111100000000001111110000000010011111000000011011111100000000001111110000000000111111100000000001111110000000000111111000111111111111111001000111111110000000011111110000000000011111000000000001110000000000000010000000000000111100000011111111100111100111000110000000",
+"PR-004H": "1110111011101111010000000000000000111110111011110111111111101111011111111110011101101111111111111111111111111111111111111111111111111011001111111111101101111111111111111111111011111110001000000111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111100000111111111111111111111111111111111",
+"PR-005R": "1111111111111111111000000000010111111111111111111111111000111111111111100011111111111100011111111111111001111111111110000011111111111000001111111111000000111111111110000111111111111000010111111111000001011111000000001100000000000000000000000000000000000000000000011000000000000001100000000000000000000000000000000000000011111111100011111111110000001111",
+"PR-006H": "1111111111111111110000000000000110111111111111111111111111111111111111110011111111111111111111111111111110011111111111110000111111111111000001111111011100001111111111110000001111111111000000111111011100000011000001110000000000000000000000000000000000000000000000010000000000000000000000000000000000000000100000010000000011111111100000011111111100110011",
+"PR-007R": "1111111111111111111000000000000111111111111111111111111100001111111111110000111111111111000011111111100001011111110000000001111110000000001111110010000000111111000000000111111100000000111111110000000111111111000000011111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111100001111111111110001111111111110001111",
+"PR-008R": "1111111111111111111000000000000111111111111111111111111110011111111111100000111111111111100011111111111100000111111111000000001111111100000000001111110000000000111111000000001111111100000000111111110000000011000011111111000100000000000000000000000110000000000000011100000000000001100010000000000000000000111111100000000011111110000000001111110000000000",
+"PR-009H": "1111111111111111111000000000000101111111110011111011111111001111110111111110011111001111100001111110011000000011111111000000000111111110000001111111111110000011111111111001001111111101000011111111111000000100000011111110000000000000000000000000000000000000000000010000000000000000000000000000000000000000001111000000000011111111100000011111111010000000",
+"PR-010H": "1111111111111111111000000000000111111111111111101111111111111111111111111000011111111000000001111111100000010011111010000011100111110000001001011110000000001111110110000001111111111100000111111111110000000000000011111110000000000000000000000000000110000000000000111000000000000011100000000000000110000000111111111100011011111111110011111111111110001111",
+"PR-011R": "1111111111111111110000000000000111111111001111111111111100111111111111110111111111111110001111111111111000111111111111110011111111111111001111111111111100011111111111110001111111111101000111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110100001000000111111111111011111111110111111111",
+"PR-012R": "1111100001111110111110111111111111111111111000001111110001110000100111100111000000000011001100000000000000010000000000001000000000000000000000000001000000000000001100000000000000000000000000000000000000001110111111111111111000000011111000000000000010000000000010111100000000000011110000000000000110000000111111111111111111111111111111111111110110111101",
+"PR-013R": "0100000011010000010111111111111001000010100000000000000110000000000000010000000000111011100000000111111000000000110000000000000010001110000000000001111000000000111111100000000011111110000100001111110000000000111111111111111101111111100110000111111110010000000001110000000000000001100000000000000100000000011111100011100011111111101111101111100110000000",
+"PR-014C": "0100000000000111110000000000000001000111100000000000111110000000000111111000000000011111100000000001111111000000000001111111000000000111111100000000011111111000000011111111110000001111111111000000111111111000000011111111100000000011111000000000000010000000000000011000000000000001100000000000000000000000000000000000000011111111100011000111000110000000",
+"PR-015R": "1101100001000111110000000000011011001101111001101011000011100110110010011111000010000011111100000000011111111000000000111111000000000011111100000000001111100000000011111111001110001111111111111000101111111111000011111111100000000000000000000000000000000000000000001000000000000001100000000000000010000000100000011110000111111111111111111111111111101111",
+"PR-016R": "1111111111111111110111111111111111111111111111111111111111011111111111110111111111111111011111111111111101111111111111100001111111111111000001111111111100000111111111100000011111111100000001111111110000000101111100011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001011011000011111111111111111111111111111111",
+"PR-017R": "1111111111111111111111111111111111111111111111111111111110100111111111111011001111111111001100111111101110000011111111011000001111111111101110011111111000111001111111110000000111111111001100011111111100110000111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111110000000011111111100110001111111100011000",
+"PR-018R": "1111111111111111110000000000000111111111111111111111111111111110111111111111100111111111111101111111111111111111111111110001111111111100001111111111101000000111111000100000001110010000000000110111100000000000000011111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111100000000011111111100011111111111100001111",
+"PR-019H": "0100000000001111011001000000111101001111111111110100111111111111000000111111111100000011111111000010000001111111000000000110011100000011110000000000001101100000000000110010000011000010001000000110111000001100100111111111111100100011111000000000001100000000000000111000000000001011100000000000000000000000000000000000000011111111110000000111100000000000",
+"PR-020R": "0100000000000000011111111111111001000011100000000000000010000000000000001110000000000001111000000011100010110000111110001101100011111000000011101111000000110111111011000001011111011100100000111101100000001111111111111111111100111111110001000000000111000000000000011000000000000001100000000000000010000000011111101111111011111111111111101111111111110000",
+"PR-021L": "0100000000000000011111111011111001000000000000000000011100000000000001100000000000000010000000000011110000010000111111000001000011111110000111101111111000011111111111000001111111111000010011111111000001001111111111111111111101100001100000000001001110000000000110111100000000000011100000000000000000000000011111000000011011111111110111100111110110000110",
+"PR-022H": "0100000000000000010011111010111001011000000000000000000000000000000000000000000000000101100000000000000110000000011100101101000011111000001111101111100110111111111110011011111111111011101111111111101110011110111111111111111001110001100000000000000110000000000000011000000000000011100000000000000000000000011111101100000011111111111111100111100111100000",
+"PR-023R": "1111111111111111100111111111111110111111111111111100111111111111110001111111111110000011111111111000011111111111111101111111111111111111111111111100110111111111110000111111111111001111111111111110111110000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000101111111111111111111100000111111111",
+"PR-024H": "1111111111111111110000000000000110111111111111111111111111111111111111111111111111111110011111111111110000111111111111000011111111111100001111111111110000111111111110000001111111110000000111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111100000011111111111111111111111111111111",
+"PR-025H": "1111111001000000111000000000000011111100111000001111110001111000111100100111100011111110001111111111110000111111111111000011111111111100001111111111100000011111111100000001111111110000001111111111000000000100000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000001111111100000000011000110000000",
+"PR-026H": "1111111111111111110000000000000011111111101111111111111100111111111110000111111111111100001111111111110000011111111111000110111111111000111110111111100001111110111110000111111011111100001111101111110000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000111101111110000011111111111110011111111111111100",
+"PR-027H": "0110000000000001011011111000000101000000111111110000000011111111000000011111111100110001111111110001000011111111000000001111111100000001111111110000000111111110001000011111110000100000111110000110111011101100111111111111111000000000000000000000000010000000000000111000000000000000100000000000000000000000000001110000000011111111110000000111110110000000",
+"PR-028": "1110000111111111111000011111101111100001111111011110000111111101111000111111110111100011111110011110001111111001111000111111110111100011111111011110001111111101111000111111110110000000111111011000000000110001100000000011000100000000000000010000000001001001000000001101110110000000110111010000000000111101100000001111110111000000111111011100000011111111",
+"PR-029H": "1110011111111111011011100000111101011100001111110100111000011111000001110000111100000000110011110000000000001111000000000000000000001110000011110000011000000111000000000000000010000000101000001110000000001110111111111111111100111101110100000001000111000000000000111100000000000011110000000000001110000000000000011000000011111111110111100111000111100000",
+"PR-030H": "1111111111111111110000000000000111111111111111111111111111111111110110011111111111000110111111111101011101111111100110110011111110000000000101110000000011111111000000001111111100000000111111110000000001000000000000010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000110011100110000011111111111111111111111111111111",
+"PR-031H": "1111111111101111111000000000000111111100011000011111100001110001111111110011100011111100001110001111110000100000111111100110010011111110110000001110111010000000001000010000000100000001100000001101100110000000100111111100000000000000000000000000000000000000000000000000000000000001100000000000000000000000111100000000000011111111101100001111111111000000",
+"PR-032H": "1111111111111111111000000000000111111111111111111111101111111111011100000111111101111110111111110111110001111111001110000111111100110000100011110001000011101111000100001110011100000000000001110000000000000100000011111111110000000000000000000000000000000000000000011000000000000001100000000000000000000000000000000000000011111111000010100111111110001000",
+"PR-033R": "1111000010110000110000000000000011000000000000001110000110010101111110111110010111111111111111111111011111111011111101001111101111111111111111011111111111110111110001011110111111000001110011111100011110000000000000111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111",
+"PR-034H": "1111111111111111110000000000010111111111111111111111111111111111111111111111111111111111110001111111111001000011111111000100001111111000110000111111100110000011111100111000000111100111100000011100111110000000000011111100000000000000000000000000000110000000000000011000000000000001100000000000000000000000111111111000000011111111100000001111111111110001",
+"PR-035H": "1111111111111111110000000000000110111111111111111111111111111001111111111111100011111111111100011111111111110001111111111111100111111111111110111111111111110011111111111100001111111111110000111111111111000000000011111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000011111111110000001111101110000000",
+"PR-036H": "1111111111111111110000000000000110111111000000111111111100000011011111111011101111000111101110111111011100001111111111010011111111111000001111111111100000111111111110001111111111110001111111111111001111000000000001111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111110000111111111111100111111111111100011111",
+"PR-037H": "1110001111111110110000000000000011101110111111110011111111111111111111111111000011111111111100001111111100100000111111110010000011111111001000001011111000110101101111100011110010111110001110000011110000000000000011111111100000000000000000000000000111000000000000111100000000000011110000000000000110000000000110000000000011111111110111101111111111001110",
+"PR-038R": "1111111111111111111001110000000111111110111111111111111111111111111110011001111011111100000111111111110000000011110000000000000110000000000000001100110000000000110111100000000011111100000000001111000000000100111111111111110000000000000000000000000100000000000000010000000000000000100000000000000000000000111100000000000011111111110000001111111111000000",
+"PR-039L": "0100000000000111011010000111111101100000011111110000010011111111000100001101111100001000110111110000000001111110000000011111111000001100111111000010111000011000001000100000000001110011000000000111000111000000000000011000000001100000110000000111100001000000000000000000000001000000001000000100000000000000000000000000000011111111111011100111100110000000",
+"PR-040H": "0100000000111111011000100000000101001100000111110000100000001111100000000001111100100000001111110010000001111111000000000111101100000000001111110000000000011111000000001000111100000001111011110000001111000100000011111111110000000001100000000000001111000000000000011000000000000001100000000000000110000000000000111111111111111111111111111111111111111111",
+"PR-041H": "1100000000000000010110000000010000011111100000001111110010000000111110000000000011111000000000001111111000000001111111100000000011111000000000001111110000000000111111100100110011011111000001001000000000001000000000000000111100000000000011111100000000011111100111110001111110111111101111111011111111111111111111111111111111111111111111111111111111100111",
+"PR-042H": "0000000000000000010000000010000001000000011100000000000011110000000000111011000000111111100110000001111111111000001011111111100000111100011111000001100000111100000100000011111000000000000111100000000000011110000000000000111100000000011011110010000000001101011000000000001001000000000000110000000000000011000000000000001111111111110111111111001110000000",
+"PR-043H": "1100000111000001010000001111100101000000111111000000011011101100000001111100011000000010000001110000000000000111001000000011001100000000001111110000000000111111000010000011111100110000001111110010000001100111001000011110011100001000111101110000011001110001001000000011110100100000001111000000000110111100000000001111100101111111111110010111111111000000",
+"PR-044L": "1111111111111111111111111111111110111111110111111111111111000000111111111110000011111111000000011111110000000111111111000001111111100100000000000000110000000000110000000100000011000000001100001110000000111100111100000011110111111000001111111111100000000011111110000000000111011000001000011111100110111111111110011001111111111111100111111111001110011111",
+"PR-045R": "1100000000000111010000000000100001000000000111110000000000111111000000001111111100000001111111110000011111111111000001111111111100000111111111110001000001111110000000000000000011001000000000000110000000000000010000000000011001000000000000000000000000000001000000000000111110000000101111110000001111111111111111111111111111111111111111111111111111111111",
+"PR-046H": "1111111111111111010111111111111101011111001111110011111000000111111111011000001111110100110000111111010111000011111111101100000111111111000000111111111100000011111111100000000111111110110000001111111011100000111111110111000011111101101111101001110000011011100000000000001110000010000000011000001101000001111111110100000111111111100000001111110000000001",
+"PR-047L": "1001111111111111000100011111111100011111111111111011111111101111111111111111111111111111110011111111111111000111111111111100001111111111100000111111111110000011111111111001101111111111001110111111110000000011111100000000001110000000000001111000111000000111100000000000001110000010000111111111111000111111111111100010010111111110000000001111111000000001",
+"PR-048L": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111110111001110111111001110000011111000111000111111100001000001111110000000000011111000000000001111100000000000111000000000000011100000000000000111100000000000011100000000000000110000000000000000000000000000000000100000000000000110000000000001111111100000000001000110000001",
+"PR-049H": "1111111111111111111111111111111111111111110001001111111111001111111111100100111111111110010001011111100011001011111111001100101101111100000010110011100000001011001111000000001110010000000001111000110000000000011111100000000000011100000000010010000000001001000000000000101100001100000001100000010000001110000001000010110011111111111111001110010110011000",
+"PR-050H": "1011111111111111000111111111111100011111111111111011111111111111101111111000011111011111100001111101111111100111111011111100000111101111100000011111001100000001111000100000000111110000000000011111101000000001111111000000000110001000000000011000000000000011111111100000001111111111000000111111111100110111111111110011001111111111100100111111111110000011",
+"PR-051": "1111111111111111101111111111111111111111111011111111111111111111111111111111111111110111111100111111010011110011111001100000001111111000000000011000000000100001000000000000000000000000000000000000000000101001000000000011100100000000000000010000000000000001000000000000001100000000000000110000000000000111000000000000111100011100000000010111100000111111",
+"PR-052L": "1111111111111111100111111111111110000111111111111000000011111111101100100111111100000011011111110000000011111111000000001111111100000000111111110000000001111111010001000111111110000000011111110000000000111111000000000011111000000000000011010000000000000001000000100111000110000001001100111000000100111011110000111111111111111111111000011111011111111111",
+"PR-053H": "1111111111111111111111111111111111111111111111111111111111111011111111111111000111111100010000011111100000000001111111110000001111111110000000111111110000000011110000000000011100000000000011110000000000000110000000000000011000000000000000110000000000000001000000000000000100000000000110110000000000011111001000000011111111111110111111111111110111111111",
+"PR-054H": "1011111111111111100111111111111110011111111111111111111111111111111111111111111111111110000001111111111100001111111111111001111111111000000011001111100000000000111100000000000011110000000000001110000000000001110010000000000110010000000000011000000000000000100000000000000010100110000001101010110000000010111011000000001111111100000000011111100000000001",
+"PR-055": "1111111111111111101111111111111110111111111111111111110111111111111100001100111111110000100011111111100110001111111110010000111111110000000011111111000000000111111100000000011111110000000001111111000000000111111100000000011111100000000000111000000000000011100000001000011101110000100000111111000010101111111101001110111111110100100000011110000000000111",
+"PR-056L": "0100000000000011010000000101011101000000000111110000000001111111000010001111111100000000111111110000000011111111000000111111111100001111111111100000000001111100000000000011000000011000111100000001110111000000000010111100000000000111110100000001001111111000000000111110000000000001101000000000000000000000000000000001000011111111111111100111100000000000",
+"PR-057C": "1011111111111111100111111111111110010111111111111000011111111111100000001111111111000000111111111100000001111111110000000011111111100000000001111111000000010011110010000000111111000000000011111110010000000101111111000000000111110000000100111000000000000001100000000000000110000100010010011111111111111111111111111111111111111111111111111111111111111111",
+"PR-058H": "0100000011111100010010001111111001000111001101100000011011111110000000001111001000001001111100000000011111111100011011111111111101101110111111110101111001011011011011110000001100000110000000110000000010000011001100000100001100000001100000010000000000000000000000010011001100000001110100010000000111111011011111111100000011111111101000001111110110111111",
+"PR-059H": "0111000000000000111111100000000011111000000000001111101110000000111110000000000011110000010001101111100100000110111101100000011001100000000111100010000000001100001100000000000000110000000000000011000000000000001000000000000000100000000000000110001000000000000000110000011000000011100001110000000000010111000000000011111101111111111111100111111111111100",
+"PR-060L": "1111111111111111111111111111111111111111111111111111110110001111111111000000111111111100000000001111110000000000111111000000001111111100000000111111111100000011111111110000001111111111000000111111111100000011111111100000001111111110000001111000010000000011100100000000011110000000000001111000000000000111111111111000011111111111110000111111111111000111",
+"PR-061H": "1011111111111111100111111111111110011111111111111111111110011111111111111001111111111111100011111111111100001111111111111100011111111111111000001111111111010000111111010001100011111000000100111111100000000111111111100000111111111110000000111000010000000001100100000000000010000000011100001000000001110000111100001110000011111100110000001111011111111001",
+"PR-062H": "0011111111101101011110111110000101001111111111110000100111010000110000011110000011000000001000001111000000001000111110000000000011111000010000001111100000000000101110000000000010011000000000001100111000000000111011000000000011100000000000001110001111000100111000011000000011111000011000001111110011100000111111001110000111111111111000011111111111100001",
+"PR-063": "0100000111111110010000011111111001000111111110000000001001111000000000100011111010000000001111101100110000001110010000000000111000000000000000100000000100000010001000010000001101100111100001110011001111000110001111111111011010100111111100100010001111111010001000111111111000111111111111100111111111111110011111111111111001111111111111100011111111111111",
+"PR-064H": "1011111111111111100111111111111110011111110000111111111110000000111011111110000111111111111000011111111111100001111111111000010111111111110111111111001111000101111110000110000111111000001100111111100000001011111111000000110111111110000000011111111000000000111111100000000011111110000000001111111000000000111111000000000011111100000000001111110000000000",
+"PR-065R": "1111110000000100111111000000010011111100000001011111100000000001111110001100100111111000111000111010110011000001001011100000000100111101100000010001011100000000100000100000000111000000000000111011101000000011111111000000001111111100101100111111100010011011111100010001000110011000000100011001100000011001111111110011100111111110010000001111110000000111",
+"PR-066H": "0100000010001000010000000001110001000000000000100000000000000100010000000000000001000000000000000000000000000000000000110000000010000000000000001000000000000000000000011000000010001001000000001110000000000000011001111100000001100111110001101111111111110010111111000001111111111111110111111111111111111111111111111111111111111111111111111111111111111111",
+"PR-067": "1111111111111111111111111111111111111111111110111111111111111111111111110011011111111111011001111111110000100111111111000001011111111100000001111111100000000111111110000000011111110000000111111111000000000111111100001000011111110000000001111000000000000111000000000000011100000000000000110010000000000011111000000000001111111111000000011110110000000001",
+"PR-068H": "1111111111111111100111111111111110011001110011111111000010000111111000101000001111100011100001111111111110001111111111110000011111111111100001111110111110000111111101111000011111110101100011111111111110010011111111110000000110011110000000011000000000000001100000000000010010000010000001111000000000000001111111111000011111011111110001111111111111001111",
+"PR-069H": "1111100110110111111000000011011111000100111000111000111111000011000011110000000000011111111001010010111000110010001111000001110000111110000111110011000000011110000110000000111110100100011110101100101111110001100000100101000100000000000000010000000000000000000000000001000011100100000100011111110000100011111111110000111111111111110000111111111111110000",
+"PR-070H": "1111111000001111111101100000011111110111100001111111011001100111111001000000011111010101100000001111110110000111111111110000011111101110000000111111111000000011111111100000001111111100111100111111100011100001100100001110000010000000000000011010000000000011111000000000011111110000000001111111100000011111111111000001111111111111000111111111111100011111",
+"PR-071H": "1111111111111111101111111111111110111111111111111111111111111111011111101111111111111100001111111111110000111111111111001011111111111100101111110111100010111111011100000001111100110000000011101000000000001100100010000000000010001000000000000000100000000000000011000000000000010000001100000011111111111000001111111100000001111111110000000001111111000000",
+"PR-072L": "1011101111111111000110011111111100001111111111111111111001111111001110111000111111011110000001111111110011000001111000000100001111100000000000011111110010000000111110000100000111100000000001111100000000111111111111000011111111111100000111111000000000000001100000000000000110000000000000011000000000000011111111000000111111111110111111111111111111111111",
+"PR-073H": "1011111111111111000111111111111100011111111111111111111110001111111111110000011111111111011001111111111100001111111111110000111111111111000001111111110100000111111111010100000111111111110000011111110000000001101111000000011110000000000001110000000000000011000000000000101110000000000000111111100000100111111110110010011111111111001010111111111011101111",
+"PR-074R": "1111111111111111010111111111111101011111111111111011011111111111111110010001111111111000000011111111000000000111111110000000011111100000000011111000000000011111000000111101111110000111111111111111111100001111111111100000111111111100000001111011000000000111111100000011011111110000000001111100000000000111100000000000011111111111100011110000000000001111",
+"PR-075": "1100000000000000110000000000000011000000000000000100000000000000111100000000000011110001000000000010111111000000001111111000000000111111100000000111111100000000011111110000000011001110000000000011111000000000000111100000000001010010000000001100001000000000111110001101000011111101111100011111111111110011111011101111011111111111111011110111001111101111",
+"PR-076H": "1111111111111111111111111111111111111111111111111111111110011111111111111001111111111111100111111111111100000111111111100000001111111100000000011111110000001000110000000000110110000000000011111111111000001111111111100000011111111100000001111000000000000011101000000000001110000000000000111100000000000011111110000000001111111100000000111111100000000001",
+"PR-077H": "0101111111110000111111111111100011111111111110001100011111111100110000111111110010000000011111111000000001111111100000000010001011000000011000001110000001100000111110000000110000111100000110000001111000011100000111100001111010011000000011111011000000001000001010010000110000110001000000100011011110000010001111110000000001111111100000000111111110000000",
+"PR-078H": "1011111111111111100111111111111110011111000000110111111100000011001001010001001110000010001110111110001000000111111110000001111111111000001111111111100000011111111100000110011111110000111110011110001111001110111000110000011111110000000010111000000000000011100000000000000110000000000000111000000000000111111111110000011111111111000000011111111100001111",
+"PR-079S": "1111111111111111111111111111111111111111111111111111111110000001111111110000000111111111000001001111111000000101111111000000110111111100000011111111110010000111111111001000001111111100000000111111110000000011111111000000000111111100000000011000000000000000100000000000000010110000000000001010110000000000111111000000000111111111100001111111111010000111",
+"PR-080L": "0100011111111111011011111111111101100111111111110000001111000111000000111000001100001100110000010000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000010000000111111110000000011111111001000000000100000000000000000000000000000000000000000011111111101111100111111110000000",
+"PR-081S": "1111111111111111111111111111111111111111111111111111111111111111111111000001111111111000000111111111000000001111111111110000111111111000000011110000000000000111001000000000001101100000000000011110000000000001011000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000011000000000000001101111111000001110000000000000011",
+"PR-082H": "1100000000001111010000000000011111000000000000111100000000000111111010000000011111111100000001111111010000111111111100000011111111110000000111111111000000001111111101010000111111100101100111111110100011011111111010001101111111101100000011111111100000000111111110000000000111011010000000001111100100000000111111110000000111111111100000111111100100000000",
+"PR-083L": "1100111000000100011111101000110001111100110110000111110011000000011111111000000000111111100000001110100011110000111110001101100000011000110111110011110010011111001000001111111100000000110011110001110000111111001111101111111100001110111111000010011111110000000001001111000000000000011000000000000011100000000000000000000001111111000111100110110110000000",
+"PR-084L": "0100000111000000010111111111111101011111111000000000011111100000000000001100000000000000010000001000000010000000100000111000000000000111100000000000001000000010000000100000000000000000000000000000000100000000000010110001100001111000000100001111111101100010011111111111000011111111111100001110111111110110111101111111110011111111111111101111111111111111",
+"PR-085": "0100000000000000010000000000000101000000000000110001000000000010000000010000000011110000011111111110000001111111111011000011111110000110111111111100010011111111111100001111111111100000000111110000000011111111110000011000111100000000100111111100000011100011111000100111111111000001111111111100000001111111000000000000000001111111000000000000000000000000",
+"PR-086H": "0100000001111111011011000111110101100000000111010000000111111111000000111110111000000011111100100000011111110000000001111111000000000011111000000000001111100000000001111111000000000111111100000000111111110000000011111111000000001111111100000000011111110000000001111110000000000100010000000000000111000000000000011100000011111111110000000111001110000000",
+"PR-087H": "1011111111111111000111111111111100011111111111111111111111111111111111111000111111111111100111111111111100011111111111100000111111111100000011111111000000001111111001000000111111001111000001111000111100000111100011110000011100000000000011111000000000000011100000000000011110000000000011111000011001011111111111111100111111111111100000011111111111111111",
+"PR-088H": "1011111111111111100111111111111110011111111111111111100111111111111110000111111111110000011111110110000001111111001100100011111110110010011111111111100000101111111110000010111110011000000011011101000000111111110000000011100111000000011110011000000000000011100000000011111110000000000000011001000000000011111111101110000111111111110000001111111111101001",
+"PR-089H": "0100000000000000010000000000000001000000000000000000000110000000000000011000000000000001100000001111111000000000111111111001110011111111000000111111111100000000101110110110000001111101101100000111101000011100100001111001111011111111100111001111101011111110111100001111110001010001111110010011100011101011000111000010000001111111101100001111111110110000",
+"PR-090L": "1111111111111111111111111111111111111111111111101111111101111111001111000011110001111100001111000111100000001000110000000000000000000000000000001011111100000000101110001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010010000000000011111011010000111111111111111111111111111111111111111",
+"PR-091R": "0111111111111111011111111111110011111111111111011001111111111001000000111111000010000001110011000000010010110100000000001000000000111111111110000111111111110000011111111101000001111111111000000111111111100000110111110110000100000000001000000000000000000000000000000000110000000000000011100000000000000110000000000000000001111110000001010001100000000000",
+"PR-092R": "1111111111111111111111111111111111111111111111111111111111111111111111100011111111111101000001111111110000000011111111000000001111111100000000001111110000000000111111000000000011111100000011001111110000000010111111000000001011110000000000101100000000000000100000000000000000011000000001000111000000000100111001100000011011101111000000101011111100001111",
+"PR-093H": "1111111100000001111111100001101111111110011111110001110011111111000011001001111011001110001111001010011000010100011111110100010001010011111011001100000111000110110000000000000011001000000011011000100000001111100000011000111111100011100011111110100000000110010000000000001000000010000000000000000000000000000000000000000011111111100010000111110110000000",
+"PR-094R": "1111111111111111100111111111111110011111111111111111111110001111111111111010011111111111101000111111111100000011111111110000001111111110000000111111111000000011111111100000001111110100000000111111100000000001111110000000000010011000000000001000000000000000100001000000000010000000000000111000000000000111111111110000111111111111110000011111111111100111",
+"PR-095H": "1111111111111111111111111111111110111111111111111111111110111111111111111011111111111111000111111111111100000111111111110000001111111110000000111111110000000011111111000000000111111100000010011111100000001001111110000000100111111000000010011000000000000001100000000000001110000000000000111000000000000001111100100110001111110110011000011011011100100011",
+"PR-096L": "1100000000000000111000111100000011100001111000000011001100100000001111100011000100111110101110000011111111101011000000000110111111000000001011111110000000111111111110000011111111111000000111111111000000001111111000000011111100000000001011100000000000101100000000000000000000000010011111110000000001111111000000000010111101111111111111110111000110011000",
+"PR-097H": "1111111111111111111111111111111111111111111111110111111110011111011111110001111101111111000111110111111100001111111111100110001011111110001110001111111000111100111111000000000011110000000000001110000000000000110001000000000011000100000000000011010000000000001101000000000001101100000000000110110000000000010000000000000011111111110000000111100110000000",
+"PR-098H": "0110000011000000110111111111110011111111111111101111111110111111011111111011111101111111000101110111111000000011011111000000000100000111000000110001110000000011000010000000011100001000001001110001111000100111000111110001111111011111000110010101110000000000011011100000000000001100000000010011110001000000001000000111111101110011100111111111001010011101",
+"PR-099R": "1111111111111111111111111111111111011111111111111001111001111111100111100111111110011110001111111001110000011111101111000000111110111001000001111111000000000111100000000000111110100000001111111111110000110111111111000001011110111100000111111001110000001111101100000000111110110000000011111111000000001111111100000000011111110000000000011111000000000011",
+"PR-100S": "1111111111111111101111111111111110111111111111111111111111111111111111111111111111111111111111111111111110011111111111111111111111111111001001111111111000000011111111100000001111111110000010111111111011100011111111110100000110011110000000011000000000000000101111000000000110000000000000011000000000000001111110000000000111111000000000011111100000000000",
+"PR-101H": "1111111111101111011111111110111111111101111111111101100011111111111000011011111011110000001111101111011100111101111110100111111111111000011111110100000111111111000100011110011100010110110000111000111011001111100010001100001110000000000011000100000000001100000000100000000000000000000000000000000000000000000000000000000001111101100000000000000000000000",
+"PR-102": "1111111111111111111111111111111111111101011111111111100000111111101111000111111011100000011000111100000001100000110000000110001111000001111100100001000011110010100100001111100000000000111111010000000011111000000000001111100000000000111110000100010001111101010001000111110100001110011110001100111000110000110011100011111111111111101110110001111010111111",
+"PR-103": "1111111111111111100111111000111110011110000000111011110000000011111111000000001111111100011000011111110001100011111111110011001111111111100010001111001111100000111000111110000011101111111000001111111111100000101111111100000010001111110000011000000111000000100000000010000110000000000000111000000000000011111111111111111111111111111111111111111111111111",
+"PR-104R": "0000001111111111000000111111111100000000111111110000000100110111000000000011011100000000001111110000010001111111000000100110011100000000000001110000001100000011000001000010001111101000011101100000001111111100100111111111010000001111111000001000001100000000110111110000000111111111000000111111111100010111111111111111111111111111111111111111111111111111",
+"PR-105H": "1111111111111111111111111111111111111111111111111111111011111111111111101111111111100110101111111011000000011111111100000001111111110000000111111110000000011111110000000001111100000000000111110000000000011111000000000001111100000000000011110000000000001111000000000000111100000000000011110000000000001111000000000000111101111100000001110000100000010111",
+"PR-106R": "0100001111111111010000111111111101000011111111110000001111111111000111101111111100000111111111110000011111011111001011101011111100110011001011110011000001111111000100001111001101111000101100010000000000010000000000000011111000000010000111100000000000001110000011111110000000000111111110000000011101001000000000000000010001111111001001100000000000000011",
+"PR-107H": "1111111111111000111111111111100011111111011111001111111100011100111111100011111011111111000111101111110000000110111111000000011111111000000000111111000000000011110000000000000111000000000000011000000000000001100000000000001011000000000000001100000000000000110011000000000011001100000000001001100000000000101100000000000011111101100000101110000000000000",
+"PR-108": "1111111110011111111111110001111111111111000011111111111101000111111111110111111111111111001011111111111100111111111111110010111111111001111001001111100001100000111110001110000011110000100000001110000000000000111000000100000011000100100000001100010011000010100011000011111000001100001100000001000000011000001100000000000001111100000000000110110000000000",
+"PR-109": "0100000000000011010000001000011101000000001111110000010011111111000100001110111100110000110011110000100011001111000000111111111000000111111110000000111111111000000111001111100000111100111110000111110001001000001111000100110000011100001001000001110000100110000111000000000000011100000000000000000000000000000000000000000001111101100011100111000000000000",
+"PR-110": "0000000000000000010000100000010001000111000000000000111111000000000011111100000000011111000000000011100000110000000010000001010000011100000111100000110000010100111110110000111011101001111111111111100011111011111110000111001111100000001100111100001001110101111000001111111111000011111111111000001111111111100011111100001111111111110001111111111110001111",
+"PR-111": "1111000000000111111000000000011111000000000000111110000001000011111000001010001111100110111100111110011111110011110011111111101111001111111110111001111111111110100111111111111000011111111101100111110011111000011001110011100011000011101100001000001110000000000000000000000000000000000000000000000000000000000000000000000001111110000000001010000000000000",
+"PR-112L": "0000000000000000010000000000000001000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000011110000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000110000000100000001100000111100000000000111010000000000001111100011100011111111111110000011111000111111111",
+"PR-113H": "1111111111111111111111111111111111111111111111111111000001111111111100000111111100011000110100000001100111110000010000111111000000000000100100000000110010010000100011111001111011001111100111001100011110011000100001110000000011100110000000000000001000000000000000100100000000000000000000001100000000000000111110000000000011111111000000001111001000010000",
+"PR-114R": "1111111111111111101111111111111110111111111111111111111111100011111111111000010111111111100001111111111111000111111111100000001111111110000000111111111000000011111111110000011111111111000001111011011100000111101111110000000010010000000000010000000000000001000111101000011100000000000000110000001100000111111111100000011111111111110000011111111111111111",
+"PR-115H": "1111111111111000111111111111110011111000111110001111100001110010111111001110000011111111111000001111111001110000111111100011000011111110001100001111110000010000101000000000000000000011111000000000001110000001000000011000001100000000000000110000000001100111000010000110011100001100011011100000000011001100000000000000110001111111110010000111111110000000",
+"PR-116R": "1011111111111111000100111111111100011111111101111111111111000111111111111000001111111111110100111111111111000011111111111001000111111111100000011111111110000111111011111000011111111111000011111011111000000111111110100000010110000000000001110000000000000011000000000000001100000000000011110111111100011111111111110000111111111111110000011111111111101111",
+"PR-117R": "0100000000000000011111000000000001100001100000000000001111100000000001111110000000000111111000000000011111100000000011111111000000001111111100000001111111110000000100000000000000010011000000000111001111000100000000011100001000001111111000100100111000010000011111111111111001111111111111000110111111000000000000000000000001111111101111101111111110000000",
+"PR-118": "1111000011111100111110011111110011111111101111001111111011111110111111100110111100101110011100001000111100010000101110010000000111111000001010011111000000111100100000000001011000000000000001100000000000000111000000001000011100000000000001110100010011100111011000011011111111000010001111111100010000001110110000000000001111111111100111110111000110000001",
+"PR-119H": "0100000000000000010000000111000011110000111000001111100011100000110000000111000111000001111010010000111110111101001111111000011100111111000001110011111110011110011111111001111011111111100111001111111100000000111111100000000011111100000000000011000000000000110000000000000011001111100000001000111110000000110011111000000001111111101110000111111110000000",
+"PR-120H": "0000000000000000000000000000000000000000010000000111110001000000111111100100000011111110000000001111111001000000111111100000000011111111000000001111111011111011111111100011111111111110000111111111111000011111111111000001111111111100000011111001100000001001111110000000111110011000000001111101100010011111111111101111110111111111110000011111111111001001",
+"PR-121H": "0100000000000011010000001000011101000000001111110000010000111111000100011111111100010001110111110000000110111111000001011111111100001111111111100000111111111100000011011111110000011001111100000110000010110000011100001011000000110100000100000001110010010000000111011001100000010001100110000000000000001000000000000000000001111111111111100111000000000000",
+"PR-122H": "1011111111111111000111111111111110011111111111111111111011111111111111000111011111111100000011111111111100011111111111110001111111111010001111111111000000111111111100000001111111100000000111111000000000011111000110000011111100001000001111110000000000011111000000000001111110000000000000011000000000000011111100000000011110011111000000011111111111001111",
+"PR-123S": "1011111111111110101111111111100010111111111100001111111111100000111111111100000011111110000000001111110000000000111100000000000011100000000000001101110000000000111111100000000011111100100100001111100010010000111111000001000011111100000000001111111000000000111111111000000011111111100000001111111110000000111111111000000011111111100000001111111100000000",
+"PR-124H": "1100000101010000110000000001001001000100101001110000011011110011000001100111000100100011011000001111110011111011011111110011111000000001000010000011100000000000000110000001000000011000000100000001000000011001000100000001111100100000001111110000001111111111000001111111111100001111111111010011111111110000111111111100000011111111100000001111111000000000",
+"PR-125L": "1111111111111100111111111110111011111111111001001111111100000000111111110000000011111111001100001111111100110000111111111000000001111111100000000000000000000000000000000000000000000000001000000010000000000000111000000001111010000000000111000000000000001100000000000000111011100000000001111100000000000011000000000000001111111111100000110111000110000000",
+"PR-126H": "1111111111111111100111111111111110011111111111111011111111000111111111111100011111111111110000111111111110000011111111111000001111111001010000111111100011000011111111001100001111111100100000111111110010000011111111001000011110000000000001111000000000000111111000000000011110000000000000011000111000000011111111100100001111111111110000111111111110000111",
+"PR-127H": "0000000000000000000000010000001100011111100001111111111110010111111111111000011111111111100000111111111111100111111001111000011100000000100001111000000000000111100000000100001100000000110000111111101111000011111111111100011111111111110001111111111111000011111111111100001111111111110000111111111111000011111111111100000111111111110000011111111111000001",
+"PR-128H": "1111111111111111100111111111111110111111111111111111001000000111111100000000000111110000000000011111100000000011111111100000001111111100000000111111100000000011111100000000000011110000000011001110000000011111110000000011111110010000111111110000000000111111000010000011111100111111111111111111111111111111111111111111111111111111110000011111111111111111",
+"PR-129S": "1110001111011111111111111011111111110111001001111111100001000111111000000001111111110000000111110000000000011111000000000000111111111000000111111111100000111111111110000011111111111100000111111111111000001111111110000000011111111000000000111111100000100111111100000000111011100000000101101000000000011111000000000000111111111111000011110111000000000011",
+"PR-130H": "1111111111100000111111111110000011110111110000001111111110000000111111111000000011111111100000001111110000000000111100000000000011110000000000001111100000000000111111000000001001111100000000011111100000000001111000100000000011100100000000001110000000000000111110001000000011111100011111001111110011110000111111011111000011111111111110001111111111111000",
+"PR-131H": "1011111111111111000111111111000100011111111100011111111101110000111111100111000111111110010011111111111110011111111111011011111111111100011111111111110000111111111110000011111111111000001111111110000000111111110011000001111110011000000011111000000000000011100000000000111110000000000011111000000000001011100011000000111111111100000000011111110000001111",
+"PR-132L": "1011111111111111001111111111111110011111111111111111100111111111111100001111111111110000111111111111000011111111111000011111111111010000011111111011000001111111111100000111111111000000111111111110000000000111111000000011101110000000000110111000000000000011100000000000001110000000000110111000000000000001111100000000000111110100000000001111011111000001",
+"PR-133H": "1011111111111111100111111111111110011111111111111111110111111011001101001111000110000000111100001110000000110000111110000111000011111000011000001111110000100000111111000111000011110000001100001100000000011000101110000001100010001100000010001000010000011000100011100011100011000110011100001100111101111000110011110111110011111111011111101011111011111111",
+"PR-134S": "1111111111111111101111111111111110111111101111111111101110011111111010111001111111111101100011111101111100000111111111110000011111111101000100111111101100001111111110100000111111000010000011111111111000001111111111100000111110000000000011111000000000001111100000000000000110000000000000011000000110001111111110111000011111111111100000011111111100000111",
+"PR-135R": "0100011111111110111111111111100011111000011111101111000001110011111100010110001111111111101000011111111110100000011111100110000000001110000000000001110000111100000010000111111100000000001111110001100000110011000000000000010001000000000001110000000000000110000000000001111100000001110011110000000111111111000000001111111111111111110110001111111110000000",
+"PR-136H": "0111111111101110011111111110011001111011111000000000111111100110000011111111001000001111111100000001111111111000000110011100011011000001100000110000000000001001000000011100100100001001010001000101100000110000110110000011100100011000100111111011100010001100001100001000000000111011000000000111100000000000001011111111000001111111111111100111111111101100",
+"PR-137S": "1111110000100000111111111111001011111111111111111111111111111111111111111111111111110000111111111111000011111111111000001111100011100000000000001110000000000010111000000000001011110000000000001110000000000011110001111100000111100111000111111111101101111110000110000000000010111101000000001111000000100000000001000000000011111111100111101111000100000000",
+"PR-138": "1111111110000000111111111100000011111111110000001111111111100000111111111100000011111111100000001111111100000000111111100000000011011111000000001001111000000000100111100000000000010100000000000000000000000000000000000001100000000000000010100000000000000011000000000000000100000000000000010000000000000000100000100000000011111111100110100111011110001000",
+"PR-139H": "0111101101111110111111010010111011000100001111000000111111110000010011111110000011001111100000001110011000000000110000000000000010000000000011001000000001111101100001111111100011111111100000010110011110000011000001111110001000000111011100000000001101110000000000111111100000000010100110000000001110000000000000011000001001111111111111110011111111111111",
+"PR-140R": "1111111110011111100111111001111100011111100011111011111100000011111111100000000111111110000000001111111001110000111111100100000011111111011011111111111111011111111111111000111111111111100001111111111110000111111111110000011110010111000000111000000000001111100000000100000100000000001100010000000011111111100000011111111111000011111111110000000001111111",
+"PR-141L": "0100000000000000010000000000010001000000010000000000001111111110000000111111111100000111111011100001111111111110000111000111111000000000011111100000000101111110000000011111111000000101111111100000111111110000000000111100000000000011010000000000000101000000000000000000000000000010000000000000000000000000000000000000000011111111110000000111111110000000",
+"PR-142L": "0000000000000000000000001000001100000001100011110000000111101111000000011111011100011111111101110011111111111111001111110011111100111110000000110011111000000011011111100000000111111100000000001111100000001000111100000000000011100000000000001100000000000000110000000000000111000101000000001110111111111100111111111111111011111111111111101111111111111110",
+"PR-143": "1100000000000000110000000000000001000000000000000110000011000011011000011100011101100011100011011100000110001000111000010000001001100111110000001111111111000000111011111100000001101000001100000110111111110000111111111111111111111111111111111000011111111111111001011100011011100101110001111100011111100111110011111110000101111111100000001100000110000000",
+"PR-144R": "1100011111100000110001000111111001000010011111111000100011111111100000001111111011111001111111101111001111111110011100001111111101110000111111111111000001111111101100000111100100000000011000010000000000100011000000001000101100000000100010110000000000011111000000000000011100000000000011110000000000001111000000000000111111111011101100111101000000100001",
+"PR-145H": "1111111111111111101111111111111110111111111111111111111111111111111111111100111111111111100011111111111110000001111111100000001111111110000000111111100000000111111110000000011111111000000000011111000000000001111100000000000110000001110000001000000110000101100000000100000110000000001001111111000001100111111111111110011111111111100000011111111110000001",
+"PR-146S": "1011111111111111000111111111111110011111110111111111111110000111111111111000011111111111100001111111111111000011111111111000000111111111100000011111111111000101111111111100010111111111010000011111111100100000111111110011000010101101000000001000000000000000100000000000000010000000000000001001000100010000111111110000000011111110000000011111111100000011",
+"PR-147H": "1111111111111111101111111111111110011111111111111111111111111111111111111111111111111111111111111111111110001011111111110000000111111110000000011111111000000001111111000000000111111000000000011111000000000001111000000101000111111110010100011000000000000001100000000000000110000000000000011000000000000001111000000000000111111100100000001111011011000000",
+"PR-148L": "1011111111111111000111111111111100011111111111111111100111111111111100001111111111100000111111111111000011111111111100001111111111110000111111111111000011111111111100001111111111100000111111111110000001111111110000000011110110000000000111011000000000000001000000000000100100000000000011110000000000000001000000000000001101110000000001110000100000011111",
+"PR-149H": "1111111111111111101111111111111110111011110111111111100000011111111101000110001111100000000001111110000000000000100000000000000110010000000000111100000000100011110000000001000111000000000000111000000000010111111100000000111111110000000001111110000000001111111100000001111111111000000111111110100000111111111111000011111111111100000111111111100000111111",
+"PR-150": "1111111111111111111111111111111111111111111111111000111111111111000011111100000000111111000000000100110011000000000011001100000000000100100000000000110000000000000100001000001000111001110111110010000000001000000000000000100000000000000000000000000000001000001000000100100000110000011011000011000001100000001000000110000001111111101111111111111111111111",
+"PR-151R": "1111111111111111101111111111111110111111111111111111000001100001111100000010000111100000000000011110000000000001110000000000000111000000000000011100000000000001110000000000000111000000000000011110000010011111111000011111111111100001111111111100000000001101111000001111111111100101111111111110100111111111111011011111111111101101111111111110110111111111",
+"PR-152H": "1111111111100000111111111111000011111111111110000111111111110000011111111111000001111111111000000011111111110000100111111111100011000010010110001101000000011100111000000101110001101000010011000000100101000000000010010000000000000000000000000000000010000000000000011101010000000001100100000000000100111111000000000011011001110001000000000111000100000000",
+"PR-154R": "1111111111111111101111111111111110111111111111111111110000111111111110000001111110000000000011110001000000000011011000000000000111000000000000111100000000000111000000000000011110000000000000111000110000000001100111001111000000011110111110000000110110111100101000100111111110110011001011111111111111111111111111111111111111111111111111111111111111111111",
+"PR-155": "0000000000000000010000000000000001000000000000000000000000000000000000001000000000000001110000000000000111000000000000011100000011100000110000001111000011000000111100000000000011111000110000000001110111100000000111011111000000011111111110001111110111111000111111111111000011111111111100001111111111110000111111111110000011111111111100001111111111000000",
+"PR-156": "1111111111111111111111111111111111111111111111111111011111111111111100111111111111110011111111111110000111111111111000011111111111000001111110111000000111111011100000101111111110000110011100011000111001110001000011100111000000011110111100000001010011100000000100001110000100000000110000010000000110000000010000011000000001110001000000000000000000000000",
+"PR-157": "1111111111111111100111111111111110111111111111111111111111000111111111111000011111111111100000111111111110001011111111111000001111111111100000111111111110000011111111111000001111111111100000111111111111000011111111111100011110011000100001111000000000000001100000000000001110000000000000111000000110000011111111110000001111111111000000011111110000000001",
+"PR-158": "0100001011000000010000011111000001001111001110000000111001101000000011111110000000000001110000000000000111100000000000111110000000000011110001000000011111111100000001111110000000001111110000000000111111100000000011111111000000011101110110001111100111101000111110011111100011110001111111111111011111111111111101111111111111111111111111111111111111111111",
+"PR-159L": "1111111111111111111111111111111110111111111111111111111111111111110001111111111110000011111111111000000111111111101100000111111100110000001111110000000000011111000000110001111100000011001111110000001000111111000000000011111100000000000111111011000000011111111000000000111111100000000011111000000000000111110010000000111111111100000011011011111111111111",
+"PR-160H": "0100000000000111010000000000011101000000000011110000000000000001001111111110100111111000011100011000000000000000000000000000000011100100110111101111111111111111111110011000000111111011000010011111110110111011111110011111101111111001000100011111100000100011111110000000000010011111100000001111000000000000111000000000000011111100000000001111100110000000",
+"PR-161R": "1011111111111111000111111111111100011111111111111111111111101111111111100010111111111111100011111111111110001111111111110000011111111111000000101111111000000010011111000000000000111000000000000000000000000000000000011000111010000000000011011000000000001111100000000000101100000000000000010000000000001111111011011100101111111111110000011111111111110111",
+"PR-162R": "1111111111111111101111111111111110111111111111111111110011111111111101000111111111100000011111111110000000111111111000000001111111100000000111111111000000011111111100000011111111100000001111111110000000111111111000000011110011100000000010011000000000000111100000000000011111110000000000111111000000011111111100110001010111111111000000011111111110000001",
+"PR-163H": "1011111111111000000111111111000000011111111100000011110011111000000111100111100000010010010000000000000000000000000000000000110000000000000111100000100000011111000010111011111110000100000011111000000000111111100100000011111110000000100011111000000000000111110111001111011110111111111110110011111111110001111111111111111111111111111111111111111111111111",
+"PR-164H": "0001111111111111000100001000011100010001111001111011000000000101111100000010000011101000111101001101100011110000111110011111100011110001111100001111000111100000111100001110000011100000000000001000010100001100100111100011111010000000011111111000000000111111000000000011111110000000000111001111100000011000111111011110000011111111111000001111111111100000",
+"PR-165L": "0100000000000000011001110000000001100111000000100000111111000110000011111111111000001111111111100000111111111100100011111111110011111111111111110111111111111110000011110001000000000111000000000000001101100000000001111110000000000111111000000001011111110000010111111010000001001111101100000000110110110000000000011001100001110001101111101111000110000110",
+"PR-166H": "0100000110000111010000011000011101000001110001110000000111000000000000111100000100001111110000000000111111000000000001111000000000001111100000000000011110000000000011110000000000101111010000000000111101100000000011110000000000001111000000000000111100000000000011110000000010000111100000001000111111000000111111111111000011111011111110001111100111000000",
+"PR-167H": "1111111111111111111111110001111101100100000001110110100011100011111101111111001111111111111100111111110001100011111111111110001111111111111111111111111111001111111111100001111111111110000111111111110100011111111110100011111100010000001111010000000000000000000000000000000000000000010000000000000011000000010000001110000001111000111000000111100111100000",
+"PR-168L": "1011111111111111001111111111111110111111111111111000010000000111100001000000011110000000000001111000000000011111000000000011111110000000001111111000000001111111100000000001111110000000001110111000000001111011111111111111111111111111100111111000000000000001100001110001111110000111000001111000000000001111111111110111111111111111001111111111111111111001",
+"PR-169L": "1111111111111111101111111111111111111111111111110001111111111111000111111100111100011111100011110011111110011111110011110000000111100110000000011111000000000011111110000000001111111100000001111111110000000111111111000000001111110000000000111000000000000001100000000000000110000000000000011111000000000001111100101000100111111111100011011111111110011111",
+"PR-170L": "1111111111000000111101101110000011111110110000001111110010000000111111000100000011111100010100001111110111000000111111111000000011111111110000001111111111100000010001100000000000000000000000000000000000010000000000000011100000000000000110000000000000011100000000000000111000100000000001110100000000000111111110000000000111111111100000101111111111000000",
+"PR-171": "1111111111111111111111111111111111111111111011111111111110000011111111111000000111110111000000001111111000000000111100000000000011100001010000001110001101100000111000111110000011111111111000001111111110000011111001100000111100111100000001000011100000000000000110000000000000000000000000001110000000000000111111100000000001111111110000000110000000000000",
+"PR-172C": "1111111111111111100111111111111110111111111111111111110111111111111111011011111111101001101111111111100011111111111000000001111111000000000111111100000000001111100000000000111110000000000001111000000000000011000000000000011100000000000000110000000000000111110000000001111111000000000111111110011100111111111111111111111111111111111111111111111111111111",
+"PR-173R": "1011111111111111000111111111111110011111111111111111111111111111111111111111111111111111111111111111111111111111111111111100001111111111000000111111111100000001111111110000000111111011000000011111001100000000101111100000000110000010000000011000000000000001100011000000000011111100000000001111111000000000111111110000111111111111100000011111111110001111",
+"PR-174S": "1111111111111111101111111111111110111111111111111111000001100001111110000010000111110000000000011110000000000001111000000000000111000000000000011100000000000001111000000000000111100000000000011110000011011111111000001111111111100000111111111110000111111111111000011111111111100000111111111110000011111111111011011111111111101101111011011110110111111111",
+"PR-175R": "1111111111111111111111111111111111111111111111111111110011111111111100000111111111100000011111111100000000111111111000000011111111100000000111111111000011111111111100000111111111110000011111111110000000111111111000000011100011000000000000011000000000000111100000000000011110000000000000011001000000000001111100110011000111111011001111111111111110111111",
+"PR-176L": "0001100111111111000100111111111100100011111111111100001111111111100001110011111100001100001111110000100000011100100000000000100010000000000000001110000000000000111110000000001011111001100000111111101100000011111100110000111111111010000011111111000000000110101000000100010010000000110000011110011111100000111111111111101011111111111101101111111111110100",
+"PR-177H": "0100000000000000010000000000000001000000100000000000001111000000011000111000000000000000000000000000000000001111111100011000111111110001100001111100000000000011111100000000111111110000000011111111000000000111111000000000011111100000000000111100000000000001100000000000010001100010111001100111011011111111111111001111111111111101111111111111111111111111",
+"PR-178H": "1010001110000111100000111000011110010000110011111111010001101111111101100000111111110000000011111111100000001111111110000000011111111000000000111111100000000011111100000000001111100000000000011110000000010001111100000001001111110010000100111111000000000010101100000000011010110010000011111111111100111111111111110011111111111111011111111111111111111111",
+"PR-179H": "0100000000110000110001100011000011000000001100000000000000010000111001111100000000000001110000000000000011000000000000010000000000000001000000000000000100100000000000000000000000000000000011110100000010001100000000001000110001000010100011101111111000001111111111110101111111111111110011111111111111111111111111111111111111111110011111111111111111111111",
+"PR-180R": "1111111111111100111111111111110011110001111111001110000011111100011100011111100001111101111110000111110111111100011111101000000001111110100000000111111110000000011111111000000001111111001000000111110000100000010000011100000001100111100000000011111000000000000100000000000000000000000000000000000000000000000000000000000001111111000100000110000100000000",
+"PR-181R": "1111111111111111101111111111111110111111111111111111111001111111111111000111111111111110001011111111111000001111111111000000111111111000000000111000000000000011100111000010001110011100011001111000110001100111100111000110011110001000011001110000100001100001100010000100000110001000011001111100110000100111110111000010000111111111010000011111111111011111",
+"PR-182L": "0100000000000000010000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000100000000000111111100000000011111111111000001111100000000101111100111000110000000011111110000000000011111111111111111111111011111111111111111111111111111111111111111111111111111",
+"PR-183H": "1111111111111111111111111111111111111111111111111111111011111111011111000111101111111100011110011111010000000111001001000001111100000000000000010000000000000001000000100000001100000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000010000000000000001000000000000000100000000000000011111001110000001111100111000000",
+"PR-184R": "1011111111111111000111111111111100011111111111110011101111000111100110001000001110000000000000111000000001000011100000000001011110000000001001111100000000110001110000000011000011011000000001000000000000010000100000011111001110000000110100111000011000000011100000000000110111111111111111001111111111111111111111111111111111111111111111111111111111111111",
+"PR-185R": "0100000000000111010000000000011101000000000011110110011001100001011111110100000101101110011000010111111001100000011111100100000001111110011001000111111011101100011111111110100001111111011000000000100011100000000000011100000000000001110000001000001100000000100000100000000010000000000000001100000000000000110000000000000011110000001101101111110110010011",
+"PR-186H": "1111111111111111100111111111111110011111111111111111111111111111011000001001111101110000001111110110000000011111000000000001111100000000000011110000000000001111000010000000011100000000000000010000000000000000100000000000000010000000000011001000011100011100100000110001111110000010000001110001111100001111001111111111111111111111111000011111111111111111",
+"PR-187H": "1111111111111111111111111111111111111111111111111111111111011111111111111101111111111111110011111111111100000011111111110000001111111111000000111111111000000001111111100000000111111111000000111111111000000001111111100000000110111100000000011000000000000001100111100000001110000000000000011000000000000011111111000000000111111100000000011111110000000001",
+"PR-188L": "1111111111111111111111111111111111111111111111111111110011111111111111000111111111111110000111111111110000011111111101000001111110000000000111110000000000000011000011000000000000001100000000000000000000000000000000000000000000000000000000000000000100000000000000010000000000111010000000000000000100000000000000000000000001111111110111100111100110000000",
+"PR-189H": "0111111111111111110111111111111111111111111111111111111111111111111111111111111111111000010111011111100111111101111111111011110011111111100111001111011100011000111101110000000111110000000000111111111000000111000101100011111100000000000000001000000000000000000000000000000000010000000000111111000000111111111100000000000011110000000000000111000000000000",
+"PR-190R": "1111111110110111110000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110111111111110111111111111110011111011111110000111101111111011011110111111111111000000000000111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000011111110000000001111",
+"PR-191R": "1001111111111111000111111111100100011111111110001011111111111110111111110000111011111111000001101111111100000111111111110000111111111111100011111111110110000111111011010100100111111110010011001111110000000111110111100000011110000000000001010000000111000111000000000100011101111110110011110110000001001111010000000100111110000000000111111100000011111111",
+"PR-192L": "1011111111111111001111111111111110011111111111111111111111111111111111111001111111111111110111111111111111011111111111111100111111111111000001111111111100000111111111110000011111111110000000111111111000001011111111000000110111111010000001001000001000000111100001000000001110000000000000111000000000000001111111000000000111111100000000011111110000000000",
+"PR-193L": "0110000000000001011110000000011101000110000001110000001110000011000000001111100100000001011110000000000110110000000000000011000000000000011100000000000001111100001110000011100000111100011000001111110000100000111111110010000101111110000100110000000000011111000000000001111100000000011111111111111111111111111000111111111111111111111111111111111111111111",
+"PR-194L": "1011111111111111101111111111111111111111110011111111111110001111111111111100000111111111000001111111100010000111111011000000001111111110000000111111111000000001111111110000100011111111000010011111111000000001111111100000001111111110000000011001111000000001100001000000000110000000000000001001000000000001111100001100000011111001110000011111111110000011",
+"PR-195L": "1111111111111111111111111111111011111111111111111100001111111111110000011111111111110001111111111111001111111111111000101011111111110000011111111111110011011111111110000000000111011000000000111101100000100011110000000010001110000000001001111000000000100011100000000001111110000000000011111000000000011111110000000111000111111100111111111111111111111111",
+"PR-196": "0010001110000000011110111000000001111111110000000111111011100000001111111110000000111111111000000011111011100000001111011110000000111111111000000011110111100000001111111111000000111111110000000011100110000000001000110000000000000111000010000111111100000000011111110000000001100011000000000000000000000000001110100000000011111111100111100111110000000000",
+"PR-197C": "1111111111111111110111101111111101000101111111110000000101111011000000000010000000000000000000000000000000000000100000000110000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000001100000000000000000001000000000000000100000000000000010000000001100001111111111111111111111111111111111111111111111111111111111111111",
+"PR-198R": "1101111111111111010100111111111101011111111111111011000111111111111100001111111111100100111111111110010011111111111111100111111111111111111111011111011111111111111111110011011111000000011111111000000011111111101000001101110010000000000000001000000000000001110000001111111011100000011111101100010001111110110001000111111111101100111111111100100111111111",
+"PR-199R": "1011111111111011000001111111100100011111111110011011111100011111111111100000111011111100100011111111110010000111111110000000111111111001000001111111111000000111111111100011111111100000001101111110000000001111111110011001000110110001100111110000000010000111000111001111111100000000000000010000000000001111111111111110000110011111110000001111111111111101",
+"PR-200R": "1111111111111111111111111111111111111111111111111111111110111111111111111001111111111111100011111111111000001111111111100000011111111100000001111111100000000011111110000000100111110000000000011111000000000001110000000000100110000000000010111000000000001011100000000000011110000000000000111000000000001111111111111000000111111111100000011111111111001111",
+"PR-201H": "1110000000000110111111111101111011100011011111000100100111111000000000011111100000000011111100000000000011100000100011101000000010011111000000001101111100000000110100000000000011111111000000001101101111100000011000010000000011110010000000001111111111111110111111111111111001100000000110000000000011000000000000001110000001110000111100001111001111100000",
+"PR-202H": "1111111111111111111111111111111111111111111011111111100110000000111100000000110010000000010011101100000000000001110000000000011111000000000000111100000000000000110000000000000011000000000000001000000000000000001000000000000011100001000000001110001111000000110011111000111110000111100111101101111100011111111111101000111111111111111111111111111111111111",
+"PR-203H": "1111111111111110100111111111110110011111111110011011111111000111111111111100011111111111000001111111111100000111111110000000000111111100000001111111111001001111111111111000011111111111000001111111111100000011111111100000000110000010000000001000010010000010100000000000001010000000001100111111111100111011111111110111100111111111011000011111111101111101",
+"PR-204L": "0100000000000011010000000000111101000011110111110000001111111111000011111111111101000011110111110010000001111111000001111111111100001111111111000000011111111110000000011110110000000000100000000000000110000000100000111000010010000111000000000000111100000000001111110000000000011111010000000000001000000000000000000100000001111110100110100111100110000000",
+"PR-205H": "0100011111111111010011111111111101001111111111110100001111111111110000011111111111000000011111110100000001111111010000000100010001000000011000010000000000011001000000000000100011000000110011001110000001000001111000000100001111100000000001111111000010000011111000110000000111100000000001101100000000000000110000000000000011111111000111111111000110000000",
+"PR-206H": "1011111111111111100111111111111110111111111111111111111111011111111111111100111111111111110011111111111111000111111111111100001111111111100000111111110000001111111111000000100111111000000000011111100000000101111110000000000011100000000000001000000000000001100000000000001110000000000000011001111000000001111111100111100111111110011110001111111001111100",
+"PR-207": "1111111111111111101111111100011110111111100000111111111110000011111111111001000111111111100000011111111110100101111111111000000111111111100000011111111110000001111111111000100111111111100000011111111110000000111111111000000110111000100000111000000000000011100000000000000111000000100000011111111110000011111111111000001111111111100000011111111100000001",
+"PR-208H": "1011111111111111001111111000011110111111100001111111111110010111111111111000011111111111100000111111111111000011111111111000011111111111100001111111111110000111111111111100001111111111100000111111111111000011111111101100011111001100010001111000000001000001100000000000000110000000000000011000011111100011111111111110000111111111110000011111111111000001",
+"PR-209R": "1111111111111111100111111111111100111111111111111111111111111111111111110001111111111111000111111111000000000111111100000000011111110001000001111100000000000011100000000001000100000000000000000110001000000111110000101000000010010010000000000000000000000000001101011010000000000000000000010000001000000011011001111000111111110111110001011111011111111111",
+"PR-210H": "1111111111000011111111111111100011111111111111001011111100111110001111111011111010111111101111001111111110001110111111001110110011111000110001001111000000000100111100000000000011111000000011001111100000001111111111000000101011111011100000001111000000000000111000000000000011000000000000001110000000000000000000000000000001100011100000000100000111000000",
+"PR-211R": "1111111111111111111111111111111111111111111111111111111100111111111111111001111111111111101111111111111111111111011111111111111101111100000111010011110000001111001110000000011100000111100001110001111100000001000111000000000000000000000000000000000000000000000000000000000000000000000000000001100110000000011111011000000011111101100000010110000110000000",
+"PR-212H": "1101111111110011110001111111111100001111111111110000111111111111000011000111111100001000000111110001100000001111111110000000111111110011000011110000001100000111000000010001001100000000110110111110000111111011000000001111101111000000001100110000000000000111000000000000011100000000000000111100000000000011100000000000000111100000000100011111000111010000",
+"PR-213H": "0011111111111100001101111111110000111111111111100111110111111110111100011000111011110000000011101111100101011111111100000100111111111000000011111111000000001111111110000001111111110000001111111110000000011111111000000001111111100000000000010100000000011111010000000000101101000000000111110100010001011111011111111101000000111111010100010011111111111110",
+"PR-214R": "0111111111111000001111111111100001111111111111001111111111111100111111111111110011111000011111001111111100111110111111000001111011111100000011101111100000001111011110000000011101111100000101110111110000001011011111000000000101001000000001110111100000000111101111000000111110111111000011111011111100111000101111110010100010011111111111001000000000000000",
+"PR-215S": "1111111111111110111111111111111011111001111111101111000011111111110000001111111111100000011111111110000001111111111100000111111111110000001111111111000000111111111110000011111111111000000111111111100000011111111110000000111100000000000010110000000000000001000000000000001111110000000000011111000000000001111110000000001111111111000011111111111111100000",
+"PR-216R": "0000011111111111000000111111111100000111111111110001110111111111001111000001111100111110000111110011100000001111011110000000111101111000000011110111000000001111011100000001111101110000000011111111000000000111111100000000011111110000000001111111000000000111111000000000011111100000000000111101000011101011111110011111111111111001101111111111111111111111",
+"PR-217H": "0011111111111111001111111111111100111111111111110111100000101111111111000000111111000100000111111110000010011111111001000011111111100000000001111111000000000011111110000000111111110000000111111111000000011111111100000011011111100000000001111110000000001111111000000001011111100000011111111111100001111111111111001111111111111110111111111111111111111000",
+"PR-218R": "1000111111111000100001111111111110001011111111111011001000001111011100000000111101110000000011110111000010011111111100000001111111100000000001111111000000000111111100000000111111110000000111111110000000111110111000000011111000000000001111100010000000111110000110010011111011111011011111101111111111111110111111111111111011111111111111000000000000111100",
+"PR-219L": "0001111111111111000111111111111100001111111111110111111011111111111111111101100111111001100000011101000000011111110000000000111111100000001011111110000000111111111001000000011111111000000001111111000000001111111100000000011111100000000001111110000000000011110000000110001111000000110001111101001000011111111100110011111111100111001111110100000000000000",
+"PR-220H": "0001111111111110000111111111111000111110001111101111100000010110111100000000011011110000000011101110000000011110111000000011111011100000011111101111100000111110111100000011111111100000000111111110000000111111011000000011111100000000000001110000000000011111111110011001111111111001100111111111110111111111111111111111111111111111111111111111111111111100",
+"PR-221L": "1111111111111111011111111111111101111111111111110111011111111111000011111111111100001100001111111001100111111111100110000011111111001110000111111100100000011111111000000000011111100000000001111111010000000111111110000000011111110000000000011110000000000001111100000000000111110000000000001110000000000000111100001111001111111110111100111111111111111111",
+"PR-222H": "1111111111111111111111111111111111111111111110111111111011110011111111000000000011111001100000001011000110000000111100001000101111000001100011101100000110011110011001111001111101100011100011111100000000000001100000000000000100000000000000000000000000000000000001000110000000000111111000010100001001000001011000100100001101110010010000110010001001000011",
+"PR-223L": "0100111111000100010000111000011011100000000001111111000000000111111100000000001111111000000100111111111001101111111111100010111111111110000011111111111100001111111111111101111111011111011111111001111001111111000111010011111000011100001100110000000000110001000000000000000100110000000001111001100001000011100000000100001111111110000000001100000000010000",
+"PR-224L": "0111111000000000011111100000000001111110011000000011111111111000001111111111100000111111111111000011111111111100001111111111110010011111111111001111111111110100111111101111100011111110001100001111111001100010111111100100000111111110010000001111110000000000111011000000000011000000000000001000000000000000100000000000000011110000000000001111000100000000",
+"PR-225L": "1011111111111111101111111111111110111111111111111111001111111111111100011111111111110000111110111111000001111011111000001111100111100000001111011111110000011100111101000011100111100000001111001110000000011110110000000001111111000000000000011100000000000001100000000000000010000000000000011101000111011101111100111111111111111111111111111111011111111111",
+"PR-226L": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111110111111100111110011100100000111000001001100001101000100110000001100011100000000010001111000000000000111100000000000011110000000000000000000000000001000000000000000100000000000000000000000000100001000011101111101101111111011011110111111110001111",
+"PR-227": "1111111111111111111111111111111111101001111110111111110111111111111111111111111111111111111111111000110011111011100000000111101111000001001110111100010100011111111100011001011111000001000101111100000000100011100000000011111110000000001111111000000000111111100000000011111100000000000001110011000000000011000000000000001100000000010010111111111111111111",
+"PR-228L": "1111111000000000111111100000000011111100000000001111111100000000111111110000000011111110000000001101111000000000110101100000000011000111000000001101110110000000110111111000000111011111110000001100111111010000110001111101100011000111110000001101011111100000111001111111000011111111111100001111111111110000111111111111000011111111111111001111111111100000",
+"PR-229S": "1111111111111111101111111111111110011111111111111111111110000111111111110000011111111111000001111111111000000111111111100100011111111111100001111111110100000011111111100000001111111100000001111111110000000111111111000000001111111110000000111011100000000011101111100000011110000000000001111000000000000001111111000000000111111100000000001111111100000111",
+"PR-231C": "0000000000000000000111111000100000111001110011000010111111000000000101111110100000011110111100000001111111011001001111111111000000111110011110000111110111000110011110111100001001100111110000010010111001000000001111110000100010100111111000001110110011100110010011000111110001111111111111000011101111111100001100011101100001111111110000000110010111110000",
+"PR-232R": "0000111111100000010011111111000001001111111100000001111111110000000111111111100000011111111110000011111111111100001111111111110000111111111111100111111100111110111111111101111111111111110111111111111111011110011111011101111000111101100011000011111111111100000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"PR-233L": "1111111100001111111111110001111111111110000011111111110000000101111111000000000111111111000000111111110100000011111110100000001111111100000001111111100000001111111000000000011011101000000011001110000000000000111000000000000011100000000000001100000000000000110000000000000011011000000000001111000000000000111110000000000011111001100000001111111111100000",
+"PR-234": "0100111111111111010000011111111100000000111111111100000000110111111100000010011111110000000000111110001111000011110010111100000110110011000000000011000100000000100000000010000011100000001000001111000000000000111110000000000111111000000000011111100000000001111110000000001111111100000001111111111111111111111111111111111111111111111111111111111111111111",
+"PR-235H": "0111111111111111111111111111111111111111111111111111111111111111100111111111111100000111011111110000011000111111000000000111111111100000000011110000000000001111000000000001111111110000000011111111100000000000000000000000000000000000000001100000000011000011000000001100001100000000010000010000000000000000000000000000000001100000000000000000000000000000",
+"PR-236H": "1111111111111111101111111111111110111111111111111111111111101111111111111110011111111111000000111111111000000011111111000000011111111000000001111111110000000111111111000000001111111000000000011110000000000001110000000000000011000000000000001000000000100000111000000011100011000000001110001100001001111100111100100111110011111110011111001111111011111110",
+"PR-237R": "1111111101111111111110010000011111000010000000011100000000000000100000000000110000100000000000000000000000000000000000000000010001100001000001010110000100000000001001000100000000000110100000000011000110001000000000011000100000111111111111100011111111111110011111111111111000111111111111100001111111111111000011111111111001111111111111100111111110001100",
+"PR-238H": "1111000111000000110110111110000011000001111000001100001111110000110000000111000010000000011000001100000001110000110000000111100011111100011110001111110001111100111100001111110011110000111111101110000001111110111000000001111111100000000001111100000000000000110001000000000011001110000001001100111100000100110111110000010011111111000000001000101100000000"
+},
+"old": {
+"PR-Fina-March-2024-PR--161-16-058R": "PR-161R",
+"PR-Sephiroth-PR-001": "PR-001",
+"PR-Vincent-PR-002": "PR-002",
+"PR-Vincent-Full-Art-PR-002": "PR-002",
+"PR-Lightning-PR-003": "PR-003",
+"PR-Lann-Alternate-Art-Promo-PR-004-1-027H": "PR-004H",
+"PR-Laguna-EX-Alternate-Art-Promo-PR-005-1-059R": "PR-005R",
+"PR-Onion-Knight-Alternate-Art-Promo-PR-006-1-181H": "PR-006H",
+"PR-Sazh-Alternate-Art-Promo-PR-007-2-006R": "PR-007R",
+"PR-Gabranth-30th-Anniversary-PR-008-1-098R": "PR-008R",
+"PR-Kain-Alternate-Art-Promo-PR-009-2-103H": "PR-009H",
+"PR-Cecil-Alternate-Art-Promo-PR-010-1-108H": "PR-010H",
+"PR-Bartz-Alternate-Art-Promo-PR-011-1-081R": "PR-011R",
+"PR-Ace-Alternate-Art-PR-012-3-003R": "PR-012R",
+"PR-Amarant-PR-013-3-013R": "PR-013R",
+"PR-Quina-PR-014-3-133C": "PR-014C",
+"PR-Rem-EX-PR-016-3-072R": "PR-016R",
+"PR-Arecia-Al-Rashia-PR-017-3-097R": "PR-017R",
+"PR-Nine-3-113R-PR-018-3-113R": "PR-018R",
+"PR-Cloud-EX-Prerelease-Promo-PR-019-4-145H": "PR-019H",
+"PR-Warrior-of-Light-Water-PR-020-1-155R": "PR-020R",
+"PR-Cloud-Legend-PR-021-1-182L": "PR-021L",
+"PR-Lightning-EX-PR-022-3-118H": "PR-022H",
+"PR-Yuna-Alternate-Art-Promo-PR-023-1-177R": "PR-023R",
+"PR-Golbez-Alternate-Art-Promo-PR-024-2-109H": "PR-024H",
+"PR-Machina-Alternate-Art-Promo-PR-025-3-022H": "PR-025H",
+"PR-Serah-PR-026-4-037H": "PR-026H",
+"PR-Lightning-Prerelease-Promo-PR-027-5-116H": "PR-027H",
+"PR-Yshtola-Chinese-Language-Only-PR-028-5-068L": "PR-028",
+"PR-Vincent-EX-PR-029-4-075H": "PR-029H",
+"PR-Vincent-EX-Noir-Promo-PR-029-4-075H": "PR-029H",
+"PR-Exdeath-PR-030-2-101H": "PR-030H",
+"PR-Guy-Prerelease-Promo-PR-031-6-003H": "PR-031H",
+"PR-Wol-PR-032-5-146H": "PR-032H",
+"PR-Marche-PR-033-4-020R": "PR-033R",
+"PR-Cloud-EX-PR-034-4-145H": "PR-034H",
+"PR-Refia-PR-035-5-141H": "PR-035H",
+"PR-Yuri-Prerelease-Promo-PR-036-7-128H": "PR-036H",
+"PR-Yang-PR-037-5-095H": "PR-037H",
+"PR-Estinien-PR-038-6-089R": "PR-038R",
+"PR-Noctis-EX-2nd-Anniversary-PR-039-7-077L": "PR-039L",
+"PR-Lasswell-PR-040-7-042H": "PR-040H",
+"PR-Yuna-EX-PR-041-1-176H": "PR-041H",
+"PR-Kamlanaut-Full-Art-PR-042-5-148H": "PR-042H",
+"PR-Bahamut-Prerelease-Promo-PR-043-8-015H": "PR-043H",
+"PR-Cloud-EX-PR-044-8-006L": "PR-044L",
+"PR-Cagnazzo-PR-045-3-130R": "PR-045R",
+"PR-Illua-Full-Art-Promo-PR-046-5-099H": "PR-046H",
+"PR-Yshtola-PR-047-5-068L": "PR-047L",
+"PR-Hraesvelgr-Full-Art-PR-048-6-127L": "PR-048L",
+"PR-Bartz-EX-2018-World-Champion-PR-050-1-080H": "PR-050H",
+"PR-Rydia-Full-Art-PR-051": "PR-051",
+"PR-Nael-PR-052-9-014L": "PR-052L",
+"PR-Vincent-Prerelease-Promo-PR-053-9-062H": "PR-053H",
+"PR-Galdes-PR-054-7-129H": "PR-054H",
+"PR-Yuri-PR-055": "PR-055",
+"PR-Zidane-Road-to-World-Championship-PR-056-6-044L": "PR-056L",
+"PR-Alba-EX-Full-Art-PR-058-8-091H": "PR-058H",
+"PR-Squall-PR-060-10-033L": "PR-060L",
+"PR-Tidus-Prerelease-Promo-PR-061-10-117H": "PR-061H",
+"PR-Ark-Full-Art-PR-062-8-135H": "PR-062H",
+"PR-Vermilion-Bird-lCie-Caetuna-PR-064-6-010H": "PR-064H",
+"PR-Marche-EX-PR-065-8-018R": "PR-065R",
+"PR-Star-Sibyl-EX-PR-066-5-091H": "PR-066H",
+"PR-Aranea-PR-067-11-086L": "PR-067",
+"PR-Cindy-Prerelease-Promo-PR-068-11-069H": "PR-068H",
+"PR-Undead-Princess-PR-069-8-071H": "PR-069H",
+"PR-Kain-PR-070-9-084H": "PR-070H",
+"PR-Chelinka-Road-to-World-Championship-PR-072-7-054L": "PR-072L",
+"PR-Zidane-2019-World-Champion-PR-073-3-056H": "PR-073H",
+"PR-Cid-of-Clan-Gully-PR-074-5-103R": "PR-074R",
+"PR-Yuna-Buy-A-Box-Promo-PR-075-12-105L": "PR-075",
+"PR-Emet-Selch-Prerelease-Promo-PR-076-12-024H": "PR-076H",
+"PR-Famfrit-PR-077-9-113H": "PR-077H",
+"PR-Yuri-PR-078-PR-078-7-128H": "PR-078H",
+"PR-Aerith-PR-079-11-139S": "PR-079S",
+"PR-Vincent-PR-080-2-077L": "PR-080L",
+"PR-Vincent-PR-081-11-135S": "PR-081S",
+"PR-Sephiroth-Full-Art-PR-082-10-034H": "PR-082H",
+"PR-Bartz-Full-Art-PR-083-7-059L": "PR-083L",
+"PR-Braskas-Final-Aeon-Full-Art-PR-084-11-015L": "PR-084L",
+"PR-Clan-Gully-PR-085": "PR-085",
+"PR-Tilika-PR-086-11-073H": "PR-086H",
+"PR-Edge-Full-Art-PR-087-11-045H": "PR-087H",
+"PR-Relm-PR-088-11-124H": "PR-088H",
+"PR-Ifrita-Full-Art-PR-089-9-002H": "PR-089H",
+"PR-Golbez-PR-090-13-115L": "PR-090L",
+"PR-Bhunivelze-Prerelease-Promo-PR-091-13-062H": "PR-091R",
+"PR-Glauca-Full-Art-PR-092-11-091": "PR-092R",
+"PR-Zalera-Full-Art-PR-093-9-025H": "PR-093H",
+"PR-Cyan-EX-Full-Art-PR-094-11-003R": "PR-094R",
+"PR-Nyx-Influencer-Cup-2020-PR-095-11-097H": "PR-095H",
+"PR-Barret-Buy-A-Box-Promo-PR-096-14-121L": "PR-096L",
+"PR-Tifa-Prerelease-Promo-PR-097-14-120H": "PR-097H",
+"PR-Merlwyb-EX-July-2021-PR-098-2-137H": "PR-098H",
+"PR-The-Crystal-Exarch-August-2021-PR-099-12-032R": "PR-099R",
+"PR-Minfilia-EX-September-2021-PR-100-5-160S": "PR-100S",
+"PR-Kunshira-October-2021-PR-101-13-114H": "PR-101H",
+"PR-Noctis-Full-Art-PR-102-15-128L": "PR-102",
+"PR-Bartz-EX-Prerelease-Promo-PR-103-15-055H": "PR-103",
+"PR-Norschtalen-Full-Art-PR-104-8-058R": "PR-104R",
+"PR-Rain-December-2021-PR-105-13-017H": "PR-105H",
+"PR-Sarah-MOBIUS-January-2022-PR-106-13-118C": "PR-106R",
+"PR-Aldore-Emperor-PR-107-13-122H": "PR-107H",
+"PR-Yuna-and-Tidus-PR-111": "PR-111",
+"PR-Aerith-Buy-A-Box-Promo-PR-112-16-067L": "PR-112L",
+"PR-Yang-March-2022-PR-114-13-064R": "PR-114R",
+"PR-Lilisette-April-2022-PR-115-15-102H": "PR-115H",
+"PR-Terra-EX-Starter-May-2022-PR-116-10-132S": "PR-116R",
+"PR-Regis-Full-Art-June-2022-PR-117-15-103R": "PR-117R",
+"PR-Noel-Full-Art-PR-118-17-056L": "PR-118",
+"PR-Aphmau-Prerelease-Promo-PR-119-17-087H": "PR-119H",
+"PR-Penelo-July-2022-PR-120-15-115H": "PR-120H",
+"PR-Rinoa-Full-Art-August-2022-PR-121-13-032H": "PR-121H",
+"PR-Zidane-Full-Art-September-2022-PR-122-14-127H": "PR-122H",
+"PR-Sin-October-2022-PR-123-16-140S": "PR-123S",
+"PR-Amaterasu-Full-Art-PR-124-12-002H": "PR-124H",
+"PR-Sonon-EX-Full-Art-PR-125-18-123L": "PR-125L",
+"PR-Squall-Prerelease-Promo-PR-126-18-104H": "PR-126H",
+"PR-Tifa-25th-Anniversary-Promo-PR-127-14-120H": "PR-127H",
+"PR-Typhon-November-2022-PR-128-17-055H": "PR-128H",
+"PR-Auron-December-2022-PR-129-16-136S": "PR-129S",
+"PR-Lightning-February-2023-PR-131-16-124H": "PR-131H",
+"PR-Yuna-From-Nightmares-Buy-A-Box-Promo-PR-132-19-118L": "PR-132L",
+"PR-Ark-PR-133-19-105H": "PR-133H",
+"PR-Jessie-March-2023-PR-134-15-132S": "PR-134S",
+"PR-Madam-Edel-May-2023-PR-136-16-080H": "PR-136H",
+"PR-Prompto-June-2023-PR-137-18-134S": "PR-137S",
+"PR-Zenos-PR-138-20-130L": "PR-138",
+"PR-Tyro-EX-PR-140": "PR-140R",
+"PR-Glaciela-Wezette-PR-141": "PR-141L",
+"PR-Cloud-PR-142": "PR-142L",
+"PR-Garnet-PR-143": "PR-143",
+"PR-Lakshmi-Lady-of-Bliss-PR-144-14-111R": "PR-144R",
+"PR-Agrias-Full-Art-PR-145-16-023H": "PR-145H",
+"PR-Vanille-EX-PR-146-19-129S": "PR-146S",
+"PR-Lightning-October-2023-PR-147-18-117H": "PR-147H",
+"PR-Princess-Sarah-PR-148-21-048L": "PR-148L",
+"PR-Darkness-Manifest-Prerelease-Promo-PR-149-21-123H": "PR-149H",
+"PR-The-Scions-of-the-Seventh-Dawn-PR-150": "PR-150",
+"PR-Reeve-November-2023-PR-151-16-104R": "PR-151R",
+"PR-Arciela-December-2023-PR-152-17-065H": "PR-152H",
+"PR-Amaterasu-January-2024-PR-153-12-002H": "PR-124H",
+"PR-Zack-Full-Art-PR-154": "PR-154R",
+"PR-Fenrir-February-2024-PR-154-19-064R": "PR-154R",
+"PR-Laguna-Full-Art-PR-155": "PR-155",
+"PR-Laguna-PR-155": "PR-155",
+"PR-Zack-PR-156": "PR-156",
+"PR-Snow-and-Lightning-Full-Art-PR-156": "PR-156",
+"PR-Aerith-PR-157": "PR-157",
+"PR-Aerith-Full-Art-PR-157": "PR-157",
+"PR-Kurasame-PR-159-22-024L": "PR-159L",
+"PR-Cloud-LB-PR-160-22-120H": "PR-160H",
+"PR-Madeen-May-2024-PR-163-19-104H": "PR-163H",
+"PR-Mist-Dragon-Road-to-Worlds-2024-PR-167-9-068H": "PR-167H",
+"PR-Yshtola-PR-169-PR-169-19-124L": "PR-169L",
+"PR-Terra-PR-170-PR-170-15-037L": "PR-170L",
+"PR-Warrior-of-Light-PR-171": "PR-171",
+"PR-Warrior-of-Light-Gold-PR-171": "PR-171",
+"PR-Cuchulainn-the-Impure-EX-PR-172-9-114C": "PR-172C",
+"PR-Alphinaud-PR-173-12-004R": "PR-173R",
+"PR-Tseng-PR-174-15-135S": "PR-174S",
+"PR-Locke-EX-PR-175-15-042R": "PR-175R",
+"PR-Zack-LB-PR-181-22-112R": "PR-181R"
+}
+}
