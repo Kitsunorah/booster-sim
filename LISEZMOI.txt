@@ -140,3 +140,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Ma collection : progression des 5 jeux dans la boutique (clic = entrer dans le jeu).
 - inject_data.py : met à jour DATA (sets WS, games/<id>.json, packArt) sans reconstruire la page. gen_lc.py prend tous les sets numérotés présents.
 - Veilles WS et Lorcana : intègrent désormais les nouveaux sets automatiquement.
+
+== v10.1 ==
+- Ouverture : les boosters restants d'une display sont sauvegardés ; après un rechargement (F5), un panneau « Reprendre l'ouverture » continue là où tu t'étais arrêtée, sans compter deux fois.
+- Display offerte par le démon pour les boosters perdus (dans « Tes lots », jusqu'au 31/01/2027).
