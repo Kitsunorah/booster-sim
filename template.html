@@ -1630,7 +1630,7 @@ function labels(){
   if(S.econ)return {pack:`Ouvrir un booster (${C.packCost} 🪙)`,box:`Ouvrir ${noun} (${C.multiCost} 🪙)`};
   const need=boxNeed();
   return {pack:S.timer.charges>=1?'Ouvrir un booster':`Prochain booster dans ${fmtMs(timerRemaining())}`,
-          box:`Ouvrir ${noun} · ${need} charge${need>1?'s':''}`};
+          box:`Acheter ${noun} · ${C.multiCost} 🪙`};
 }
 function updBtns(){
   const bp=$('btnPack'),bb=$('btnBox');if(!S)return;
@@ -1638,7 +1638,7 @@ function updBtns(){
   bp.textContent=L.pack;bb.textContent=L.box;
   if(S.econ){bp.disabled=bb.disabled=!ok;return}
   const t=S.timer,need=boxNeed();
-  bp.disabled=!ok||t.charges<1;bb.disabled=!ok||t.charges<need;
+  bp.disabled=!ok||t.charges<1;bb.disabled=!ok;
 }
 function updStats(){
   const vs=variantSummary();
@@ -2323,7 +2323,7 @@ function refreshView(){
   else if(curTab==='opt'){$('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;pwaStatus();imgDiag()}
 }
 $('btnPack').onclick=()=>startOpen(1);
-$('btnBox').onclick=()=>startOpen(C.multi);
+$('btnBox').onclick=()=>{if(S.econ)return startOpen(C.multi);const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})};
 
 /* boutons 🎴 / 🦄 */
 GAME_IDS.forEach(id=>{
