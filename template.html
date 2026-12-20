@@ -3213,6 +3213,19 @@ const EVENT_DAYS=[
   {md:'10-23',name:'Anniversaire de Radiance (2026)',g:'rb',k:['rad']},
   {md:'10-27',name:'Anniversaire de League of Legends (2009)',g:'rb'},
   {md:'11-06',name:'Anniversaire d\'Arcane (2021)',g:'rb',k:['ven','rad']},
+  /* Star Wars Unlimited : sorties des sets (dates US de l'API swu-db), Star Wars Day */
+  {md:'03-08',name:'Anniversaire de Star Wars Unlimited (sortie de Spark of Rebellion, 2024)',g:'swu',k:['SOR']},
+  {md:'07-12',name:'Anniversaire de Shadows of the Galaxy (2024)',g:'swu',k:['SHD']},
+  {md:'11-08',name:'Anniversaire de Twilight of the Republic (2024)',g:'swu',k:['TWI']},
+  {md:'03-14',name:'Anniversaire de Jump to Lightspeed (2025)',g:'swu',k:['JTL']},
+  {md:'07-11',name:'Anniversaire de Legends of the Force (2025)',g:'swu',k:['LOF']},
+  {md:'11-07',name:'Anniversaire de Secrets of Power (2025)',g:'swu',k:['SEC']},
+  {md:'03-13',name:'Anniversaire de A Lawless Time (2026)',g:'swu',k:['LAW']},
+  {md:'07-17',name:'Anniversaire de Ashes of the Empire (2026)',g:'swu',k:['ASH']},
+  {md:'10-09',name:'Anniversaire de Homeworlds (2026)',g:'swu',k:['HMW']},
+  {md:'11-20',name:'Anniversaire de Icons 2027 Edition (2026)',g:'swu',k:['IC27']},
+  {md:'05-04',name:'Star Wars Day (May the 4th)',g:'swu'},
+  {md:'05-25',name:'Anniversaire de Star Wars (sortie du film, 1977)',g:'swu',k:['SOR']},
   {md:'10-28',name:'Anniversaire de Final Fantasy TCG (sortie d\'Opus I, 2016)',g:'ff',k:['1']},
   {md:'11-13',name:'Anniversaire de Memories of Life (FFTCG, 2026)',g:'ff',k:['30']},
   {md:'08-18',name:'Anniversaire de Disney Lorcana (sortie de The First Chapter, 2023)',g:'lc',k:['1']},
@@ -3247,7 +3260,7 @@ const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAM
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeur du démon : neutre, arrogant, triste (images/demon-*.webp) */
 const MOODS={neutre:'images/demon.webp',arrogant:'images/demon-arrogant.webp',triste:'images/demon-triste.webp',heureux:'images/demon-heureux.webp',surpris:'images/demon-surpris.webp'};
-const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp']};
+const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp']};
 Object.values(MOODS).forEach(u=>{const i=new Image();i.src=u});
 let moodUntil=0;
 function setMood(m,ms=9000){const im=$('demonImg');if(!im)return;if(m){moodUntil=ms?Date.now()+ms:0;im.src=MOODS[m]||MOODS.neutre}else if(Date.now()>moodUntil)im.src=MOODS.neutre}
