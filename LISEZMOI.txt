@@ -154,3 +154,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 17 nouvelles collections à thème avec les visuels de Norah (37 au total).
 - Vrais dos de carte Weiss Schwarz, Lorcana et Riftbound (fournis par Norah).
 - Vrais sachets Lorcana (sets 3, 4, 6, 7, 8, 10 à 14) et Riftbound (5 sets), photos Parkage détourées (accord de Norah).
+- Vrais sachets Lorcana 1, 2, 5 et 9 (fournis par Norah) : les 14 sets Lorcana ont leur vraie photo.
