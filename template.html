@@ -389,7 +389,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .door .art{height:86px;border-radius:10px;overflow:hidden;background:#0b0a12;margin-bottom:4px;display:flex;align-items:center;justify-content:center}
 .door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
 .hub-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:8px}.hub-ach div{font-size:13px;padding:6px 8px;border-radius:8px;background:#ffffff0d;opacity:.6}.hub-ach div.ok{opacity:1;background:#3a8f5a33}.hub-ach em{float:right;font-style:normal;color:#ffd25a}
-.trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}
+.trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}.trade-offer>span{min-width:0;overflow-wrap:anywhere}.trade-offer>button{flex-shrink:0}
 #tradeLB img{max-height:62vh;max-width:86vw;border-radius:14px;box-shadow:0 0 50px #ffd25a55;animation:promoIn .7s ease-out}
 .lockpanel{max-width:460px;margin:20px auto;text-align:center;background:#00000055;border:1px solid #ffffff22;border-radius:16px;padding:18px}
 .lockpanel .big{font-size:42px}.lockpanel .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -3243,7 +3243,11 @@ function renderHubTimer(){
 function say(html,acts='',mood){setMood(mood);if(mood==='arrogant')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
 /* ---------- échange de doublons avec le démon ---------- */
 const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
-function tierLbl(g,t){const L=GAMES[g].tierLabels||{};return [].concat(t).map(x=>L[x]||x).join(' / ')}
+const RAR_ABBR={'Common':'C','Uncommon':'U','Rare':'R','Super Rare':'SR','Legendary':'L','Epic':'E','Enchanted':'Ench','Iconic':'Ico','Promo ★':'PR★','Promo':'PR','Alt Rune':'Rune alt','Token':'Tok','Alt Art':'AA','Special Alt':'SA','Overnumber':'ON','Signature':'Sig','Ultimate':'Ult'};
+function tierLbl(g,t){                                   // libellé court (échange) : abréviations, 4 raretés max
+  const L=GAMES[g].tierLabels||{},seen=new Set();
+  const parts=[].concat(t).flatMap(x=>String(L[x]||x).split('/')).map(s=>s.replace('…','').trim()).filter(Boolean).map(s=>RAR_ABBR[s]||s).filter(s=>!seen.has(s)&&seen.add(s));
+  return parts.length>4?parts.slice(0,4).join('/')+'…':parts.join('/')}
 function dupesOf(g,tiers){const G0=GAMES[g],sv=SAVES[g],ids=[];let n=0;
   Object.entries(sv.col).forEach(([id,k])=>{const c=G0.CARD[id];if(!c||!tiers.includes(c.t)||k<2)return;n+=k-1;ids.push(id)});return {n,ids}}
 function missingOf(g,tier){const G0=GAMES[g],sv=SAVES[g],sets=openSetsOf(g);const seen=new Set();
