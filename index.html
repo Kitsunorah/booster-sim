@@ -301,7 +301,7 @@ body[data-game=kc]{--bg:#0d1420;--bg2:#17305a;--panel:#152033;--line:#26395a;--d
 @media(max-width:640px){.rrow{grid-template-columns:48px 1fr 50px;}.rrow .rp{grid-column:1/-1;margin:-4px 0 2px 58px}}
 body{padding-bottom:env(safe-area-inset-bottom)}
 header{padding-top:max(0px,env(safe-area-inset-top))}
-#btnFold{min-width:40px}.stage-buy{display:block;margin:4px auto 10px}body.hdr-min header #h1,body.hdr-min header #gsw,body.hdr-min header #setSel,body.hdr-min header #btnBox,body.hdr-min header #stats,body.hdr-min header #nav,body.hdr-min header #btnMute,body.hdr-min header .sp{display:none}body.hdr-min header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:8px;flex-wrap:nowrap}body.hdr-min header #btnPack{flex:1;min-width:0;padding:8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}body.hdr-min header .coins,body.hdr-min header .timer-badge{white-space:nowrap;font-size:13px}body.hdr-min header .timer-badge{padding:4px 8px}body.hdr-min header #btnHub,body.hdr-min header #btnFold{padding:8px;min-width:0}
+#btnFold{min-width:40px}.card,#lbWrap{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.stage-buy{display:block;margin:4px auto 10px}body.hdr-min header #h1,body.hdr-min header #gsw,body.hdr-min header #setSel,body.hdr-min header #btnBox,body.hdr-min header #stats,body.hdr-min header #nav,body.hdr-min header #btnMute,body.hdr-min header .sp{display:none}body.hdr-min header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:8px;flex-wrap:nowrap}body.hdr-min header #btnPack{flex:1;min-width:0;padding:8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}body.hdr-min header .coins,body.hdr-min header .timer-badge{white-space:nowrap;font-size:13px}body.hdr-min header .timer-badge{padding:4px 8px}body.hdr-min header #btnHub,body.hdr-min header #btnFold{padding:8px;min-width:0}
 @media(pointer:coarse){button,select{min-height:40px}.card{touch-action:manipulation}}
 
 /* ===== téléphone : en-tête compact ===== */
@@ -1578,13 +1578,35 @@ function loadImg(im,c,fail){
 
 /* ---- effet holo / inclinaison 3D ---- */
 function addTilt(el,needFlip){
-  if(window.matchMedia&&!matchMedia('(hover:hover)').matches)return;   // tactile : pas d'inclinaison (évite une carte « collée » inclinée après un tap)
-  el.addEventListener('mousemove',e=>{
-    if(needFlip&&!el.classList.contains('flipped'))return;
-    const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  const tiltAt=(x,y)=>{
+    const r=el.getBoundingClientRect(),px=Math.min(1,Math.max(0,(x-r.left)/r.width)),py=Math.min(1,Math.max(0,(y-r.top)/r.height));
     el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
     el.style.transform=`perspective(700px) rotateX(${(.5-py)*18}deg) rotateY(${(px-.5)*18}deg) scale(1.06)`;
     el.classList.add('tilting');
+  };
+  if(window.matchMedia&&!matchMedia('(hover:hover)').matches){
+    // tactile : dans le zoom, on incline dès que le doigt glisse ; sur les cartes d'une grille, appui ~0,25 s puis glisser (le défilement reste normal)
+    const direct=!needFlip&&el.id==='lbWrap';let on=false,timer=0,sx=0,sy=0,moved=false;
+    const stop=()=>{clearTimeout(timer);if(on){on=false;el.style.transform='';el.classList.remove('tilting')}};
+    el.addEventListener('touchstart',e=>{
+      if(needFlip&&!el.classList.contains('flipped'))return;
+      const t=e.touches[0];sx=t.clientX;sy=t.clientY;moved=false;
+      if(direct){on=true;tiltAt(sx,sy);return}
+      timer=setTimeout(()=>{if(!moved){on=true;tiltAt(sx,sy);if(navigator.vibrate&&typeof hapticOn==='function'&&hapticOn())navigator.vibrate(8)}},250);
+    },{passive:true});
+    el.addEventListener('touchmove',e=>{
+      const t=e.touches[0];
+      if(!on){if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10){moved=true;clearTimeout(timer)}return}
+      e.preventDefault();tiltAt(t.clientX,t.clientY);
+    },{passive:false});
+    el.addEventListener('touchend',e=>{const was=on&&!direct;stop();if(was){e.stopPropagation();e.preventDefault()}},{passive:false});
+    el.addEventListener('touchcancel',stop);
+    el.addEventListener('contextmenu',e=>{if(on)e.preventDefault()});
+    return;
+  }
+  el.addEventListener('mousemove',e=>{
+    if(needFlip&&!el.classList.contains('flipped'))return;
+    tiltAt(e.clientX,e.clientY);
   });
   el.addEventListener('mouseleave',()=>{el.style.transform='';el.classList.remove('tilting')});
 }

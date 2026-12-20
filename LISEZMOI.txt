@@ -170,3 +170,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 2026-12-20 : le bouton display/box de la page d'ouverture achète en pièces (prix de la boutique) au lieu d'utiliser les charges du timer.
 - 2026-12-20 : bouton d'achat de display aussi sous le booster fermé et en fin de booster (corrigé : il demandait encore des charges).
 - 2026-12-20 : annonce « Collection terminée » à chaque set complété (qualité standard), +200 pièces et +1 clef (S.setsDone ; les sets déjà finis avant la mise à jour sont notés sans annonce).
+- 2026-12-20 : inclinaison des cartes au doigt sur téléphone (zoom : glisser ; grilles : appui ~0,25 s puis glisser).
