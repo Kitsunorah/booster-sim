@@ -101,3 +101,9 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Collections à thème (onglet Succès) : réunir une équipe complète débloque une carte promo exclusive (images/promo/, générées par gen_promo.py depuis themes.json) + 2 clefs. 10 collections : Voleurs Fantômes, µ's, KonoSuba, Famille Forger, Chainsaw Man, Gang de Bucciarati, Mane 6 (TCG et Kayou), Princesses, Croisés.
 - Verrous : au départ 1 jeu et 1 booster offerts. Le reste se débloque : booster = 1 clef ou 1 500 pièces ; jeu = 3 clefs ou 5 000 pièces (avec un booster offert dedans). Clefs : 1 chance sur 12 par booster, 1 tous les 3 bonus du jour, 2 par collection à thème. Réglages : objet LOCK.
 - Progression existante conservée : les jeux et boosters déjà commencés restent ouverts.
+
+=== v8 — Riftbound ===
+- Nouveau jeu ⚔️ Riftbound : 5 sets (Origins, Spiritforged, Unleashed, Vendetta, Radiance), 1 383 cartes, images servies par Riot.
+- Données : games/rb.json, généré par gen_rb.py depuis cards.json de github.com/LouisCourrian/riftbound-cards (MIT). Pour mettre à jour : télécharger la dernière release cards.json puis python3 gen_rb.py cards.json.
+- Packs de 14 cartes : 7 C, 3 U, 1 foil (C/U/R/E), 2 Rare ou mieux (Radiance : 1 Rare/Épique + 1 premium), 1 rune/jeton. Origins : taux publiés (Épique ~1/4 packs, Alt Art ~2/box, Overnumber ~1/3 box, Signature ~1/10 overnumbers). Autres sets, slot foil et slot rune : estimations. Ultime d'Unleashed (Baron Nashor) < 0,1 %. L'Ultime de Radiance n'est pas identifié dans les données.
+- Sachets improvisés : packs/rb/. 5 collections à thème (Piltover et Zaun, K/DA, Demacia, Noxus, Poros) et 7 dates au calendrier.

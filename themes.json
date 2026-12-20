@@ -338,5 +338,158 @@
     "Scootaloo"
    ]
   ]
+ },
+ {
+  "id": "rb_arcane",
+  "g": "rb",
+  "sets": null,
+  "name": "Piltover et Zaun",
+  "desc": "Réunir Jinx, Vi, Caitlyn, Jayce, Viktor et Ekko",
+  "keys": 2,
+  "color": "#3fb6c8",
+  "m": [
+   [
+    "Jinx",
+    "^Jinx\\b"
+   ],
+   [
+    "Vi",
+    "^Vi\\b"
+   ],
+   [
+    "Caitlyn",
+    "^Caitlyn\\b"
+   ],
+   [
+    "Jayce",
+    "^Jayce\\b"
+   ],
+   [
+    "Viktor",
+    "^Viktor\\b"
+   ],
+   [
+    "Ekko",
+    "^Ekko\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_kda",
+  "g": "rb",
+  "sets": null,
+  "name": "K/DA",
+  "desc": "Réunir Ahri, Akali, Evelynn et Kai'Sa",
+  "keys": 2,
+  "color": "#c86bff",
+  "m": [
+   [
+    "Ahri",
+    "^Ahri\\b"
+   ],
+   [
+    "Akali",
+    "^Akali\\b"
+   ],
+   [
+    "Evelynn",
+    "^Evelynn\\b"
+   ],
+   [
+    "Kai'Sa",
+    "^Kai'Sa\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_demacia",
+  "g": "rb",
+  "sets": null,
+  "name": "Pour Demacia !",
+  "desc": "Réunir Lux, Jarvan IV, Fiora et Galio",
+  "keys": 2,
+  "color": "#e8d28a",
+  "m": [
+   [
+    "Lux",
+    "^Lux\\b"
+   ],
+   [
+    "Jarvan IV",
+    "^Jarvan\\b"
+   ],
+   [
+    "Fiora",
+    "^Fiora\\b"
+   ],
+   [
+    "Galio",
+    "^Galio\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_noxus",
+  "g": "rb",
+  "sets": null,
+  "name": "La force de Noxus",
+  "desc": "Réunir Darius, Draven, Katarina et Swain",
+  "keys": 2,
+  "color": "#c8332e",
+  "m": [
+   [
+    "Darius",
+    "^Darius\\b"
+   ],
+   [
+    "Draven",
+    "^Draven\\b"
+   ],
+   [
+    "Katarina",
+    "^Katarina\\b"
+   ],
+   [
+    "Swain",
+    "^Swain\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_poros",
+  "g": "rb",
+  "sets": [
+   "unl"
+  ],
+  "name": "Le troupeau de Poros",
+  "desc": "Réunir les six Poros d'Unleashed",
+  "keys": 2,
+  "color": "#8fc8ff",
+  "m": [
+   [
+    "Boudeur",
+    "^Pouty Poro"
+   ],
+   [
+    "Solitaire",
+    "^Lonely Poro"
+   ],
+   [
+    "Pillard",
+    "^Plundering Poro"
+   ],
+   [
+    "Vétéran",
+    "^Veteran Poro"
+   ],
+   [
+    "Mystique",
+    "^Mystic Poro"
+   ],
+   [
+    "Intrépide",
+    "^Daring Poro"
+   ]
+  ]
  }
 ]
