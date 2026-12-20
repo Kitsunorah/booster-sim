@@ -151,3 +151,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Commentaires du lièvre en direct : petite tête pixel + bulle selon la qualité du booster (désactivables dans Options).
 - Événement de fin d'année (20/12/2026 → 01/01/2027) : carte exclusive « Yuletide Soul Exchange » après 100 boosters ouverts pendant la période.
 - Bannière d'événement en haut de la boutique (entre le titre et le démon), avec jauge de progression.
+- 17 nouvelles collections à thème avec les visuels de Norah (37 au total).

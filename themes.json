@@ -674,5 +674,602 @@
     "^Pluto( - |$)"
    ]
   ]
+ },
+ {
+  "id": "ws_seees",
+  "g": "ws",
+  "sets": [
+   "P3_SE46"
+  ],
+  "name": "SEES",
+  "desc": "Réunir chaque membre du SEES (Persona 3)",
+  "keys": 2,
+  "color": "#3a7bd5",
+  "m": [
+   [
+    "Makoto Yuki",
+    "Protagonist|Makoto Yuki"
+   ],
+   [
+    "Yukari Takeba",
+    "Yukari"
+   ],
+   [
+    "Junpei Iori",
+    "Junpei"
+   ],
+   [
+    "Mitsuru Kirijo",
+    "Mitsuru"
+   ],
+   [
+    "Akihiko Sanada",
+    "Akihiko"
+   ],
+   [
+    "Fuuka Yamagishi",
+    "Fuuka"
+   ],
+   [
+    "Aigis",
+    "Aigis"
+   ],
+   [
+    "Ken Amada",
+    "Ken Amada"
+   ],
+   [
+    "Koromaru",
+    "Koromaru"
+   ]
+  ]
+ },
+ {
+  "id": "ws_it_team",
+  "g": "ws",
+  "sets": [
+   "P4_S01"
+  ],
+  "name": "Équipe d'investigation",
+  "desc": "Réunir l'Équipe d'investigation (Persona 4)",
+  "keys": 2,
+  "color": "#f2c230",
+  "m": [
+   [
+    "Yu Narukami",
+    "Protagonist|Narukami"
+   ],
+   [
+    "Yosuke Hanamura",
+    "Yosuke"
+   ],
+   [
+    "Chie Satonaka",
+    "Chie"
+   ],
+   [
+    "Yukiko Amagi",
+    "Yukiko"
+   ],
+   [
+    "Kanji Tatsumi",
+    "Kanji"
+   ],
+   [
+    "Rise Kujikawa",
+    "Rise\\b"
+   ],
+   [
+    "Naoto Shirogane",
+    "Naoto"
+   ],
+   [
+    "Teddie",
+    "Teddie"
+   ]
+  ]
+ },
+ {
+  "id": "ws_aqours",
+  "g": "ws",
+  "sets": [
+   "LSS_W45",
+   "LSSE1_WE27"
+  ],
+  "name": "Aqours",
+  "desc": "Réunir les 9 membres d'Aqours (Love Live! Sunshine!!)",
+  "keys": 2,
+  "color": "#2fa8e0",
+  "m": [
+   [
+    "Chika",
+    "Chika"
+   ],
+   [
+    "Riko",
+    "Riko"
+   ],
+   [
+    "Kanan",
+    "Kanan"
+   ],
+   [
+    "Dia",
+    "Dia\\b"
+   ],
+   [
+    "You",
+    "You Watanabe|^You\\b"
+   ],
+   [
+    "Yoshiko",
+    "Yoshiko|Yohane"
+   ],
+   [
+    "Hanamaru",
+    "Hanamaru"
+   ],
+   [
+    "Mari",
+    "Mari\\b"
+   ],
+   [
+    "Ruby",
+    "Ruby"
+   ]
+  ]
+ },
+ {
+  "id": "ws_kessoku",
+  "g": "ws",
+  "sets": [
+   "BTR_W107"
+  ],
+  "name": "Kessoku Band",
+  "desc": "Réunir le Kessoku Band (Bocchi the Rock!)",
+  "keys": 2,
+  "color": "#ff6fa8",
+  "m": [
+   [
+    "Hitori Gotoh",
+    "Hitori|Bocchi"
+   ],
+   [
+    "Nijika Ijichi",
+    "Nijika"
+   ],
+   [
+    "Ryo Yamada",
+    "Ryo\\b"
+   ],
+   [
+    "Ikuyo Kita",
+    "Ikuyo|Kita\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ws_ht_cast",
+  "g": "ws",
+  "sets": [
+   "SDS_SX03",
+   "SDS_SX05"
+  ],
+  "name": "La taverne de Liones",
+  "desc": "Réunir les habitués du Boar Hat (Seven Deadly Sins)",
+  "keys": 2,
+  "color": "#c0392b",
+  "m": [
+   [
+    "Meliodas",
+    "Meliodas"
+   ],
+   [
+    "Elizabeth",
+    "Elizabeth"
+   ],
+   [
+    "Hawk",
+    "Hawk"
+   ],
+   [
+    "Diane",
+    "Diane"
+   ],
+   [
+    "Ban",
+    "Ban\\b"
+   ],
+   [
+    "King",
+    "King\\b"
+   ],
+   [
+    "Gowther",
+    "Gowther"
+   ],
+   [
+    "Merlin",
+    "Merlin"
+   ],
+   [
+    "Escanor",
+    "Escanor"
+   ]
+  ]
+ },
+ {
+  "id": "ws_frieren_party",
+  "g": "ws",
+  "sets": [
+   "SFN_S108"
+  ],
+  "name": "Groupe de Frieren",
+  "desc": "Réunir Frieren et ses compagnons de route (Frieren)",
+  "keys": 2,
+  "color": "#9fd6c2",
+  "m": [
+   [
+    "Frieren",
+    "Frieren"
+   ],
+   [
+    "Fern",
+    "Fern"
+   ],
+   [
+    "Stark",
+    "Stark"
+   ],
+   [
+    "Himmel",
+    "Himmel"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_pillars",
+  "g": "kc",
+  "sets": null,
+  "name": "Piliers d'Equestria",
+  "desc": "Réunir les six Piliers d'Equestria (MLP Kayou)",
+  "keys": 2,
+  "color": "#8e6bd1",
+  "m": [
+   [
+    "Starswirl le Barbu",
+    "Star ?[Ss]wirl"
+   ],
+   [
+    "Somnambula",
+    "Somnambula"
+   ],
+   [
+    "Flash Magnus",
+    "Flash Magnus"
+   ],
+   [
+    "Mistmane",
+    "Mistmane"
+   ],
+   [
+    "Rockhoof",
+    "Rockhoof"
+   ],
+   [
+    "Meadowbrook",
+    "Meadowbrook"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_young6",
+  "g": "kc",
+  "sets": null,
+  "name": "Young Six",
+  "desc": "Réunir les Young Six (MLP Kayou)",
+  "keys": 2,
+  "color": "#4cc38a",
+  "m": [
+   [
+    "Gallus",
+    "Gallus"
+   ],
+   [
+    "Silverstream",
+    "Silverstream"
+   ],
+   [
+    "Smolder",
+    "Smolder"
+   ],
+   [
+    "Yona",
+    "Yona"
+   ],
+   [
+    "Ocellus",
+    "Ocellus"
+   ],
+   [
+    "Sandbar",
+    "Sandbar"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_equestria_girls_band",
+  "g": "kc",
+  "sets": null,
+  "name": "The Rainbooms",
+  "desc": "Réunir Sunset Shimmer et les Rainbooms (MLP Kayou)",
+  "keys": 2,
+  "color": "#ff5fa2",
+  "m": [
+   [
+    "Sunset Shimmer",
+    "Sunset Shimmer"
+   ],
+   [
+    "Twilight",
+    "Twilight"
+   ],
+   [
+    "Rainbow Dash",
+    "Rainbow Dash"
+   ],
+   [
+    "Pinkie Pie",
+    "Pinkie"
+   ],
+   [
+    "Rarity",
+    "Rarity"
+   ],
+   [
+    "Applejack",
+    "Applejack"
+   ],
+   [
+    "Fluttershy",
+    "Fluttershy"
+   ]
+  ]
+ },
+ {
+  "id": "rb_ionia_masters",
+  "g": "rb",
+  "sets": null,
+  "name": "Lames d'Ionia",
+  "desc": "Réunir les grandes lames d'Ionia (Riftbound)",
+  "keys": 2,
+  "color": "#d06a8a",
+  "m": [
+   [
+    "Yasuo",
+    "Yasuo"
+   ],
+   [
+    "Yone",
+    "Yone"
+   ],
+   [
+    "Zed",
+    "Zed"
+   ],
+   [
+    "Shen",
+    "Shen"
+   ],
+   [
+    "Akali",
+    "Akali"
+   ],
+   [
+    "Irelia",
+    "Irelia"
+   ]
+  ]
+ },
+ {
+  "id": "rb_shurima",
+  "g": "rb",
+  "sets": null,
+  "name": "Ascendants de Shurima",
+  "desc": "Réunir les Ascendants de Shurima (Riftbound)",
+  "keys": 2,
+  "color": "#e0b04a",
+  "m": [
+   [
+    "Azir",
+    "Azir"
+   ],
+   [
+    "Nasus",
+    "Nasus"
+   ],
+   [
+    "Renekton",
+    "Renekton"
+   ],
+   [
+    "Xerath",
+    "Xerath"
+   ]
+  ]
+ },
+ {
+  "id": "rb_pentakill",
+  "g": "rb",
+  "sets": null,
+  "name": "Pentakill",
+  "desc": "Réunir le groupe Pentakill (Riftbound)",
+  "keys": 2,
+  "color": "#8a8f99",
+  "m": [
+   [
+    "Karthus",
+    "Karthus"
+   ],
+   [
+    "Kayle",
+    "Kayle"
+   ],
+   [
+    "Mordekaiser",
+    "Mordekaiser"
+   ],
+   [
+    "Sona",
+    "Sona"
+   ]
+  ]
+ },
+ {
+  "id": "lc_frozen",
+  "g": "lc",
+  "sets": null,
+  "name": "Arendelle",
+  "desc": "Réunir les héros d'Arendelle (Lorcana)",
+  "keys": 2,
+  "color": "#7fd0f0",
+  "m": [
+   [
+    "Elsa",
+    "Elsa"
+   ],
+   [
+    "Anna",
+    "Anna\\b"
+   ],
+   [
+    "Olaf",
+    "Olaf"
+   ],
+   [
+    "Kristoff",
+    "Kristoff"
+   ],
+   [
+    "Sven",
+    "Sven"
+   ]
+  ]
+ },
+ {
+  "id": "lc_lion_king_pride",
+  "g": "lc",
+  "sets": null,
+  "name": "Terre des Lions",
+  "desc": "Réunir la Terre des Lions (Lorcana)",
+  "keys": 2,
+  "color": "#e89a3c",
+  "m": [
+   [
+    "Simba",
+    "Simba"
+   ],
+   [
+    "Nala",
+    "Nala"
+   ],
+   [
+    "Mufasa",
+    "Mufasa"
+   ],
+   [
+    "Rafiki",
+    "Rafiki"
+   ],
+   [
+    "Timon",
+    "Timon"
+   ],
+   [
+    "Pumbaa",
+    "Pumbaa"
+   ]
+  ]
+ },
+ {
+  "id": "lc_toy_story",
+  "g": "lc",
+  "sets": null,
+  "name": "Chambre d'Andy",
+  "desc": "Réunir les jouets d'Andy (Lorcana)",
+  "keys": 2,
+  "color": "#4a8fe0",
+  "m": [
+   [
+    "Woody",
+    "Woody"
+   ],
+   [
+    "Buzz l'Éclair",
+    "Buzz"
+   ],
+   [
+    "Jessie",
+    "Jessie"
+   ],
+   [
+    "Rex",
+    "Rex\\b"
+   ],
+   [
+    "Hamm",
+    "Hamm"
+   ]
+  ]
+ },
+ {
+  "id": "lc_atlantis",
+  "g": "lc",
+  "sets": null,
+  "name": "Expédition Atlantide",
+  "desc": "Réunir l'expédition vers l'Atlantide (Lorcana)",
+  "keys": 2,
+  "color": "#2fb7a8",
+  "m": [
+   [
+    "Milo",
+    "Milo"
+   ],
+   [
+    "Kida",
+    "Kida"
+   ],
+   [
+    "Helga",
+    "Helga"
+   ]
+  ]
+ },
+ {
+  "id": "lc_sidekicks",
+  "g": "lc",
+  "sets": null,
+  "name": "Accompagnants cultes",
+  "desc": "Réunir les compagnons les plus fidèles de Disney (Lorcana)",
+  "keys": 2,
+  "color": "#f0c040",
+  "m": [
+   [
+    "Génie",
+    "Genie"
+   ],
+   [
+    "Mushu",
+    "Mushu"
+   ],
+   [
+    "Pascal",
+    "Pascal"
+   ],
+   [
+    "Polochon",
+    "Flounder"
+   ]
+  ]
  }
 ]

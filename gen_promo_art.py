@@ -8,7 +8,7 @@ F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana'}
 W,H=600,840
 # visuels larges recadrés en portrait : centre horizontal du sujet (0 = gauche, 1 = droite)
-FOCUS={'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27}
+FOCUS={'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5}
 def cover(im,w,h,bias=.3):
     s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
     l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))
