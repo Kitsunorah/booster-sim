@@ -363,6 +363,14 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .hub-top .sp{flex:1}
 .hub-pill{background:#00000055;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
+.ev-banner{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:16px;border:2px solid #d9b25a;background:radial-gradient(circle at 12% 20%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff1a 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff18 0 1.5px,transparent 2.5px),linear-gradient(100deg,#5a0f1f,#7a1b2b 45%,#173a2a);box-shadow:0 6px 24px #0008,inset 0 0 30px #0006}
+.ev-banner img{width:74px;border-radius:6px;box-shadow:0 2px 10px #000a;cursor:pointer;flex:none}
+.ev-banner .ev-body{flex:1;min-width:0}.ev-banner h2{margin:0 0 2px;font:700 19px Georgia,serif;color:#ffe7a3;text-shadow:0 2px 4px #000}
+.ev-banner .ev-sub{font-size:13px;opacity:.9}.ev-gauge{position:relative;margin-top:8px;height:20px;border-radius:10px;background:#0008;border:1px solid #d9b25a88;overflow:hidden}
+.ev-gauge i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b3202f,#e0453a 50%,#ffd25a);box-shadow:0 0 12px #ffd25a88;transition:width .6s}
+.ev-gauge span{position:relative;display:block;text-align:center;font:700 12px/20px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.ev-banner.done{border-color:#ffd25a;box-shadow:0 0 24px #ffd25a55,inset 0 0 30px #0006}
+@media(max-width:640px){.ev-banner img{width:58px}.ev-banner h2{font-size:16px}}
 .hub-scene{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f22cc,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
 .demon img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent);mask-composite:intersect}
 .demon{animation:dsway 7s ease-in-out infinite}
@@ -432,6 +440,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Ambiance sonore de la boutique">🎵</button>
   </div>
+  <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="demon"><img id="demonImg" src="images/demon.webp" width="864" height="1152" alt="Le démon à tête de lièvre, en costume, derrière son comptoir de boosters" decoding="async"></div>
     <div class="bubble" id="hubBubble"></div>
@@ -3308,13 +3317,13 @@ function renderHub(){
     box.push(`<div class="hub-card"><h3>📅 Calendrier des événements</h3><div class="sub">Chaque jour d'événement, le démon offre un booster avec un reflet garanti à ta première visite.</div>
       <div class="cal-list">${up.map((e,i)=>`<div><span class="when">${e.dn===0?'Aujourd\'hui':e.dn===1?'Demain':'Dans '+e.dn+' j'}</span><span>${mdTxt(e.md)} · ${e.g?GAMES[e.g].icon+' ':''}${esc(e.name)}</span>${e.mine?`<button class="x" data-caldel="${esc(e.md+'|'+e.name)}" title="Retirer">✕</button>`:''}</div>`).join('')}</div>
       <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">➕ Ajouter une date (anniversaire, sortie d'extension…)</summary><div class="cal-add"><input type="date" id="calDate"><input id="calName" placeholder="Nom de l'événement" maxlength="60"><select id="calGame"><option value="">Tous les jeux</option>${GAME_IDS.map(g=>`<option value="${g}">${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select><button class="gold" id="calAdd">Ajouter</button></div></details></div>`);}
-  seaActive().forEach(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
-    box.push(`<div class="hub-card event"><h3>🎄 ${esc(s.name)} — ${ok?'carte obtenue !':n+' / '+s.n+' boosters'}</h3><div style="display:flex;gap:12px;align-items:center"><img src="images/promo/${s.id}.webp" alt="" data-excl="${s.id}" style="width:84px;border-radius:6px;cursor:pointer;${ok?'':'filter:brightness(.45) blur(1px)'}"><div class="sub">${ok?'Le démon t\'a remis sa carte de fin d\'année. Joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters, dans n'importe quel jeu, avant la fin de l'événement (encore ${dl} jour${dl>1?'s':''}) pour recevoir cette carte exclusive.`}<div class="soul-bar" style="margin-top:6px;height:8px;background:#0006;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${n/s.n*100}%;background:linear-gradient(90deg,#c0392b,#ffd25a)"></i></div></div></div></div>`);});
   {const got=EXCL_ALL().filter(t=>HUB.excl[t.id]);
     box.push(`<div class="hub-card"><h3>🏅 Tes exclusivités — ${got.length} / ${EXCL_ALL().length}</h3><div class="sub">Cartes promo inventées par le démon, réservées à qui réunit une équipe complète. Le détail est dans l'onglet Succès de chaque jeu.</div>${got.length?`<div class="excl-row">${got.map(t=>`<img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" title="${esc(t.name)}" data-excl="${t.id}">`).join('')}</div>`:''}</div>`);}
   if(HUB.prizes.length){
     box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
+  $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
+    return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
   $('hubEvents').innerHTML=box.join('');
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
