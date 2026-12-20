@@ -1,6 +1,6 @@
 """Génère games/rb.json (Riftbound) depuis cards.json de github.com/LouisCourrian/riftbound-cards (MIT).
 Usage : python3 gen_rb.py chemin/cards.json
-Taux : Origins d'après les chiffres publiés (Epic ~1/4 packs, Alt Art ~2/box, Overnumber ~1/3 box, Signature ~1/10 overnumbers) ;
+Taux : universtcg.fr/riftbound-league-of-legends-taux-de-drop (Epic ~1/4 packs, Alt Art ~1/12 packs, Overnumber ~1/36 packs, Signature ~1/10 overnumbers) ;
 les autres sets reprennent ces taux (non publiés) ; slot foil et slot rune = estimations. Ultimate Unleashed < 0,1 % des packs."""
 import json,re,sys,os
 src=json.load(open(sys.argv[1],encoding='utf-8'))
@@ -22,7 +22,7 @@ def rar(c):
     return c['rarity']
 FOIL={'Common':.55,'Uncommon':.30,'Rare':.12,'Epic':.03}
 out={"meta":{"icon":"⚔️","short":"Riftbound","h1":"Riftbound — Booster Sim","packLabel":"RIFTBOUND","back":"RIFTBOUND","backImg":"images/rb-back.webp",
-  "footer":"Cartes : riftbound-cards (MIT) d'après la galerie officielle · Taux : Origins publiés, autres sets et slots foil/rune estimés · Riftbound © Riot Games · Simulateur non officiel de fan, usage personnel",
+  "footer":"Cartes : riftbound-cards (MIT) d'après la galerie officielle · Taux : universtcg.fr (Origins/Spiritforged), repris pour les sets suivants ; slots foil/rune estimés · Riftbound © Riot Games · Simulateur non officiel de fan, usage personnel",
   "charExclude":["Rune","Alt Rune","Token"]},
  "rarities":{
   "Common":{"tier":"c","order":1,"name":"Commune"},"Uncommon":{"tier":"u","order":2,"name":"Peu commune"},
@@ -42,7 +42,7 @@ for code,name,c1,c2 in SETS:
     prem=[r for r in prem if has(r)]
     # probabilités par slot premium (2 slots, sauf Radiance : 1 Rare/Épique + 1 premium)
     two=code!='rad'
-    p={'Epic':.125,'Overnumber':(0.9 if has('Signature') else 1)/(144 if two else 72),'Signature':0.1/(144 if two else 72),'Ultimate':1/2000}
+    p={'Epic':.125,'Overnumber':(0.9 if has('Signature') else 1)/(72 if two else 36),'Signature':0.1/(72 if two else 36),'Ultimate':1/2000}   # universtcg.fr : Overnumber ~1/36 boosters (médiane), Signature ~1/10 Overnumber
     alt_total=(1/24) if two else (1/12)
     na=cnt.get('Alt Art',0)+cnt.get('Special Alt',0)
     if na:

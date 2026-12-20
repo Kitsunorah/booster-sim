@@ -9,7 +9,7 @@ NAMES={s['code']:(s['name'],s['released_at']) for s in S}
 COLORS=['#d9a441','#4f8fd9','#3fb27f','#7a4fd9','#5fc9e6','#2f6fb3','#e0884a','#c23b5a','#e6c35a','#3a8f8f','#9fd0ff','#5aa04a','#7fbf3f','#ff6fb0']
 IMG=lambda c:c['image_uris']['digital']['normal']
 out={"meta":{"icon":"✨","short":"Lorcana","h1":"Disney Lorcana — Booster Sim","packLabel":"LORCANA","back":"LORCANA","backImg":"images/lc-back.webp",
-  "footer":"Cartes : Lorcast (api.lorcast.com) · Taux NON publiés par Ravensburger : recette et taux estimés d'après les ouvertures de la communauté · Disney Lorcana © Disney / Ravensburger · Simulateur non officiel de fan, usage personnel"},
+  "footer":"Cartes : Lorcast (api.lorcast.com) · Taux NON publiés par Ravensburger : estimations communautaires (SR ~1/2, Légendaire ~1/5-6, Épique ~1/16, Enchantée ~1/80, Iconique ~1/1500 ; Wilds Unknown et Fabled ajustés) · Disney Lorcana © Disney / Ravensburger · Simulateur non officiel de fan, usage personnel"},
  "rarities":{
   "Common":{"tier":"c","order":1,"name":"Commune"},"Uncommon":{"tier":"u","order":2,"name":"Peu commune"},
   "Rare":{"tier":"r","order":3,"foil":"silver","name":"Rare"},"Super Rare":{"tier":"rr","order":4,"foil":"sapphire","name":"Super rare"},
@@ -17,8 +17,11 @@ out={"meta":{"icon":"✨","short":"Lorcana","h1":"Disney Lorcana — Booster Sim
   "Enchanted":{"tier":"top","order":7,"foil":"rainbow","name":"Enchantée"},"Iconic":{"tier":"top","order":8,"foil":"starlight","name":"Iconique"}},
  "sets":{}}
 # slot foil : probabilité qu'il soit de chaque rareté (estimations)
-FOIL={'Common':.46,'Uncommon':.26,'Rare':.14,'Super Rare':.07,'Legendary':.03,'Enchanted':1/96,'Epic':1/24,'Iconic':1/1000}
-RARE={'Rare':.70,'Super Rare':.22,'Legendary':.08}
+# estimations communautaires transmises par Norah (2026-12-20) : Super Rare ~1/2 boosters, Légendaire ~1/5-6, Épique ~1/16,
+# Enchantée ~1/70 à 1/96, Iconique ~1/1500+ ; Wilds Unknown (12) ~0,5 Enchantée par boîte ; Fabled (9) bien plus sévère (~1/2942 par Enchantée précise)
+FOIL={'Common':.46,'Uncommon':.26,'Rare':.14,'Super Rare':.06,'Legendary':.025,'Enchanted':1/80,'Epic':1/16,'Iconic':1/1500}
+ENCH={'12':1/48,'9':18/2942}
+RARE={'Rare':.705,'Super Rare':.22,'Legendary':.075}
 for n in range(1,15):
     code=str(n);name,rel=NAMES[code]
     d=json.load(open(os.path.join(D,f'set{n}.json'),encoding='utf-8'));d=d.get('results',d) if isinstance(d,dict) else d
@@ -28,7 +31,7 @@ for n in range(1,15):
         rows.append([f"{n}-{c['collector_number']}",full,c['rarity'].replace('_',' ').title(),IMG(c),c.get('ink') or '',(c.get('type') or [''])[0]])
     rows.sort(key=lambda r:(int(''.join(ch for ch in r[0].split('-')[1] if ch.isdigit()) or 0),r[0]))
     cnt={};[cnt.__setitem__(r[2],cnt.get(r[2],0)+1) for r in rows]
-    f={k:v for k,v in FOIL.items() if cnt.get(k)}
+    f={k:(ENCH.get(code,v) if k=='Enchanted' else v) for k,v in FOIL.items() if cnt.get(k)}
     rest=1-sum(v for k,v in f.items() if k in('Enchanted','Epic','Iconic'))
     base=sum(v for k,v in f.items() if k not in('Enchanted','Epic','Iconic'))
     f={k:(v if k in('Enchanted','Epic','Iconic') else v*rest/base) for k,v in f.items()}

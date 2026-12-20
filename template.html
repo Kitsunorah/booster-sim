@@ -960,7 +960,7 @@ if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
       const b=$('ratesBox'),set=SETS[k];
       if(!set||!set.pk){b.innerHTML='<span class="opt-sub">Ce set n\'est pas un booster.</span>';return}
       const fmt=e=>e>=1?`${(Math.round(e*100)/100)}:1`:`1:${(1/e).toFixed(2).replace(/\.?0+$/,'')}`;
-      b.innerHTML=(set.pk.assumed?'<div class="opt-sub" style="margin-bottom:8px">⚠ Pas de config officielle pour ce set : recette de BP01 réutilisée (elle correspond au tableau de taux fourni).</div>':'')+
+      b.innerHTML=(set.pk.assumed?'<div class="opt-sub" style="margin-bottom:8px">⚠ Pas de config officielle pour ce set : recette de BP01 réutilisée (elle correspond au tableau de taux fourni).</div>':'')+(set.pk.note?`<div class="opt-sub" style="margin-bottom:8px">ℹ️ ${esc(set.pk.note)}</div>`:'')+
         `<table class="rates"><tr><th>Rareté</th><th>Taux</th><th>Par case (640 packs)</th></tr>`+
         rates(k).map(([r,e])=>`<tr><td class="tag-${tierMLP(r==='U/SPR'?'U':r)}">${esc(r)}</td><td>${fmt(e)}</td><td>~${Math.round(e*640).toLocaleString('fr-FR')}</td></tr>`).join('')+'</table>';
     }

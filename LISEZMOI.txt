@@ -125,3 +125,8 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Partage : « Carte de pull » et nouveau « Partager ma vitrine » ouvrent le menu de partage du téléphone (sinon téléchargement). Illustrations seulement pour les images qui l'autorisent (MLP TCG).
 - Ambiance sonore de la boutique (bouton 🎵/🔈) : bourdon, bougie, carillon, rire du démon. Coupée en entrant dans un jeu.
 - Hors ligne : images de cartes déjà vues gardées (700 max).
+
+=== v9.2 — taux transmis par Norah (2026-12-20) ===
+- BP02 Discord : structure officielle Kayou (display 20 × 5 cartes ; 6/20 = 2C+2U/SPR+1ER ; 14/20 = 2C+1U/SPR+1 rare+1 ER/※ER). Répartition interne du slot rare = BP01.
+- Lorcana : estimations communautaires (SR ~1/2, Légendaire ~1/5-6, Épique ~1/16, Enchantée ~1/80 ; Wilds Unknown ~0,5/boîte ; Fabled ~1/163 ; Iconique ~1/1500).
+- Riftbound : universtcg.fr (Overnumber ~1/36 boosters, Signature ~1/10 Overnumber ; Épique ~1/4 ; Alt Art ~1/12).
