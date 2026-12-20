@@ -130,3 +130,6 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - BP02 Discord : structure officielle Kayou (display 20 × 5 cartes ; 6/20 = 2C+2U/SPR+1ER ; 14/20 = 2C+1U/SPR+1 rare+1 ER/※ER). Répartition interne du slot rare = BP01.
 - Lorcana : estimations communautaires (SR ~1/2, Légendaire ~1/5-6, Épique ~1/16, Enchantée ~1/80 ; Wilds Unknown ~0,5/boîte ; Fabled ~1/163 ; Iconique ~1/1500).
 - Riftbound : universtcg.fr (Overnumber ~1/36 boosters, Signature ~1/10 Overnumber ; Épique ~1/4 ; Alt Art ~1/12).
+
+=== v9.3 ===
+- Les 20 cartes promo exclusives utilisent les visuels de Norah (gen_promo_art.py DOSSIER ; originaux dans le dossier du projet simulateur/exclusives/).

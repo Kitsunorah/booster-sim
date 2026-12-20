@@ -1,0 +1,39 @@
+"""Carte promo exclusive à partir d'un visuel fourni par Norah (pleine illustration + cadre doré).
+usage: gen_promo_art.py DOSSIER_VISUELS [id ...]   (fichiers <id>.jpg/.png, id = themes.json)"""
+import json,os,sys
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+REPO=os.path.dirname(os.path.abspath(__file__));SRC=sys.argv[1]
+TH=json.load(open(REPO+'/themes.json',encoding='utf-8'))
+F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
+GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana'}
+W,H=600,840
+def cover(im,w,h,bias=.3):
+    s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
+    l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))
+def art(im):
+    r=im.width/im.height
+    if .5<=r<=.95:return cover(im,W,H)
+    bg=cover(im,W,H,.5).filter(ImageFilter.GaussianBlur(22));bg=Image.blend(bg,Image.new('RGB',(W,H),(10,6,12)),.35)
+    s=min(W/im.width,(H-150)/im.height);fg=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    bg.paste(fg,((W-fg.width)//2,max(40,(H-150-fg.height)//2+30)));return bg
+for th in TH:
+    if len(sys.argv)>2 and th['id'] not in sys.argv[2:]:continue
+    fn=next((os.path.join(SRC,th['id']+e) for e in ('.jpg','.jpeg','.png','.webp') if os.path.exists(os.path.join(SRC,th['id']+e))),None)
+    if not fn:print('absent',th['id']);continue
+    img=art(Image.open(fn).convert('RGB')).convert('RGBA')
+    ov=Image.new('RGBA',(W,H),(0,0,0,0));od=ImageDraw.Draw(ov)
+    for y in range(64):od.line([(0,y),(W,y)],fill=(0,0,0,int(170*(1-y/64))))
+    for y in range(560,H):t=(y-560)/(H-560);od.line([(0,y),(W,y)],fill=(8,4,10,int(235*min(1,t*1.6))))
+    img=Image.alpha_composite(img,ov)
+    hv=Image.new('RGBA',(W,H),(0,0,0,0));hd=ImageDraw.Draw(hv)
+    for k in range(-H,W,110):hd.polygon([(k,0),(k+46,0),(k+46+H*.5,H),(k+H*.5,H)],fill=(255,255,255,12))
+    img=Image.alpha_composite(img,hv).convert('RGB');d=ImageDraw.Draw(img)
+    f=F('DejaVuSans-Bold.ttf',15);s='PROMO EXCLUSIVE · BOUTIQUE DU LIÈVRE';d.text(((W-d.textlength(s,font=f))/2,24),s,font=f,fill=(255,214,140))
+    name=th['name'];sz=44
+    while d.textlength(name,font=F('DejaVuSerif-Bold.ttf',sz))>W-80:sz-=2
+    f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,676),name,font=f,fill=(255,240,215),stroke_width=2,stroke_fill=(20,8,14))
+    f=F('DejaVuSans.ttf',15);s=GN[th['g']]+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
+    f=F('DejaVuSans-Bold.ttf',13);d.text((40,784),'EX · '+th['id'].upper().replace('_','-'),font=f,fill=(255,210,90))
+    s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f),784),s2,font=f,fill=(255,210,90))
+    for i,cc in enumerate([(120,80,20),(255,214,120),(180,130,40),(255,230,160)]):d.rounded_rectangle([i*3,i*3,W-1-i*3,H-1-i*3],radius=26-i*3,outline=cc,width=3)
+    img.save(REPO+'/images/promo/'+th['id']+'.webp',quality=88,method=6);print('ok',th['id'],os.path.basename(fn))
