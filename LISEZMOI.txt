@@ -97,6 +97,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 === v7.1 — Humeurs, calendrier, collections à thème, verrous ===
 - Le démon change de tête : arrogant (pacte, belles victoires, déblocages) ou triste (défaite, poches vides). Images : images/demon*.webp.
 - Calendrier dans la boutique : prochains événements + ajout de tes propres dates (stockées dans la sauvegarde).
+- Événements WS : anniversaires de 20 séries présentes (anime ou jeu d origine), booster cadeau dans un set de la série s il est débloqué.
 - Collections à thème (onglet Succès) : réunir une équipe complète débloque une carte promo exclusive (images/promo/, générées par gen_promo.py depuis themes.json) + 2 clefs. 10 collections : Voleurs Fantômes, µ's, KonoSuba, Famille Forger, Chainsaw Man, Gang de Bucciarati, Mane 6 (TCG et Kayou), Princesses, Croisés.
 - Verrous : au départ 1 jeu et 1 booster offerts. Le reste se débloque : booster = 1 clef ou 1 500 pièces ; jeu = 3 clefs ou 5 000 pièces (avec un booster offert dedans). Clefs : 1 chance sur 12 par booster, 1 tous les 3 bonus du jour, 2 par collection à thème. Réglages : objet LOCK.
 - Progression existante conservée : les jeux et boosters déjà commencés restent ouverts.

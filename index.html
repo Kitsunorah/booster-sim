@@ -2886,7 +2886,28 @@ const EVENT_DAYS=[
   {md:'10-10',name:'Anniversaire de My Little Pony : Friendship is Magic',g:'mlp'},
   {md:'10-31',name:'Nightmare Night (Halloween)',g:'mlp',k:'BP03'},
   {md:'12-25',name:"Hearth's Warming Eve (Noël)",g:'mlp',k:'BP04'},
-  {md:'01-01',name:'Nouvel an'}
+  {md:'01-01',name:'Nouvel an'},
+  /* Weiss Schwarz : anniversaires des séries (1re diffusion de l'anime ou sortie du jeu d'origine) ; k = boosters offerts en priorité */
+  {md:'01-06',name:'Anniversaire de Love Live! (anime, 2013)',g:'ws',k:['LL_W24','LL2_W34']},
+  {md:'01-12',name:'Anniversaire de Kaguya-sama: Love is War (anime, 2019)',g:'ws',k:['KGL_S79','KGL_S95']},
+  {md:'01-14',name:'Anniversaire de KonoSuba (anime, 2016)',g:'ws',k:['KS_W49','KS2_W55','KS_W76']},
+  {md:'01-21',name:'Anniversaire de BanG Dream! (anime, 2017)',g:'ws',k:['BD_W47','BD2_W73','BDG_W54','BDG_W63','BD_W95','BD_W125']},
+  {md:'01-30',name:'Anniversaire de Fate/stay night (jeu, 2004)',g:'ws',k:['FS_S64','FS_S77']},
+  {md:'04-02',name:'Anniversaire d\'Uma Musume (anime, 2018)',g:'ws',k:['UMA_W106','UMA_W119']},
+  {md:'04-04',name:'Anniversaire de Re:Zero (anime, 2016)',g:'ws',k:['RZ_S46','RZ2_S55','RZ_S68','RZ_S116']},
+  {md:'04-07',name:'Anniversaire de L\'Attaque des Titans (anime, 2013)',g:'ws',k:['AOT_S35','AOT2_S50','AOT_SX04']},
+  {md:'04-09',name:'Anniversaire de SPY x FAMILY (anime, 2022)',g:'ws',k:['SPY_S106']},
+  {md:'04-11',name:'Anniversaire de Tokyo Revengers (anime, 2021)',g:'ws',k:['TRV_S92']},
+  {md:'04-12',name:'Anniversaire d\'Oshi no Ko (anime, 2023)',g:'ws',k:['OSK_S107','OSK_S121']},
+  {md:'07-08',name:'Anniversaire de Sword Art Online (anime, 2012)',g:'ws',k:['SAO1_S20','SAO2_S26','SAO_S65','SAO_S80','SAO_S100']},
+  {md:'07-30',name:'Anniversaire de Fate/Grand Order (jeu, 2015)',g:'ws',k:['FGO_S75','FGO_S87']},
+  {md:'09-07',name:'Anniversaire d\'hololive (1er début, 2017)',g:'ws',k:['HOL_W91','HOL_W104']},
+  {md:'09-15',name:'Anniversaire de Persona 5 (jeu, 2016)',g:'ws',k:['P5_S45']},
+  {md:'09-29',name:'Anniversaire de Frieren (anime, 2023)',g:'ws',k:['SFN_S108']},
+  {md:'10-05',name:'Anniversaire de JoJo\'s Bizarre Adventure (anime, 2012)',g:'ws',k:['JJ_S66']},
+  {md:'10-09',name:'Anniversaire de Bocchi the Rock! (anime, 2022)',g:'ws',k:['BTR_W107']},
+  {md:'10-12',name:'Anniversaire de Chainsaw Man (anime, 2022)',g:'ws',k:['CSM_S96']},
+  {md:'11-04',name:'Anniversaire de NIKKE (jeu, 2022)',g:'ws',k:['NIK_S117','NIK_S135']}
 ];
 const TOURNEY={day:6,fee:300,rounds:4,exclude:['kc']};   // tournoi local : samedi, 1 seul par semaine (tous jeux confondus), jeux exclus
 const TOURN_GAMES=()=>GAME_IDS.filter(g=>!TOURNEY.exclude.includes(g));
@@ -3021,7 +3042,7 @@ function renderHub(){
   }));
   $('hub').querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{
     const g=b.dataset.gift;HUB.gifts[td]=g;saveHub();
-    openPrize({g,k:ev&&ev.g===g?ev.k:null,n:1,reflet:true});
+    openPrize({g,k:ev&&ev.g===g?([].concat(ev.k||[]).find(x=>GAMES[g].SETS[x]&&setOpen(g,x))||null):null,n:1,reflet:true});
   });
   $('hub').querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{const p=HUB.prizes.splice(+b.dataset.prize,1)[0];saveHub();if(p)openPrize(p)});
   $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.onclick=()=>runTourney(b.dataset.tourn));
@@ -3029,7 +3050,7 @@ function renderHub(){
 function openPrize(p){
   if(!GAMES[p.g])return;
   enterGame(p.g,()=>{
-    const k=p.k&&G.SETS[p.k]&&G.SETS[p.k].openable?p.k:(G.SETS[sel.value]&&G.SETS[sel.value].openable?sel.value:gameDaySet(p.g));
+    const k=p.k&&G.SETS[p.k]&&G.SETS[p.k].openable&&setOpen(p.g,p.k)?p.k:(G.SETS[sel.value]&&G.SETS[sel.value].openable&&setOpen(p.g,sel.value)?sel.value:gameDaySet(p.g));
     if(k&&sel.value!==k){sel.value=k;sel.dispatchEvent(new Event('change'))}
     setTimeout(()=>startOpen(p.n>1?2:1,{paid:true,count:p.n,reflet:!!p.reflet}),80);
   });
