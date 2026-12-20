@@ -785,7 +785,7 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
     slotLabel:c=>c.code.split('-').pop()+' '+c.r,
     rarLabel:c=>esc(c.r),
     capExtra:()=>'',
-    backHtml:()=>'<div class="face back wsback">WS</div>',
+    backHtml:()=>'<div class="face back"><img alt="" src="images/ws-back.webp"></div>',
     imgs(c){const rem=remote(c);if(!rem)return[];return S.localImg?[localU(c),rem]:[rem]},
     packSize,
     /* tirage d'un pack standard : renvoie [{card, bonus}] trié du moins rare au plus rare */
