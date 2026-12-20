@@ -1687,12 +1687,33 @@ function buildAch(){
     ...(G.caseSize?[['case1',G.caseN?'Box vidé':'Caisse vidée',G.caseN?'Ouvrir tous les packs d\'un box scellé':'Ouvrir les '+G.caseSize+' boosters d\'une caisse scellée',800,s=>(s.casesDone||0)>=1]]:[])
   ];
 }
+const SET_DONE_COINS=200;
+function checkSetsDone(){                                 // annonce « Collection terminée » (qualité standard suffit)
+  const first=!S.setsDone;if(first)S.setsDone={};
+  const fresh=[];
+  for(const k in G.SETS){const ids=G.SETS[k].ids;if(!ids.length||S.setsDone[k])continue;
+    if(ids.every(isOwnedBase)){S.setsDone[k]=Date.now();if(!first)fresh.push(k)}}
+  if(first){save();return}
+  if(!fresh.length)return;
+  fresh.forEach(k=>{S.coins+=SET_DONE_COINS});save();updStats();gainKeys(fresh.length,'collection terminée');
+  const g=G.id;fresh.forEach((k,i)=>setTimeout(()=>showSetDone(g,k),900+i*200));
+}
+function showSetDone(g,k){
+  if(G.id!==g)return;const set=G.SETS[k];if(!set)return;
+  if($('promoLB')){setTimeout(()=>showSetDone(g,k),1500);return}
+  const art=set.pk&&set.pk.artUrl||(((DATA.packArt||{})[g]||[]).includes(k)?`packs/${g}/${encodeURIComponent(k)}.webp`:'');
+  const o=document.createElement('div');o.id='promoLB';
+  o.innerHTML=`<div style="font:700 24px Georgia,serif;color:#ffd25a">🏁 Collection terminée !</div>${art&&typeof art==='string'?`<img src="${esc(art)}" alt="" style="max-height:46vh;max-width:70vw;filter:drop-shadow(0 0 24px #ffd25a88)">`:'<div style="font-size:80px">📚</div>'}<div style="font:700 20px Georgia,serif;text-align:center;padding:0 16px">${esc(set.name||set.n)}</div><div class="stats" style="text-align:center">${set.ids.length} cartes sur ${set.ids.length} · +${SET_DONE_COINS} 🪙 · +1 🗝️</div><div class="tap">Touche l'écran pour fermer</div>`;
+  o.onclick=()=>o.remove();document.body.appendChild(o);beep([523,659,784,1047,1319,1568]);
+  if(typeof bunny==='function')try{bunny('Tout le set… Ton âme brille presque autant que tes cartes.','heureux')}catch(e){}
+}
 function checkAch(){
   let best=0,done=0;
   for(const k in G.SETS){
     const ids=G.SETS[k].ids,n=ids.filter(isOwnedBase).length,p=ids.length?n/ids.length:0;
     if(p>best)best=p;if(ids.length&&n>=ids.length)done++;
   }
+  checkSetsDone();
   const x={uniq:uniqCount(),best,done,favs:Object.keys(S.fav).filter(i=>S.fav[i]).length};
   let any=false;
   ACH.forEach(([id,name,desc,rw,t])=>{
