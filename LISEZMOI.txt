@@ -159,3 +159,5 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Tournoi refait : 4 à 16 joueurs tirés au hasard, classement au hasard ; au moins 1 booster + 1 promo, jusqu'à une display + une promo de prestige (1re place, 16 joueurs).
 - Lorcana : 216 cartes promo (sets promo Lorcast) dans « Promos Lorcana », gagnées en tournoi. WS : un booster à reflet garanti à la place d'une promo.
 - Promos Riftbound dédoublonnées (comparaison des images) : 363 -> 292, version prestige gardée ; les exemplaires déjà gagnés sont reportés.
+
+- 2026-12-20 : prix de revente relevés pour Weiss Schwarz (2/5/14/56/280) et MLP (4/7/18/50/240), pour qu'un booster rapporte autant que dans les autres jeux (médiane ~40-46 pièces).
