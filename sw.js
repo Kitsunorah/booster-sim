@@ -1,10 +1,10 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v36';
+const V = 'booster-sim-v37';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const IMG_MAX = 700;                    // nombre max d'images de cartes externes gardées (les plus anciennes partent)
-const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com'];
+const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com', 'swudb.com', 'cdn.swu-db.com'];
 let puts = 0;
 const trim = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(k => c.delete(k)))));
 const NET_TIMEOUT = 2500;   // PC éteint ou injoignable : on bascule vite sur le cache au lieu d'attendre le délai réseau
@@ -22,9 +22,10 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) {
     if (r.destination !== 'image' || r.mode !== 'no-cors' || !IMG_HOSTS.includes(u.hostname)) return;
     // image de carte externe : cache d'abord (dispo hors ligne une fois vue), sinon réseau puis mise en cache
+    // (en-tête Accept du navigateur gardé : swudb.com renvoie alors de l'AVIF/WebP plutôt que du PNG)
     // requête refaite à neuf : une image redirigée (301) renvoyée telle quelle par le service worker est refusée par le navigateur
     const href = u.hostname === 'en.ws-tcg.com' ? u.href.replace('/wp/wp-content/', '/wordpress/wp-content/') : u.href;
-    e.respondWith(caches.open(IMG).then(c => c.match(href).then(m => m || fetch(href, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(res => {
+    e.respondWith(caches.open(IMG).then(c => c.match(href).then(m => m || fetch(href, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: r.headers.get('Accept') || '*/*' } }).then(res => {
       if (res.ok || res.type === 'opaque') {
         const cp = res.clone();
         e.waitUntil(c.put(href, cp).then(() => { if (++puts % 40 === 0) return trim(); }).catch(() => trim()));
