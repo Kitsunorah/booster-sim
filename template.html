@@ -1445,11 +1445,13 @@ function showPromo(th,isNew){
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(document.body.dataset.view==='hub')renderHub()}};
   document.body.appendChild(o);if(isNew)beep([523,659,784,1047,1319]);
 }
-function showCardWin(c,variant,title){                    // gros plan d'une carte gagnée (promo de mission…) ; un clic ferme
+function showCardWin(c,variant,title,g){                    // gros plan d'une carte gagnée (promo de mission…) ; un clic ferme
   let o=$('promoLB');if(o)o.remove();
   o=document.createElement('div');o.id='promoLB';
   o.innerHTML=`<div style="font:700 22px Georgia,serif;color:#ffd25a">${esc(title)}</div><div class="pcard"></div><div style="font:700 20px Georgia,serif">${esc(c.nm)}${c.t==='top'?' ★':''}</div><div class="tap">Touche l'écran pour fermer</div>`;
-  const el=cardEl(c,variant||null);el.classList.add('flipped');o.querySelector('.pcard').appendChild(el);
+  const sv=[G,S,C];if(g&&GAMES[g]&&G!==GAMES[g]){G=GAMES[g];S=SAVES[g];C=G.cfg}   // carte d'un autre jeu (tournoi lancé depuis la boutique)
+  let el;try{el=cardEl(c,variant||null)}finally{[G,S,C]=sv}
+  el.classList.add('flipped');o.querySelector('.pcard').appendChild(el);
   o.onclick=()=>o.remove();
   document.body.appendChild(o);beep([523,659,784,1047,1319]);
 }
@@ -3424,7 +3426,7 @@ function runTourney(g){
     if(pool.length){
       const top=pool.filter(c=>c.t==='top'),pr=rank===1||(rank<=Math.ceil(N/8)&&Math.random()<.5)?(top.length?top:pool):(pool.filter(c=>c.t!=='top').length?pool.filter(c=>c.t!=='top'):pool);
       const promo=pr[Math.floor(Math.random()*pr.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);
-      lots.push(`la carte promo « ${esc(promo.nm)} »`);HUB.lastPromo={g,id:promo.id,at:Date.now()};
+      lots.push(`la carte promo « ${esc(promo.nm)} »`);HUB.lastPromo={g,id:promo.id,at:Date.now()};setTimeout(()=>showCardWin(promo,null,`Promo obtenue : ${promo.nm}`,g),2600);
     }else{HUB.prizes.push({g,k,n:1,reflet:true,label:`Booster reflet garanti ${setName} (à la place d'une promo)`});lots.push('un booster avec une carte à reflet garantie')}   // WS : pas de promos IRL, un reflet garanti à la place
     saveHub();
     log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${rank===1?'🥇 1re':rank===2?'🥈 2e':rank===3?'🥉 3e':rank+'e'} place sur ${N}</b> (${w}–${l}) : tu gagnes ${lots.join(' et ')} !</div>`);
