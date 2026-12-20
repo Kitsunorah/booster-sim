@@ -17,7 +17,10 @@ SETS={1:('Opus I','2016-10-28'),2:('Opus II','2017-03-24'),3:('Opus III','2017-0
  27:('Journey of Discovery','2025-11-14'),28:('Dreamlike Oceans','2026-03-27'),29:('Blissful Eternity','2026-08-07'),30:('Memories of Life','2026-11-13')}
 EL={'火':'Feu','氷':'Glace','風':'Vent','土':'Terre','雷':'Foudre','水':'Eau','光':'Lumière','闇':'Ténèbres'}
 COL={'Feu':'#d9533b','Glace':'#5fb3e6','Vent':'#4fbf6a','Terre':'#c9a03f','Foudre':'#8e5fd9','Eau':'#3f6fd9','Lumière':'#e6e0b0','Ténèbres':'#3a2f4f'}
-IMG=lambda c:(c.get('images') or {}).get('full',[None])[0]
+ALT=re.compile(r'_FL|_Premium|_premium|_SP\b|_SP\.|_SS\d|_ho\b|_ho\.|_2_eg',re.I)   # versions Full Art / Premium / Special : pas l'image normale
+def IMG(c):
+    fs=(c.get('images') or {}).get('full') or [None]
+    return next((u for u in fs if u and not ALT.search(u.rsplit('/',1)[-1])),fs[0])
 row=lambda c,r:[c['code'],c['name_en'],r,IMG(c),'/'.join(EL.get(e,e) for e in (c.get('element') or [])),c.get('type_en') or '']
 PREM={'C':.52,'R':.30,'H':.13,'L':.05}      # carte Premium : rareté au hasard (estimation)
 HL={'H':.72,'L':.28}                        # emplacement Héros/Légende (estimation : ~10 Légendes par display de 36)
