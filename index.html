@@ -301,6 +301,7 @@ body[data-game=kc]{--bg:#0d1420;--bg2:#17305a;--panel:#152033;--line:#26395a;--d
 @media(max-width:640px){.rrow{grid-template-columns:48px 1fr 50px;}.rrow .rp{grid-column:1/-1;margin:-4px 0 2px 58px}}
 body{padding-bottom:env(safe-area-inset-bottom)}
 header{padding-top:max(0px,env(safe-area-inset-top))}
+#btnFold{min-width:40px}body.hdr-min header #h1,body.hdr-min header #gsw,body.hdr-min header #setSel,body.hdr-min header #btnBox,body.hdr-min header #stats,body.hdr-min header #nav,body.hdr-min header #btnMute,body.hdr-min header .sp{display:none}body.hdr-min header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:8px;flex-wrap:nowrap}body.hdr-min header #btnPack{flex:1;min-width:0;padding:8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}body.hdr-min header .coins,body.hdr-min header .timer-badge{white-space:nowrap;font-size:13px}body.hdr-min header .timer-badge{padding:4px 8px}body.hdr-min header #btnHub,body.hdr-min header #btnFold{padding:8px;min-width:0}
 @media(pointer:coarse){button,select{min-height:40px}.card{touch-action:manipulation}}
 
 /* ===== téléphone : en-tête compact ===== */
@@ -463,6 +464,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
   <span class="stats" id="stats"></span>
   <nav id="nav"></nav>
   <button id="btnMute" title="Son">🔊</button>
+  <button id="btnFold" title="Replier / déplier le haut">▴</button>
 </header>
 <div id="backupBar" class="backup hidden"><span id="backupTxt"></span><button id="backupNow" class="main">💾 Exporter maintenant</button><button id="backupLater">Plus tard</button></div>
 <main>
@@ -3454,6 +3456,15 @@ $('btnHub').onclick=showHub;
 showHub();
 
 
+</script>
+<script>
+(function(){const K='booster_sim_hdrmin',b=document.getElementById('btnFold');
+const P=document.getElementById('btnPack');let busy=0;
+function lbl(){if(busy)return;busy=1;const v=document.body.classList.contains('hdr-min');if(v&&P.textContent==='Ouvrir un booster')P.textContent='Ouvrir';else if(!v&&P.textContent==='Ouvrir')P.textContent='Ouvrir un booster';busy=0;}
+new MutationObserver(lbl).observe(P,{childList:true,characterData:true,subtree:true});
+function ap(v){document.body.classList.toggle('hdr-min',v);b.textContent=v?'▾':'▴';b.title=v?'Déplier le haut':'Replier le haut';lbl();}
+ap(localStorage.getItem(K)==='1');
+b.addEventListener('click',()=>{const v=!document.body.classList.contains('hdr-min');try{localStorage.setItem(K,v?'1':'0')}catch(e){}ap(v);});})();
 </script>
 </body>
 </html>
