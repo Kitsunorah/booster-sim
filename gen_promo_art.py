@@ -7,11 +7,17 @@ TH=json.load(open(REPO+'/themes.json',encoding='utf-8'))
 F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana'}
 W,H=600,840
+# visuels larges recadrés en portrait : centre horizontal du sujet (0 = gauche, 1 = droite)
+FOCUS={'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27}
 def cover(im,w,h,bias=.3):
     s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
     l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))
-def art(im):
+def art(im,fx=None):
     r=im.width/im.height
+    if fx is not None:
+        s=max(W/im.width,H/im.height);big=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+        if s>1.6:big=big.filter(ImageFilter.UnsharpMask(2,80,2))
+        l=min(max(0,round(big.width*fx-W/2)),big.width-W);t=(big.height-H)//2;return big.crop((l,t,l+W,t+H))
     if .5<=r<=.95:return cover(im,W,H)
     bg=cover(im,W,H,.5).filter(ImageFilter.GaussianBlur(22));bg=Image.blend(bg,Image.new('RGB',(W,H),(10,6,12)),.35)
     s=min(W/im.width,(H-150)/im.height);fg=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
@@ -20,7 +26,7 @@ for th in TH:
     if len(sys.argv)>2 and th['id'] not in sys.argv[2:]:continue
     fn=next((os.path.join(SRC,th['id']+e) for e in ('.jpg','.jpeg','.png','.webp') if os.path.exists(os.path.join(SRC,th['id']+e))),None)
     if not fn:print('absent',th['id']);continue
-    img=art(Image.open(fn).convert('RGB')).convert('RGBA')
+    img=art(Image.open(fn).convert('RGB'),FOCUS.get(th['id'])).convert('RGBA')
     ov=Image.new('RGBA',(W,H),(0,0,0,0));od=ImageDraw.Draw(ov)
     for y in range(64):od.line([(0,y),(W,y)],fill=(0,0,0,int(170*(1-y/64))))
     for y in range(560,H):t=(y-560)/(H-560);od.line([(0,y),(W,y)],fill=(8,4,10,int(235*min(1,t*1.6))))
