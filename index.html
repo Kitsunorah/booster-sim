@@ -1349,6 +1349,17 @@ function newsLines(n){
   n.cards.forEach(([g,k,c])=>L.push(`${GAMES[g].icon} ${c} nouvelle${c>1?'s':''} carte${c>1?'s':''} dans ${esc(sn(g,k))}`));
   return L;
 }
+/* ---------- Événements saisonniers : carte exclusive après N boosters ouverts pendant la période ---------- */
+const SEASONAL=[{id:'xmas2026',name:'Yuletide Soul Exchange',desc:'Événement de fin d\'année 2026 : 100 boosters ouverts entre le 20 décembre et le 1er janvier',from:'2026-12-20',to:'2027-01-01',n:100,keys:0}];
+const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const seaActive=()=>{const t=ymd();return SEASONAL.filter(s=>t>=s.from&&t<=s.to)};
+function seaGain(n){
+  HUB.sea=HUB.sea||{};
+  seaActive().forEach(s=>{if(HUB.excl[s.id])return;HUB.sea[s.id]=(HUB.sea[s.id]||0)+n;
+    if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>showPromo(s,true),1200)}});
+  saveHub();
+}
+const EXCL_ALL=()=>THEMES.concat(SEASONAL);
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
 function soulGift(t){const p=[];if(t.coins)p.push(`${t.coins.toLocaleString('fr-FR')} 🪙`);if(t.keys)p.push(`${t.keys} 🗝️`);if(t.prize)p.push(`${t.prize} booster${t.prize>1?'s':''} reflet`);return p.join(' + ')}
 function soulClaim(){
@@ -1415,7 +1426,7 @@ function checkThemes(onlyG){
 function showPromo(th,isNew){
   let o=$('promoLB');if(o)o.remove();
   o=document.createElement('div');o.id='promoLB';
-  o.innerHTML=`${isNew?'<div style="font:700 22px Georgia,serif;color:#ffd25a">✨ Collection complète ! ✨</div>':''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
+  o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.from?'🎄 Cadeau de fin d\'année ! 🎄':'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(document.body.dataset.view==='hub')renderHub()}};
   document.body.appendChild(o);if(isNew)beep([523,659,784,1047,1319]);
 }
@@ -1964,7 +1975,7 @@ function showPack(){
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
-  if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;soulGain(1)}
+  if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;soulGain(1);seaGain(1)}
   if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
@@ -3277,7 +3288,7 @@ function renderHub(){
   {const tot=GAME_IDS.reduce((a,g)=>{const G0=GAMES[g],sv=SAVES[g],all=Object.keys(G0.CARD),own=all.filter(id=>(sv.col[id]||0)>0).length;a.o+=own;a.t+=all.length;a.rows.push([g,own,all.length,sv.packs||0]);return a},{o:0,t:0,rows:[]});
     box.push(`<div class="hub-card"><h3>📚 Ma collection — ${tot.o.toLocaleString('fr-FR')} / ${tot.t.toLocaleString('fr-FR')} cartes</h3><div class="sub">Ta progression dans tous les jeux de la boutique.</div>
       ${tot.rows.map(([g,o,t,p])=>{const pc=t?o/t*100:0;return `<div class="coll-row" data-enter="${gameOpen(g)?g:''}"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${gameOpen(g)?'':' 🔒'}</span><span class="sub">${o.toLocaleString('fr-FR')} / ${t.toLocaleString('fr-FR')} · ${pc<1&&o?pc.toFixed(1):Math.round(pc)} % · ${p} booster${p>1?'s':''}</span><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('')}
-      <div class="sub" style="margin-top:8px">🏅 ${THEMES.filter(t=>HUB.excl[t.id]).length} / ${THEMES.length} exclusivités · 📜 ${HUB.soul||0} booster${(HUB.soul||0)>1?"s":""} ouvert${(HUB.soul||0)>1?"s":""} au total</div></div>`);}
+      <div class="sub" style="margin-top:8px">🏅 ${EXCL_ALL().filter(t=>HUB.excl[t.id]).length} / ${EXCL_ALL().length} exclusivités · 📜 ${HUB.soul||0} booster${(HUB.soul||0)>1?"s":""} ouvert${(HUB.soul||0)>1?"s":""} au total</div></div>`);}
   {box.push(`<div class="hub-card"><h3>🎲 Booster mystère</h3><div class="sub">Le démon plonge la main dans son sac sans fond : un booster au hasard parmi <b>tous</b> les jeux et tous les sets, même ceux que tu n'as pas encore débloqués. Le set reste verrouillé ensuite, mais les cartes sont à toi.</div><div class="acts" style="margin-top:10px"><button class="gold" id="hubMystery" ${HUB.coins<MYSTERY_COST?'disabled':''}>🎲 Tenter ma chance · ${MYSTERY_COST} 🪙</button></div></div>`);}
   {wkTouch();const xs=HUB.wk.ids.map(i=>WK_POOL.find(y=>y.id===i)).filter(Boolean),dn=7-((new Date().getDay()+6)%7);
     box.push(`<div class="hub-card"><h3>🗓️ Missions de la semaine</h3><div class="sub">Chacune rapporte ${WK_REWARD.coins} 🪙 et 1 🗝️. Les trois : ${WK_ALL.prize} boosters reflet en plus. Nouvelles missions dans ${dn} jour${dn>1?'s':''}.</div>
@@ -3297,8 +3308,10 @@ function renderHub(){
     box.push(`<div class="hub-card"><h3>📅 Calendrier des événements</h3><div class="sub">Chaque jour d'événement, le démon offre un booster avec un reflet garanti à ta première visite.</div>
       <div class="cal-list">${up.map((e,i)=>`<div><span class="when">${e.dn===0?'Aujourd\'hui':e.dn===1?'Demain':'Dans '+e.dn+' j'}</span><span>${mdTxt(e.md)} · ${e.g?GAMES[e.g].icon+' ':''}${esc(e.name)}</span>${e.mine?`<button class="x" data-caldel="${esc(e.md+'|'+e.name)}" title="Retirer">✕</button>`:''}</div>`).join('')}</div>
       <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">➕ Ajouter une date (anniversaire, sortie d'extension…)</summary><div class="cal-add"><input type="date" id="calDate"><input id="calName" placeholder="Nom de l'événement" maxlength="60"><select id="calGame"><option value="">Tous les jeux</option>${GAME_IDS.map(g=>`<option value="${g}">${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select><button class="gold" id="calAdd">Ajouter</button></div></details></div>`);}
-  {const got=THEMES.filter(t=>HUB.excl[t.id]);
-    box.push(`<div class="hub-card"><h3>🏅 Tes exclusivités — ${got.length} / ${THEMES.length}</h3><div class="sub">Cartes promo inventées par le démon, réservées à qui réunit une équipe complète. Le détail est dans l'onglet Succès de chaque jeu.</div>${got.length?`<div class="excl-row">${got.map(t=>`<img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" title="${esc(t.name)}" data-excl="${t.id}">`).join('')}</div>`:''}</div>`);}
+  seaActive().forEach(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
+    box.push(`<div class="hub-card event"><h3>🎄 ${esc(s.name)} — ${ok?'carte obtenue !':n+' / '+s.n+' boosters'}</h3><div style="display:flex;gap:12px;align-items:center"><img src="images/promo/${s.id}.webp" alt="" data-excl="${s.id}" style="width:84px;border-radius:6px;cursor:pointer;${ok?'':'filter:brightness(.45) blur(1px)'}"><div class="sub">${ok?'Le démon t\'a remis sa carte de fin d\'année. Joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters, dans n'importe quel jeu, avant la fin de l'événement (encore ${dl} jour${dl>1?'s':''}) pour recevoir cette carte exclusive.`}<div class="soul-bar" style="margin-top:6px;height:8px;background:#0006;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${n/s.n*100}%;background:linear-gradient(90deg,#c0392b,#ffd25a)"></i></div></div></div></div>`);});
+  {const got=EXCL_ALL().filter(t=>HUB.excl[t.id]);
+    box.push(`<div class="hub-card"><h3>🏅 Tes exclusivités — ${got.length} / ${EXCL_ALL().length}</h3><div class="sub">Cartes promo inventées par le démon, réservées à qui réunit une équipe complète. Le détail est dans l'onglet Succès de chaque jeu.</div>${got.length?`<div class="excl-row">${got.map(t=>`<img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" title="${esc(t.name)}" data-excl="${t.id}">`).join('')}</div>`:''}</div>`);}
   if(HUB.prizes.length){
     box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
@@ -3331,7 +3344,7 @@ function renderHub(){
   const am=$('hubAmb');if(am){am.textContent=HUB.amb?'🎵':'🔈';am.title=HUB.amb?'Couper l\'ambiance sonore':'Activer l\'ambiance sonore de la boutique';am.onclick=()=>{HUB.amb=!HUB.amb;saveHub();if(HUB.amb){if(muted){muted=false;$('btnMute').textContent='🔊'}ambStart();chime()}else ambStop();am.textContent=HUB.amb?'🎵':'🔈'}}
   const tgs=$('tradeG');if(tgs)tgs.onchange=()=>{HUB.tradeG=tgs.value;saveHub();renderHub()};
   $('hub').querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>doTrade(tgs.value,TRADES[+b.dataset.trade]));
-  $('hub').querySelectorAll('[data-excl]').forEach(im=>im.onclick=()=>showPromo(THEMES.find(t=>t.id===im.dataset.excl),false));
+  $('hub').querySelectorAll('[data-excl]').forEach(im=>im.onclick=()=>{const th=EXCL_ALL().find(t=>t.id===im.dataset.excl);if(HUB.excl[th.id])showPromo(th,false);else toast('Ouvre '+th.n+' boosters pendant l\'événement pour la recevoir')});
   $('hub').querySelectorAll('[data-caldel]').forEach(b=>b.onclick=()=>{const [md,...n]=b.dataset.caldel.split('|');HUB.cal=HUB.cal.filter(e=>!(e.md===md&&e.name===n.join('|')));saveHub();renderHub()});
   const ca=$('calAdd');if(ca)ca.onclick=()=>{const v=$('calDate').value,n=$('calName').value.trim();if(!v||!n){toast('Indique une date et un nom');return}HUB.cal.push({md:v.slice(5),name:n,g:$('calGame').value||undefined});saveHub();toast('📅 Date ajoutée');renderHub()};
   $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>enterGame(b.dataset.display,()=>{
