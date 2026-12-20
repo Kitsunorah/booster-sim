@@ -145,3 +145,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Ouverture : les boosters restants d'une display sont sauvegardés ; après un rechargement (F5), un panneau « Reprendre l'ouverture » continue là où tu t'étais arrêtée, sans compter deux fois.
 - Display offerte par le démon pour les boosters perdus (dans « Tes lots », jusqu'au 31/01/2027).
 - Correctif : les images Weiss Schwarz ne s'affichaient plus (le site WS a déplacé ses images ; le cache hors ligne bloquait la redirection).
+
+== v10.2 ==
+- Réserve de boosters offerts : 10 (au lieu de 5), 1 booster toutes les 5 minutes.
+- Commentaires du lièvre en direct : petite tête pixel + bulle selon la qualité du booster (désactivables dans Options).

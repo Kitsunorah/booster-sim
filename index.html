@@ -157,6 +157,13 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 #lbVariants button.on{border-color:var(--gold);color:var(--gold);background:#252113}
 #lbVariants button.locked{opacity:.42;filter:grayscale(1)}
 #lb .nav{font-size:30px;padding:10px 16px;background:#0008}
+#bunny{position:fixed;left:14px;bottom:14px;z-index:60;display:flex;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;transform:translateY(20px);transition:opacity .25s,transform .25s;max-width:min(440px,calc(100vw - 28px))}
+#bunny.on{opacity:1;transform:none;pointer-events:auto}
+#bunny img{width:64px;height:68px;image-rendering:pixelated;border-radius:12px;background:#531c2d;border:2px solid #c9a24a;box-shadow:0 4px 14px #0008;flex:none;cursor:pointer}
+#bunny .bb{position:relative;background:#fffaf0;color:#2a1018;font:600 14px/1.35 system-ui,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid #2a1018;box-shadow:0 4px 14px #0008;margin-bottom:22px}
+#bunny .bb:before{content:'';position:absolute;left:-9px;bottom:10px;border:8px solid transparent;border-right-color:#2a1018;border-left:0}
+#bunny.m-heureux img{animation:bnHop .45s ease 2}#bunny.m-surpris img{animation:bnShake .12s linear 5}#bunny.m-triste img{filter:saturate(.6) brightness(.85);transform:translateY(4px)}
+@keyframes bnHop{50%{transform:translateY(-10px)}}@keyframes bnShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 #lbX{position:absolute;top:12px;right:12px;z-index:20}
 footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
 
@@ -528,6 +535,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
       <label class="sw hidden" id="lblCase"><input type="checkbox" id="optCase"><span><b>Caisse / box scellé</b><br><span class="opt-sub" id="caseInfo"></span></span></label>
       <label class="sw"><input type="checkbox" id="optPity"><span><b>Compteur de malchance</b><br><span class="opt-sub" id="pityInfo"></span></span></label>
       <label class="sw" id="lblLocal"><input type="checkbox" id="optLocal"><span><b>Images locales</b><br><span class="opt-sub">Charge les images depuis le dossier <code>images/</code> (voir <code>download_images.py</code>) ; retombe sur le site officiel si une image manque.</span></span></label>
+      <label class="sw"><input type="checkbox" id="optBunny"><span><b>Commentaires du lièvre</b><br><span class="opt-sub">Sa petite tête et une bulle réagissent à chaque booster ouvert.</span></span></label>
       <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne (appareil, pas série).</span></span></label>
       <div class="opt-sub">Ces réglages sont propres à la série affichée (🎴, 🦄 et 🌈 ont chacune leurs pièces, leur timer et leurs succès).</div>
     </div>
@@ -599,8 +607,8 @@ const DATA = {"ws":{"5HY_W101":{"n":"The Quintessential Quintuplets Movie","c":[
 const CFG_SHARED = {
   startCoins: 1200, daily: 120,
   godPackChance: 0.0005,
-  timerMaxCharges: 5,
-  timerIntervalMs: 600_000,       // 1 charge de booster gratuit toutes les 10 min
+  timerMaxCharges: 10,
+  timerIntervalMs: 300_000,       // 1 charge de booster gratuit toutes les 5 min (réserve de 10, demandé par Norah)
   boxCharges: 5,                  // charges consommées par un lot (box) en mode gratuit (plafonné au stock max)
   variantUnlocksBase: true,       // posséder une variante compte aussi comme posséder la carte
   otherCardsVariantScale: 0.10,   // chance de variante des cartes autres que la meilleure du pack (1 = autant que la meilleure)
@@ -1914,6 +1922,7 @@ function showPack(){
       if(info.firstKind)toast(`✨ Premier reflet « ${VLABEL[variant]} » ! +${info.bonus} 🪙`);
     }
     if(info.newBase||info.newVariant)el.insertAdjacentHTML('beforeend',`<span class="newtag">${variant?'NEW ★':'NEW'}</span>`);
+    bunnyFlip(cur,item,info);
     save();updStats();renderLog();
     if(flipped===cur.items.length)finish();
   };
@@ -1964,6 +1973,7 @@ function showPack(){
     $('ctrl').innerHTML='';
     const more=qi<queue.length-1;
     if(!more&&S.pending){S.pending=null;save()}
+    bunnyEnd(cur);
     const b=document.createElement('button');b.className='main';
     if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;showPack()}}
     else{
@@ -1977,6 +1987,39 @@ function showPack(){
     autoSellRun();
     checkAch();
   }
+}
+/* ---------- Commentaires du lièvre en direct (petite tête pixel + bulle) ---------- */
+const BUNNY_ON=()=>lsGet('booster_sim_bunny')!=='0';
+let bunnyT=0;
+function bunny(txt,mood){
+  if(!BUNNY_ON())return;
+  let el=document.getElementById('bunny');
+  if(!el){el=document.createElement('div');el.id='bunny';el.innerHTML='<img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>el.classList.remove('on');}
+  el.querySelector('.bb').innerHTML=txt;el.className='on m-'+(mood||'neutre');
+  clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55));
+}
+const bPick=a=>a[Math.floor(Math.random()*a.length)];
+function bunnyFlip(cur,item,info){
+  cur._b=cur._b||{n:0,v:[],said:0};const B=cur._b;
+  if(info.newBase||info.newVariant)B.n++;
+  if(item.variant)B.v.push(item.variant);
+  if(B.said>=1||cur.isGodPack)return;
+  const c=item.card,nm='<b>'+esc(c.nm)+'</b>';
+  if(c.t==='top'){B.said++;bunny(bPick([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`]),'surpris')}
+  else if(item.variant&&TOP_VARIANTS.includes(item.variant)){B.said++;bunny(bPick([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`]),'surpris')}
+}
+function bunnyEnd(cur){
+  const B=cur._b||{n:0,v:[]},its=cur.items,best=its.reduce((m,i)=>Math.max(m,TIERS.indexOf(i.card.t)),0),bestC=its.find(i=>TIERS.indexOf(i.card.t)===best).card,nm='<b>'+esc(bestC.nm)+'</b>';
+  const nv=B.v.length,topV=B.v.some(v=>TOP_VARIANTS.includes(v));
+  let t,m;
+  if(cur.isGodPack){t=bPick(['Un God Pack… En mille ans de commerce, j\'en ai vu si peu. Signe ici, vite, avant que la chance ne tourne.','Que des variantes ! Tu es sûre de ne pas avoir triché ? Hm. Je ne dirai rien.']);m='surpris'}
+  else if(best===4&&nv){t=bPick([`${nm} ET des reflets ? Tu me ruines, petite âme. Continue.`,`Quel booster ! ${nm} et ${nv} reflet${nv>1?'s':''}. Je note ça dans ton dossier.`]);m='heureux'}
+  else if(best===4){t=bPick([`${nm}, rien que ça. Je savais que tu reviendrais pour ce frisson.`,`Joli tirage. ${nm} te va à ravir.`,`${nm}… La dopamine, c'est bon, hein ? Un autre ?`]);m='heureux'}
+  else if(topV){t=bPick(['Un reflet rare dans un booster ordinaire. Le hasard a du goût.','Ce reflet-là, je le vends très cher d\'habitude. Garde-le précieusement.']);m='heureux'}
+  else if(best===3||nv){t=bPick([`Pas mal. ${nm} fera bonne figure dans ton classeur.`,`${nm}${nv?` et ${nv} reflet${nv>1?'s':''}`:''}. Correct… mais tu peux faire mieux.`,'Honnête. Ni trop, ni trop peu. Le prochain sera le bon, j\'en suis sûr.']);m='arrogant'}
+  else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='neutre'}
+  else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
+  setTimeout(()=>bunny(t,m),450);
 }
 function showBox(){
   setTimeout(boxExtras,0);
@@ -2766,6 +2809,7 @@ function haptic(t,variant){
   },{passive:true});
 })();
 $('optHaptic').checked=hapticOn();
+$('optBunny').checked=BUNNY_ON();$('optBunny').onchange=e=>{lsSet('booster_sim_bunny',e.target.checked?'1':'0');if(e.target.checked)bunny('Me revoilà. Tu m\'avais manqué ?','arrogant')};
 $('optHaptic').onchange=e=>{lsSet('booster_sim_haptic',e.target.checked?'1':'0');if(e.target.checked)haptic('rr')};
 if(!navigator.vibrate)$('hapticInfo').textContent+=' (Ce navigateur ne la supporte pas : c\'est le cas sur iPhone.)';
 function pwaStatus(){
