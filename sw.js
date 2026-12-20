@@ -18,9 +18,11 @@ self.addEventListener('fetch', e => {
     e.respondWith(withTimeout(fetch(r), NET_TIMEOUT).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
   } else {
-    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-      if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
-      return res;
-    })));
+    // cache d'abord (rapide, hors ligne), puis mise à jour en arrière-plan : une image remplacée sur le site arrive à la visite suivante
+    e.respondWith(caches.match(r).then(m => {
+      const net = () => fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; });
+      if (m) { if (!u.pathname.includes('/cards/')) e.waitUntil(net().catch(() => {})); return m; }   // cartes MLP : fixes, jamais re-téléchargées
+      return net();
+    }));
   }
 });
