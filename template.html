@@ -739,6 +739,7 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
   keys.forEach(k=>{
     const seen=new Set(),ids=[];
     D[k].c.forEach(row=>{
+      if(typeof row[3]==='string')row[3]=row[3].replace('/wp/wp-content/','/wordpress/wp-content/');   // le site WS a déplacé ses images (redirection 301)
       const id=row[0]+'|'+row[2];
       if(!CARD[id])CARD[id]={id,nm:row[1],r:row[2],t:tierWS(row[2]),land:0,code:row[0],set:k,raw:row};
       if(!seen.has(id)){seen.add(id);ids.push(id)}
