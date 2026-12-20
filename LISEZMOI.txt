@@ -153,3 +153,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - Bannière d'événement en haut de la boutique (entre le titre et le démon), avec jauge de progression.
 - 17 nouvelles collections à thème avec les visuels de Norah (37 au total).
 - Vrais dos de carte Weiss Schwarz, Lorcana et Riftbound (fournis par Norah).
+- Vrais sachets Lorcana (sets 3, 4, 6, 7, 8, 10 à 14) et Riftbound (5 sets), photos Parkage détourées (accord de Norah).
