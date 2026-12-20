@@ -1279,7 +1279,12 @@ function loadHub(){
   hubDefaults();
   if(!HUB.timer||typeof HUB.timer!=='object')HUB.timer={charges:0,lastRechargeAt:Date.now()};
 }
-function hubDefaults(){if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulT=SOUL_TIERS.filter(t=>t.n<=HUB.soul).length}HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
+function promoDedup(){   // promos en double (même image) fusionnées : les exemplaires déjà gagnés passent sur la carte gardée
+  GAME_IDS.forEach(g=>{const d=DATA.games&&DATA.games[g]&&DATA.games[g].sets&&DATA.games[g].sets.PR&&DATA.games[g].sets.PR.dup,sv=SAVES[g];if(!d||!sv)return;let ch=0;
+    Object.entries(d).forEach(([o,n])=>{if(sv.col[o]){sv.col[n]=(sv.col[n]||0)+sv.col[o];delete sv.col[o];ch=1}if(sv.fav&&sv.fav[o]){sv.fav[n]=1;delete sv.fav[o];ch=1}});
+    if(ch)persist(g)});
+}
+function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulT=SOUL_TIERS.filter(t=>t.n<=HUB.soul).length}HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
 /* ---------- contrat de l'âme : jauge commune à tous les jeux (boosters ouverts), paliers + cadeaux du démon ---------- */
 const SOUL_TIERS=[
  {n:10,coins:200,line:"Dix boosters. Une broutille. Je note quand même, en tout petit, en bas du contrat."},

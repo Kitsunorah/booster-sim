@@ -65,6 +65,6 @@ if os.path.exists('games/rb_promos.json'):
     P=json.load(open('games/rb_promos.json',encoding='utf-8'))
     out['rarities']['Promo']={'tier':'rr','order':10,'foil':'shimmer','name':'Promo'}
     out['rarities']['Promo ★']={'tier':'top','order':11,'foil':'gold','name':'Promo ★'}
-    out['sets']['PR']={'name':'Promos Riftbound','short':'Promos','promo':1,'colors':['#c9a24a','#101828'],'boxPacks':0,'packSize':0,'types':[],'off':{},'est':0,'weights':{},'alias':{},'back':'images/rb-back.webp','cards':P['cards']}
+    out['sets']['PR']={'name':'Promos Riftbound','short':'Promos','promo':1,'colors':['#c9a24a','#101828'],'boxPacks':0,'packSize':0,'types':[],'off':{},'est':0,'weights':{},'alias':{},'back':'images/rb-back.webp','cards':P['cards'],'dup':P.get('dup',{})}
 os.makedirs('games',exist_ok=True)
 json.dump(out,open('games/rb.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
