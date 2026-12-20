@@ -370,7 +370,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .hub-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
 #gsw button.lk{opacity:.4}#gsw button.lk .lb::after{content:" 🔒"}
 .front .fb span{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:640px){.hub-wrap{display:flex;flex-direction:column}.hub-wrap>.doors{order:3}.hub-wrap>#hubEvents{order:4}}
+@media(max-width:640px){.hub-wrap{display:flex;flex-direction:column}}
 .door .art{height:86px;border-radius:10px;overflow:hidden;background:#0b0a12;margin-bottom:4px;display:flex;align-items:center;justify-content:center}
 .door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
 .hub-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:8px}.hub-ach div{font-size:13px;padding:6px 8px;border-radius:8px;background:#ffffff0d;opacity:.6}.hub-ach div.ok{opacity:1;background:#3a8f5a33}.hub-ach em{float:right;font-style:normal;color:#ffd25a}
@@ -428,8 +428,8 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
     <div class="demon"><img id="demonImg" src="images/demon.webp" width="864" height="1152" alt="Le démon à tête de lièvre, en costume, derrière son comptoir de boosters" decoding="async"></div>
     <div class="bubble" id="hubBubble"></div>
   </div>
-  <div class="hub-row" id="hubEvents"></div>
   <div class="doors" id="hubDoors"></div>
+  <div class="hub-row" id="hubEvents"></div>
 </div>
 </section>
 <header>
@@ -1276,6 +1276,29 @@ const SOUL_TIERS=[
  {n:2000,prize:3,keys:4,line:"Deux mille. Le contrat est presque rempli. Il ne reste plus qu'une signature… en bas, là, où c'est écrit très petit."},
  {n:3000,coins:12000,keys:5,line:"Trois mille. Ton âme est entièrement à moi, et pourtant tu restes. C'est ce qui fait de toi ma cliente préférée."}];
 const soulNext=()=>SOUL_TIERS[HUB.soulT||0]||null;
+/* ---------- nouveautés : le démon annonce chaque jeu, booster ou carte ajouté depuis la dernière visite ---------- */
+function catalogSig(){const s={};GAME_IDS.forEach(g=>{const G0=GAMES[g];s[g]={};Object.keys(G0.SETS).forEach(k=>{const st=G0.SETS[k];if(st.openable)s[g][k]=(st.ids||[]).length})});return s}
+function checkNews(){
+  const now=catalogSig();
+  if(!HUB.known){HUB.known=now;HUB.news=HUB.news||[];saveHub();return null}
+  const n={at:Date.now(),games:[],sets:[],cards:[]};
+  GAME_IDS.forEach(g=>{
+    const old=HUB.known[g];
+    if(!old){n.games.push(g);return}
+    Object.keys(now[g]).forEach(k=>{if(old[k]===undefined)n.sets.push([g,k]);else if(now[g][k]>old[k])n.cards.push([g,k,now[g][k]-old[k]])});
+  });
+  HUB.known=now;HUB.news=HUB.news||[];
+  if(!n.games.length&&!n.sets.length&&!n.cards.length){saveHub();return null}
+  HUB.news.unshift(n);HUB.news=HUB.news.slice(0,8);HUB.newsSeen=0;saveHub();return n;
+}
+function newsLines(n){
+  const sn=(g,k)=>{const s=GAMES[g].SETS[k];return s?(s.name||s.n||k):k},L=[];
+  n.games.forEach(g=>L.push(`${GAMES[g].icon} <b>${esc(GAMES[g].short)}</b> : un tout nouveau jeu dans ma boutique`));
+  const by={};n.sets.forEach(([g,k])=>(by[g]=by[g]||[]).push(k));
+  Object.keys(by).forEach(g=>L.push(`${GAMES[g].icon} ${by[g].length} nouveau${by[g].length>1?'x':''} booster${by[g].length>1?'s':''} ${esc(GAMES[g].short)} : ${by[g].map(k=>esc(sn(g,k))).join(', ')}`));
+  n.cards.forEach(([g,k,c])=>L.push(`${GAMES[g].icon} ${c} nouvelle${c>1?'s':''} carte${c>1?'s':''} dans ${esc(sn(g,k))}`));
+  return L;
+}
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
 function soulGift(t){const p=[];if(t.coins)p.push(`${t.coins.toLocaleString('fr-FR')} 🪙`);if(t.keys)p.push(`${t.keys} 🗝️`);if(t.prize)p.push(`${t.prize} booster${t.prize>1?'s':''} reflet`);return p.join(' + ')}
 function soulClaim(){
@@ -3111,6 +3134,7 @@ function renderHub(){
     say(`Tiens, tiens… une âme qui tremble devant les boosters. Je connais ce regard : tu as besoin de cartes, toujours plus de cartes.<br>Je peux t'en fournir, chaque jour, sans fin. Mon prix ? Presque rien. <i>Ton âme.</i>`,
       `<button class="blood" id="hubPact">✍️ Signer le pacte</button>`);
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
+  }else if((()=>{const n=checkNews()||(HUB.news&&HUB.news[0]&&!HUB.newsSeen?HUB.news[0]:null);if(!n)return false;HUB.newsSeen=1;saveHub();say(`Psst… du nouveau est arrivé dans ma boutique !<br>${newsLines(n).join('<br>')}<br><span class="sub">Les nouveaux boosters se débloquent comme les autres : une clef ou des pièces.</span>`,'','heureux');return true})()){
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
   else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`);
   else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat));
@@ -3144,6 +3168,8 @@ function renderHub(){
       <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div>
       <div class="sub">${t?`${HUB.soul.toLocaleString('fr-FR')} / ${t.n.toLocaleString('fr-FR')} boosters · prochain cadeau : <b>${soulGift(t)}</b>`:`${HUB.soul.toLocaleString('fr-FR')} boosters · contrat entièrement rempli`} · palier ${HUB.soulT||0} / ${SOUL_TIERS.length}</div>
       ${ready?`<div class="acts" style="margin-top:10px"><button class="blood" id="soulClaim">📜 Réclamer mon cadeau</button></div>`:''}</div>`);}
+  {const recent=(HUB.news||[]).filter(n=>Date.now()-n.at<14*864e5);
+    if(recent.length)box.push(`<div class="hub-card event"><h3>📰 Nouveautés de la boutique</h3>${recent.map(n=>`<div class="sub" style="margin-top:6px"><b>${new Date(n.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b><br>${newsLines(n).join('<br>')}</div>`).join('')}</div>`);}
   {const n=HUB_ACH.filter(a=>HUB.hach[a[0]]).length;
     box.push(`<div class="hub-card"><h3>🏆 Succès de la boutique — ${n} / ${HUB_ACH.length}</h3><div class="sub">Communs à tous les jeux : portefeuille, fidélité, clefs, tournois, échanges.</div><details><summary class="sub" style="cursor:pointer;margin-top:6px">Voir la liste</summary><div class="hub-ach">${HUB_ACH.map(([id,nm,ds,rw])=>`<div class="${HUB.hach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${HUB.hach[id]?'🏆':'🔒'} ${esc(nm)}</b><br>${esc(ds)}</div>`).join('')}</div></details></div>`);}
   {const up=allEvents().filter(e=>!e.g||GAMES[e.g]).map(e=>({...e,dn:daysUntil(e.md)})).sort((a,b)=>a.dn-b.dn).slice(0,6);
