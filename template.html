@@ -301,7 +301,7 @@ body[data-game=kc]{--bg:#0d1420;--bg2:#17305a;--panel:#152033;--line:#26395a;--d
 @media(max-width:640px){.rrow{grid-template-columns:48px 1fr 50px;}.rrow .rp{grid-column:1/-1;margin:-4px 0 2px 58px}}
 body{padding-bottom:env(safe-area-inset-bottom)}
 header{padding-top:max(0px,env(safe-area-inset-top))}
-#btnFold{min-width:40px}body.hdr-min header #h1,body.hdr-min header #gsw,body.hdr-min header #setSel,body.hdr-min header #btnBox,body.hdr-min header #stats,body.hdr-min header #nav,body.hdr-min header #btnMute,body.hdr-min header .sp{display:none}body.hdr-min header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:8px;flex-wrap:nowrap}body.hdr-min header #btnPack{flex:1;min-width:0;padding:8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}body.hdr-min header .coins,body.hdr-min header .timer-badge{white-space:nowrap;font-size:13px}body.hdr-min header .timer-badge{padding:4px 8px}body.hdr-min header #btnHub,body.hdr-min header #btnFold{padding:8px;min-width:0}
+#btnFold{min-width:40px}.stage-buy{display:block;margin:4px auto 10px}body.hdr-min header #h1,body.hdr-min header #gsw,body.hdr-min header #setSel,body.hdr-min header #btnBox,body.hdr-min header #stats,body.hdr-min header #nav,body.hdr-min header #btnMute,body.hdr-min header .sp{display:none}body.hdr-min header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;gap:8px;flex-wrap:nowrap}body.hdr-min header #btnPack{flex:1;min-width:0;padding:8px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}body.hdr-min header .coins,body.hdr-min header .timer-badge{white-space:nowrap;font-size:13px}body.hdr-min header .timer-badge{padding:4px 8px}body.hdr-min header #btnHub,body.hdr-min header #btnFold{padding:8px;min-width:0}
 @media(pointer:coarse){button,select{min-height:40px}.card{touch-action:manipulation}}
 
 /* ===== téléphone : en-tête compact ===== */
@@ -1856,6 +1856,7 @@ function resetStage(){
   }
   G.mountPack(k);
   $('pack').onclick=()=>startOpen(1);
+  {const bd=document.createElement('button');bd.className='stage-buy';bd.textContent=labels().box;bd.onclick=e=>{e.stopPropagation();buyDisplay()};stage.appendChild(bd)}
   updStats();
 }
 function startOpen(n,opts={}){
@@ -2024,7 +2025,7 @@ function showPack(){
       if(queue.length>1){S.boxes++;save();showBox()}
     }
     $('ctrl').appendChild(b);
-    if(!more){const b2=document.createElement('button');b2.textContent=labels().box;b2.onclick=()=>startOpen(C.multi);$('ctrl').appendChild(b2)}
+    if(!more){const b2=document.createElement('button');b2.textContent=labels().box;b2.onclick=()=>buyDisplay();$('ctrl').appendChild(b2)}
     statsPackDone(cur);
     if(!more){const bs=document.createElement('button');bs.textContent='📸 Carte de pull';bs.onclick=()=>pullCard();$('ctrl').appendChild(bs)}
     autoSellRun();
@@ -2323,7 +2324,8 @@ function refreshView(){
   else if(curTab==='opt'){$('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;pwaStatus();imgDiag()}
 }
 $('btnPack').onclick=()=>startOpen(1);
-$('btnBox').onclick=()=>{if(S.econ)return startOpen(C.multi);const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})};
+$('btnBox').onclick=()=>buyDisplay();
+function buyDisplay(){if(S.econ)return startOpen(C.multi);const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})}
 
 /* boutons 🎴 / 🦄 */
 GAME_IDS.forEach(id=>{
