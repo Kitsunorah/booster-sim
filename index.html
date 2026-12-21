@@ -515,6 +515,11 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .pk-ico{font-size:34px;height:90px;display:flex;align-items:center}
 .pk-n{font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pk-tag{position:absolute;top:4px;left:4px;font-size:10px;padding:1px 6px;border-radius:99px;background:#ffd25a;color:#2a1406;font-weight:700}
+
+#confirmLB{position:fixed;inset:0;z-index:130;background:#05060bcc;display:flex;align-items:center;justify-content:center;padding:14px}
+#confirmLB .pk-box{background:var(--panel,#1b1f30);border:1px solid var(--gold,#ffd25a);border-radius:16px;padding:18px;box-shadow:0 20px 60px #000c}
+#confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
+.cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -2474,7 +2479,20 @@ function refreshView(){
 }
 $('btnPack').onclick=()=>startOpen(1);
 $('btnBox').onclick=()=>buyDisplay();
-function buyDisplay(){if(S.econ)return startOpen(C.multi);const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})}
+function buyDisplay(){if(S.econ)return askBuy(()=>startOpen(C.multi));const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}
+  askBuy(()=>{if(S.coins<cost)return;S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})})}
+/* confirmation avant d'acheter une display (Norah : achats par accident en enchaînant les ouvertures) */
+function askBuy(go){
+  const k=sel.value,set=G.SETS[k],nm=set?(set.name||set.n||k):'',cost=S.econ?null:C.multiCost;
+  let o=$('confirmLB');if(o)o.remove();o=document.createElement('div');o.id='confirmLB';
+  o.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true" style="width:min(440px,100%);text-align:center"><h3 style="margin:0 0 6px">📦 Acheter une display ?</h3><div class="sub">${G.icon} ${esc(nm)}<br>${C.multi} boosters${cost!=null?` pour <b>${cost.toLocaleString('fr-FR')} 🪙</b> (il t'en restera ${(S.coins-cost).toLocaleString('fr-FR')})`:''}</div><div class="cf-acts"><button class="cf-no">Annuler</button><button class="main cf-yes" disabled>Acheter</button></div></div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+  document.addEventListener('keydown',kd,true);
+  o.onclick=e=>{if(e.target===o)close()};o.querySelector('.cf-no').onclick=close;
+  const y=o.querySelector('.cf-yes');y.onclick=()=>{close();go()};
+  o.querySelector('.cf-no').focus();setTimeout(()=>{y.disabled=false},450);   // évite qu'un double clic trop rapide achète quand même
+}
 
 /* boutons 🎴 / 🦄 */
 GAME_IDS.forEach(id=>{
