@@ -5,10 +5,10 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 REPO=os.path.dirname(os.path.abspath(__file__));SRC=sys.argv[1]
 TH=json.load(open(REPO+'/themes.json',encoding='utf-8'))
 F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
-GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana'}
+GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana','ff':'Final Fantasy TCG'}
 W,H=600,840
 # visuels larges recadrés en portrait : centre horizontal du sujet (0 = gauche, 1 = droite)
-FOCUS={'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
+FOCUS={'ff6_rebelles':.22,'ff5_cristal':.42,'ff16_bouclier':.62,'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
 def cover(im,w,h,bias=.3):
     s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
     l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))

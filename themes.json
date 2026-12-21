@@ -1383,5 +1383,491 @@
     "^Tryndamere\\b"
    ]
   ]
+ },
+ {
+  "id": "ff7_avalanche",
+  "g": "ff",
+  "sets": null,
+  "name": "AVALANCHE",
+  "desc": "Réunir les héros de Final Fantasy VII",
+  "keys": 2,
+  "color": "#3fa86b",
+  "m": [
+   [
+    "Cloud",
+    "^Cloud( \\(Full Art\\))?$"
+   ],
+   [
+    "Tifa",
+    "^Tifa( \\(Full Art\\))?$"
+   ],
+   [
+    "Barret",
+    "^Barret( \\(Full Art\\))?$"
+   ],
+   [
+    "Aerith",
+    "^Aerith( \\(Full Art\\))?$"
+   ],
+   [
+    "Red XIII",
+    "^Red XIII( \\(Full Art\\))?$"
+   ],
+   [
+    "Yuffie",
+    "^Yuffie( \\(Full Art\\))?$"
+   ],
+   [
+    "Cid",
+    "^Cid Highwind( \\(Full Art\\))?$"
+   ],
+   [
+    "Vincent",
+    "^Vincent( \\(Full Art\\))?$"
+   ],
+   [
+    "Cait Sith",
+    "^Cait Sith( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff10_gardiens",
+  "g": "ff",
+  "sets": null,
+  "name": "Gardiens de Yuna",
+  "desc": "Réunir Yuna et ses gardiens (Final Fantasy X)",
+  "keys": 2,
+  "color": "#3fb6e8",
+  "m": [
+   [
+    "Yuna",
+    "^Yuna( \\(Full Art\\))?$"
+   ],
+   [
+    "Tidus",
+    "^Tidus( \\(Full Art\\))?$"
+   ],
+   [
+    "Wakka",
+    "^Wakka( \\(Full Art\\))?$"
+   ],
+   [
+    "Lulu",
+    "^Lulu( \\(Full Art\\))?$"
+   ],
+   [
+    "Kimahri",
+    "^Kimahri( \\(Full Art\\))?$"
+   ],
+   [
+    "Rikku",
+    "^Rikku( \\(Full Art\\))?$"
+   ],
+   [
+    "Auron",
+    "^Auron( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff9_troupe",
+  "g": "ff",
+  "sets": null,
+  "name": "La troupe de Zidane",
+  "desc": "Réunir Zidane et ses compagnons (Final Fantasy IX)",
+  "keys": 2,
+  "color": "#d9a441",
+  "m": [
+   [
+    "Zidane",
+    "^Zidane( \\(Full Art\\))?$"
+   ],
+   [
+    "Garnet",
+    "^Garnet( \\(Full Art\\))?$"
+   ],
+   [
+    "Vivi",
+    "^Vivi( \\(Full Art\\))?$"
+   ],
+   [
+    "Steiner",
+    "^Steiner( \\(Full Art\\))?$"
+   ],
+   [
+    "Freya",
+    "^Freya( \\(Full Art\\))?$"
+   ],
+   [
+    "Quina",
+    "^Quina( \\(Full Art\\))?$"
+   ],
+   [
+    "Eiko",
+    "^Eiko( \\(Full Art\\))?$"
+   ],
+   [
+    "Amarant",
+    "^Amarant( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff8_seed",
+  "g": "ff",
+  "sets": null,
+  "name": "SeeD de la BGU",
+  "desc": "Réunir Squall et ses camarades de la BGU (Final Fantasy VIII)",
+  "keys": 2,
+  "color": "#5a7bd5",
+  "m": [
+   [
+    "Squall",
+    "^Squall( \\(Full Art\\))?$"
+   ],
+   [
+    "Rinoa",
+    "^Rinoa( \\(Full Art\\))?$"
+   ],
+   [
+    "Zell",
+    "^Zell( \\(Full Art\\))?$"
+   ],
+   [
+    "Quistis",
+    "^Quistis( \\(Full Art\\))?$"
+   ],
+   [
+    "Selphie",
+    "^Selphie( \\(Full Art\\))?$"
+   ],
+   [
+    "Irvine",
+    "^Irvine( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff6_rebelles",
+  "g": "ff",
+  "sets": null,
+  "name": "Les Rebelles",
+  "desc": "Réunir les héros de la rébellion contre l'Empire (Final Fantasy VI)",
+  "keys": 2,
+  "color": "#c0392b",
+  "m": [
+   [
+    "Terra",
+    "^Terra( \\(Full Art\\))?$"
+   ],
+   [
+    "Locke",
+    "^Locke( \\(Full Art\\))?$"
+   ],
+   [
+    "Celes",
+    "^Celes( \\(Full Art\\))?$"
+   ],
+   [
+    "Edgar",
+    "^Edgar( \\(Full Art\\))?$"
+   ],
+   [
+    "Sabin",
+    "^Sabin( \\(Full Art\\))?$"
+   ],
+   [
+    "Shadow",
+    "^Shadow( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff15_roadtrip",
+  "g": "ff",
+  "sets": null,
+  "name": "Road trip royal",
+  "desc": "Réunir Noctis et ses trois compagnons de route (Final Fantasy XV)",
+  "keys": 2,
+  "color": "#6a6f80",
+  "m": [
+   [
+    "Noctis",
+    "^Noctis( \\(Full Art\\))?$"
+   ],
+   [
+    "Prompto",
+    "^Prompto( \\(Full Art\\))?$"
+   ],
+   [
+    "Gladiolus",
+    "^Gladiolus( \\(Full Art\\))?$"
+   ],
+   [
+    "Ignis",
+    "^Ignis( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff13_lcie",
+  "g": "ff",
+  "sets": null,
+  "name": "Les l'Cie de Cocoon",
+  "desc": "Réunir les six l'Cie (Final Fantasy XIII)",
+  "keys": 2,
+  "color": "#e0607a",
+  "m": [
+   [
+    "Lightning",
+    "^Lightning( \\(Full Art\\))?$"
+   ],
+   [
+    "Snow",
+    "^Snow( \\(Full Art\\))?$"
+   ],
+   [
+    "Vanille",
+    "^Vanille( \\(Full Art\\))?$"
+   ],
+   [
+    "Fang",
+    "^Fang( \\(Full Art\\))?$"
+   ],
+   [
+    "Hope",
+    "^Hope( \\(Full Art\\))?$"
+   ],
+   [
+    "Sazh",
+    "^Sazh( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff12_pirates",
+  "g": "ff",
+  "sets": null,
+  "name": "Pirates du ciel d'Ivalice",
+  "desc": "Réunir Vaan et ses compagnons (Final Fantasy XII)",
+  "keys": 2,
+  "color": "#c8963f",
+  "m": [
+   [
+    "Vaan",
+    "^Vaan( \\(Full Art\\))?$"
+   ],
+   [
+    "Ashe",
+    "^Ashe( \\(Full Art\\))?$"
+   ],
+   [
+    "Balthier",
+    "^Balthier( \\(Full Art\\))?$"
+   ],
+   [
+    "Fran",
+    "^Fran( \\(Full Art\\))?$"
+   ],
+   [
+    "Basch",
+    "^Basch( \\(Full Art\\))?$"
+   ],
+   [
+    "Penelo",
+    "^Penelo( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff4_lune",
+  "g": "ff",
+  "sets": null,
+  "name": "Héros de la Lune",
+  "desc": "Réunir Cecil, Kain, Rosa et Rydia (Final Fantasy IV)",
+  "keys": 2,
+  "color": "#8a6bd1",
+  "m": [
+   [
+    "Cecil",
+    "^Cecil( \\(Full Art\\))?$"
+   ],
+   [
+    "Kain",
+    "^Kain( \\(Full Art\\))?$"
+   ],
+   [
+    "Rosa",
+    "^Rosa( \\(Full Art\\))?$"
+   ],
+   [
+    "Rydia",
+    "^Rydia( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff5_cristal",
+  "g": "ff",
+  "sets": null,
+  "name": "Guerriers du Cristal",
+  "desc": "Réunir les Guerriers de la Lumière (Final Fantasy V)",
+  "keys": 2,
+  "color": "#4cc3b0",
+  "m": [
+   [
+    "Bartz",
+    "^Bartz( \\(Full Art\\))?$"
+   ],
+   [
+    "Lenna",
+    "^Lenna( \\(Full Art\\))?$"
+   ],
+   [
+    "Galuf",
+    "^Galuf( \\(Full Art\\))?$"
+   ],
+   [
+    "Faris",
+    "^Faris( \\(Full Art\\))?$"
+   ],
+   [
+    "Krile",
+    "^Krile( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff2_rebellion",
+  "g": "ff",
+  "sets": null,
+  "name": "Rébellion de Fynn",
+  "desc": "Réunir Firion, Maria, Guy et Leon (Final Fantasy II)",
+  "keys": 2,
+  "color": "#e08a3c",
+  "m": [
+   [
+    "Firion",
+    "^Firion( \\(Full Art\\))?$"
+   ],
+   [
+    "Maria",
+    "^Maria( \\(Full Art\\))?$"
+   ],
+   [
+    "Guy",
+    "^Guy( \\(Full Art\\))?$"
+   ],
+   [
+    "Leon",
+    "^Leon( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff14_scions",
+  "g": "ff",
+  "sets": null,
+  "name": "Scions de la Septième Aube",
+  "desc": "Réunir les Scions (Final Fantasy XIV)",
+  "keys": 2,
+  "color": "#4a8fe0",
+  "m": [
+   [
+    "Y'shtola",
+    "^Y'shtola( \\(Full Art\\))?$"
+   ],
+   [
+    "Thancred",
+    "^Thancred( \\(Full Art\\))?$"
+   ],
+   [
+    "Alphinaud",
+    "^Alphinaud( \\(Full Art\\))?$"
+   ],
+   [
+    "Alisaie",
+    "^Alisaie( \\(Full Art\\))?$"
+   ],
+   [
+    "Urianger",
+    "^Urianger( \\(Full Art\\))?$"
+   ],
+   [
+    "G'raha Tia",
+    "^G'raha Tia( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff16_bouclier",
+  "g": "ff",
+  "sets": null,
+  "name": "Le Bouclier de Clive",
+  "desc": "Réunir Clive, Jill, Joshua et Torgal (Final Fantasy XVI)",
+  "keys": 2,
+  "color": "#d9502f",
+  "m": [
+   [
+    "Clive",
+    "^Clive( \\(Full Art\\))?$"
+   ],
+   [
+    "Jill",
+    "^Jill( \\(Full Art\\))?$"
+   ],
+   [
+    "Joshua",
+    "^Joshua( \\(Full Art\\))?$"
+   ],
+   [
+    "Torgal",
+    "^Torgal( \\(Full Art\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ff_chimeres",
+  "g": "ff",
+  "sets": null,
+  "name": "Chimères légendaires",
+  "desc": "Réunir huit grandes invocations de la saga",
+  "keys": 2,
+  "color": "#f0a030",
+  "m": [
+   [
+    "Shiva",
+    "^Shiva( \\(|,|$)"
+   ],
+   [
+    "Ifrit",
+    "^Ifrit( \\(|,|$)"
+   ],
+   [
+    "Bahamut",
+    "^Bahamut( \\(|,|$)"
+   ],
+   [
+    "Ramuh",
+    "^Ramuh( \\(|,|$)"
+   ],
+   [
+    "Odin",
+    "^Odin( \\(|,|$)"
+   ],
+   [
+    "Titan",
+    "^Titan( \\(|,|$)"
+   ],
+   [
+    "Leviathan",
+    "^Leviathan( \\(|,|$)"
+   ],
+   [
+    "Alexander",
+    "^Alexander( \\(|,|$)"
+   ]
+  ]
  }
 ]
