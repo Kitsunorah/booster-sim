@@ -5282,5 +5282,1325 @@
     "^(Gallantmon)\\b"
    ]
   ]
+ },
+ {
+  "id": "fw_z_fighters",
+  "g": "fw",
+  "sets": null,
+  "name": "Les guerriers Z",
+  "desc": "Réunir Goku et ses compagnons de combat",
+  "keys": 2,
+  "color": "#f08a2a",
+  "m": [
+   [
+    "Goku",
+    "^(Son Goku)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Vegeta",
+    "^(Vegeta)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Gohan",
+    "^(Son Gohan)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Piccolo",
+    "^(Piccolo)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Krillin",
+    "^(Krillin)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Tien",
+    "^(Tien Shinhan)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Yamcha",
+    "^(Yamcha)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Trunks",
+    "^(Trunks)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_famille_son",
+  "g": "fw",
+  "sets": null,
+  "name": "La famille Son",
+  "desc": "Réunir Goku, Chi-Chi, Gohan, Goten, Videl et Pan",
+  "keys": 2,
+  "color": "#f0a040",
+  "m": [
+   [
+    "Goku",
+    "^(Son Goku)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Chi-Chi",
+    "^(Chi-Chi)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Gohan",
+    "^(Son Gohan)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Goten",
+    "^(Son Goten)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Videl",
+    "^(Videl)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Pan",
+    "^(Pan)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_ginyu",
+  "g": "fw",
+  "sets": null,
+  "name": "Le commando Ginyu",
+  "desc": "Réunir Ginyu, Recoome, Burter, Jeice et Guldo",
+  "keys": 2,
+  "color": "#a04ad0",
+  "m": [
+   [
+    "Ginyu",
+    "^(Ginyu)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Recoome",
+    "^(Recoome)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Burter",
+    "^(Burter)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Jeice",
+    "^(Jeice)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Guldo",
+    "^(Guldo)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_androides",
+  "g": "fw",
+  "sets": null,
+  "name": "Les cyborgs du Dr Gero",
+  "desc": "Réunir le Dr Gero, les C-16 à C-19 et Cell",
+  "keys": 2,
+  "color": "#3a8a6a",
+  "m": [
+   [
+    "Dr Gero",
+    "^(Dr. Gero)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "C-16",
+    "^(Android 16)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "C-17",
+    "^(Android 17)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "C-18",
+    "^(Android 18)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "C-19",
+    "^(Android 19)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Cell",
+    "^(Cell)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_fusions",
+  "g": "fw",
+  "sets": null,
+  "name": "Les fusions",
+  "desc": "Réunir Vegito, Gogeta, Gotenks et Kefla",
+  "keys": 2,
+  "color": "#e0402a",
+  "m": [
+   [
+    "Vegito",
+    "^(Vegito)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Gogeta",
+    "^(Gogeta)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Gotenks",
+    "^(Gotenks)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Kefla",
+    "^(Kefla)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_dieux",
+  "g": "fw",
+  "sets": null,
+  "name": "Dieux et anges",
+  "desc": "Réunir Beerus, Whis, Champa, Vados et Zeno",
+  "keys": 2,
+  "color": "#8a4ad0",
+  "m": [
+   [
+    "Beerus",
+    "^(Beerus)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Whis",
+    "^(Whis)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Champa",
+    "^(Champa)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Vados",
+    "^(Vados)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Zeno",
+    "^(Zen-Oh)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_clan_freezer",
+  "g": "fw",
+  "sets": null,
+  "name": "Le clan de Freezer",
+  "desc": "Réunir Freezer, King Cold, Cooler, Zarbon et Dodoria",
+  "keys": 2,
+  "color": "#c050c0",
+  "m": [
+   [
+    "Freezer",
+    "^(Frieza)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "King Cold",
+    "^(King Cold)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Cooler",
+    "^(Cooler)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Zarbon",
+    "^(Zarbon)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Dodoria",
+    "^(Dodoria)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_saiyans",
+  "g": "fw",
+  "sets": null,
+  "name": "La fierté des Saiyans",
+  "desc": "Réunir Bardock, Gine, Raditz, Nappa, Turles et Broly",
+  "keys": 2,
+  "color": "#c0302a",
+  "m": [
+   [
+    "Bardock",
+    "^(Bardock)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Gine",
+    "^(Gine)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Raditz",
+    "^(Raditz)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Nappa",
+    "^(Nappa)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Turles",
+    "^(Turles)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Broly",
+    "^(Broly)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_univers6",
+  "g": "fw",
+  "sets": null,
+  "name": "Les Saiyans de l'Univers 6",
+  "desc": "Réunir Cabba, Caulifla et Kale",
+  "keys": 2,
+  "color": "#3a9ad0",
+  "m": [
+   [
+    "Cabba",
+    "^(Cabba)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Caulifla",
+    "^(Caulifla)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Kale",
+    "^(Kale)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_buu",
+  "g": "fw",
+  "sets": null,
+  "name": "La saga Buu",
+  "desc": "Réunir Babidi, Dabura et Majin Buu",
+  "keys": 2,
+  "color": "#ff8fb0",
+  "m": [
+   [
+    "Babidi",
+    "^(Babidi)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Dabura",
+    "^(Dabura)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Majin Buu",
+    "^(Majin Buu)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_dragons",
+  "g": "fw",
+  "sets": null,
+  "name": "Les dragons maléfiques",
+  "desc": "Réunir les sept dragons maléfiques (GT)",
+  "keys": 2,
+  "color": "#2a2a4a",
+  "m": [
+   [
+    "Syn Shenron",
+    "^(Syn Shenron|Omega Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Haze",
+    "^(Haze Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Eis",
+    "^(Eis Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Nuova",
+    "^(Nuova Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Rage",
+    "^(Rage Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Oceanus",
+    "^(Oceanus Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Naturon",
+    "^(Naturon Shenron)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_black",
+  "g": "fw",
+  "sets": null,
+  "name": "Le projet Zéro mortel",
+  "desc": "Réunir Goku Black, Zamasu, Trunks du futur et Mai du futur",
+  "keys": 2,
+  "color": "#5a2a6a",
+  "m": [
+   [
+    "Goku Black",
+    "^(Goku Black)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Zamasu",
+    "^(Zamasu)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Trunks du futur",
+    "^(Trunks : Future)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Mai du futur",
+    "^(Mai : Future|Mai)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_univers11",
+  "g": "fw",
+  "sets": null,
+  "name": "Les Troupes de l'Orgueil",
+  "desc": "Réunir Jiren, Toppo et Dyspo (Univers 11)",
+  "keys": 2,
+  "color": "#d03a3a",
+  "m": [
+   [
+    "Jiren",
+    "^(Jiren)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Toppo",
+    "^(Toppo)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Dyspo",
+    "^(Dyspo)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "fw_daima",
+  "g": "fw",
+  "sets": null,
+  "name": "L'aventure Daima",
+  "desc": "Réunir Goku, Vegeta, Shin, Glorio et Panzy en version mini (Daima)",
+  "keys": 2,
+  "color": "#4ac0a0",
+  "m": [
+   [
+    "Goku mini",
+    "^(Son Goku \\(Mini\\) : DA|Son Goku \\(Mini\\))( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Vegeta mini",
+    "^(Vegeta \\(Mini\\) : DA|Vegeta \\(Mini\\))( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Shin mini",
+    "^(Shin \\(Mini\\) : DA|Shin \\(Mini\\))( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Glorio",
+    "^(Glorio)( \\(.*?\\))?( : [^/]*)?$"
+   ],
+   [
+    "Panzy",
+    "^(Panzy)( \\(.*?\\))?( : [^/]*)?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_bleach",
+  "g": "ua",
+  "sets": null,
+  "name": "Les shinigamis de Karakura",
+  "desc": "Réunir Ichigo, Rukia, Renji, Byakuya, Uryu, Orihime et Chad (BLEACH)",
+  "keys": 2,
+  "color": "#e07a2a",
+  "m": [
+   [
+    "Ichigo",
+    "^(Ichigo Kurosaki)( \\(.*\\))?$"
+   ],
+   [
+    "Rukia",
+    "^(Rukia Kuchiki)( \\(.*\\))?$"
+   ],
+   [
+    "Renji",
+    "^(Renji Abarai)( \\(.*\\))?$"
+   ],
+   [
+    "Byakuya",
+    "^(Byakuya Kuchiki)( \\(.*\\))?$"
+   ],
+   [
+    "Uryu",
+    "^(Uryu Ishida)( \\(.*\\))?$"
+   ],
+   [
+    "Orihime",
+    "^(Orihime Inoue)( \\(.*\\))?$"
+   ],
+   [
+    "Chad",
+    "^(Yasutora Sado \\(Chad\\)|Yasutora Sado)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_hxh",
+  "g": "ua",
+  "sets": null,
+  "name": "Le quatuor de l'examen Hunter",
+  "desc": "Réunir Gon, Killua, Kurapika et Leorio (HUNTER x HUNTER)",
+  "keys": 2,
+  "color": "#3aa84a",
+  "m": [
+   [
+    "Gon",
+    "^(Gon Freecss)( \\(.*\\))?$"
+   ],
+   [
+    "Killua",
+    "^(Killua Zoldyck)( \\(.*\\))?$"
+   ],
+   [
+    "Kurapika",
+    "^(Kurapika)( \\(.*\\))?$"
+   ],
+   [
+    "Leorio",
+    "^(Leorio)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_jjk",
+  "g": "ua",
+  "sets": null,
+  "name": "Les élèves de Gojo",
+  "desc": "Réunir Yuji, Megumi, Nobara et Satoru Gojo (Jujutsu Kaisen)",
+  "keys": 2,
+  "color": "#3a5ad0",
+  "m": [
+   [
+    "Yuji",
+    "^(Yuji Itadori)( \\(.*\\))?$"
+   ],
+   [
+    "Megumi",
+    "^(Megumi Fushiguro)( \\(.*\\))?$"
+   ],
+   [
+    "Nobara",
+    "^(Nobara Kugisaki)( \\(.*\\))?$"
+   ],
+   [
+    "Gojo",
+    "^(Satoru Gojo)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_geass",
+  "g": "ua",
+  "sets": null,
+  "name": "L'Ordre des Chevaliers noirs",
+  "desc": "Réunir Lelouch, C.C., Suzaku et Kallen (Code Geass)",
+  "keys": 2,
+  "color": "#6a3ab0",
+  "m": [
+   [
+    "Lelouch",
+    "^(Lelouch Lamperouge)( \\(.*\\))?$"
+   ],
+   [
+    "C.C.",
+    "^(C\\.C\\.)( \\(.*\\))?$"
+   ],
+   [
+    "Suzaku",
+    "^(Suzaku Kururugi|Suzaku)( \\(.*\\))?$"
+   ],
+   [
+    "Kallen",
+    "^(Kallen Kozuki|Kallen Stadtfeld)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_piliers",
+  "g": "ua",
+  "sets": null,
+  "name": "Les Piliers",
+  "desc": "Réunir les neuf Piliers (Demon Slayer)",
+  "keys": 2,
+  "color": "#d03a5a",
+  "m": [
+   [
+    "Giyu",
+    "^(Giyu Tomioka)( \\(.*\\))?$"
+   ],
+   [
+    "Shinobu",
+    "^(Shinobu Kocho)( \\(.*\\))?$"
+   ],
+   [
+    "Rengoku",
+    "^(Kyojuro Rengoku)( \\(.*\\))?$"
+   ],
+   [
+    "Tengen",
+    "^(Tengen Uzui)( \\(.*\\))?$"
+   ],
+   [
+    "Mitsuri",
+    "^(Mitsuri Kanroji)( \\(.*\\))?$"
+   ],
+   [
+    "Muichiro",
+    "^(Muichiro Tokito)( \\(.*\\))?$"
+   ],
+   [
+    "Gyomei",
+    "^(Gyomei Himejima)( \\(.*\\))?$"
+   ],
+   [
+    "Obanai",
+    "^(Obanai Iguro)( \\(.*\\))?$"
+   ],
+   [
+    "Sanemi",
+    "^(Sanemi Shinazugawa)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_kamado",
+  "g": "ua",
+  "sets": null,
+  "name": "Tanjiro et ses amis",
+  "desc": "Réunir Tanjiro, Nezuko, Zenitsu et Inosuke (Demon Slayer)",
+  "keys": 2,
+  "color": "#2a8a6a",
+  "m": [
+   [
+    "Tanjiro",
+    "^(Tanjiro Kamado)( \\(.*\\))?$"
+   ],
+   [
+    "Nezuko",
+    "^(Nezuko Kamado)( \\(.*\\))?$"
+   ],
+   [
+    "Zenitsu",
+    "^(Zenitsu Agatsuma)( \\(.*\\))?$"
+   ],
+   [
+    "Inosuke",
+    "^(Inosuke Hashibira)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_opm",
+  "g": "ua",
+  "sets": null,
+  "name": "Saitama et son disciple",
+  "desc": "Réunir Saitama et Genos (One Punch Man)",
+  "keys": 2,
+  "color": "#f0c040",
+  "m": [
+   [
+    "Saitama",
+    "^(Saitama)( \\(.*\\))?$"
+   ],
+   [
+    "Genos",
+    "^(Genos)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_sao",
+  "g": "ua",
+  "sets": null,
+  "name": "Les héros d'Underworld",
+  "desc": "Réunir Kirito, Asuna, Sinon, Leafa, Lisbeth et Silica (Sword Art Online)",
+  "keys": 2,
+  "color": "#3a6fd8",
+  "m": [
+   [
+    "Kirito",
+    "^(Kirito)( \\(.*\\))?$"
+   ],
+   [
+    "Asuna",
+    "^(Asuna)( \\(.*\\))?$"
+   ],
+   [
+    "Sinon",
+    "^(Sinon)( \\(.*\\))?$"
+   ],
+   [
+    "Leafa",
+    "^(Leafa)( \\(.*\\))?$"
+   ],
+   [
+    "Lisbeth",
+    "^(Lisbeth)( \\(.*\\))?$"
+   ],
+   [
+    "Silica",
+    "^(Silica)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_black_clover",
+  "g": "ua",
+  "sets": null,
+  "name": "Le Taureau noir",
+  "desc": "Réunir Asta, Yuno, Noelle et Yami (Black Clover)",
+  "keys": 2,
+  "color": "#2a2a2a",
+  "m": [
+   [
+    "Asta",
+    "^(Asta)( \\(.*\\))?$"
+   ],
+   [
+    "Yuno",
+    "^(Yuno)( \\(.*\\))?$"
+   ],
+   [
+    "Noelle",
+    "^(Noelle Silva)( \\(.*\\))?$"
+   ],
+   [
+    "Yami",
+    "^(Yami Sukehiro)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_fma",
+  "g": "ua",
+  "sets": null,
+  "name": "Les alchimistes",
+  "desc": "Réunir Edward, Alphonse, Roy Mustang et Riza (Fullmetal Alchemist)",
+  "keys": 2,
+  "color": "#c0302a",
+  "m": [
+   [
+    "Edward",
+    "^(Edward Elric)( \\(.*\\))?$"
+   ],
+   [
+    "Alphonse",
+    "^(Alphonse Elric)( \\(.*\\))?$"
+   ],
+   [
+    "Roy",
+    "^(Roy Mustang)( \\(.*\\))?$"
+   ],
+   [
+    "Riza",
+    "^(Riza Hawkeye)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_aot",
+  "g": "ua",
+  "sets": null,
+  "name": "Le Bataillon d'exploration",
+  "desc": "Réunir Eren, Mikasa, Armin et Livaï (L'Attaque des Titans)",
+  "keys": 2,
+  "color": "#5a7a3a",
+  "m": [
+   [
+    "Eren",
+    "^(Eren Jaeger)( \\(.*\\))?$"
+   ],
+   [
+    "Mikasa",
+    "^(Mikasa Ackermann)( \\(.*\\))?$"
+   ],
+   [
+    "Armin",
+    "^(Armin Arlelt)( \\(.*\\))?$"
+   ],
+   [
+    "Livaï",
+    "^(Levi)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_kenshin",
+  "g": "ua",
+  "sets": null,
+  "name": "Le dojo Kamiya",
+  "desc": "Réunir Kenshin, Kaoru, Sanosuke, Yahiko et Megumi (Kenshin)",
+  "keys": 2,
+  "color": "#b0302a",
+  "m": [
+   [
+    "Kenshin",
+    "^(Kenshin Himura)( \\(.*\\))?$"
+   ],
+   [
+    "Kaoru",
+    "^(Kaoru Kamiya)( \\(.*\\))?$"
+   ],
+   [
+    "Sanosuke",
+    "^(Sanosuke Sagara)( \\(.*\\))?$"
+   ],
+   [
+    "Yahiko",
+    "^(Yahiko Myojin)( \\(.*\\))?$"
+   ],
+   [
+    "Megumi",
+    "^(Megumi Takani)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_kaiju8",
+  "g": "ua",
+  "sets": null,
+  "name": "La 3e division",
+  "desc": "Réunir Kafka, Mina, Kikoru, Hoshina et Reno (Kaiju No. 8)",
+  "keys": 2,
+  "color": "#3a8ad0",
+  "m": [
+   [
+    "Kafka",
+    "^(Kafka Hibino)( \\(.*\\))?$"
+   ],
+   [
+    "Mina",
+    "^(Mina Ashiro)( \\(.*\\))?$"
+   ],
+   [
+    "Kikoru",
+    "^(Kikoru Shinomiya)( \\(.*\\))?$"
+   ],
+   [
+    "Hoshina",
+    "^(Soshiro Hoshina)( \\(.*\\))?$"
+   ],
+   [
+    "Reno",
+    "^(Reno Ichikawa)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_yyh",
+  "g": "ua",
+  "sets": null,
+  "name": "L'équipe Urameshi",
+  "desc": "Réunir Yusuke, Kuwabara, Kurama et Hiei (Yu Yu Hakusho)",
+  "keys": 2,
+  "color": "#2a8ad0",
+  "m": [
+   [
+    "Yusuke",
+    "^(Yusuke Urameshi)( \\(.*\\))?$"
+   ],
+   [
+    "Kuwabara",
+    "^(Kazuma Kuwabara)( \\(.*\\))?$"
+   ],
+   [
+    "Kurama",
+    "^(Kurama)( \\(.*\\))?$"
+   ],
+   [
+    "Hiei",
+    "^(Hiei)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_eva",
+  "g": "ua",
+  "sets": null,
+  "name": "Les pilotes d'EVA",
+  "desc": "Réunir Shinji, Rei, Asuka, Mari et Misato (Evangelion)",
+  "keys": 2,
+  "color": "#7a3ad0",
+  "m": [
+   [
+    "Shinji",
+    "^(Shinji Ikari)( \\(.*\\))?$"
+   ],
+   [
+    "Rei",
+    "^(Rei Ayanami)( \\(.*\\))?$"
+   ],
+   [
+    "Asuka",
+    "^(Asuka Shikinami Langley)( \\(.*\\))?$"
+   ],
+   [
+    "Mari",
+    "^(Mari Makinami Illustrious)( \\(.*\\))?$"
+   ],
+   [
+    "Misato",
+    "^(Misato Katsuragi)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_slime",
+  "g": "ua",
+  "sets": null,
+  "name": "Tempest",
+  "desc": "Réunir Rimuru, Shion, Shuna, Benimaru et Milim (Slime)",
+  "keys": 2,
+  "color": "#4ab0e0",
+  "m": [
+   [
+    "Rimuru",
+    "^(Rimuru)( \\(.*\\))?$"
+   ],
+   [
+    "Shion",
+    "^(Shion)( \\(.*\\))?$"
+   ],
+   [
+    "Shuna",
+    "^(Shuna)( \\(.*\\))?$"
+   ],
+   [
+    "Benimaru",
+    "^(Benimaru)( \\(.*\\))?$"
+   ],
+   [
+    "Milim",
+    "^(Milim)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_csm",
+  "g": "ua",
+  "sets": null,
+  "name": "Division spéciale 4",
+  "desc": "Réunir Denji, Power, Aki et Makima (Chainsaw Man)",
+  "keys": 2,
+  "color": "#ff7a1a",
+  "m": [
+   [
+    "Denji",
+    "^(Denji)( \\(.*\\))?$"
+   ],
+   [
+    "Power",
+    "^(Power)( \\(.*\\))?$"
+   ],
+   [
+    "Aki",
+    "^(Aki Hayakawa)( \\(.*\\))?$"
+   ],
+   [
+    "Makima",
+    "^(Makima)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_inuyasha",
+  "g": "ua",
+  "sets": null,
+  "name": "La quête du Shikon",
+  "desc": "Réunir Inuyasha, Kagome, Miroku, Sango et Shippo (Inuyasha)",
+  "keys": 2,
+  "color": "#c03a3a",
+  "m": [
+   [
+    "Inuyasha",
+    "^(Inuyasha)( \\(.*\\))?$"
+   ],
+   [
+    "Kagome",
+    "^(Kagome Higurashi)( \\(.*\\))?$"
+   ],
+   [
+    "Miroku",
+    "^(Miroku)( \\(.*\\))?$"
+   ],
+   [
+    "Sango",
+    "^(Sango)( \\(.*\\))?$"
+   ],
+   [
+    "Shippo",
+    "^(Shippo)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_rezero",
+  "g": "ua",
+  "sets": null,
+  "name": "Le camp d'Emilia",
+  "desc": "Réunir Subaru, Emilia, Rem, Ram et Beatrice (Re:Zero)",
+  "keys": 2,
+  "color": "#9fc8ff",
+  "m": [
+   [
+    "Subaru",
+    "^(Subaru Natsuki)( \\(.*\\))?$"
+   ],
+   [
+    "Emilia",
+    "^(Emilia)( \\(.*\\))?$"
+   ],
+   [
+    "Rem",
+    "^(Rem)( \\(.*\\))?$"
+   ],
+   [
+    "Ram",
+    "^(Ram)( \\(.*\\))?$"
+   ],
+   [
+    "Beatrice",
+    "^(Beatrice)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "ua_mha",
+  "g": "ua",
+  "sets": null,
+  "name": "La classe 1-A",
+  "desc": "Réunir Izuku, Bakugo, Todoroki, Ochaco et Iida (My Hero Academia)",
+  "keys": 2,
+  "color": "#2a9a5a",
+  "m": [
+   [
+    "Izuku",
+    "^(Izuku Midoriya)( \\(.*\\))?$"
+   ],
+   [
+    "Bakugo",
+    "^(Katsuki Bakugo)( \\(.*\\))?$"
+   ],
+   [
+    "Todoroki",
+    "^(Shoto Todoroki)( \\(.*\\))?$"
+   ],
+   [
+    "Ochaco",
+    "^(Ochaco Uraraka)( \\(.*\\))?$"
+   ],
+   [
+    "Iida",
+    "^(Tenya Iida)( \\(.*\\))?$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_wing",
+  "g": "gd",
+  "sets": null,
+  "name": "Les pilotes de l'opération Meteor",
+  "desc": "Réunir Heero, Duo, Trowa, Quatre et Wufei (Gundam Wing)",
+  "keys": 2,
+  "color": "#3a6ad0",
+  "m": [
+   [
+    "Heero",
+    "^(Heero Yuy)( \\(.*\\))*$"
+   ],
+   [
+    "Duo",
+    "^(Duo Maxwell)( \\(.*\\))*$"
+   ],
+   [
+    "Trowa",
+    "^(Trowa Barton)( \\(.*\\))*$"
+   ],
+   [
+    "Quatre",
+    "^(Quatre Raberba Winner)( \\(.*\\))*$"
+   ],
+   [
+    "Wufei",
+    "^(Chang Wufei)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_wing_ms",
+  "g": "gd",
+  "sets": null,
+  "name": "Les cinq Gundam de Wing",
+  "desc": "Réunir Wing Zero, Deathscythe, Heavyarms, Sandrock et Shenlong",
+  "keys": 2,
+  "color": "#4a7ae0",
+  "m": [
+   [
+    "Wing Gundam Zero",
+    "^(Wing Gundam Zero)( \\(.*\\))*$"
+   ],
+   [
+    "Deathscythe",
+    "^(Gundam Deathscythe)( \\(.*\\))*$"
+   ],
+   [
+    "Heavyarms",
+    "^(Gundam Heavyarms)( \\(.*\\))*$"
+   ],
+   [
+    "Sandrock",
+    "^(Gundam Sandrock)( \\(.*\\))*$"
+   ],
+   [
+    "Shenlong",
+    "^(Shenlong Gundam)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_rx78",
+  "g": "gd",
+  "sets": null,
+  "name": "L'An 0079",
+  "desc": "Réunir Amuro, Char et Sayla (Mobile Suit Gundam)",
+  "keys": 2,
+  "color": "#e0402a",
+  "m": [
+   [
+    "Amuro",
+    "^(Amuro Ray)( \\(.*\\))*$"
+   ],
+   [
+    "Char",
+    "^(Char Aznable)( \\(.*\\))*$"
+   ],
+   [
+    "Sayla",
+    "^(Sayla Mass)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_seed",
+  "g": "gd",
+  "sets": null,
+  "name": "Les héros de SEED",
+  "desc": "Réunir Kira, Athrun, Cagalli, Lacus et Lunamaria (Gundam SEED)",
+  "keys": 2,
+  "color": "#4ab0e0",
+  "m": [
+   [
+    "Kira",
+    "^(Kira Yamato)( \\(.*\\))*$"
+   ],
+   [
+    "Athrun",
+    "^(Athrun Zala)( \\(.*\\))*$"
+   ],
+   [
+    "Cagalli",
+    "^(Cagalli Yula Athha)( \\(.*\\))*$"
+   ],
+   [
+    "Lacus",
+    "^(Lacus Clyne.*)( \\(.*\\))*$"
+   ],
+   [
+    "Lunamaria",
+    "^(Lunamaria Hawke)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_seed_ms",
+  "g": "gd",
+  "sets": null,
+  "name": "Freedom et Justice",
+  "desc": "Réunir Strike, Freedom, Justice et leurs évolutions (Gundam SEED)",
+  "keys": 2,
+  "color": "#e0e0f0",
+  "m": [
+   [
+    "Strike",
+    "^((Aile |Launcher |Sword )?Strike Gundam)( \\(.*\\))*$"
+   ],
+   [
+    "Freedom",
+    "^(Freedom Gundam)( \\(.*\\))*$"
+   ],
+   [
+    "Justice",
+    "^(Justice Gundam)( \\(.*\\))*$"
+   ],
+   [
+    "Strike Freedom",
+    "^(Strike Freedom Gundam)( \\(.*\\))*$"
+   ],
+   [
+    "Infinite Justice",
+    "^(Infinite Justice Gundam)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_mercury",
+  "g": "gd",
+  "sets": null,
+  "name": "La sorcière de Mercure",
+  "desc": "Réunir Suletta, Miorine, Guel et Elan (The Witch from Mercury)",
+  "keys": 2,
+  "color": "#e05a8a",
+  "m": [
+   [
+    "Suletta",
+    "^(Suletta Mercury)( \\(.*\\))*$"
+   ],
+   [
+    "Miorine",
+    "^(Miorine Rembran.*)( \\(.*\\))*$"
+   ],
+   [
+    "Guel",
+    "^(Guel Jeturk)( \\(.*\\))*$"
+   ],
+   [
+    "Elan",
+    "^(Elan Ceres.*)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_meisters",
+  "g": "gd",
+  "sets": null,
+  "name": "Les Gundam Meisters",
+  "desc": "Réunir Exia, Dynames, Kyrios et Virtue (Gundam 00)",
+  "keys": 2,
+  "color": "#3aa0c0",
+  "m": [
+   [
+    "Exia",
+    "^(Gundam Exia)( \\(.*\\))*$"
+   ],
+   [
+    "Dynames",
+    "^(Gundam Dynames)( \\(.*\\))*$"
+   ],
+   [
+    "Kyrios",
+    "^(Gundam Kyrios)( \\(.*\\))*$"
+   ],
+   [
+    "Virtue",
+    "^(Gundam Virtue)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_unicorn",
+  "g": "gd",
+  "sets": null,
+  "name": "La boîte de Laplace",
+  "desc": "Réunir Banagher, Marida, Riddhe, l'Unicorn et la Banshee (Gundam Unicorn)",
+  "keys": 2,
+  "color": "#e0e0e0",
+  "m": [
+   [
+    "Banagher",
+    "^(Banagher Links)( \\(.*\\))*$"
+   ],
+   [
+    "Marida",
+    "^(Marida Cruz)( \\(.*\\))*$"
+   ],
+   [
+    "Riddhe",
+    "^(Riddhe Marcenas)( \\(.*\\))*$"
+   ],
+   [
+    "Unicorn",
+    "^((Full Armor )?Unicorn Gundam)( \\(.*\\))*$"
+   ],
+   [
+    "Banshee",
+    "^(Unicorn Gundam 02 Banshee)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_zeta",
+  "g": "gd",
+  "sets": null,
+  "name": "Les Newtypes de Zeta",
+  "desc": "Réunir Kamille, Quattro, Haman et le Zeta Gundam (Zeta Gundam)",
+  "keys": 2,
+  "color": "#6a4ad0",
+  "m": [
+   [
+    "Kamille",
+    "^(Kamille Bidan)( \\(.*\\))*$"
+   ],
+   [
+    "Quattro",
+    "^(Quattro Bajeena)( \\(.*\\))*$"
+   ],
+   [
+    "Haman",
+    "^(Haman Karn)( \\(.*\\))*$"
+   ],
+   [
+    "Zeta",
+    "^(Zeta Gundam)( \\(.*\\))*$"
+   ]
+  ]
+ },
+ {
+  "id": "gd_gquuuuuux",
+  "g": "gd",
+  "sets": null,
+  "name": "Les Clan Battle de GQuuuuuuX",
+  "desc": "Réunir Machu, Nyaan, Shuji et le GQuuuuuuX (Gundam GQuuuuuuX)",
+  "keys": 2,
+  "color": "#d03a8a",
+  "m": [
+   [
+    "Machu",
+    "^(Amate Yuzuriha)( \\(.*\\))*$"
+   ],
+   [
+    "Nyaan",
+    "^(Nyaan)( \\(.*\\))*$"
+   ],
+   [
+    "Shuji",
+    "^(Shuji Ito)( \\(.*\\))*$"
+   ],
+   [
+    "GQuuuuuuX",
+    "^(GQuuuuuuX)( \\(.*\\))*$"
+   ]
+  ]
  }
 ]
