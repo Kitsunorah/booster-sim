@@ -8,7 +8,7 @@ F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana','ff':'Final Fantasy TCG','swu':'Star Wars Unlimited'}
 W,H=600,840
 # visuels larges recadrés en portrait : centre horizontal du sujet (0 = gauche, 1 = droite)
-FOCUS={'lc_sherwood':.5,'mlp_royals':.5,'swu_rogue_one':.5,'swu_bad_batch':.5,'swu_resistance':.5,'swu_andor':.42,'swu_solo':.5,'swu_conseil_jedi':.5,'swu_jabba':.3,'swu_clone_wars':.5,'swu_premier_ordre':.5,'ff6_rebelles':.22,'ff5_cristal':.42,'ff16_bouclier':.62,'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
+FOCUS={'lc_sherwood':.5,'mlp_royals':.55,'mlp_pie':.5,'swu_rogue_one':.5,'swu_bad_batch':.5,'swu_resistance':.5,'swu_andor':.42,'swu_solo':.5,'swu_conseil_jedi':.5,'swu_jabba':.3,'swu_clone_wars':.5,'swu_premier_ordre':.5,'ff6_rebelles':.22,'ff5_cristal':.42,'ff16_bouclier':.62,'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
 def cover(im,w,h,bias=.3):
     s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
     l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))
