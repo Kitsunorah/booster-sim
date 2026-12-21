@@ -443,7 +443,12 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .gsw-arr:disabled{opacity:.25;cursor:default}
 .gsw-wrap.ovf .gsw{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .brk{flex-basis:100%;height:0}
-.offtab{visibility:hidden}
+.offtab{display:none!important}
+/* PC : ligne 2 = onglets + timer + pièces ; ligne 3 = set et ouverture, seulement dans les onglets qui en ont besoin (plus de trou, rien ne bouge au-dessus) */
+@media(min-width:641px){
+  body:not(.hdr-min) header #brk1{order:1}body:not(.hdr-min) header #nav{order:2}body:not(.hdr-min) header .sp{order:3}body:not(.hdr-min) header .timer-badge{order:4}body:not(.hdr-min) header .coins{order:5}body:not(.hdr-min) header #stats{order:6}
+  body:not(.hdr-min) header #brk2{order:9}body:not(.hdr-min) header #setSel{order:10}body:not(.hdr-min) header #btnPack{order:11}body:not(.hdr-min) header #btnBox{order:12}
+  header.notools #brk2{display:none}}
 body.hdr-min header #gswWrap,body.hdr-min header .brk{display:none}
 @media(max-width:640px){.brk{display:none}.gsw-wrap{order:1}.gsw-arr{display:none!important}.offtab{display:none}}
 #notif{position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 14px;background:linear-gradient(90deg,#5a1230,#7a3a10);border-bottom:1px solid #ffd25a88;color:#fff3d6;font-size:14px;box-shadow:0 4px 18px #0008}
@@ -529,7 +534,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button id="btnHub" title="Retour à la boutique du démon">🏠</button>
   <h1 id="h1">Booster Sim</h1>
   <div class="gsw-wrap" id="gswWrap"><button class="gsw-arr" id="gswL" aria-label="Jeux précédents">‹</button><div class="gsw" id="gsw"></div><button class="gsw-arr" id="gswR" aria-label="Jeux suivants">›</button></div>
-  <span class="brk"></span>
+  <span class="brk" id="brk1"></span>
   <select id="setSel"></select>
   <button class="main" id="btnPack">Ouvrir un booster</button>
   <button id="btnBox">Ouvrir un box</button>
@@ -537,7 +542,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <span class="sp"></span>
   <span class="coins" id="coins"></span>
   <span class="stats" id="stats"></span>
-  <span class="brk"></span>
+  <span class="brk" id="brk2"></span>
   <nav id="nav"></nav>
   <button id="btnMute" title="Son">🔊</button>
   <button id="btnFold" title="Replier / déplier le haut">▴</button>
@@ -2433,6 +2438,7 @@ function tab(w){
   TABS.forEach(([id])=>{$('s_'+id).classList.toggle('hidden',id!==w);$('tab_'+id).classList.toggle('on',id===w)});
   $('btnPack').classList.toggle('offtab',w!=='open');$('btnBox').classList.toggle('offtab',w!=='open');   // gardent leur place : l'en-tête ne bouge plus d'un onglet à l'autre
   sel.classList.toggle('offtab',w==='ach'||w==='opt'||w==='vit');
+  document.querySelector('header').classList.toggle('notools',w==='ach'||w==='opt'||w==='vit');
   refreshView();
 }
 function refreshView(){
