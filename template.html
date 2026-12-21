@@ -374,7 +374,8 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 /* décor de la boutique : image fixe derrière le contenu ; data-skin (tenue du jour, voir SKINS) choisit la version, l'orientation choisit PC ou téléphone */
 #hub[data-skin]{--decor:url(images/boutique-pc.webp)}
 #hub[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
-@media(orientation:portrait){#hub[data-skin]{--decor:url(images/boutique-tel.webp)}#hub[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}}
+#hub[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
+@media(orientation:portrait){#hub[data-skin]{--decor:url(images/boutique-tel.webp)}#hub[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}#hub[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}}
 #hub::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b071080),var(--decor,none) center/cover no-repeat}
 #hub{isolation:isolate;min-height:100vh;background:#0b0710;color:#f3e9ee;padding:18px 14px 60px}
 .hub-wrap{max-width:1180px;margin:0 auto}
@@ -3527,7 +3528,8 @@ function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth
    moods = moodSet(préfixe) si la tenue a ses 8 expressions, sinon {neutre:'…'} : une humeur absente garde l'image neutre de la tenue. */
 const moodSet=b=>({neutre:`images/${b}.webp`,...Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]))});
 const MOODS=moodSet('demon');
-const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-31',moods:moodSet('demon-noel')}];
+const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:moodSet('demon-noel')},
+ {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')}];
 const skinNow=()=>{const t=todayMD();return SKINS.find(s=>s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to)};
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
 const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if($('hub').dataset.skin!==id)$('hub').dataset.skin=id};   // décor de la boutique assorti (CSS #hub[data-skin=…])
