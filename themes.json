@@ -1271,5 +1271,117 @@
     "Flounder"
    ]
   ]
+ },
+ {
+  "id": "mlp_changeling_court",
+  "g": "kc",
+  "sets": null,
+  "name": "La Cour des changelins",
+  "desc": "Réunir Chrysalis, Thorax, Pharynx et Ocellus (MLP Kayou)",
+  "keys": 2,
+  "color": "#7bc043",
+  "m": [
+   [
+    "Chrysalis",
+    "Chrysalis"
+   ],
+   [
+    "Thorax",
+    "Thorax"
+   ],
+   [
+    "Pharynx",
+    "Pharynx"
+   ],
+   [
+    "Ocellus",
+    "Ocellus"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_discord_chaos",
+  "g": "kc",
+  "sets": null,
+  "name": "Le chaos de Discord",
+  "desc": "Réunir Discord, Screwball et Cosmos (MLP Kayou)",
+  "keys": 2,
+  "color": "#b84a62",
+  "m": [
+   [
+    "Discord",
+    "^Discord\\b"
+   ],
+   [
+    "Screwball",
+    "Screwball"
+   ],
+   [
+    "Cosmos",
+    "Cosmos"
+   ]
+  ]
+ },
+ {
+  "id": "rb_shadow_isles",
+  "g": "rb",
+  "sets": null,
+  "name": "Les Îles obscures",
+  "desc": "Réunir Thresh, Viego, Kalista, Hecarim et Karthus (Riftbound)",
+  "keys": 2,
+  "color": "#2bb3a3",
+  "m": [
+   [
+    "Thresh",
+    "^Thresh\\b"
+   ],
+   [
+    "Viego",
+    "^Viego\\b"
+   ],
+   [
+    "Kalista",
+    "^Kalista\\b"
+   ],
+   [
+    "Hecarim",
+    "^Hecarim\\b"
+   ],
+   [
+    "Karthus",
+    "^Karthus\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_freljord",
+  "g": "rb",
+  "sets": null,
+  "name": "Les tribus de Freljord",
+  "desc": "Réunir Ashe, Sejuani, Lissandra, Braum et Tryndamere (Riftbound)",
+  "keys": 2,
+  "color": "#7fb8e0",
+  "m": [
+   [
+    "Ashe",
+    "^Ashe\\b"
+   ],
+   [
+    "Sejuani",
+    "^Sejuani\\b"
+   ],
+   [
+    "Lissandra",
+    "^Lissandra\\b"
+   ],
+   [
+    "Braum",
+    "^Braum\\b"
+   ],
+   [
+    "Tryndamere",
+    "^Tryndamere\\b"
+   ]
+  ]
  }
 ]
