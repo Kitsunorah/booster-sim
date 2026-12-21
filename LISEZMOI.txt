@@ -223,3 +223,6 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 2026-12-21 : 35 collections à thème One Piece (20) et Digimon (15). Visuels : couvertures des tomes d'Oda (wiki One Piece, bandeau du titre coupé) et visuels clés / artworks officiels (wiki Digimon). Service worker v62.
 - 2026-12-21 : 44 collections à thème Fusion World (14), Union Arena (20) et Gundam (10). Visuels : affiches et visuels clés des wikis Fandom des séries. Service worker v63.
 - 2026-12-21 : 7 collections à thème Shadowverse Evolve (Umamusume, New Generations, Guilde gourmande) et Battle Spirits Saga (pilotes d'Evangelion, Evangelion, Anges, Gundam invités). Visuels : wikis Fandom des séries + image de Norah (Anges). Service worker v64.
+- 2026-12-21 : nouvelle mascotte (images de Norah) : le lièvre croupier. Sprite en pied au repos, 8 expressions en buste, tête pixel animée pour les réactions aux tirages, nouveau logo d'appli (avec une version « maskable » pour Android).
+  Tenues : SKINS dans index.html et template.html (dates MM-JJ, chaque année). Noël du 1er au 31 décembre, avec ses 8 expressions. Images : python3 gen_mascotte.py (voir l'en-tête du script). Service worker v65.
+  Pendant les tirages : grand croupier avec ses expressions sur PC (choix dans Options), petite tête animée sur mobile.
