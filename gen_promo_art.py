@@ -8,7 +8,7 @@ F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana','ff':'Final Fantasy TCG','swu':'Star Wars Unlimited'}
 W,H=600,840
 # visuels larges recadrés en portrait : centre horizontal du sujet (0 = gauche, 1 = droite)
-FOCUS={'swu_rogue_one':.5,'swu_bad_batch':.5,'swu_resistance':.5,'swu_andor':.42,'swu_solo':.5,'swu_conseil_jedi':.5,'swu_jabba':.3,'swu_clone_wars':.5,'swu_premier_ordre':.5,'ff6_rebelles':.22,'ff5_cristal':.42,'ff16_bouclier':.62,'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
+FOCUS={'lc_sherwood':.5,'mlp_royals':.4,'mlp_pie':.5,'swu_rogue_one':.5,'swu_bad_batch':.5,'swu_resistance':.5,'swu_andor':.42,'swu_solo':.5,'swu_conseil_jedi':.5,'swu_jabba':.3,'swu_clone_wars':.5,'swu_premier_ordre':.5,'ff6_rebelles':.22,'ff5_cristal':.42,'ff16_bouclier':.62,'p5_thieves':.47,'rb_demacia':.42,'rb_noxus':.27,'rb_ionia_masters':.33,'rb_shurima':.5,'mlp_pillars':.5,'rb_shadow_isles':.4,'rb_freljord':.5}
 def cover(im,w,h,bias=.3):
     s=max(w/im.width,h/im.height);im=im.resize((max(w,round(im.width*s)),max(h,round(im.height*s))),Image.LANCZOS)
     l=(im.width-w)//2;t=int((im.height-h)*bias);return im.crop((l,t,l+w,t+h))
@@ -38,7 +38,7 @@ for th in TH:
     name=th['name'];sz=44
     while d.textlength(name,font=F('DejaVuSerif-Bold.ttf',sz))>W-80:sz-=2
     f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,676),name,font=f,fill=(255,240,215),stroke_width=2,stroke_fill=(20,8,14))
-    f=F('DejaVuSans.ttf',15);s=GN[th['g']]+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
+    f=F('DejaVuSans.ttf',15);s=('My Little Pony' if th.get('gs') else GN[th['g']])+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
     f=F('DejaVuSans-Bold.ttf',13);d.text((40,784),'EX · '+th['id'].upper().replace('_','-'),font=f,fill=(255,210,90))
     s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f),784),s2,font=f,fill=(255,210,90))
     for i,cc in enumerate([(120,80,20),(255,214,120),(180,130,40),(255,230,160)]):d.rounded_rectangle([i*3,i*3,W-1-i*3,H-1-i*3],radius=26-i*3,outline=cc,width=3)

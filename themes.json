@@ -2413,5 +2413,1597 @@
     "^(L3-37) - "
    ]
   ]
+ },
+ {
+  "id": "ws_quints",
+  "g": "ws",
+  "sets": [
+   "5HY_W83",
+   "5HY_W90",
+   "5HY_W101",
+   "5HY_WE43"
+  ],
+  "name": "Les quintuplées Nakano",
+  "desc": "Réunir Ichika, Nino, Miku, Yotsuba et Itsuki (The Quintessential Quintuplets)",
+  "keys": 2,
+  "color": "#ff8fb0",
+  "m": [
+   [
+    "Ichika",
+    "Ichika"
+   ],
+   [
+    "Nino",
+    "Nino\\b"
+   ],
+   [
+    "Miku",
+    "Miku\\b"
+   ],
+   [
+    "Yotsuba",
+    "Yotsuba"
+   ],
+   [
+    "Itsuki",
+    "Itsuki"
+   ]
+  ]
+ },
+ {
+  "id": "ws_rezero_emilia",
+  "g": "ws",
+  "sets": [
+   "RZ_S46",
+   "RZ2_S55",
+   "RZ_S68",
+   "RZ_SE35",
+   "RZ_S116"
+  ],
+  "name": "Le camp d'Emilia",
+  "desc": "Réunir Subaru, Emilia, Rem, Ram, Beatrice et Puck (Re:Zero)",
+  "keys": 2,
+  "color": "#9fc8ff",
+  "m": [
+   [
+    "Subaru",
+    "Subaru"
+   ],
+   [
+    "Emilia",
+    "Emilia"
+   ],
+   [
+    "Rem",
+    "Rem\\b"
+   ],
+   [
+    "Ram",
+    "Ram\\b"
+   ],
+   [
+    "Beatrice",
+    "Beatrice"
+   ],
+   [
+    "Puck",
+    "Puck"
+   ]
+  ]
+ },
+ {
+  "id": "ws_madoka",
+  "g": "ws",
+  "sets": [
+   "MM_W17",
+   "MMR_W35"
+  ],
+  "name": "Les Puella Magi",
+  "desc": "Réunir Madoka, Homura, Sayaka, Mami et Kyoko (Madoka Magica)",
+  "keys": 2,
+  "color": "#ff7fb8",
+  "m": [
+   [
+    "Madoka",
+    "Madoka"
+   ],
+   [
+    "Homura",
+    "Homura"
+   ],
+   [
+    "Sayaka",
+    "Sayaka"
+   ],
+   [
+    "Mami",
+    "Mami\\b"
+   ],
+   [
+    "Kyoko",
+    "Kyo[u]?ko"
+   ]
+  ]
+ },
+ {
+  "id": "ws_sao",
+  "g": "ws",
+  "sets": [
+   "SAO1_S20",
+   "SAO2_S26",
+   "SAOR_S47",
+   "SAOM_S51",
+   "SAO_S65",
+   "SAO_S80",
+   "SAO_S100"
+  ],
+  "name": "Les héros d'Aincrad",
+  "desc": "Réunir Kirito, Asuna, Sinon, Leafa, Lisbeth, Silica et Yui (Sword Art Online)",
+  "keys": 2,
+  "color": "#3a6fd8",
+  "m": [
+   [
+    "Kirito",
+    "Kirito"
+   ],
+   [
+    "Asuna",
+    "Asuna"
+   ],
+   [
+    "Sinon",
+    "Sinon"
+   ],
+   [
+    "Leafa",
+    "Leafa"
+   ],
+   [
+    "Lisbeth",
+    "Lisbeth"
+   ],
+   [
+    "Silica",
+    "Silica"
+   ],
+   [
+    "Yui",
+    "Yui\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ws_fate_grail",
+  "g": "ws",
+  "sets": [
+   "FSU_S34",
+   "FSU2_S36",
+   "FS_S64",
+   "FS_S77"
+  ],
+  "name": "La guerre du Graal",
+  "desc": "Réunir Shirou, Saber, Rin, Archer, Sakura et Illya (Fate/stay night)",
+  "keys": 2,
+  "color": "#c0392b",
+  "m": [
+   [
+    "Shirou",
+    "Shirou"
+   ],
+   [
+    "Saber",
+    "Saber"
+   ],
+   [
+    "Rin",
+    "Rin\\b"
+   ],
+   [
+    "Archer",
+    "Archer"
+   ],
+   [
+    "Sakura",
+    "Sakura"
+   ],
+   [
+    "Illya",
+    "Illya"
+   ]
+  ]
+ },
+ {
+  "id": "ws_kaguya_council",
+  "g": "ws",
+  "sets": [
+   "KGL_S79",
+   "KGL_S95"
+  ],
+  "name": "Le Conseil des élèves",
+  "desc": "Réunir Kaguya, Miyuki, Chika, Yu et Miko (Kaguya-sama)",
+  "keys": 2,
+  "color": "#e0464a",
+  "m": [
+   [
+    "Kaguya",
+    "Kaguya"
+   ],
+   [
+    "Miyuki",
+    "Miyuki"
+   ],
+   [
+    "Chika",
+    "Chika"
+   ],
+   [
+    "Yu Ishigami",
+    "Ishigami|Yu\\b"
+   ],
+   [
+    "Miko",
+    "Miko\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ws_oshinoko",
+  "g": "ws",
+  "sets": [
+   "OSK_S107",
+   "OSK_S121"
+  ],
+  "name": "Les Hoshino et B-Komachi",
+  "desc": "Réunir Ai, Aqua, Ruby, Kana, Akane et MEM (Oshi no Ko)",
+  "keys": 2,
+  "color": "#ff5fa2",
+  "m": [
+   [
+    "Ai",
+    "\\bAi\\b"
+   ],
+   [
+    "Aqua",
+    "Aqua"
+   ],
+   [
+    "Ruby",
+    "Ruby"
+   ],
+   [
+    "Kana",
+    "Kana\\b"
+   ],
+   [
+    "Akane",
+    "Akane"
+   ],
+   [
+    "MEM",
+    "MEM|Memcho"
+   ]
+  ]
+ },
+ {
+  "id": "ws_aobuta",
+  "g": "ws",
+  "sets": [
+   "SBY_W64",
+   "SBY_W77",
+   "SBY_W114",
+   "SBY_W136"
+  ],
+  "name": "Les filles de Sakuta",
+  "desc": "Réunir Mai, Tomoe, Rio, Nodoka, Kaede et Shoko (Bunny Girl Senpai)",
+  "keys": 2,
+  "color": "#7a8fe0",
+  "m": [
+   [
+    "Mai",
+    "Mai\\b"
+   ],
+   [
+    "Tomoe",
+    "Tomoe"
+   ],
+   [
+    "Rio",
+    "Rio\\b"
+   ],
+   [
+    "Nodoka",
+    "Nodoka"
+   ],
+   [
+    "Kaede",
+    "Kaede"
+   ],
+   [
+    "Shoko",
+    "Shoko"
+   ]
+  ]
+ },
+ {
+  "id": "ws_tempest",
+  "g": "ws",
+  "sets": [
+   "TSK_S70",
+   "TSK_S82",
+   "TSK_S101"
+  ],
+  "name": "Tempest",
+  "desc": "Réunir Rimuru, Shion, Shuna, Benimaru, Souei, Milim, Ranga et Gobta (Moi, quand je me réincarne en Slime)",
+  "keys": 2,
+  "color": "#4ab0e0",
+  "m": [
+   [
+    "Rimuru",
+    "Rimuru"
+   ],
+   [
+    "Shion",
+    "Shion"
+   ],
+   [
+    "Shuna",
+    "Shuna"
+   ],
+   [
+    "Benimaru",
+    "Benimaru"
+   ],
+   [
+    "Souei",
+    "Souei|Soei"
+   ],
+   [
+    "Milim",
+    "Milim"
+   ],
+   [
+    "Ranga",
+    "Ranga"
+   ],
+   [
+    "Gobta",
+    "Gobta"
+   ]
+  ]
+ },
+ {
+  "id": "ws_nazarick",
+  "g": "ws",
+  "sets": [
+   "OVL_S62",
+   "OVL_S99",
+   "OVL_SE51"
+  ],
+  "name": "Les Gardiens de Nazarick",
+  "desc": "Réunir Ainz, Albedo, Shalltear, Cocytus, Aura, Mare, Demiurge et Sebas (Overlord)",
+  "keys": 2,
+  "color": "#6b3fa0",
+  "m": [
+   [
+    "Ainz",
+    "Ainz"
+   ],
+   [
+    "Albedo",
+    "Albedo"
+   ],
+   [
+    "Shalltear",
+    "Shalltear"
+   ],
+   [
+    "Cocytus",
+    "Cocytus"
+   ],
+   [
+    "Aura",
+    "Aura\\b"
+   ],
+   [
+    "Mare",
+    "Mare\\b"
+   ],
+   [
+    "Demiurge",
+    "Demiurge"
+   ],
+   [
+    "Sebas",
+    "Sebas"
+   ]
+  ]
+ },
+ {
+  "id": "ws_survey_corps",
+  "g": "ws",
+  "sets": [
+   "AOT_S35",
+   "AOT2_S50",
+   "AOT_SX04"
+  ],
+  "name": "Le Bataillon d'exploration",
+  "desc": "Réunir Eren, Mikasa, Armin, Livaï, Erwin et Hansi (L'Attaque des Titans)",
+  "keys": 2,
+  "color": "#5a7a3a",
+  "m": [
+   [
+    "Eren",
+    "Eren"
+   ],
+   [
+    "Mikasa",
+    "Mikasa"
+   ],
+   [
+    "Armin",
+    "Armin"
+   ],
+   [
+    "Livaï",
+    "Levi"
+   ],
+   [
+    "Erwin",
+    "Erwin"
+   ],
+   [
+    "Hansi",
+    "Hange|Hanji"
+   ]
+  ]
+ },
+ {
+  "id": "ws_poppin",
+  "g": "ws",
+  "sets": [
+   "BD_W47",
+   "BD2_W73",
+   "BDG_W54",
+   "BDG_W63",
+   "BDML_W03",
+   "BD_W95",
+   "BD_WE35",
+   "BD_WE42",
+   "BD_WE49"
+  ],
+  "name": "Poppin'Party",
+  "desc": "Réunir Kasumi, Tae, Rimi, Saya et Arisa (BanG Dream!)",
+  "keys": 2,
+  "color": "#ff4f8b",
+  "m": [
+   [
+    "Kasumi",
+    "Kasumi"
+   ],
+   [
+    "Tae",
+    "Tae\\b"
+   ],
+   [
+    "Rimi",
+    "Rimi"
+   ],
+   [
+    "Saya",
+    "Saya\\b"
+   ],
+   [
+    "Arisa",
+    "Arisa"
+   ]
+  ]
+ },
+ {
+  "id": "ws_roselia",
+  "g": "ws",
+  "sets": [
+   "BD2_W73",
+   "BDG_W54",
+   "BDG_W63",
+   "BDML_W03",
+   "BD_W95",
+   "BD_WE35",
+   "BD_WE42",
+   "BD_WE49"
+  ],
+  "name": "Roselia",
+  "desc": "Réunir Yukina, Sayo, Lisa, Ako et Rinko (BanG Dream!)",
+  "keys": 2,
+  "color": "#5a4ad1",
+  "m": [
+   [
+    "Yukina",
+    "Yukina"
+   ],
+   [
+    "Sayo",
+    "Sayo\\b"
+   ],
+   [
+    "Lisa",
+    "Lisa\\b"
+   ],
+   [
+    "Ako",
+    "Ako\\b"
+   ],
+   [
+    "Rinko",
+    "Rinko"
+   ]
+  ]
+ },
+ {
+  "id": "ws_mygo",
+  "g": "ws",
+  "sets": [
+   "BD_W125",
+   "BD_WE49"
+  ],
+  "name": "MyGO!!!!!",
+  "desc": "Réunir Tomori, Anon, Rana, Soyo et Taki (BanG Dream! It's MyGO!!!!!)",
+  "keys": 2,
+  "color": "#4a8fc0",
+  "m": [
+   [
+    "Tomori",
+    "Tomori"
+   ],
+   [
+    "Anon",
+    "Anon\\b"
+   ],
+   [
+    "Rana",
+    "Rana\\b|Raana"
+   ],
+   [
+    "Soyo",
+    "Soyo"
+   ],
+   [
+    "Taki",
+    "Taki\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ws_sos",
+  "g": "ws",
+  "sets": [
+   "SY_W08"
+  ],
+  "name": "La Brigade SOS",
+  "desc": "Réunir Haruhi, Kyon, Yuki, Mikuru et Itsuki (La Mélancolie de Haruhi Suzumiya)",
+  "keys": 2,
+  "color": "#f0a030",
+  "m": [
+   [
+    "Haruhi",
+    "Haruhi"
+   ],
+   [
+    "Kyon",
+    "Kyon"
+   ],
+   [
+    "Yuki",
+    "Yuki"
+   ],
+   [
+    "Mikuru",
+    "Mikuru"
+   ],
+   [
+    "Itsuki",
+    "Itsuki"
+   ]
+  ]
+ },
+ {
+  "id": "ws_lycoreco",
+  "g": "ws",
+  "sets": [
+   "LRC_W105",
+   "LRC_WE47"
+  ],
+  "name": "Le café LycoReco",
+  "desc": "Réunir Chisato, Takina, Mizuki, Kurumi et Mika (Lycoris Recoil)",
+  "keys": 2,
+  "color": "#e04a4a",
+  "m": [
+   [
+    "Chisato",
+    "Chisato"
+   ],
+   [
+    "Takina",
+    "Takina"
+   ],
+   [
+    "Mizuki",
+    "Mizuki"
+   ],
+   [
+    "Kurumi",
+    "Kurumi"
+   ],
+   [
+    "Mika",
+    "Mika\\b"
+   ]
+  ]
+ },
+ {
+  "id": "ws_fairytail",
+  "g": "ws",
+  "sets": [
+   "FT_S02",
+   "FT_S120"
+  ],
+  "name": "La guilde Fairy Tail",
+  "desc": "Réunir Natsu, Lucy, Grey, Erza, Happy et Wendy (Fairy Tail)",
+  "keys": 2,
+  "color": "#e05a2a",
+  "m": [
+   [
+    "Natsu",
+    "Natsu"
+   ],
+   [
+    "Lucy",
+    "Lucy"
+   ],
+   [
+    "Grey",
+    "Gray|Grey"
+   ],
+   [
+    "Erza",
+    "Erza"
+   ],
+   [
+    "Happy",
+    "Happy"
+   ],
+   [
+    "Wendy",
+    "Wendy"
+   ]
+  ]
+ },
+ {
+  "id": "ws_toman",
+  "g": "ws",
+  "sets": [
+   "TRV_S92"
+  ],
+  "name": "Le Tokyo Manji Gang",
+  "desc": "Réunir Takemichi, Mikey, Draken, Baji, Chifuyu et Mitsuya (Tokyo Revengers)",
+  "keys": 2,
+  "color": "#2a2a2a",
+  "m": [
+   [
+    "Takemichi",
+    "Takemichi"
+   ],
+   [
+    "Mikey",
+    "Mikey|Manjiro"
+   ],
+   [
+    "Draken",
+    "Draken|Ken Ryuguji"
+   ],
+   [
+    "Baji",
+    "Baji"
+   ],
+   [
+    "Chifuyu",
+    "Chifuyu"
+   ],
+   [
+    "Mitsuya",
+    "Mitsuya"
+   ]
+  ]
+ },
+ {
+  "id": "ws_stardust",
+  "g": "ws",
+  "sets": [
+   "JJ_SE41"
+  ],
+  "name": "Les Stardust Crusaders",
+  "desc": "Réunir Jotaro, Joseph, Kakyoin, Polnareff, Avdol et Iggy (JoJo Stardust Crusaders)",
+  "keys": 2,
+  "color": "#4a3a8a",
+  "m": [
+   [
+    "Jotaro",
+    "Jotaro"
+   ],
+   [
+    "Joseph",
+    "Joseph"
+   ],
+   [
+    "Kakyoin",
+    "Kakyoin"
+   ],
+   [
+    "Polnareff",
+    "Polnareff"
+   ],
+   [
+    "Avdol",
+    "Avdol"
+   ],
+   [
+    "Iggy",
+    "Iggy"
+   ]
+  ]
+ },
+ {
+  "id": "ws_rwby",
+  "g": "ws",
+  "sets": [
+   "RWBY_WX03",
+   "RWBY_WXE01"
+  ],
+  "name": "L'équipe RWBY",
+  "desc": "Réunir Ruby, Weiss, Blake et Yang (RWBY)",
+  "keys": 2,
+  "color": "#c8202a",
+  "m": [
+   [
+    "Ruby",
+    "Ruby"
+   ],
+   [
+    "Weiss",
+    "Weiss"
+   ],
+   [
+    "Blake",
+    "Blake"
+   ],
+   [
+    "Yang",
+    "Yang"
+   ]
+  ]
+ },
+ {
+  "id": "ws_holo3",
+  "g": "ws",
+  "sets": [
+   "HOL_W91",
+   "HOL_W104",
+   "HOL_WE36",
+   "HOL_WE44"
+  ],
+  "name": "hololive 3e génération",
+  "desc": "Réunir Pekora, Marine, Noel, Flare et Rushia (hololive)",
+  "keys": 2,
+  "color": "#5ab0e0",
+  "m": [
+   [
+    "Pekora",
+    "Pekora"
+   ],
+   [
+    "Marine",
+    "Marine"
+   ],
+   [
+    "Noel",
+    "Noel"
+   ],
+   [
+    "Flare",
+    "Flare"
+   ],
+   [
+    "Rushia",
+    "Rushia"
+   ]
+  ]
+ },
+ {
+  "id": "ws_kobayashi",
+  "g": "ws",
+  "sets": [
+   "KMD_W96"
+  ],
+  "name": "La maison Kobayashi",
+  "desc": "Réunir Kobayashi, Tohru, Kanna, Elma, Lucoa et Fafnir (Miss Kobayashi's Dragon Maid)",
+  "keys": 2,
+  "color": "#e07a3a",
+  "m": [
+   [
+    "Kobayashi",
+    "Kobayashi"
+   ],
+   [
+    "Tohru",
+    "Tohru"
+   ],
+   [
+    "Kanna",
+    "Kanna"
+   ],
+   [
+    "Elma",
+    "Elma"
+   ],
+   [
+    "Lucoa",
+    "Lucoa"
+   ],
+   [
+    "Fafnir",
+    "Fafnir"
+   ]
+  ]
+ },
+ {
+  "id": "ws_abydos",
+  "g": "ws",
+  "sets": [
+   "BAV_W112",
+   "BAV_W129"
+  ],
+  "name": "Le comité d'Abydos",
+  "desc": "Réunir Hoshino, Shiroko, Nonomi, Serika et Ayane (Blue Archive)",
+  "keys": 2,
+  "color": "#4ab8e8",
+  "m": [
+   [
+    "Hoshino",
+    "Hoshino"
+   ],
+   [
+    "Shiroko",
+    "Shiroko"
+   ],
+   [
+    "Nonomi",
+    "Nonomi"
+   ],
+   [
+    "Serika",
+    "Serika"
+   ],
+   [
+    "Ayane",
+    "Ayane"
+   ]
+  ]
+ },
+ {
+  "id": "ws_kamiya",
+  "g": "ws",
+  "sets": [
+   "RKN_S115"
+  ],
+  "name": "Le dojo Kamiya",
+  "desc": "Réunir Kenshin, Kaoru, Sanosuke, Yahiko et Megumi (Kenshin le Vagabond)",
+  "keys": 2,
+  "color": "#b0302a",
+  "m": [
+   [
+    "Kenshin",
+    "Kenshin"
+   ],
+   [
+    "Kaoru",
+    "Kaoru"
+   ],
+   [
+    "Sanosuke",
+    "Sanosuke"
+   ],
+   [
+    "Yahiko",
+    "Yahiko"
+   ],
+   [
+    "Megumi",
+    "Megumi"
+   ]
+  ]
+ },
+ {
+  "id": "ws_team_avatar",
+  "g": "ws",
+  "sets": [
+   "ATLA_WX04"
+  ],
+  "name": "La Team Avatar",
+  "desc": "Réunir Aang, Katara, Sokka, Toph et Zuko (Avatar, le dernier maître de l'air)",
+  "keys": 2,
+  "color": "#e0902a",
+  "m": [
+   [
+    "Aang",
+    "Aang"
+   ],
+   [
+    "Katara",
+    "Katara"
+   ],
+   [
+    "Sokka",
+    "Sokka"
+   ],
+   [
+    "Toph",
+    "Toph"
+   ],
+   [
+    "Zuko",
+    "Zuko"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_villains",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "Les grands méchants",
+  "desc": "Réunir Nightmare Moon, Discord, Chrysalis, Tirek, Sombra et Cozy Glow (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#5a3a9a",
+  "m": [
+   [
+    "Nightmare Moon",
+    "Nightmare Moon"
+   ],
+   [
+    "Discord",
+    "Discord"
+   ],
+   [
+    "Chrysalis",
+    "Chrysalis"
+   ],
+   [
+    "Tirek",
+    "Tirek"
+   ],
+   [
+    "Sombra",
+    "Sombra"
+   ],
+   [
+    "Cozy Glow",
+    "Cozy Glow"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_royals",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "La famille royale",
+  "desc": "Réunir Celestia, Luna, Cadance, Shining Armor et Flurry Heart (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#ffd25a",
+  "m": [
+   [
+    "Celestia",
+    "Celestia"
+   ],
+   [
+    "Luna",
+    "Luna"
+   ],
+   [
+    "Cadance",
+    "Cadance"
+   ],
+   [
+    "Shining Armor",
+    "Shining Armou?r"
+   ],
+   [
+    "Flurry Heart",
+    "Flurry Heart"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_pie",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "La famille Pie",
+  "desc": "Réunir Pinkie, Maud, Limestone et Marble (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#ff8fc8",
+  "m": [
+   [
+    "Pinkie Pie",
+    "Pinkie"
+   ],
+   [
+    "Maud",
+    "Maud"
+   ],
+   [
+    "Limestone",
+    "Limestone"
+   ],
+   [
+    "Marble",
+    "Marble"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_starlight",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "Starlight et ses amis",
+  "desc": "Réunir Starlight Glimmer, Trixie et Sunburst (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#c87ae0",
+  "m": [
+   [
+    "Starlight Glimmer",
+    "Starlight"
+   ],
+   [
+    "Trixie",
+    "Trixie"
+   ],
+   [
+    "Sunburst",
+    "Sunburst"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_musicians",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "Les musiciens de Ponyville",
+  "desc": "Réunir Vinyl Scratch, Octavia, Lyra et Derpy (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#4ab0e0",
+  "m": [
+   [
+    "Vinyl Scratch",
+    "Vinyl|DJ Pon"
+   ],
+   [
+    "Octavia",
+    "Octavia"
+   ],
+   [
+    "Lyra",
+    "Lyra"
+   ],
+   [
+    "Derpy",
+    "Derpy|Muffins"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_cmc",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "Les Croisés étendus",
+  "desc": "Réunir Apple Bloom, Sweetie Belle, Scootaloo et Babs Seed (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#ff6b6b",
+  "m": [
+   [
+    "Apple Bloom",
+    "Apple Bloom"
+   ],
+   [
+    "Sweetie Belle",
+    "Sweetie Belle"
+   ],
+   [
+    "Scootaloo",
+    "Scootaloo"
+   ],
+   [
+    "Babs Seed",
+    "Babs"
+   ]
+  ]
+ },
+ {
+  "id": "mlp_daring",
+  "g": "mlp",
+  "gs": [
+   "mlp",
+   "kc"
+  ],
+  "sets": null,
+  "name": "Les aventures de Daring Do",
+  "desc": "Réunir Daring Do et Ahuizotl (MLP, toute la licence)",
+  "keys": 2,
+  "color": "#c8963f",
+  "m": [
+   [
+    "Daring Do",
+    "Daring Do"
+   ],
+   [
+    "Ahuizotl",
+    "Ahuizotl"
+   ]
+  ]
+ },
+ {
+  "id": "lc_agrabah",
+  "g": "lc",
+  "sets": null,
+  "name": "Agrabah",
+  "desc": "Réunir Aladdin, Jasmine, Génie, Abu, Jafar et Iago (Aladdin)",
+  "keys": 2,
+  "color": "#e0a030",
+  "m": [
+   [
+    "Aladdin",
+    "^(Aladdin)( - |$)"
+   ],
+   [
+    "Jasmine",
+    "^(Jasmine)( - |$)"
+   ],
+   [
+    "Génie",
+    "^(Genie)( - |$)"
+   ],
+   [
+    "Abu",
+    "^(Abu)( - |$)"
+   ],
+   [
+    "Jafar",
+    "^(Jafar)( - |$)"
+   ],
+   [
+    "Iago",
+    "^(Iago)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_ohana",
+  "g": "lc",
+  "sets": null,
+  "name": "Ohana",
+  "desc": "Réunir Lilo, Stitch, Nani, Jumba et Pleakley (Lilo et Stitch)",
+  "keys": 2,
+  "color": "#3fa8e0",
+  "m": [
+   [
+    "Lilo",
+    "^(Lilo)( - |$)"
+   ],
+   [
+    "Stitch",
+    "^(Stitch)( - |$)"
+   ],
+   [
+    "Nani",
+    "^(Nani)( - |$)"
+   ],
+   [
+    "Jumba",
+    "^(Jumba Jookiba)( - |$)"
+   ],
+   [
+    "Pleakley",
+    "^(Pleakley)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_olympus",
+  "g": "lc",
+  "sets": null,
+  "name": "Le Mont Olympe",
+  "desc": "Réunir Hercule, Megara, Philoctète, Pégase, Zeus et Hadès (Hercule)",
+  "keys": 2,
+  "color": "#f0c040",
+  "m": [
+   [
+    "Hercule",
+    "^(Hercules)( - |$)"
+   ],
+   [
+    "Megara",
+    "^(Megara)( - |$)"
+   ],
+   [
+    "Philoctète",
+    "^(Philoctetes)( - |$)"
+   ],
+   [
+    "Pégase",
+    "^(Pegasus)( - |$)"
+   ],
+   [
+    "Zeus",
+    "^(Zeus)( - |$)"
+   ],
+   [
+    "Hadès",
+    "^(Hades)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_sherwood",
+  "g": "lc",
+  "sets": null,
+  "name": "La forêt de Sherwood",
+  "desc": "Réunir Robin des Bois, Petit Jean, Marianne, Frère Tuck et le Prince Jean (Robin des Bois)",
+  "keys": 2,
+  "color": "#5a9a3a",
+  "m": [
+   [
+    "Robin des Bois",
+    "^(Robin Hood)( - |$)"
+   ],
+   [
+    "Petit Jean",
+    "^(Little John)( - |$)"
+   ],
+   [
+    "Marianne",
+    "^(Maid Marian)( - |$)"
+   ],
+   [
+    "Frère Tuck",
+    "^(Friar Tuck)( - |$)"
+   ],
+   [
+    "Prince Jean",
+    "^(Prince John)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_wonderland",
+  "g": "lc",
+  "sets": null,
+  "name": "Le Pays des merveilles",
+  "desc": "Réunir Alice, le Chapelier fou, le Lapin blanc, le Chat du Cheshire et la Reine de cœur (Alice au pays des merveilles)",
+  "keys": 2,
+  "color": "#4a8fe0",
+  "m": [
+   [
+    "Alice",
+    "^(Alice)( - |$)"
+   ],
+   [
+    "Chapelier fou",
+    "^(Mad Hatter)( - |$)"
+   ],
+   [
+    "Lapin blanc",
+    "^(White Rabbit)( - |$)"
+   ],
+   [
+    "Chat du Cheshire",
+    "^(Cheshire Cat)( - |$)"
+   ],
+   [
+    "Reine de cœur",
+    "^(Queen of Hearts)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_hundred_acre",
+  "g": "lc",
+  "sets": null,
+  "name": "La Forêt des Rêves Bleus",
+  "desc": "Réunir Winnie, Porcinet, Tigrou, Bourriquet, Coco Lapin et Christopher Robin (Winnie l'ourson)",
+  "keys": 2,
+  "color": "#f0b040",
+  "m": [
+   [
+    "Winnie",
+    "^(Winnie the Pooh)( - |$)"
+   ],
+   [
+    "Porcinet",
+    "^(Piglet)( - |$)"
+   ],
+   [
+    "Tigrou",
+    "^(Tigger)( - |$)"
+   ],
+   [
+    "Bourriquet",
+    "^(Eeyore)( - |$)"
+   ],
+   [
+    "Coco Lapin",
+    "^(Rabbit)( - |$)"
+   ],
+   [
+    "Christopher Robin",
+    "^(Christopher Robin)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_madrigal",
+  "g": "lc",
+  "sets": null,
+  "name": "La famille Madrigal",
+  "desc": "Réunir Mirabel, Isabela, Luisa, Bruno et Abuela (Encanto)",
+  "keys": 2,
+  "color": "#c040a0",
+  "m": [
+   [
+    "Mirabel",
+    "^(Mirabel Madrigal)( - |$)"
+   ],
+   [
+    "Isabela",
+    "^(Isabela Madrigal)( - |$)"
+   ],
+   [
+    "Luisa",
+    "^(Luisa Madrigal)( - |$)"
+   ],
+   [
+    "Bruno",
+    "^(Bruno Madrigal)( - |$)"
+   ],
+   [
+    "Abuela",
+    "^(Alma Madrigal)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_beast_castle",
+  "g": "lc",
+  "sets": null,
+  "name": "Le château de la Bête",
+  "desc": "Réunir Belle, la Bête, Lumière, Big Ben, Mrs Samovar et Zip (La Belle et la Bête)",
+  "keys": 2,
+  "color": "#d9a441",
+  "m": [
+   [
+    "Belle",
+    "^(Belle)( - |$)"
+   ],
+   [
+    "La Bête",
+    "^(Beast)( - |$)"
+   ],
+   [
+    "Lumière",
+    "^(Lumiere)( - |$)"
+   ],
+   [
+    "Big Ben",
+    "^(Cogsworth)( - |$)"
+   ],
+   [
+    "Mrs Samovar",
+    "^(Mrs\\. Potts)( - |$)"
+   ],
+   [
+    "Zip",
+    "^(Chip)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_big_hero",
+  "g": "lc",
+  "sets": null,
+  "name": "Big Hero 6",
+  "desc": "Réunir Hiro, Baymax, Go Go, Wasabi, Honey Lemon et Fred (Les Nouveaux Héros)",
+  "keys": 2,
+  "color": "#e04a4a",
+  "m": [
+   [
+    "Hiro",
+    "^(Hiro Hamada)( - |$)"
+   ],
+   [
+    "Baymax",
+    "^(Baymax)( - |$)"
+   ],
+   [
+    "Go Go",
+    "^(Go Go Tomago)( - |$)"
+   ],
+   [
+    "Wasabi",
+    "^(Wasabi)( - |$)"
+   ],
+   [
+    "Honey Lemon",
+    "^(Honey Lemon)( - |$)"
+   ],
+   [
+    "Fred",
+    "^(Fred)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "lc_tangled",
+  "g": "lc",
+  "sets": null,
+  "name": "La tour de Raiponce",
+  "desc": "Réunir Raiponce, Flynn, Pascal, Maximus et Mère Gothel (Raiponce)",
+  "keys": 2,
+  "color": "#b07ae0",
+  "m": [
+   [
+    "Raiponce",
+    "^(Rapunzel)( - |$)"
+   ],
+   [
+    "Flynn",
+    "^(Flynn Rider)( - |$)"
+   ],
+   [
+    "Pascal",
+    "^(Pascal)( - |$)"
+   ],
+   [
+    "Maximus",
+    "^(Maximus)( - |$)"
+   ],
+   [
+    "Mère Gothel",
+    "^(Mother Gothel)( - |$)"
+   ]
+  ]
+ },
+ {
+  "id": "rb_bilgewater",
+  "g": "rb",
+  "sets": null,
+  "name": "Les pirates de Bilgewater",
+  "desc": "Réunir Miss Fortune, Gangplank, Graves, Twisted Fate, Pyke, Illaoi et Nami (Riftbound)",
+  "keys": 2,
+  "color": "#2a8a8a",
+  "m": [
+   [
+    "Miss Fortune",
+    "^(Miss Fortune)\\b"
+   ],
+   [
+    "Gangplank",
+    "^(Gangplank)\\b"
+   ],
+   [
+    "Graves",
+    "^(Graves)\\b"
+   ],
+   [
+    "Twisted Fate",
+    "^(Twisted Fate)\\b"
+   ],
+   [
+    "Pyke",
+    "^(Pyke)\\b"
+   ],
+   [
+    "Illaoi",
+    "^(Illaoi)\\b"
+   ],
+   [
+    "Nami",
+    "^(Nami)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_yordles",
+  "g": "rb",
+  "sets": null,
+  "name": "Les Yordles de Bandle",
+  "desc": "Réunir Teemo, Poppy, Lulu, Heimerdinger, Ziggs, Rumble et Kennen (Riftbound)",
+  "keys": 2,
+  "color": "#7ac840",
+  "m": [
+   [
+    "Teemo",
+    "^(Teemo)\\b"
+   ],
+   [
+    "Poppy",
+    "^(Poppy)\\b"
+   ],
+   [
+    "Lulu",
+    "^(Lulu)\\b"
+   ],
+   [
+    "Heimerdinger",
+    "^(Heimerdinger)\\b"
+   ],
+   [
+    "Ziggs",
+    "^(Ziggs)\\b"
+   ],
+   [
+    "Rumble",
+    "^(Rumble)\\b"
+   ],
+   [
+    "Kennen",
+    "^(Kennen)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "rb_void",
+  "g": "rb",
+  "sets": null,
+  "name": "L'appel du Néant",
+  "desc": "Réunir Kai'Sa, Rek'Sai, Kha'Zix et Malzahar (Riftbound)",
+  "keys": 2,
+  "color": "#8a3ad0",
+  "m": [
+   [
+    "Kai'Sa",
+    "^(Kai'Sa)\\b"
+   ],
+   [
+    "Rek'Sai",
+    "^(Rek'Sai)\\b"
+   ],
+   [
+    "Kha'Zix",
+    "^(Kha'Zix)\\b"
+   ],
+   [
+    "Malzahar",
+    "^(Malzahar)\\b"
+   ]
+  ]
  }
 ]
