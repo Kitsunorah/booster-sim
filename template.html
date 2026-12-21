@@ -484,6 +484,20 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .ex b{display:block;color:#f3e9ee;font-size:12px}
 .ex-h{margin:14px 0 0;font:700 14px Georgia,serif;color:#ffd9a0}
 .fav-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}.fav-row img{width:100%;border-radius:7px;box-shadow:0 3px 10px #0009;cursor:zoom-in;display:block}
+
+#pickLB{position:fixed;inset:0;z-index:125;background:#05060bdd;display:flex;align-items:center;justify-content:center;padding:14px}
+#pickLB .pk-box{position:relative;width:min(760px,100%);max-height:88vh;overflow:auto;background:#1b0d18;border:1px solid #ffd25a66;border-radius:16px;padding:16px;color:#f3e9ee;box-shadow:0 20px 60px #000c}
+#pickLB h3{margin:0 30px 4px 0;font:700 19px Georgia,serif;color:#ffd9a0}#pickLB .sub{color:#c9b3bf;font-size:13px}
+#pickLB .pk-x{position:absolute;top:10px;right:10px;background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.pk-games{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pk-games button{border-radius:99px;padding:5px 11px;font-size:13px;background:#00000055;border:1px solid #ffffff2a;color:#f3e9ee}.pk-games button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent;font-weight:700}
+.pk-f{width:100%;box-sizing:border-box;margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px solid #ffffff33;background:#00000066;color:inherit;font:inherit}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}
+.pk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:12px;background:#00000040;border:1px solid #ffffff1c;color:#f3e9ee;cursor:pointer;transition:transform .15s,border-color .15s}
+.pk:hover{transform:translateY(-3px);border-color:#ffd25a}.pk.pre{border-color:#ffd25a;box-shadow:0 0 16px #ffd25a44}
+.pk img{width:100%;max-width:96px;aspect-ratio:.62;object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
+.pk-ico{font-size:34px;height:90px;display:flex;align-items:center}
+.pk-n{font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pk-tag{position:absolute;top:4px;left:4px;font-size:10px;padding:1px 6px;border-radius:99px;background:#ffd25a;color:#2a1406;font-weight:700}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -3539,16 +3553,25 @@ function renderHub(){
   $('hub').querySelectorAll('[data-excl]').forEach(im=>im.onclick=()=>{const th=EXCL_ALL().find(t=>t.id===im.dataset.excl);if(HUB.excl[th.id])showPromo(th,false);else toast('Ouvre '+th.n+' boosters pendant l\'événement pour la recevoir')});
   $('hub').querySelectorAll('[data-caldel]').forEach(b=>b.onclick=()=>{const [md,...n]=b.dataset.caldel.split('|');HUB.cal=HUB.cal.filter(e=>!(e.md===md&&e.name===n.join('|')));saveHub();renderHub()});
   const ca=$('calAdd');if(ca)ca.onclick=()=>{const v=$('calDate').value,n=$('calName').value.trim();if(!v||!n){toast('Indique une date et un nom');return}HUB.cal.push({md:v.slice(5),name:n,g:$('calGame').value||undefined});saveHub();toast('📅 Date ajoutée');renderHub()};
-  $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>enterGame(b.dataset.display,()=>{
-    const cost=C.multiCost;
-    if(S.coins<cost){toast(`Le démon secoue la tête : il te manque ${cost-S.coins} 🪙`);return}
-    S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true});
-  }));
-  $('hub').querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{
-    const g=b.dataset.gift;HUB.gifts[td]=g;saveHub();
-    openPrize({g,k:ev&&ev.g===g?([].concat(ev.k||[]).find(x=>GAMES[g].SETS[x]&&setOpen(g,x))||null):null,n:1,reflet:true});
+  $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>{
+    const g0=b.dataset.display,cost0=GAMES[g0].cfg.multiCost;
+    if(HUB.coins<cost0){say(`Une display, c'est ${cost0.toLocaleString('fr-FR')} 🪙. Il te manque ${(cost0-HUB.coins).toLocaleString('fr-FR')} 🪙, petite âme.`,'','triste');return}
+    pickSet({g:g0,title:`📦 Display ${GAMES[g0].short} · ${cost0.toLocaleString('fr-FR')} 🪙`,sub:'De quel booster veux-tu ta display ?',btn:'Acheter cette display'},(g,k)=>enterGame(g,()=>{
+      if(k&&sel.value!==k){sel.value=k;sel.dispatchEvent(new Event('change'))}
+      setTimeout(()=>{const cost=C.multiCost;
+        if(S.coins<cost){toast(`Le démon secoue la tête : il te manque ${cost-S.coins} 🪙`);return}
+        S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})},80);
+    }));
   });
-  $('hub').querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{const p=HUB.prizes.splice(+b.dataset.prize,1)[0];saveHub();if(p)openPrize(p)});
+  $('hub').querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.gift,fk=ev&&ev.g===g?([].concat(ev.k||[]).find(x=>GAMES[g].SETS[x]&&setOpen(g,x))||null):null;
+    const go=(g1,k1)=>{HUB.gifts[td]=g1;saveHub();openPrize({g:g1,k:k1,n:1,reflet:true})};
+    if(fk)go(g,fk);else pickSet({g,title:`🎁 ${ev?ev.name:'Cadeau du jour'}`,sub:'Un booster avec un reflet garanti : choisis lequel.'},go);
+  });
+  $('hub').querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{const i=+b.dataset.prize,p=HUB.prizes[i];if(!p||!GAMES[p.g])return;
+    pickSet({g:p.g,k:p.k,any:prizeAnyGame(p),title:`🎒 ${p.label}`,sub:prizeAnyGame(p)?'Choisis le jeu et le booster à ouvrir.':'Choisis le booster à ouvrir.'},(g,k)=>{
+      const j=HUB.prizes.indexOf(p);if(j<0)return;HUB.prizes.splice(j,1);saveHub();openPrize({...p,g,k})});
+  });
   $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.onclick=()=>runTourney(b.dataset.tourn));
   $('hub').querySelectorAll('[data-cg]').forEach(r=>{if(gameOpen(r.dataset.cg))r.onclick=()=>enterGame(r.dataset.cg,()=>tab('coll'))});
   $('hub').querySelectorAll('[data-ex]').forEach(x=>x.onclick=()=>{const th=EXCL_ALL().find(t=>t.id===x.dataset.ex);if(!th)return;if(HUB.excl[th.id])showPromo(th,false);else toast(`🔒 ${th.desc}`)});
@@ -3624,6 +3647,30 @@ function renderNotif(){
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>{const c=cnt[b.dataset.hp]||0;let s=b.querySelector('.n');if(c){if(!s){s=document.createElement('span');s.className='n';b.appendChild(s)}s.textContent=c}else if(s)s.remove()});
 }
 setInterval(renderNotif,2000);addEventListener('resize',()=>{const n=$('notif');if(n)document.documentElement.style.setProperty('--notifH',(n.classList.contains('hidden')?0:n.offsetHeight)+'px')});
+/* ---------- choix du jeu et du booster pour un lot, un cadeau ou une display (au lieu du dernier set ouvert) ---------- */
+const prizeAnyGame=p=>!!p.any||(p.k==null&&!/tournoi/i.test(p.label||''));   // lots du contrat, des missions… : valables dans n'importe quel jeu débloqué
+function pickSet(o,cb){
+  const old=$('pickLB');if(old)old.remove();
+  let g=o.g;const lb=document.createElement('div');lb.id='pickLB';document.body.appendChild(lb);
+  const close=()=>{lb.remove();document.removeEventListener('keydown',esc0)},esc0=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc0);
+  const draw=(flt='')=>{
+    const G0=GAMES[g],ks=openSetsOf(g),last=lsGet(G0.setStoreKey),pre=o.k&&ks.includes(o.k)&&g===o.g?o.k:ks.includes(last)?last:ks[0];
+    const tag=o.k&&g===o.g&&pre===o.k?'prévu':pre===last?'dernier ouvert':'';const art=(DATA&&DATA.packArt&&DATA.packArt[g])||[],nm=k=>{const st=G0.SETS[k];return st.name||st.n||k};
+    const f=flt.trim().toLowerCase(),list=ks.filter(k=>!f||nm(k).toLowerCase().includes(f)||k.toLowerCase().includes(f));
+    lb.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true"><button class="pk-x" aria-label="Fermer">✕</button><h3>${esc(o.title)}</h3><div class="sub">${esc(o.sub||'')}</div>
+      ${o.any?`<div class="pk-games">${GAME_IDS.filter(gameOpen).map(x=>`<button data-pg="${x}" class="${x===g?'on':''}">${GAMES[x].icon} ${esc(GAMES[x].short)}</button>`).join('')}</div>`:''}
+      ${ks.length>12?`<input class="pk-f" placeholder="Chercher un booster…" value="${esc(flt)}">`:''}
+      <div class="pk-grid">${list.map(k=>`<button class="pk${k===pre?' pre':''}" data-pk="${esc(k)}" title="${esc(nm(k))}">${art.includes(k)?`<img src="packs/${g}/${encodeURIComponent(k)}.webp" alt="" loading="lazy">`:`<span class="pk-ico">${G0.icon}</span>`}<span class="pk-n">${esc(nm(k))}</span>${k===pre&&tag?`<span class="pk-tag">${tag}</span>`:''}</button>`).join('')||'<div class="sub">Aucun booster débloqué ne correspond.</div>'}</div>
+      <div class="sub" style="margin-top:8px">Seuls les boosters débloqués sont proposés. ✕ ou Échap : le lot reste dans ta réserve.</div></div>`;
+    lb.querySelector('.pk-x').onclick=close;
+    lb.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{g=b.dataset.pg;draw()});
+    lb.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{close();cb(g,b.dataset.pk)});
+    const fi=lb.querySelector('.pk-f');if(fi){fi.oninput=()=>{const v=fi.value,pos=fi.selectionStart;draw(v);const n=lb.querySelector('.pk-f');n.focus();n.setSelectionRange(pos,pos)}}
+    const p0=lb.querySelector('.pk.pre');if(p0&&!f)p0.scrollIntoView({block:'nearest'});
+  };
+  lb.onclick=e=>{if(e.target===lb)close()};
+  draw();
+}
 function openPrize(p){
   if(!GAMES[p.g])return;
   enterGame(p.g,()=>{
