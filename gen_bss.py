@@ -28,7 +28,7 @@ def col(p):
 
 
 img = lambda p: p['imageUrl'].replace('_200w', '_in_1000x1000')
-out = {"meta": {"icon": "🔥", "short": "Battle Spirits", "h1": "Battle Spirits Saga — Booster Sim", "packLabel": "BATTLE SPIRITS SAGA", "back": "BATTLE SPIRITS",
+out = {"meta": {"icon": "🔥", "short": "Battle Spirits", "h1": "Battle Spirits Saga — Booster Sim", "packLabel": "BATTLE SPIRITS SAGA", "back": "BATTLE SPIRITS", "backImg": "images/bss-back.webp",
                 "footer": "Liste et images : catalogue TCGplayer (via tcgcsv.com) · Taux NON publiés par Bandai : estimations (X Rare ~6 par display, Saga Rare très rare) · Battle Spirits © Bandai · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"C": {"tier": "c", "order": 1, "name": "Commune"}, "U": {"tier": "u", "order": 2, "name": "Peu commune"},

@@ -29,7 +29,7 @@ def clean(n):
 
 
 img = lambda p: p['imageUrl'].replace('_200w', '_in_1000x1000')
-out = {"meta": {"icon": "🃏", "short": "Shadowverse", "h1": "Shadowverse: Evolve — Booster Sim", "packLabel": "SHADOWVERSE EVOLVE", "back": "SHADOWVERSE",
+out = {"meta": {"icon": "🃏", "short": "Shadowverse", "h1": "Shadowverse: Evolve — Booster Sim", "packLabel": "SHADOWVERSE EVOLVE", "back": "SHADOWVERSE", "backImg": "images/sve-back.webp",
                 "footer": "Liste et images : catalogue TCGplayer (via tcgcsv.com) · Taux NON publiés par Bushiroad : estimations (Legendary ~1/3 packs, Super Legendary ~1/8, Ultimate ~1 boîte sur 10) · Shadowverse © Cygames · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"B": {"tier": "c", "order": 1, "name": "Bronze"}, "S": {"tier": "u", "order": 2, "name": "Silver"},

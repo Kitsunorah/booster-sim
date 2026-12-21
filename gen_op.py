@@ -48,7 +48,7 @@ def rar(c):
     return None
 
 
-out = {"meta": {"icon": "🏴‍☠️", "short": "One Piece", "h1": "One Piece Card Game — Booster Sim", "packLabel": "ONE PIECE CARD GAME", "back": "ONE PIECE",
+out = {"meta": {"icon": "🏴‍☠️", "short": "One Piece", "h1": "One Piece Card Game — Booster Sim", "packLabel": "ONE PIECE CARD GAME", "back": "ONE PIECE", "backImg": "images/op-back.webp",
                 "footer": "Cartes : liste officielle en.onepiece-cardgame.com (version anglaise), images Limitless TCG · Taux NON publiés par Bandai : estimations communautaires (SR ~5/boîte, parallèle ~1/16 packs, SEC ~1/32, SP ~1/216, Treasure Rare ~1/576, Leader ~1/10) · ONE PIECE © Eiichiro Oda/Shueisha, Toei Animation · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {

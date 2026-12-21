@@ -30,7 +30,7 @@ def rar(r):
 
 
 img = lambda p: p['imageUrl'].replace('_200w', '_in_1000x1000')
-out = {"meta": {"icon": "🌀", "short": "Union Arena", "h1": "Union Arena — Booster Sim", "packLabel": "UNION ARENA", "back": "UNION ARENA",
+out = {"meta": {"icon": "🌀", "short": "Union Arena", "h1": "Union Arena — Booster Sim", "packLabel": "UNION ARENA", "back": "UNION ARENA", "backImg": "images/ua-back.webp",
                 "footer": "Liste et images : catalogue TCGplayer (via tcgcsv.com), le site officiel Bandai ne permettant pas d'afficher ses images · Taux NON publiés par Bandai : estimations communautaires (~6 SR et 1-2 alt arts ★ par display) · Chaque licence © ses ayants droit · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"C": {"tier": "c", "order": 1, "name": "Commune"}, "U": {"tier": "u", "order": 2, "name": "Peu commune"},

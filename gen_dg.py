@@ -35,7 +35,7 @@ def rar(c):
     return None
 
 
-out = {"meta": {"icon": "🦖", "short": "Digimon", "h1": "Digimon Card Game — Booster Sim", "packLabel": "DIGIMON CARD GAME", "back": "DIGIMON",
+out = {"meta": {"icon": "🦖", "short": "Digimon", "h1": "Digimon Card Game — Booster Sim", "packLabel": "DIGIMON CARD GAME", "back": "DIGIMON", "backImg": "images/dg-back.webp",
                 "footer": "Cartes : liste officielle world.digimoncard.com (version anglaise) · Images : site officiel japonais digimoncard.com (sans filigrane), anglais à défaut · Taux NON publiés par Bandai : estimations communautaires (SR ~1/4 packs, UR ~1/12, SEC ~1/32, alt art ~1/12 au total) · DIGIMON © Akiyoshi Hongo, Toei Animation · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {

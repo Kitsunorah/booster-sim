@@ -41,7 +41,7 @@ def rar(r, img):
 meta = json.load(open(os.path.join(D, 'categories.json'), encoding='utf-8'))
 RARS = meta['rarities']
 out = {"meta": {"icon": "🐉", "short": "Fusion World", "h1": "Dragon Ball Super Card Game Fusion World — Booster Sim", "packLabel": "DRAGON BALL SUPER FUSION WORLD",
-                "back": "FUSION WORLD",
+                "back": "FUSION WORLD", "backImg": "images/fw-back.webp",
                 "footer": "Cartes et images : liste officielle dbs-cardgame.com/fw (version anglaise) · Taux NON publiés par Bandai : estimations communautaires tcgtalk.com (SR ~1/3 packs, SCR ~1/box, SR★ ~1/box, Leader★ ~1/3 box) · DRAGON BALL © Bird Studio/Shueisha, Toei Animation · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {
