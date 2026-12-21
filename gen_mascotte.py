@@ -6,12 +6,12 @@ Usage : python3 gen_mascotte.py sprite.png planche.png logo.png reaction.gif
 - images/demon.webp : sprite en pied (fond déjà transparent)
 - images/demon-<humeur>.webp : bustes détourés de la planche d'expressions
 - images/demon-pixel.webp (animé) et demon-pixel-fixe.webp : tête pixel des réactions aux tirages
-- icônes de l'appli, images/logo.webp et images/hub-bg.webp
+- icônes de l'appli, images/logo.webp
 Dépendances : pillow, numpy, opencv-python-headless"""
 import os, sys
 import cv2
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "images")
@@ -102,7 +102,6 @@ def icons(path):
     m.paste(logo.resize((800, 800), Image.LANCZOS), (112, 112))
     m.resize((512, 512), Image.LANCZOS).save(f"{HERE}/icon-maskable-512.png", optimize=True)
     logo.resize((256, 256), Image.LANCZOS).save(f"{IMG}/logo.webp", quality=88, method=6)
-    logo.resize((900, 900)).filter(ImageFilter.GaussianBlur(38)).point(lambda v: int(v * .55)).save(f"{IMG}/hub-bg.webp", quality=70, method=6)
 
 
 def outfit(path, sprite):
