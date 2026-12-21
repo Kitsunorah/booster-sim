@@ -227,3 +227,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Tenues : SKINS dans index.html et template.html (dates MM-JJ, chaque année). Noël du 1er au 31 décembre, avec ses 8 expressions. Images : python3 gen_mascotte.py (voir l'en-tête du script). Service worker v65.
   Pendant les tirages : grand croupier avec ses expressions sur PC (choix dans Options), petite tête animée sur mobile.
 - 2026-12-21 : carte de l'événement « Yuletide Soul Exchange » refaite avec le nouveau croupier (illustration de Norah dans le cadre de l'ancienne carte). Service worker v66.
+- 2026-12-21 : décor de la boutique (images de Norah) : images/boutique-pc.webp et boutique-tel.webp, versions boutique-noel-* aux mêmes dates que la tenue de Noël (attribut data-skin de #hub, CSS). L'ancien fond hub-bg.webp est supprimé. Service worker v67.
