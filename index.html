@@ -236,6 +236,12 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
 .gsw button .lb{font-size:12px;font-weight:600}
 .gsw button.on{opacity:1;background:var(--panel);box-shadow:0 0 0 1px var(--gold),0 0 14px #ffd25a55}
 @media(max-width:760px){.gsw button .lb{display:none}}
+/* sélecteur de jeux : défile horizontalement au lieu d'élargir la page (16 jeux) */
+.gsw{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gsw::-webkit-scrollbar{display:none}
+.gsw button{flex:0 0 auto}
+body{overflow-x:clip}
+@media(max-width:640px){.gsw{flex:1 1 0}.gsw button{padding:5px 9px}}
 .pack.img{width:158px;height:auto;padding:0;background:none;box-shadow:none;overflow:visible;display:block}
 .pack.img::before,.pack.img::after{display:none}
 .pack.img img{display:block;width:100%;border-radius:8px;filter:drop-shadow(0 18px 28px #000b)}
@@ -2399,6 +2405,7 @@ function setGame(id){
   lsSet(GAME_KEY,id);
   $('h1').textContent=G.h1;$('foot').textContent=G.footer;
   document.querySelectorAll('#gsw button').forEach(b=>{b.classList.toggle('on',b.dataset.g===id);b.classList.toggle('lk',!gameOpen(b.dataset.g))});
+  {const on=document.querySelector('#gsw button.on'),w=$('gsw');if(on&&w.scrollWidth>w.clientWidth)w.scrollLeft+=on.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-on.offsetWidth)/2}
   fillSel();
   filt='all';document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
   bi=0;buildAch();
