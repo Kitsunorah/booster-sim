@@ -407,7 +407,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .excl-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.excl-row img{width:84px;border-radius:8px;cursor:zoom-in;box-shadow:0 4px 14px #0009;border:1px solid #ffd25a88}
 .theme{border:1px solid #ffffff1f;border-radius:12px;padding:10px;margin:8px 0;display:flex;gap:12px;align-items:flex-start}
 .theme img{width:74px;border-radius:7px;flex:none;cursor:zoom-in}.theme:not(.ok) img{filter:grayscale(1) brightness(.35) blur(1px)}
-.theme .chips span.abs{opacity:.9;background:#5a123066;border:1px dashed #ff7b95aa;color:#ffc2cf}.theme b{display:block}.theme .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.theme .chips span{font-size:12px;padding:2px 7px;border-radius:99px;background:#ffffff14;opacity:.55}.theme .chips span.ok{opacity:1;background:#3a8f5a55}
+.theme .chips span.abs{opacity:.9;background:#5a123066;border:1px dashed #ff7b95aa;color:#ffc2cf}.theme b{display:block}.theme .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.theme .chips span{font-size:12px;padding:2px 7px;border-radius:99px;background:#ffffff14;opacity:.55}.theme .chips button.miss{font:inherit;font-size:12px;padding:2px 8px;border-radius:99px;background:#ffd25a1a;border:1px dashed #ffd25a99;color:#ffe9a8;cursor:pointer}.theme .chips button.miss:hover{background:#ffd25a33}.theme .chips span.ok{opacity:1;background:#3a8f5a55}
 #promoLB{position:fixed;inset:0;background:#05060bee;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;color:#fff}
 #promoLB .pcard{width:min(300px,70vw,calc(68vh*.716));animation:promoIn .8s ease-out;pointer-events:none}#promoLB .pcard .card{width:100%;height:auto;margin:0}#promoLB .tap{font-size:13px;opacity:.65}body:has(#promoLB) .toasts{opacity:0}
 #promoLB img{max-height:72vh;max-width:90vw;border-radius:16px;box-shadow:0 0 60px #ffd25a66;animation:promoIn .8s ease-out}
@@ -526,6 +526,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 
 #confirmLB{position:fixed;inset:0;z-index:130;background:#05060bcc;display:flex;align-items:center;justify-content:center;padding:14px}
 #confirmLB .pk-box{background:var(--panel,#1b1f30);border:1px solid var(--gold,#ffd25a);border-radius:16px;padding:18px;box-shadow:0 20px 60px #000c}
+#confirmLB .wh-set{border-top:1px solid #ffffff1f;padding:8px 0}#confirmLB .wh-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}#confirmLB .wh-st{font-size:12px;opacity:.75}#confirmLB .wh-st.ok{color:#7be38f;opacity:1}#confirmLB .wh-go{margin-left:auto;padding:4px 10px;font-size:13px}#confirmLB .wh-c{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#ffffff0a;border:1px solid #ffffff14;border-radius:8px;padding:6px 10px;margin:3px 0;color:inherit;cursor:pointer;font-size:14px}#confirmLB .wh-c:hover{border-color:var(--gold,#ffd25a)}#confirmLB .wh-c .sub{font-size:12px;white-space:nowrap}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 </style>
@@ -1886,9 +1887,40 @@ function renderAch(){
   const kinds=S.variantKinds||{};
   $('varKinds').innerHTML=VARIANTS.map(([k,l,col])=>`<span class="vk ${kinds[k]?'':'no'}" style="--vc:${col}">${kinds[k]?'✓':'🔒'} ${esc(l)}</span>`).join('');
   const ths=THEMES.filter(t=>t.g===G.id);
-  $('themeList').innerHTML=ths.length?ths.map(th=>{const p=themeProgress(th),ok=!!HUB.excl[th.id];return `<div class="theme ${ok?'ok':''}"><img src="images/promo/${th.id}.webp" alt="" data-th="${th.id}" loading="lazy"><div><b>${ok?'🏅':'🔒'} ${esc(th.name)} <span style="opacity:.7;font-weight:400">— ${p.n}/${p.m.length}</span></b><span class="sub" style="font-size:13px">${esc(th.desc)} · Récompense : carte promo exclusive + ${th.keys} 🗝️</span><div class="chips">${p.m.map(([l,o,a])=>a?`<span class="abs" title="Personnage absent du jeu : la collection se complétera le jour où il sortira">🔒 ${esc(l)} · absent du jeu</span>`:`<span class="${o?'ok':''}">${o?'✓':'·'} ${esc(l)}</span>`).join('')}</div></div></div>`}).join(''):'<div class="sub">Pas encore de collection à thème pour ce jeu.</div>';
+  $('themeList').innerHTML=ths.length?ths.map(th=>{const p=themeProgress(th),ok=!!HUB.excl[th.id];return `<div class="theme ${ok?'ok':''}"><img src="images/promo/${th.id}.webp" alt="" data-th="${th.id}" loading="lazy"><div><b>${ok?'🏅':'🔒'} ${esc(th.name)} <span style="opacity:.7;font-weight:400">— ${p.n}/${p.m.length}</span></b><span class="sub" style="font-size:13px">${esc(th.desc)} · Récompense : carte promo exclusive + ${th.keys} 🗝️</span><div class="chips">${p.m.map(([l,o,a],i)=>a?`<span class="abs" title="Personnage absent du jeu : la collection se complétera le jour où il sortira">🔒 ${esc(l)} · absent du jeu</span>`:(o?`<span class="ok">✓ ${esc(l)}</span>`:`<button class="miss" data-wh="${th.id}|${i}" title="${esc(whereSummary(th,i))}">🔍 ${esc(l)}</button>`)).join('')}</div></div></div>`}).join(''):'<div class="sub">Pas encore de collection à thème pour ce jeu.</div>';
   $('themeList').querySelectorAll('[data-th]').forEach(im=>im.onclick=()=>{const th=THEMES.find(t=>t.id===im.dataset.th);if(HUB.excl[th.id])showPromo(th,false);else toast('Complète la collection pour révéler cette carte')});
+  $('themeList').querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.wh.split('|');showWhere(THEMES.find(t=>t.id===id),+i)});
   $('achList').innerHTML=ACH.map(([id,name,desc,rw])=>`<div class="a ${S.ach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${S.ach[id]?'🏆':'🔒'} ${esc(name)}</b><span>${esc(desc)}</span></div>`).join('');
+}
+
+/* ---- où trouver un personnage manquant d'une collection à thème ---- */
+function whereCards(th,i){                                  // cartes du personnage, rangées par set (sets du thème seulement s'il en impose)
+  const G0=GAMES[th.g],r=new RegExp(th.m[i][1]),out=[];
+  const keys=th.sets?th.sets.filter(k=>G0.SETS[k]):Object.keys(G0.SETS);
+  keys.forEach(k=>{const cs=G0.SETS[k].ids.map(id=>G0.CARD[id]).filter(c=>c&&r.test(c.nm));if(cs.length)out.push({k,set:G0.SETS[k],cs})});
+  return out;
+}
+function whereSummary(th,i){
+  const w=whereCards(th,i),n=new Set(w.flatMap(x=>x.cs.map(c=>c.id))).size;
+  if(!n)return 'Aucune carte trouvée';
+  const nm=w.map(x=>x.set.name||x.k);
+  return `${th.m[i][0]} : ${n} carte${n>1?'s':''} · ${nm.slice(0,4).join(', ')}${nm.length>4?` et ${nm.length-4} autre${nm.length>5?'s':''}`:''} — clique pour le détail`;
+}
+function showWhere(th,i){
+  const g=th.g,G0=GAMES[g],w=whereCards(th,i),seen=new Set();
+  let o=$('confirmLB');if(o)o.remove();o=document.createElement('div');o.id='confirmLB';
+  const rows=w.map(({k,set,cs})=>{
+    const st=!set.openable?'<span class="wh-st">hors booster (promo)</span>':setOpen(g,k)?'<span class="wh-st ok">🔓 débloqué</span>':'<span class="wh-st">🔒 à débloquer</span>';
+    const go=set.openable&&setOpen(g,k)&&g===G.id?`<button class="ghost wh-go" data-k="${esc(k)}">Ouvrir ce booster →</button>`:'';
+    return `<div class="wh-set"><div class="wh-h"><b>${esc(set.name||k)}</b>${st}${go}</div>${cs.map(c=>{seen.add(c.id);return `<button class="wh-c" data-id="${esc(c.id)}"><span>${esc(c.nm)}</span><span class="sub">${esc(c.code||'')} · ${G0.rarLabel?G0.rarLabel(c):esc(c.r)}</span></button>`}).join('')}</div>`}).join('');
+  o.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true" style="width:min(520px,100%);max-height:86vh;overflow:auto"><h3 style="margin:0 0 4px">🔍 Où trouver ${esc(th.m[i][0])} ?</h3><div class="sub" style="margin-bottom:10px">Pour « ${esc(th.name)} », n'importe laquelle de ces ${seen.size} carte${seen.size>1?'s':''} compte. Touche une carte pour la voir en grand.</div>${rows||'<div class="sub">Aucune carte trouvée.</div>'}<div style="text-align:center;margin-top:12px"><button class="cf-no">Fermer</button></div></div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+  document.addEventListener('keydown',kd,true);
+  o.onclick=e=>{if(e.target===o)close()};o.querySelector('.cf-no').onclick=close;
+  const list=[...seen].map(id=>G0.CARD[id]);
+  o.querySelectorAll('.wh-c').forEach(b=>b.onclick=()=>{if(g!==G.id)return;close();openLB(list,list.findIndex(c=>c.id===b.dataset.id))});
+  o.querySelectorAll('.wh-go').forEach(b=>b.onclick=()=>{close();sel.value=b.dataset.k;sel.onchange();tab('open')});
 }
 
 /* ---- zoom (lightbox) ---- */
