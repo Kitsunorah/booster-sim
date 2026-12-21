@@ -163,7 +163,14 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 #bunny img{display:block;width:84px;height:80px;border-radius:12px;background:#2b1023;border:2px solid #c9a24a;box-shadow:0 4px 14px #0008;flex:none;cursor:pointer}
 #bunny .bb{position:relative;background:#fffaf0;color:#2a1018;font:600 14px/1.35 system-ui,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid #2a1018;box-shadow:0 4px 14px #0008;margin-bottom:22px}
 #bunny .bb:before{content:'';position:absolute;left:-9px;bottom:10px;border:8px solid transparent;border-right-color:#2a1018;border-left:0}
-#bunny.m-heureux img{animation:bnHop .45s ease 2}#bunny.m-surpris img{animation:bnShake .12s linear 5}#bunny.m-triste img{filter:saturate(.6) brightness(.85);transform:translateY(4px)}
+/* grand croupier (PC) : dans la marge à gauche des cartes, bulle au-dessus ; il laisse passer les clics s'il déborde sur les panneaux */
+#bunny.big{--bw:clamp(210px,calc((100vw - 1150px)/2 - 24px),min(380px,48vh));left:12px;bottom:0;flex-direction:column;align-items:flex-start;gap:12px;width:var(--bw);max-width:none;transform:translateX(-50px);pointer-events:none}
+#bunny.big.on{transform:none}
+#bunny.big img{width:100%;height:auto;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 0 16px #a8506a99);pointer-events:none}
+#bunny.big .bb{order:-1;margin:0;align-self:stretch;font-size:15px}
+#bunny.big .bb:before{left:50%;bottom:-10px;margin-left:-9px;border:9px solid transparent;border-top-color:#2a1018;border-bottom:0}
+@media(min-width:1650px){#bunny.big.on img{pointer-events:auto}}
+#bunny.m-heureux img{animation:bnHop .45s ease 2}#bunny.m-surpris img{animation:bnShake .12s linear 5}#bunny.m-triste:not(.big) img{filter:saturate(.6) brightness(.85);transform:translateY(4px)}
 @keyframes bnHop{50%{transform:translateY(-10px)}}@keyframes bnShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 #lbX{position:absolute;top:12px;right:12px;z-index:20}
 footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
@@ -659,7 +666,9 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <label class="sw hidden" id="lblCase"><input type="checkbox" id="optCase"><span><b>Caisse / box scellé</b><br><span class="opt-sub" id="caseInfo"></span></span></label>
       <label class="sw"><input type="checkbox" id="optPity"><span><b>Compteur de malchance</b><br><span class="opt-sub" id="pityInfo"></span></span></label>
       <label class="sw" id="lblLocal"><input type="checkbox" id="optLocal"><span><b>Images locales</b><br><span class="opt-sub">Charge les images depuis le dossier <code>images/</code> (voir <code>download_images.py</code>) ; retombe sur le site officiel si une image manque.</span></span></label>
-      <label class="sw"><input type="checkbox" id="optBunny"><span><b>Commentaires du lièvre</b><br><span class="opt-sub">Sa petite tête et une bulle réagissent à chaque booster ouvert.</span></span></label>
+      <label class="sw"><input type="checkbox" id="optBunny"><span><b>Commentaires du lièvre</b><br><span class="opt-sub">Le croupier réagit à chaque booster ouvert.</span></span></label>
+      <div class="row hidden" id="rowBunnyBig" style="justify-content:flex-start;margin:0 0 8px"><span class="stats">Sur PC, il apparaît :</span>
+        <select id="optBunnyBig" aria-label="Apparence du croupier pendant les tirages"><option value="1">En grand, avec ses expressions</option><option value="0">En petit, tête animée</option></select></div>
       <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne (appareil, pas série).</span></span></label>
       <div class="opt-sub">Ces réglages sont propres à la série affichée (🎴, 🦄 et 🌈 ont chacune leurs pièces, leur timer et leurs succès).</div>
     </div>
@@ -2259,14 +2268,19 @@ function showPack(){
     checkAch();
   }
 }
-/* ---------- Commentaires du lièvre en direct (petite tête pixel + bulle) ---------- */
+/* ---------- Commentaires du lièvre en direct : grand croupier sur PC (au choix), petite tête pixel animée ailleurs ---------- */
+const BUNNY_PC=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+const BUNNY_BIG=()=>BUNNY_PC.matches&&lsGet('booster_sim_bunny_big')!=='0';
 const BUNNY_ON=()=>lsGet('booster_sim_bunny')!=='0';
 let bunnyT=0;
 function bunny(txt,mood){
   if(!BUNNY_ON())return;
   let el=document.getElementById('bunny');
-  if(!el){el=document.createElement('div');el.id='bunny';el.innerHTML='<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>el.classList.remove('on');}
-  el.querySelector('.bb').innerHTML=txt;el.className='on m-'+(mood||'neutre');
+  const big=BUNNY_BIG();
+  if(el&&el._big!==big){el.remove();el=null}
+  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>el.classList.remove('on');void el.offsetWidth}
+  if(big){const l=skinMoods(),u=l[mood==='neutre'?'charmant':mood]||l.charmant||l.neutre,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
+  el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'neutre');
   clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55));
 }
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -3113,7 +3127,10 @@ function haptic(t,variant){
   },{passive:true});
 })();
 $('optHaptic').checked=hapticOn();
-$('optBunny').checked=BUNNY_ON();$('optBunny').onchange=e=>{lsSet('booster_sim_bunny',e.target.checked?'1':'0');if(e.target.checked)bunny('Me revoilà. Tu m\'avais manqué ?','arrogant')};
+{const row=()=>$('rowBunnyBig').classList.toggle('hidden',!BUNNY_PC.matches||!BUNNY_ON());
+$('optBunny').checked=BUNNY_ON();$('optBunny').onchange=e=>{lsSet('booster_sim_bunny',e.target.checked?'1':'0');row();if(e.target.checked)bunny('Me revoilà. Tu m\'avais manqué ?','arrogant')};
+$('optBunnyBig').value=lsGet('booster_sim_bunny_big')==='0'?'0':'1';$('optBunnyBig').onchange=e=>{lsSet('booster_sim_bunny_big',e.target.value);bunny(e.target.value==='1'?'Enfin un peu de place pour mon gilet.':'Discret, mais je garde l\'œil ouvert.','arrogant')};
+if(BUNNY_PC.addEventListener)BUNNY_PC.addEventListener('change',row);row();}
 $('optHaptic').onchange=e=>{lsSet('booster_sim_haptic',e.target.checked?'1':'0');if(e.target.checked)haptic('rr')};
 if(!navigator.vibrate)$('hapticInfo').textContent+=' (Ce navigateur ne la supporte pas : c\'est le cas sur iPhone.)';
 function pwaStatus(){
@@ -3522,7 +3539,7 @@ function strengthOf(g){                                  // force de ta collecti
   return Math.min(1,own/best.length*3);
 }
 let hubTick=null;
-function showHub(page){
+function showHub(page){const bn=$('bunny');if(bn)bn.classList.remove('on');
   closeLB&&closeLB();hubSetPage(typeof page==='string'?page:'home');if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
   renderHub();if(HUB.amb){ambStart();chime()}
