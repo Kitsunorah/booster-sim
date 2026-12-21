@@ -210,3 +210,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Données et images : catalogue TCGplayer (python3 fetch_tcgcsv.py 16 DOSSIER '^DZ-BT' puis python3 gen_vg.py DOSSIER). Pas de promos DivineZ dans le catalogue.
   Booster 7 cartes, display 16. AUCUN taux publié : recette ESTIMÉE (4 C + 1 R + 1 RR/RRR (RRR 1/4) + 1 parallèle : FR 1/3, FFR 1/8, SR 1/16, ORR 1/16, R+ 1/16, SEC 1/48, DSR 1/1000).
   Écartés : cartes EX, raretés propres à un seul set (SER, SECV, RE…), Title Boosters, Festival Boosters, Lyrical boosters, decks. Sachets : photos TCGplayer (17 sets). 6 dates au calendrier pour les deux jeux. Service worker v43.
+- 2026-12-21 : Battle Spirits Saga ajouté (jeu « bss », 🔥), version anglaise (gamme apparemment arrêtée fin 2024). 7 boosters (BSS01 Dawn of History → BSS06 Generational Link, Collaboration Booster CB01), 1 060 cartes ; 527 promos (★ = X Rare, Special, Collaboration, Anniversary).
+  Données et images : catalogue TCGplayer (python3 fetch_tcgcsv.py 72 DOSSIER puis python3 gen_bss.py DOSSIER).
+  Booster 12 cartes, display 24. AUCUN taux publié : recette ESTIMÉE (7 C + 3 U + 1 R + 1 « hit » ; hit : X Rare 1/4, Collaboration Rare 1/8, Special Rare 1/12, Collaboration X Rare 1/48, Saga Rare 1/288). Holo des C/U/R non simulés.
+  Écartés : box toppers, decks, Expansion Set, Lore Set, avant-premières. Sachets : photos TCGplayer (5 sets ; BSS06 et CB01 improvisés). 2 dates au calendrier. Service worker v44.
