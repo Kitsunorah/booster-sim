@@ -395,7 +395,7 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 .hub-scene{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f2280,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
 .demon img{width:100%;height:auto;display:block}
 .demon{animation:dsway 7s ease-in-out infinite;background:radial-gradient(closest-side,#a8506a80,#7a2f4a4d 55%,transparent)}
-.demon.m-heureux img{animation:bnHop .45s ease 2}.demon.m-surpris img{animation:bnShake .12s linear 5}
+.demon.m-agace img{animation:bnShake .1s linear 3}.demon.boude img{animation:none;transform:scaleX(-1);filter:brightness(.7) saturate(.7)}.demon.m-heureux img{animation:bnHop .45s ease 2}.demon.m-surpris img{animation:bnShake .12s linear 5}
 @keyframes dsway{50%{transform:translateY(-3px)}}
 .bubble{position:relative;background:#fff6ea;color:#2a1420;border-radius:16px;padding:14px 16px;font:16px/1.5 Georgia,serif;box-shadow:0 10px 30px #0008}
 .bubble::before{content:"";position:absolute;left:-12px;top:34px;border:12px solid transparent;border-right-color:#fff6ea;border-left:0}
@@ -484,7 +484,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .hub-nav button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent}
 .hub-nav button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:#c8264f;color:#fff;font-size:12px}
 #hub[data-page=coll] .hub-scene,#hub[data-page=coll] #hubBanner,#hub[data-page=miss] .hub-scene,#hub[data-page=miss] #hubBanner,#hub[data-page=cal] .hub-scene,#hub[data-page=cal] #hubBanner{display:none}
-#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub[data-page=soul] #hubBanner{display:none}#hub:not([data-page=ach]) #hubAch{display:none}#hub[data-page=ach] #hubBanner{display:none}#hubAch{margin-top:14px}#hubAch .hub-card{margin-bottom:14px}#demonImg{cursor:pointer}
+#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub[data-page=soul] #hubBanner{display:none}#hub:not([data-page=ach]) #hubAch{display:none}#hub[data-page=ach] #hubBanner{display:none}#hubAch{margin-top:14px}#hubAch .hub-card{margin-bottom:14px}#demonImg{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #hubSoul{margin-top:14px}.soul-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .soul-gauge{position:relative;height:16px;border-radius:99px;background:#0008;border:1px solid #8a1c3c;margin:14px 0 6px}.soul-gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#7a0f2c,#c8264f,#ffd25a)}
 .soul-gauge .sm{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#ffffff55}.soul-gauge .sm.ok{background:#ffd25a}.soul-gauge .sm.rdy{background:#fff;box-shadow:0 0 8px #fff}
@@ -564,7 +564,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
-    <div class="demon"><img id="demonImg" src="images/demon.webp" width="864" height="1152" alt="Le démon croupier à tête de lièvre, en gilet, des cartes à la main" decoding="async"></div>
+    <div class="demon"><img id="demonImg" draggable="false" src="images/demon.webp" width="864" height="1152" alt="Le démon croupier à tête de lièvre, en gilet, des cartes à la main" decoding="async"></div>
     <div class="bubble" id="hubBubble"></div>
   </div>
   <div class="doors" id="hubDoors"></div>
@@ -3712,12 +3712,36 @@ function hubPackDone(pack){                               // toutes les cartes r
   if(tops>1&&!pack.isGodPack)setEgg('twins');
   checkHubAch();
 }
+/* patience du croupier : elle s'use à chaque clic (petHeat) et revient après 30 s de calme. u = dernier clic du palier, m = humeur, l = répliques, s = réplique propre à une tenue (SKINS) */
+const PET_CALM=30e3,PET_SULK=20e3;
+const PET_STEPS=[
+ {u:2,m:'charmant',l:['Oh. Une caresse ? Voilà qui change des négociations.','Mmh… Derrière les oreilles, c\'est encore mieux.','Tiens, on se rapproche ? Ton âme a les mains douces.']},
+ {u:4,m:'seducteur',l:['Continue, petite âme. Je pourrais y prendre goût.','Tu sais que je facture ce genre de choses, d\'habitude ?','Je ne ronronne pas. C\'est le plancher qui grince.']},
+ {u:6,m:'surpris',l:['Encore ? Tu… tu n\'as pas des boosters à ouvrir ?','Hé ! Attention à la cravate !','Mes moustaches ! On ne touche pas aux moustaches !']},
+ {u:9,m:'triste',l:['Bon. C\'était charmant. C\'était.','Je suis un démon millénaire, pas une peluche.','Tu comptes acheter quelque chose, ou seulement me décoiffer ?','On touche avec les yeux, petite âme.'],
+  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.'}},
+ {u:12,m:'agace',l:['Ça suffit.','Mes oreilles ! PAS les oreilles !','Encore un doigt et j\'augmente le prix des displays.','Tu veux vraiment fâcher celui qui garde ton âme ?','Non. Non. Et non.']},
+ {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
+let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0;
+function petSay(l,m){
+  const p=l.length>1?l.filter(x=>x!==petLast):l;petLast=bPick(p);say(petLast,'',m);
+  const b=$('hubBubble'),h=b.innerHTML;clearTimeout(petT);           // il se remet en place une fois calmé, sauf s'il a parlé d'autre chose entre-temps
+  petT=setTimeout(()=>{if(b.innerHTML===h){moodUntil=0;setMood()}},petSulk>Date.now()?petSulk-Date.now():9000);
+}
 function petDemon(){                                      // clic sur le croupier
   if(!HUB.pact)return;
   HUB.pet=(HUB.pet||0)+1;saveHub();
-  if(HUB.pet===10&&setEgg('pet')){checkHubAch();return}
-  if(HUB.pet%10===5)say('On touche avec les yeux, petite âme. Ce gilet est en soie.','','agace');
-  else setMood(['charmant','surpris','arrogant','seducteur'][HUB.pet%4],2500);
+  const now=Date.now(),cross=petHeat>6&&(petSulk?now>=petSulk:now-petAt>PET_CALM);
+  if(cross||now-petAt>PET_CALM&&now>=petSulk){petHeat=0;petSulk=0}
+  petAt=now;
+  if(HUB.pet===10&&setEgg('pet')){petHeat=9;clearTimeout(petT);checkHubAch();return}
+  if(petSulk){petSay(['…','Hmpf.','Je ne t\'entends pas.','(Il fixe très fort une étagère.)'],'agace');$('demonImg').parentNode.classList.add('boude');return}
+  if(cross){petHeat=2;petSay(['Tu as fini ? Bien. Je te pardonne. Une fois.','Hm. Nous dirons que rien ne s\'est passé.','On reprend de zéro. Doucement, cette fois.'],'triste');return}
+  petHeat++;
+  const st=PET_STEPS.find(s=>petHeat<=s.u),k=skinNow(),x=st.s&&(st.s[k?k.id:'']||st.s['']);
+  if(st===PET_STEPS[PET_STEPS.length-1]){petSulk=now+PET_SULK;beep([196,165,131])}
+  petSay(x?st.l.concat(x):st.l,st.m);
+  if(petSulk)$('demonImg').parentNode.classList.add('boude');
 }
 /* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
 const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
