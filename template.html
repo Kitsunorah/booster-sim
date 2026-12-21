@@ -3243,6 +3243,12 @@ const EVENT_DAYS=[
   {md:'04-07',name:'Anniversaire de Mobile Suit Gundam (1979)',g:'gd',k:['GD01']},
   {md:'07-25',name:'Anniversaire du Gundam Card Game (Newtype Rising, 2025)',g:'gd',k:['GD01']},
   {md:'10-30',name:'Sortie de Stardust Trails (GD06)',g:'gd',k:['GD06']},
+  {md:'06-17',name:'Anniversaire de Shadowverse (2016)',g:'sve',k:['BP01']},
+  {md:'06-30',name:'Anniversaire de Shadowverse: Evolve en anglais (BP01, 2023)',g:'sve',k:['BP01']},
+  {md:'11-20',name:'Sortie d\'Academy Royale & Dusk of Calamity (BP21/BP22)',g:'sve',k:['BP21']},
+  {md:'01-08',name:'Anniversaire de l\'anime Cardfight!! Vanguard (2011)',g:'vg',k:['DZ-BT01']},
+  {md:'05-03',name:'Anniversaire de Vanguard DivineZ (Fated Clash, 2024)',g:'vg',k:['DZ-BT01']},
+  {md:'11-20',name:'Sortie de Parallactic Fate (DZ-BT17)',g:'vg',k:['DZ-BT17']},
   {md:'10-28',name:'Anniversaire de Final Fantasy TCG (sortie d\'Opus I, 2016)',g:'ff',k:['1']},
   {md:'11-13',name:'Anniversaire de Memories of Life (FFTCG, 2026)',g:'ff',k:['30']},
   {md:'08-18',name:'Anniversaire de Disney Lorcana (sortie de The First Chapter, 2023)',g:'lc',k:['1']},
@@ -3277,7 +3283,7 @@ const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAM
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeur du démon : neutre, arrogant, triste (images/demon-*.webp) */
 const MOODS={neutre:'images/demon.webp',arrogant:'images/demon-arrogant.webp',triste:'images/demon-triste.webp',heureux:'images/demon-heureux.webp',surpris:'images/demon-surpris.webp'};
-const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp']};
+const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp']};
 Object.values(MOODS).forEach(u=>{const i=new Image();i.src=u});
 let moodUntil=0;
 function setMood(m,ms=9000){const im=$('demonImg');if(!im)return;if(m){moodUntil=ms?Date.now()+ms:0;im.src=MOODS[m]||MOODS.neutre}else if(Date.now()>moodUntil)im.src=MOODS.neutre}
