@@ -577,7 +577,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <section id="s_coll" class="hidden">
     <div class="panel"><h3 id="collTitle"></h3><div class="bar"><i id="collBar"></i></div>
       <div class="row" style="margin-bottom:12px">
-        <button data-f="all" class="on">Toutes</button><button data-f="own">Possédées</button><button data-f="miss">Manquantes</button><button data-f="fav">★ Favoris (tous sets)</button>
+        <button data-f="all" class="on">Toutes</button><button data-f="own">Possédées</button><button data-f="miss">Manquantes</button><button data-f="dup">🪙 Doublons</button><button data-f="fav">★ Favoris (tous sets)</button>
       </div>
       <div class="row charbar" data-charbar style="margin-bottom:12px"><select class="charSel"></select><label class="stats"><input type="checkbox" class="charAll"> tous les sets</label></div>
       <div class="grid" id="collGrid"></div></div>
@@ -701,7 +701,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button class="nav" id="lbPrev">‹</button>
   <div class="lbc" id="lbBox">
     <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
-    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbChase"></button></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
   </div>
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
@@ -1897,12 +1897,22 @@ function showLB(){
   const ch=$('lbChase'),isTarget=!!chaseGet(id);
   ch.classList.toggle('hidden',isOwnedBase(id)&&!isTarget||!G.SETS[sel.value]);
   ch.textContent=isTarget?'🎯 Cible actuelle (annuler)':'🎯 Chasser cette carte';
+  {const sv=lbSellTarget(c),b=$('lbSell');b.classList.toggle('hidden',!sv);if(sv)b.textContent=`🪙 Vendre 1 doublon${sv.v?' '+(VLABEL[sv.v]||sv.v):''} (+${sellValue(c,sv.v)} 🪙) · ${sv.extra} en trop`}
   const multi=lbList.length>1;$('lbPrev').style.visibility=$('lbNext').style.visibility=multi?'visible':'hidden';
 }
 const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;showLB()};
 $('lbPrev').onclick=e=>{e.stopPropagation();lbStep(-1)};$('lbNext').onclick=e=>{e.stopPropagation();lbStep(1)};
 $('lbX').onclick=closeLB;$('lb').onclick=e=>{if(!e.target.closest('.lbc')&&!e.target.closest('.nav'))closeLB()};
 $('lbFav').onclick=()=>{const id=lbList[lbI].id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();showLB();checkAch();refreshView()};
+/* revente d'un seul doublon depuis la grande carte (garde toujours 1 exemplaire) */
+function lbSellTarget(c){
+  const v=lbActiveVar,vars=S.ownedVariants[c.id]||{};
+  if(v){const q=vars[v]||0;return q>1?{v,extra:q-1}:null}
+  const n=S.col[c.id]||0;return n>1?{v:null,extra:n-1}:null;
+}
+$('lbSell').onclick=()=>{const c=lbList[lbI],t=lbSellTarget(c);if(!t)return;
+  const val=sellValue(c,t.v);if(t.v)S.ownedVariants[c.id][t.v]--;else S.col[c.id]--;
+  S.coins+=val;S.sold=(S.sold||0)+1;save();toast(`Doublon vendu : +${val} 🪙`);beep([523,659]);missionAdd('sell',1);updStats();checkAch();showLB();refreshView()};
 $('lbChase').onclick=()=>{const c=lbList[lbI];if(chaseGet(c.id))clearChase(c.id);else setChase(c);showLB()};
 addTilt($('lbWrap'),false);
 document.addEventListener('keydown',e=>{
@@ -2242,6 +2252,7 @@ function renderColl(){
   order.forEach(c=>{
     const id=c.id,owned=isOwnedBase(id),n=S.col[id]||0;
     if(filt==='own'&&!owned||filt==='miss'&&owned)return;
+    if(filt==='dup'&&n<2&&!Object.values(S.ownedVariants[id]||{}).some(q=>q>1))return;
     shown.push(c);
     const el=cardEl(c,bestVariantOf(id));el.classList.add('flipped');if(!owned)el.classList.add('missing');
     el.onclick=()=>openLB(shown,shown.indexOf(c),[],true);
