@@ -1,7 +1,8 @@
 """Mascotte (lièvre croupier) : prépare toutes les images à partir des originaux de Norah.
 Usage : python3 gen_mascotte.py sprite.png planche.png logo.png reaction.gif
-        python3 gen_mascotte.py tenue <id> tenue.png sprite.png planche-tenue.png
-          (tenue dessinée sur la même pose que le sprite, planche sur la même grille que l'originale)
+        python3 gen_mascotte.py tenue <id> tenue.png sprite.png planche-tenue.png [planche.png]
+          (tenue dessinée sur la même pose que le sprite, planche sur la même grille que l'originale ;
+          si une taille diffère, tout est recalé sur l'original, d'où planche.png)
 - images/demon-<id>.webp et demon-<id>-<humeur>.webp : la même chose dans une autre tenue (à déclarer dans SKINS, index.html et template.html)
 - images/demon.webp : sprite en pied (fond déjà transparent)
 - images/demon-<humeur>.webp : bustes détourés de la planche d'expressions
@@ -65,6 +66,22 @@ def cut(sheet, name):
     return Image.fromarray(cv2.cvtColor(np.dstack([col, alpha * 255]).astype(np.uint8), cv2.COLOR_BGRA2RGBA))
 
 
+def realign(new, ref, box):
+    """Retrouve dans `new` (autre taille, autre cadrage) la zone `box` de l'image d'origine `ref`, et la rend à l'échelle d'origine."""
+    x0, y0, x1, y1 = box
+    g = lambda im: cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 1)
+    t, best = g(ref[y0:y1, x0:x1]), None
+    for k in np.arange(1.0, 1.301, .005) if new.shape != ref.shape else [1.0]:
+        big = cv2.resize(new, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        if big.shape[0] < t.shape[0] or big.shape[1] < t.shape[1]:
+            continue
+        _, v, _, (x, y) = cv2.minMaxLoc(cv2.matchTemplate(g(big), t, cv2.TM_CCOEFF_NORMED))
+        if best is None or v > best[0]:
+            best = (v, k, big[y:y + t.shape[0], x:x + t.shape[1]])
+    print("recalage", box, "échelle %.3f, ressemblance %.3f" % (best[1], best[0]))
+    return best[2]
+
+
 def frame(im, margin=0):
     """Pose l'image en bas du cadre commun, à la plus grande taille possible."""
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
@@ -106,18 +123,27 @@ def icons(path):
 
 def outfit(path, sprite):
     """Tenue sur fond blanc, même pose que le sprite : on reprend la transparence du sprite."""
-    a = np.array(Image.open(sprite).convert("RGBA")).astype(np.float32)
-    n = np.array(Image.open(path).convert("RGB")).astype(np.float32)
+    a = np.array(Image.open(sprite).convert("RGBA"))
+    n = np.array(Image.open(path).convert("RGB"))
     if a.shape[:2] != n.shape[:2]:
-        sys.exit("La tenue doit avoir la même taille et la même pose que le sprite.")
+        ref = np.where(a[..., 3:] > 0, (a[..., :3] * (a[..., 3:] / 255.) + 255 - a[..., 3:]), 255).astype(np.uint8)
+        x0, y0, x1, y1 = Image.fromarray(np.where(a[..., 3] > 8, 255, 0).astype(np.uint8)).getbbox()
+        a = a[y0:y1, x0:x1]
+        n = realign(n[..., ::-1].copy(), ref[..., ::-1].copy(), (x0, y0, x1, y1))[..., ::-1]
+    a, n = a.astype(np.float32), n.astype(np.float32)
     al = a[..., 3:] / 255
     col = np.clip((n - (1 - al) * 255) / np.maximum(al, .15), 0, 255)
     col = np.where(al < .6, a[..., :3], col)                    # bords et moustaches : couleurs du sprite, sans liseré blanc
     return Image.fromarray(np.dstack([col, a[..., 3]]).astype(np.uint8), "RGBA")
 
 
-def busts(sheet, prefix):
+def busts(sheet, prefix, ref=None):
     s = cv2.imread(sheet)
+    if ref and s.shape != (r := cv2.imread(ref)).shape:              # planche d'une autre taille : chaque buste est recalé sur l'original
+        v = np.full_like(r, np.median(s[:20].reshape(-1, 3), 0).astype(np.uint8))
+        for x0, y0, x1, y1 in CROPS.values():
+            v[y0:y1, x0:x1] = realign(s, r, (x0, y0, x1, y1))
+        s = v
     for n in CROPS:
         frame(cut(s, n)).resize((648, 864), Image.LANCZOS).save(f"{IMG}/{prefix}-{n}.webp", quality=86, method=6)
 
@@ -125,7 +151,7 @@ def busts(sheet, prefix):
 if __name__ == "__main__":
     if sys.argv[1] == "tenue":
         frame(outfit(sys.argv[3], sys.argv[4]), 16).save(f"{IMG}/demon-{sys.argv[2]}.webp", quality=88, method=6)
-        busts(sys.argv[5], f"demon-{sys.argv[2]}")
+        busts(sys.argv[5], f"demon-{sys.argv[2]}", sys.argv[6] if len(sys.argv) > 6 else None)
         sys.exit()
     sprite, sheet, logo, gif = sys.argv[1:5]
     frame(Image.open(sprite).convert("RGBA"), 16).save(f"{IMG}/demon.webp", quality=88, method=6)
