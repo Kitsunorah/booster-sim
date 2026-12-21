@@ -3488,9 +3488,23 @@ const EVENT_DAYS=[
   {md:'01-08',name:'Anniversaire de l\'anime Cardfight!! Vanguard (2011)',g:'vg',k:['DZ-BT01']},
   {md:'05-03',name:'Anniversaire de Vanguard DivineZ (Fated Clash, 2024)',g:'vg',k:['DZ-BT01']},
   {md:'11-20',name:'Sortie de Parallactic Fate (DZ-BT17)',g:'vg',k:['DZ-BT17']},
+  /* Final Fantasy : sorties japonaises des jeux (mondiales pour XIV, XV, XVI), dates à moins de 4 jours regroupées sur le jeu principal ; k = boosters où ces jeux ont le plus de cartes. Avant BSS : le 6 décembre, FF V passe devant BSS06. */
+  {md:'01-31',name:'Anniversaire de Final Fantasy VII (1997)',g:'ff',k:['25','20','26','16','28']},
+  {md:'02-11',name:'Anniversaire de Final Fantasy VIII (1999)',g:'ff',k:['6','27','2','18','13']},
+  {md:'03-16',name:'Anniversaires de Final Fantasy XII (2006), X-2 (2003) et Stranger of Paradise (2022)',g:'ff',k:['2','24','21','9','15']},
+  {md:'04-02',name:'Anniversaire de Final Fantasy VI (1994)',g:'ff',k:['15','4','9','19','20']},
+  {md:'04-27',name:'Anniversaire de Final Fantasy III (1990)',g:'ff',k:['10','1','4','5','13']},
+  {md:'05-16',name:'Anniversaire de Final Fantasy XI (2002)',g:'ff',k:['18','15','8','10','22']},
+  {md:'06-22',name:'Anniversaires de Final Fantasy XVI (2023) et Final Fantasy Tactics (1997)',g:'ff',k:['24','29','1','4','26']},
+  {md:'07-07',name:'Anniversaire de Final Fantasy IX (2000)',g:'ff',k:['8','3','19','30','11']},
+  {md:'07-19',name:'Anniversaires de Final Fantasy IV (1991) et Final Fantasy X (2001)',g:'ff',k:['25','2','11','28','20']},
+  {md:'08-27',name:'Anniversaire de Final Fantasy XIV : A Realm Reborn (2013)',g:'ff',k:['12','27','6','14','20']},
+  {md:'11-29',name:'Anniversaire de Final Fantasy XV (2016)',g:'ff',k:['11','15','23','27','29']},
+  {md:'12-06',name:'Anniversaire de Final Fantasy V (1992)',g:'ff',k:['7','3','29','12','17']},
+  {md:'12-18',name:'Anniversaires de Final Fantasy I (1987), II (1988) et XIII (2009)',g:'ff',k:['1','17','15','5','23']},
   {md:'04-28',name:'Anniversaire de Battle Spirits Saga (Dawn of History, 2023)',g:'bss',k:['BSS01']},
   {md:'12-06',name:'Sortie de Generational Link (BSS06)',g:'bss',k:['BSS06']},
-  {md:'10-28',name:'Anniversaire de Final Fantasy TCG (sortie d\'Opus I, 2016)',g:'ff',k:['1']},
+  {md:'10-28',name:'Anniversaires de Final Fantasy TCG (Opus I, 2016), Type-0 (2011) et World of Final Fantasy (2016)',g:'ff',k:['1']},
   {md:'11-13',name:'Anniversaire de Memories of Life (FFTCG, 2026)',g:'ff',k:['30']},
   {md:'08-18',name:'Anniversaire de Disney Lorcana (sortie de The First Chapter, 2023)',g:'lc',k:['1']},
   {md:'11-17',name:'Anniversaire de Rise of the Floodborn (2023)',g:'lc',k:['2']},
@@ -3735,7 +3749,7 @@ function renderHub(){
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
   }else if((()=>{const n=checkNews()||(HUB.news&&HUB.news[0]&&!HUB.newsSeen?HUB.news[0]:null);if(!n)return false;HUB.newsSeen=1;saveHub();say(`Psst… du nouveau est arrivé dans ma boutique !<br>${newsLines(n).join('<br>')}<br><span class="sub">Les nouveaux boosters se débloquent comme les autres : une clef ou des pièces.</span>`,'','heureux');return true})()){
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
-  else if(ev&&!HUB.gifts[td])say(`Aujourd'hui, c'est <b>${esc(ev.name)}</b> ! Pour fêter ça, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
+  else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
   else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat),'','charmant');
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
   else if(HUB.coins<100&&!HUB.timer.charges)say(pickLine(DLINES.broke),'','triste');
