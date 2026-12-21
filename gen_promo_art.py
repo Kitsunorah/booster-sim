@@ -28,10 +28,13 @@ for th in TH:
     if len(sys.argv)>2 and th['id'] not in sys.argv[2:]:continue
     fn=next((os.path.join(SRC,th['id']+e) for e in ('.jpg','.jpeg','.png','.webp') if os.path.exists(os.path.join(SRC,th['id']+e))),None)
     if not fn:print('absent',th['id']);continue
-    img=art(Image.open(fn).convert('RGB'),FOCUS.get(th['id'])).convert('RGBA')
+    low=52 if 'sub' in th else 0                       # cartes du croupier : image 3:4 entière, titre plus bas pour ne rien cacher
+    if low:src=Image.open(fn).convert('RGB');img=Image.new('RGB',(W,H),(8,4,10));img.paste(cover(src,W,800),(0,0));img=img.convert('RGBA')
+    else:img=art(Image.open(fn).convert('RGB'),FOCUS.get(th['id'])).convert('RGBA')
     ov=Image.new('RGBA',(W,H),(0,0,0,0));od=ImageDraw.Draw(ov)
     for y in range(64):od.line([(0,y),(W,y)],fill=(0,0,0,int(170*(1-y/64))))
-    for y in range(560,H):t=(y-560)/(H-560);od.line([(0,y),(W,y)],fill=(8,4,10,int(235*min(1,t*1.6))))
+    y0=660 if low else 560
+    for y in range(y0,H):t=(y-y0)/(H-y0);od.line([(0,y),(W,y)],fill=(8,4,10,int(235*min(1,t*1.6))))
     img=Image.alpha_composite(img,ov)
     hv=Image.new('RGBA',(W,H),(0,0,0,0));hd=ImageDraw.Draw(hv)
     for k in range(-H,W,110):hd.polygon([(k,0),(k+46,0),(k+46+H*.5,H),(k+H*.5,H)],fill=(255,255,255,12))
@@ -39,9 +42,9 @@ for th in TH:
     f=F('DejaVuSans-Bold.ttf',15);s='PROMO EXCLUSIVE · BOUTIQUE DU LIÈVRE';d.text(((W-d.textlength(s,font=f))/2,24),s,font=f,fill=(255,214,140))
     name=th['name'];sz=44
     while d.textlength(name,font=F('DejaVuSerif-Bold.ttf',sz))>W-80:sz-=2
-    f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,676),name,font=f,fill=(255,240,215),stroke_width=2,stroke_fill=(20,8,14))
-    f=F('DejaVuSans.ttf',15);s=th['sub']+' · Carte du croupier' if 'sub' in th else ('My Little Pony' if th.get('gs') else GN[th['g']])+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
-    f=F('DejaVuSans-Bold.ttf',13);d.text((40,784),'EX · '+th['id'].upper().replace('_','-'),font=f,fill=(255,210,90))
-    s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f),784),s2,font=f,fill=(255,210,90))
+    f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,676+low),name,font=f,fill=(255,240,215),stroke_width=2,stroke_fill=(20,8,14))
+    f=F('DejaVuSans.ttf',15);s=th['sub']+' · Carte du croupier' if 'sub' in th else ('My Little Pony' if th.get('gs') else GN[th['g']])+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734+low-6),s,font=f,fill=(235,205,215))
+    f=F('DejaVuSans-Bold.ttf',13);d.text((40,784+low//3),'EX · '+th['id'].upper().replace('_','-'),font=f,fill=(255,210,90))
+    s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f),784+low//3),s2,font=f,fill=(255,210,90))
     for i,cc in enumerate([(120,80,20),(255,214,120),(180,130,40),(255,230,160)]):d.rounded_rectangle([i*3,i*3,W-1-i*3,H-1-i*3],radius=26-i*3,outline=cc,width=3)
     img.save(REPO+'/images/promo/'+th['id']+'.webp',quality=88,method=6);print('ok',th['id'],os.path.basename(fn))
