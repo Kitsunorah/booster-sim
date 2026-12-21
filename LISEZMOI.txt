@@ -215,4 +215,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Booster 12 cartes, display 24. AUCUN taux publié : recette ESTIMÉE (7 C + 3 U + 1 R + 1 « hit » ; hit : X Rare 1/4, Collaboration Rare 1/8, Special Rare 1/12, Collaboration X Rare 1/48, Saga Rare 1/288). Holo des C/U/R non simulés.
   Écartés : box toppers, decks, Expansion Set, Lore Set, avant-premières. Sachets : photos TCGplayer (5 sets ; BSS06 et CB01 improvisés). 2 dates au calendrier. Service worker v44.
 - 2026-12-21 : 14 collections à thème Final Fantasy TCG (FF II à XVI + Chimères légendaires), chacune avec sa promo exclusive.
-  Visuels : artworks officiels hors TCG (Amano, Nomura, Itahana, visuels clés) pris sur le wiki Final Fantasy (Fandom), originaux dans le dossier des exclusives, cartes via python3 gen_promo_art.py DOSSIER <id>. Service worker v57.
+  Visuels : artworks officiels hors TCG (Amano, Nomura, Itahana, visuels clés) pris sur le wiki Final Fantasy (Fandom), originaux dans le dossier des exclusives, cartes via python3 gen_promo_art.py DOSSIER <id>. Service worker v58.
