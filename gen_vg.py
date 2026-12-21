@@ -25,7 +25,7 @@ def clean(n): return re.sub(r'\s*\((?:FR|FFR|SR|SEC|DSR|ORR|R\+|RRR|RR|Frame Rar
 
 
 img = lambda p: p['imageUrl'].replace('_200w', '_in_1000x1000')
-out = {"meta": {"icon": "⚜️", "short": "Vanguard", "h1": "Cardfight!! Vanguard — Booster Sim", "packLabel": "CARDFIGHT!! VANGUARD", "back": "VANGUARD",
+out = {"meta": {"icon": "⚜️", "short": "Vanguard", "h1": "Cardfight!! Vanguard — Booster Sim", "packLabel": "CARDFIGHT!! VANGUARD", "back": "VANGUARD", "backImg": "images/vg-back.webp",
                 "footer": "Liste et images : catalogue TCGplayer (via tcgcsv.com) · Ère DivineZ · Taux NON publiés par Bushiroad : estimations (RRR ~4 par display, SEC ~1 display sur 3) · Cardfight!! Vanguard © bushiroad · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"C": {"tier": "c", "order": 1, "name": "Commune (C)"}, "R": {"tier": "u", "order": 2, "name": "Rare (R)"},

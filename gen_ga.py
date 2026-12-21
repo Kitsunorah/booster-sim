@@ -31,7 +31,7 @@ by = {}
 for c in allc:
     for e in c['editions']:
         by.setdefault(e['set']['prefix'], []).append((c, e))
-out = {"meta": {"icon": "📜", "short": "Grand Archive", "h1": "Grand Archive TCG — Booster Sim", "packLabel": "GRAND ARCHIVE", "back": "GRAND ARCHIVE",
+out = {"meta": {"icon": "📜", "short": "Grand Archive", "h1": "Grand Archive TCG — Booster Sim", "packLabel": "GRAND ARCHIVE", "back": "GRAND ARCHIVE", "backImg": "images/ga-back.webp",
                 "footer": "Cartes et images : API officielle api.gatcg.com · Recettes NON publiées : estimations (≈1 UR par boîte et Collector Rare ≈1 boîte sur 15 d'après gatcg.com, le reste estimé) · Grand Archive © Weebs of the Shore · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"C": {"tier": "c", "order": 1, "name": "Commune"}, "U": {"tier": "u", "order": 2, "name": "Peu commune"},

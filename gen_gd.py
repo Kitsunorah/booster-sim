@@ -26,7 +26,7 @@ def rar(p):
 
 
 img = lambda p: p['imageUrl'].replace('_200w', '_in_1000x1000')
-out = {"meta": {"icon": "🤖", "short": "Gundam", "h1": "Gundam Card Game — Booster Sim", "packLabel": "GUNDAM CARD GAME", "back": "GUNDAM",
+out = {"meta": {"icon": "🤖", "short": "Gundam", "h1": "Gundam Card Game — Booster Sim", "packLabel": "GUNDAM CARD GAME", "back": "GUNDAM", "backImg": "images/gd-back.webp",
                 "footer": "Liste et images : catalogue TCGplayer (via tcgcsv.com), le site officiel Bandai ne permettant pas d'afficher ses images · Taux NON publiés par Bandai : estimations communautaires (LR ~1/3 packs, alt arts ~2 par boîte, LR++ ~1 boîte sur 13) · GUNDAM © SOTSU·SUNRISE · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {"C": {"tier": "c", "order": 1, "name": "Commune"}, "U": {"tier": "u", "order": 2, "name": "Peu commune"},
