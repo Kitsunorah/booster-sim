@@ -4005,5 +4005,1282 @@
     "^(Malzahar)\\b"
    ]
   ]
+ },
+ {
+  "id": "op_mugiwara",
+  "g": "op",
+  "sets": null,
+  "name": "L'équipage du Chapeau de paille",
+  "desc": "Réunir les dix membres de l'équipage de Luffy",
+  "keys": 2,
+  "color": "#e0302a",
+  "m": [
+   [
+    "Luffy",
+    "^(Monkey.D.Luffy)$"
+   ],
+   [
+    "Zoro",
+    "^(Roronoa Zoro)$"
+   ],
+   [
+    "Nami",
+    "^(Nami)$"
+   ],
+   [
+    "Usopp",
+    "^(Usopp)$"
+   ],
+   [
+    "Sanji",
+    "^(Sanji)$"
+   ],
+   [
+    "Chopper",
+    "^(Tony Tony.Chopper)$"
+   ],
+   [
+    "Robin",
+    "^(Nico Robin)$"
+   ],
+   [
+    "Franky",
+    "^(Franky)$"
+   ],
+   [
+    "Brook",
+    "^(Brook)$"
+   ],
+   [
+    "Jinbe",
+    "^(Jinbe)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_freres",
+  "g": "op",
+  "sets": null,
+  "name": "Les trois frères",
+  "desc": "Réunir Luffy, Ace et Sabo",
+  "keys": 2,
+  "color": "#e8902a",
+  "m": [
+   [
+    "Luffy",
+    "^(Monkey.D.Luffy)$"
+   ],
+   [
+    "Ace",
+    "^(Portgas.D.Ace)$"
+   ],
+   [
+    "Sabo",
+    "^(Sabo)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_empereurs",
+  "g": "op",
+  "sets": null,
+  "name": "Les Empereurs",
+  "desc": "Réunir Shanks, Barbe Blanche, Kaido, Big Mom, Barbe Noire et Buggy",
+  "keys": 2,
+  "color": "#b02a2a",
+  "m": [
+   [
+    "Shanks",
+    "^(Shanks)$"
+   ],
+   [
+    "Barbe Blanche",
+    "^(Edward.Newgate)$"
+   ],
+   [
+    "Kaido",
+    "^(Kaido)$"
+   ],
+   [
+    "Big Mom",
+    "^(Charlotte Linlin)$"
+   ],
+   [
+    "Barbe Noire",
+    "^(Marshall.D.Teach)$"
+   ],
+   [
+    "Buggy",
+    "^(Buggy)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_amiraux",
+  "g": "op",
+  "sets": null,
+  "name": "Les amiraux",
+  "desc": "Réunir Akainu, Aokiji, Kizaru, Fujitora et Ryokugyu",
+  "keys": 2,
+  "color": "#3a6ad0",
+  "m": [
+   [
+    "Akainu",
+    "^(Sakazuki)$"
+   ],
+   [
+    "Aokiji",
+    "^(Kuzan)$"
+   ],
+   [
+    "Kizaru",
+    "^(Borsalino)$"
+   ],
+   [
+    "Fujitora",
+    "^(Issho)$"
+   ],
+   [
+    "Ryokugyu",
+    "^(Aramaki)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_corsaires",
+  "g": "op",
+  "sets": null,
+  "name": "Les Sept Grands Corsaires",
+  "desc": "Réunir Mihawk, Crocodile, Doflamingo, Kuma, Moria, Hancock et Jinbe",
+  "keys": 2,
+  "color": "#6a4ab0",
+  "m": [
+   [
+    "Mihawk",
+    "^(Dracule Mihawk)$"
+   ],
+   [
+    "Crocodile",
+    "^(Crocodile)$"
+   ],
+   [
+    "Doflamingo",
+    "^(Donquixote Doflamingo)$"
+   ],
+   [
+    "Kuma",
+    "^(Bartholomew Kuma)$"
+   ],
+   [
+    "Moria",
+    "^(Gecko Moria)$"
+   ],
+   [
+    "Hancock",
+    "^(Boa Hancock)$"
+   ],
+   [
+    "Jinbe",
+    "^(Jinbe)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_supernovas",
+  "g": "op",
+  "sets": null,
+  "name": "La Pire Génération",
+  "desc": "Réunir les onze Supernovas",
+  "keys": 2,
+  "color": "#c0392b",
+  "m": [
+   [
+    "Luffy",
+    "^(Monkey.D.Luffy)$"
+   ],
+   [
+    "Zoro",
+    "^(Roronoa Zoro)$"
+   ],
+   [
+    "Law",
+    "^(Trafalgar Law)$"
+   ],
+   [
+    "Kid",
+    "^(Eustass\"Captain\"Kid|Eustass Kid)$"
+   ],
+   [
+    "Killer",
+    "^(Killer)$"
+   ],
+   [
+    "Bonney",
+    "^(Jewelry Bonney)$"
+   ],
+   [
+    "Hawkins",
+    "^(Basil Hawkins)$"
+   ],
+   [
+    "Drake",
+    "^(X.Drake)$"
+   ],
+   [
+    "Apoo",
+    "^(Scratchmen Apoo)$"
+   ],
+   [
+    "Urouge",
+    "^(Urouge)$"
+   ],
+   [
+    "Capone",
+    "^(Capone\"Gang\"Bege|Capone Bege)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_roux",
+  "g": "op",
+  "sets": null,
+  "name": "L'équipage du Roux",
+  "desc": "Réunir Shanks, Benn Beckman, Lucky Roux et Yasopp",
+  "keys": 2,
+  "color": "#d0302a",
+  "m": [
+   [
+    "Shanks",
+    "^(Shanks)$"
+   ],
+   [
+    "Benn Beckman",
+    "^(Benn.Beckman)$"
+   ],
+   [
+    "Lucky Roux",
+    "^(Lucky.Roux)$"
+   ],
+   [
+    "Yasopp",
+    "^(Yasopp)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_barbe_blanche",
+  "g": "op",
+  "sets": null,
+  "name": "Les fils de Barbe Blanche",
+  "desc": "Réunir Barbe Blanche, Marco, Ace, Joz et Izo",
+  "keys": 2,
+  "color": "#e0c060",
+  "m": [
+   [
+    "Barbe Blanche",
+    "^(Edward.Newgate)$"
+   ],
+   [
+    "Marco",
+    "^(Marco)$"
+   ],
+   [
+    "Ace",
+    "^(Portgas.D.Ace)$"
+   ],
+   [
+    "Joz",
+    "^(Jozu)$"
+   ],
+   [
+    "Izo",
+    "^(Izo)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_barbe_noire",
+  "g": "op",
+  "sets": null,
+  "name": "L'équipage de Barbe Noire",
+  "desc": "Réunir Teach et ses capitaines",
+  "keys": 2,
+  "color": "#2a2a3a",
+  "m": [
+   [
+    "Teach",
+    "^(Marshall.D.Teach)$"
+   ],
+   [
+    "Shiryu",
+    "^(Shiryu)$"
+   ],
+   [
+    "Van Augur",
+    "^(Van Augur)$"
+   ],
+   [
+    "Laffitte",
+    "^(Laffitte)$"
+   ],
+   [
+    "Doc Q",
+    "^(Doc Q)$"
+   ],
+   [
+    "Burgess",
+    "^(Jesus Burgess)$"
+   ],
+   [
+    "Pizarro",
+    "^(Avalo Pizarro)$"
+   ],
+   [
+    "Devon",
+    "^(Catarina Devon)$"
+   ],
+   [
+    "Vasco Shot",
+    "^(Vasco Shot)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_fourreaux",
+  "g": "op",
+  "sets": null,
+  "name": "Les Fourreaux rouges",
+  "desc": "Réunir Oden et ses fidèles de Wano",
+  "keys": 2,
+  "color": "#c03030",
+  "m": [
+   [
+    "Oden",
+    "^(Kouzuki Oden)$"
+   ],
+   [
+    "Kin'emon",
+    "^(Kin'emon)$"
+   ],
+   [
+    "Kikunojo",
+    "^(Kikunojo)$"
+   ],
+   [
+    "Kawamatsu",
+    "^(Kawamatsu)$"
+   ],
+   [
+    "Denjiro",
+    "^(Denjiro)$"
+   ],
+   [
+    "Raizo",
+    "^(Raizo)$"
+   ],
+   [
+    "Inuarashi",
+    "^(Inuarashi)$"
+   ],
+   [
+    "Nekomamushi",
+    "^(Nekomamushi)$"
+   ],
+   [
+    "Ashura",
+    "^(Ashura Doji)$"
+   ],
+   [
+    "Izo",
+    "^(Izo)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_calamites",
+  "g": "op",
+  "sets": null,
+  "name": "Les Calamités de Kaido",
+  "desc": "Réunir King, Queen et Jack",
+  "keys": 2,
+  "color": "#5a3a8a",
+  "m": [
+   [
+    "King",
+    "^(King)$"
+   ],
+   [
+    "Queen",
+    "^(Queen)$"
+   ],
+   [
+    "Jack",
+    "^(Jack)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_charlotte",
+  "g": "op",
+  "sets": null,
+  "name": "La famille Charlotte",
+  "desc": "Réunir Big Mom et ses enfants",
+  "keys": 2,
+  "color": "#ff8fc8",
+  "m": [
+   [
+    "Big Mom",
+    "^(Charlotte Linlin)$"
+   ],
+   [
+    "Katakuri",
+    "^(Charlotte Katakuri)$"
+   ],
+   [
+    "Smoothie",
+    "^(Charlotte Smoothie)$"
+   ],
+   [
+    "Cracker",
+    "^(Charlotte Cracker)$"
+   ],
+   [
+    "Perospero",
+    "^(Charlotte Perospero)$"
+   ],
+   [
+    "Pudding",
+    "^(Charlotte Pudding)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_donquixote",
+  "g": "op",
+  "sets": null,
+  "name": "La famille Donquixote",
+  "desc": "Réunir Doflamingo et ses officiers",
+  "keys": 2,
+  "color": "#e05aa0",
+  "m": [
+   [
+    "Doflamingo",
+    "^(Donquixote Doflamingo)$"
+   ],
+   [
+    "Vergo",
+    "^(Vergo)$"
+   ],
+   [
+    "Trebol",
+    "^(Trebol)$"
+   ],
+   [
+    "Diamante",
+    "^(Diamante)$"
+   ],
+   [
+    "Pica",
+    "^(Pica)$"
+   ],
+   [
+    "Sugar",
+    "^(Sugar)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_cp9",
+  "g": "op",
+  "sets": null,
+  "name": "Le CP9",
+  "desc": "Réunir les agents du CP9",
+  "keys": 2,
+  "color": "#2a2a2a",
+  "m": [
+   [
+    "Lucci",
+    "^(Rob Lucci)$"
+   ],
+   [
+    "Kaku",
+    "^(Kaku)$"
+   ],
+   [
+    "Kalifa",
+    "^(Kalifa)$"
+   ],
+   [
+    "Blueno",
+    "^(Blueno)$"
+   ],
+   [
+    "Jabra",
+    "^(Jabra)$"
+   ],
+   [
+    "Kumadori",
+    "^(Kumadori)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_baroque",
+  "g": "op",
+  "sets": null,
+  "name": "Baroque Works",
+  "desc": "Réunir Mr.0 et ses agents d'élite",
+  "keys": 2,
+  "color": "#c8963f",
+  "m": [
+   [
+    "Crocodile",
+    "^(Crocodile)$"
+   ],
+   [
+    "Mr.1",
+    "^(Mr.1\\(Daz.Bonez\\)|Mr.1)$"
+   ],
+   [
+    "Mr.2",
+    "^(Mr.2.Bon.Kurei\\(Bentham\\)|Mr.2)$"
+   ],
+   [
+    "Mr.3",
+    "^(Mr.3\\(Galdino\\)|Mr.3)$"
+   ],
+   [
+    "Miss Doublefinger",
+    "^(Miss Doublefinger\\(Zala\\)|Miss Doublefinger)$"
+   ],
+   [
+    "Robin",
+    "^(Nico Robin|Miss All Sunday)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_revolution",
+  "g": "op",
+  "sets": null,
+  "name": "L'armée révolutionnaire",
+  "desc": "Réunir Dragon et ses commandants",
+  "keys": 2,
+  "color": "#3a8a4a",
+  "m": [
+   [
+    "Dragon",
+    "^(Monkey.D.Dragon)$"
+   ],
+   [
+    "Sabo",
+    "^(Sabo)$"
+   ],
+   [
+    "Koala",
+    "^(Koala)$"
+   ],
+   [
+    "Ivankov",
+    "^(Emporio.Ivankov)$"
+   ],
+   [
+    "Belo Betty",
+    "^(Belo Betty)$"
+   ],
+   [
+    "Morley",
+    "^(Morley)$"
+   ],
+   [
+    "Lindbergh",
+    "^(Lindbergh)$"
+   ],
+   [
+    "Karasu",
+    "^(Karasu)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_germa",
+  "g": "op",
+  "sets": null,
+  "name": "Germa 66",
+  "desc": "Réunir la famille Vinsmoke",
+  "keys": 2,
+  "color": "#4a6ad0",
+  "m": [
+   [
+    "Judge",
+    "^(Vinsmoke Judge)$"
+   ],
+   [
+    "Reiju",
+    "^(Vinsmoke Reiju)$"
+   ],
+   [
+    "Ichiji",
+    "^(Vinsmoke Ichiji)$"
+   ],
+   [
+    "Niji",
+    "^(Vinsmoke Niji)$"
+   ],
+   [
+    "Yonji",
+    "^(Vinsmoke Yonji)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_gorosei",
+  "g": "op",
+  "sets": null,
+  "name": "Les Cinq Doyens",
+  "desc": "Réunir les Cinq Doyens",
+  "keys": 2,
+  "color": "#8a7a6a",
+  "m": [
+   [
+    "Saturn",
+    "\\b(Saturn)\\b"
+   ],
+   [
+    "Mars",
+    "\\b(Mars)\\b"
+   ],
+   [
+    "Warcury",
+    "\\b(Warcury)\\b"
+   ],
+   [
+    "Nusjuro",
+    "\\b(Nusjuro)\\b"
+   ],
+   [
+    "Ju Peter",
+    "\\b(Ju Peter)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "op_vegapunk",
+  "g": "op",
+  "sets": null,
+  "name": "Les satellites de Vegapunk",
+  "desc": "Réunir les six satellites de Vegapunk",
+  "keys": 2,
+  "color": "#4ac0e0",
+  "m": [
+   [
+    "Shaka",
+    "^(Shaka|Stussy)$"
+   ],
+   [
+    "Lilith",
+    "^(Lilith)$"
+   ],
+   [
+    "Edison",
+    "^(Edison)$"
+   ],
+   [
+    "Pythagoras",
+    "^(Pythagoras)$"
+   ],
+   [
+    "Atlas",
+    "^(Atlas)$"
+   ],
+   [
+    "York",
+    "^(York)$"
+   ]
+  ]
+ },
+ {
+  "id": "op_marine",
+  "g": "op",
+  "sets": null,
+  "name": "La Marine de Garp",
+  "desc": "Réunir Garp, Sengoku et leurs recrues",
+  "keys": 2,
+  "color": "#3a7ad0",
+  "m": [
+   [
+    "Garp",
+    "^(Monkey.D.Garp)$"
+   ],
+   [
+    "Sengoku",
+    "^(Sengoku)$"
+   ],
+   [
+    "Koby",
+    "^(Koby)$"
+   ],
+   [
+    "Helmeppo",
+    "^(Helmeppo)$"
+   ],
+   [
+    "Smoker",
+    "^(Smoker)$"
+   ],
+   [
+    "Tashigi",
+    "^(Tashigi)$"
+   ]
+  ]
+ },
+ {
+  "id": "dg_digisauveurs",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Digisauveurs",
+  "desc": "Réunir les huit Digisauveurs (Digimon Adventure)",
+  "keys": 2,
+  "color": "#f0a030",
+  "m": [
+   [
+    "Tai",
+    "\\b(Tai)\\b"
+   ],
+   [
+    "Matt",
+    "\\b(Matt)\\b"
+   ],
+   [
+    "Sora",
+    "\\b(Sora)\\b"
+   ],
+   [
+    "Izzy",
+    "\\b(Izzy)\\b"
+   ],
+   [
+    "Mimi",
+    "\\b(Mimi)\\b"
+   ],
+   [
+    "Joe",
+    "\\b(Joe)\\b"
+   ],
+   [
+    "T.K.",
+    "\\b(T\\.K)\\b"
+   ],
+   [
+    "Kari",
+    "\\b(Kari)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_partenaires",
+  "g": "dg",
+  "sets": null,
+  "name": "Les partenaires d'Adventure",
+  "desc": "Réunir les huit partenaires des Digisauveurs",
+  "keys": 2,
+  "color": "#f08a3a",
+  "m": [
+   [
+    "Agumon",
+    "^(Agumon)\\b"
+   ],
+   [
+    "Gabumon",
+    "^(Gabumon)\\b"
+   ],
+   [
+    "Biyomon",
+    "^(Biyomon)\\b"
+   ],
+   [
+    "Tentomon",
+    "^(Tentomon)\\b"
+   ],
+   [
+    "Palmon",
+    "^(Palmon)\\b"
+   ],
+   [
+    "Gomamon",
+    "^(Gomamon)\\b"
+   ],
+   [
+    "Patamon",
+    "^(Patamon)\\b"
+   ],
+   [
+    "Gatomon",
+    "^(Gatomon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_02",
+  "g": "dg",
+  "sets": null,
+  "name": "Adventure 02",
+  "desc": "Réunir les nouveaux Digisauveurs et leurs partenaires",
+  "keys": 2,
+  "color": "#4a8ae0",
+  "m": [
+   [
+    "Davis",
+    "\\b(Davis)\\b"
+   ],
+   [
+    "Yolei",
+    "\\b(Yolei)\\b"
+   ],
+   [
+    "Cody",
+    "\\b(Cody)\\b"
+   ],
+   [
+    "Ken",
+    "\\b(Ken)\\b"
+   ],
+   [
+    "Veemon",
+    "^(Veemon)\\b"
+   ],
+   [
+    "Hawkmon",
+    "^(Hawkmon)\\b"
+   ],
+   [
+    "Armadillomon",
+    "^(Armadillomon)\\b"
+   ],
+   [
+    "Wormmon",
+    "^(Wormmon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_tamers",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Tamers",
+  "desc": "Réunir Takato, Henry, Rika et leurs Digimon",
+  "keys": 2,
+  "color": "#e04a3a",
+  "m": [
+   [
+    "Takato",
+    "\\b(Takato)\\b"
+   ],
+   [
+    "Henry",
+    "\\b(Henry)\\b"
+   ],
+   [
+    "Rika",
+    "\\b(Rika)\\b"
+   ],
+   [
+    "Guilmon",
+    "^(Guilmon)\\b"
+   ],
+   [
+    "Terriermon",
+    "^(Terriermon)\\b"
+   ],
+   [
+    "Renamon",
+    "^(Renamon)\\b"
+   ],
+   [
+    "Impmon",
+    "^(Impmon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_frontier",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Guerriers légendaires",
+  "desc": "Réunir les héros de Digimon Frontier et leurs esprits",
+  "keys": 2,
+  "color": "#e07a2a",
+  "m": [
+   [
+    "Takuya",
+    "\\b(Takuya)\\b"
+   ],
+   [
+    "Koji",
+    "\\b(Koji)\\b"
+   ],
+   [
+    "Zoe",
+    "\\b(Zoe)\\b"
+   ],
+   [
+    "J.P.",
+    "\\b(J\\.P)\\b"
+   ],
+   [
+    "Tommy",
+    "\\b(Tommy)\\b"
+   ],
+   [
+    "Agunimon",
+    "^(Agunimon)\\b"
+   ],
+   [
+    "Lobomon",
+    "^(Lobomon)\\b"
+   ],
+   [
+    "Kazemon",
+    "^(Kazemon)\\b"
+   ],
+   [
+    "Beetlemon",
+    "^(Beetlemon)\\b"
+   ],
+   [
+    "Kumamon",
+    "^(Kumamon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_savers",
+  "g": "dg",
+  "sets": null,
+  "name": "Data Squad",
+  "desc": "Réunir les membres de la DATS et leurs partenaires",
+  "keys": 2,
+  "color": "#e0602a",
+  "m": [
+   [
+    "Marcus",
+    "\\b(Marcus)\\b"
+   ],
+   [
+    "Thomas",
+    "\\b(Thomas)\\b"
+   ],
+   [
+    "Yoshino",
+    "\\b(Yoshino)\\b"
+   ],
+   [
+    "Keenan",
+    "\\b(Keenan)\\b"
+   ],
+   [
+    "Gaomon",
+    "^(Gaomon)\\b"
+   ],
+   [
+    "Lalamon",
+    "^(Lalamon)\\b"
+   ],
+   [
+    "Falcomon",
+    "^(Falcomon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_xros",
+  "g": "dg",
+  "sets": null,
+  "name": "Xros Heart",
+  "desc": "Réunir Taiki, Kiriha, Nene et Shoutmon (Xros Wars)",
+  "keys": 2,
+  "color": "#d03a3a",
+  "m": [
+   [
+    "Taiki",
+    "\\b(Taiki)\\b"
+   ],
+   [
+    "Kiriha",
+    "\\b(Kiriha)\\b"
+   ],
+   [
+    "Nene",
+    "\\b(Nene)\\b"
+   ],
+   [
+    "Shoutmon",
+    "^(Shoutmon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_ghost",
+  "g": "dg",
+  "sets": null,
+  "name": "Ghost Game",
+  "desc": "Réunir Hiro, Ruli, Kiyoshiro et leurs partenaires",
+  "keys": 2,
+  "color": "#6a4ab0",
+  "m": [
+   [
+    "Hiro",
+    "\\b(Hiro)\\b"
+   ],
+   [
+    "Ruli",
+    "\\b(Ruli)\\b"
+   ],
+   [
+    "Kiyoshiro",
+    "\\b(Kiyoshiro)\\b"
+   ],
+   [
+    "Gammamon",
+    "^(Gammamon)\\b"
+   ],
+   [
+    "Jellymon",
+    "^(Jellymon)\\b"
+   ],
+   [
+    "Angoramon",
+    "^(Angoramon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_chevaliers",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Chevaliers royaux",
+  "desc": "Réunir onze des Chevaliers royaux",
+  "keys": 2,
+  "color": "#c0c8e0",
+  "m": [
+   [
+    "Omnimon",
+    "^(Omnimon)\\b"
+   ],
+   [
+    "Alphamon",
+    "^(Alphamon)\\b"
+   ],
+   [
+    "Magnamon",
+    "^(Magnamon)\\b"
+   ],
+   [
+    "UlforceVeedramon",
+    "^(UlforceVeedramon)\\b"
+   ],
+   [
+    "Craniamon",
+    "^(Craniamon)\\b"
+   ],
+   [
+    "Dynasmon",
+    "^(Dynasmon)\\b"
+   ],
+   [
+    "LordKnightmon",
+    "^(LordKnightmon)\\b"
+   ],
+   [
+    "Gankoomon",
+    "^(Gankoomon)\\b"
+   ],
+   [
+    "Jesmon",
+    "^(Jesmon)\\b"
+   ],
+   [
+    "Examon",
+    "^(Examon)\\b"
+   ],
+   [
+    "Gallantmon",
+    "^(Gallantmon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_seigneurs",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Seigneurs démons",
+  "desc": "Réunir les sept Seigneurs démons",
+  "keys": 2,
+  "color": "#7a2a5a",
+  "m": [
+   [
+    "Lucemon",
+    "^(Lucemon)\\b"
+   ],
+   [
+    "Leviamon",
+    "^(Leviamon)\\b"
+   ],
+   [
+    "Lilithmon",
+    "^(Lilithmon)\\b"
+   ],
+   [
+    "Barbamon",
+    "^(Barbamon)\\b"
+   ],
+   [
+    "Beelzemon",
+    "^(Beelzemon)\\b"
+   ],
+   [
+    "Belphemon",
+    "^(Belphemon)\\b"
+   ],
+   [
+    "Daemon",
+    "^(Daemon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_anges",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Trois Grands Anges",
+  "desc": "Réunir Seraphimon, Ophanimon et Cherubimon",
+  "keys": 2,
+  "color": "#f0e0a0",
+  "m": [
+   [
+    "Seraphimon",
+    "^(Seraphimon)\\b"
+   ],
+   [
+    "Ophanimon",
+    "^(Ophanimon)\\b"
+   ],
+   [
+    "Cherubimon",
+    "^(Cherubimon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_maitres",
+  "g": "dg",
+  "sets": null,
+  "name": "Les Maîtres des ténèbres",
+  "desc": "Réunir Piedmon, MetalSeadramon, Puppetmon et Machinedramon",
+  "keys": 2,
+  "color": "#3a3a5a",
+  "m": [
+   [
+    "Piedmon",
+    "^(Piedmon)\\b"
+   ],
+   [
+    "MetalSeadramon",
+    "^(MetalSeadramon)\\b"
+   ],
+   [
+    "Puppetmon",
+    "^(Puppetmon)\\b"
+   ],
+   [
+    "Machinedramon",
+    "^(Machinedramon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_mechants",
+  "g": "dg",
+  "sets": null,
+  "name": "Les grands méchants",
+  "desc": "Réunir les pires ennemis des Digisauveurs",
+  "keys": 2,
+  "color": "#8a1a2a",
+  "m": [
+   [
+    "Myotismon",
+    "^(Myotismon)\\b"
+   ],
+   [
+    "Kimeramon",
+    "^(Kimeramon)\\b"
+   ],
+   [
+    "Diaboromon",
+    "^(Diaboromon)\\b"
+   ],
+   [
+    "Millenniummon",
+    "^(Millenniummon)\\b"
+   ],
+   [
+    "Apocalymon",
+    "^(Apocalymon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_agumon",
+  "g": "dg",
+  "sets": null,
+  "name": "La lignée d'Agumon",
+  "desc": "Réunir Agumon, Greymon, MetalGreymon et WarGreymon",
+  "keys": 2,
+  "color": "#f0902a",
+  "m": [
+   [
+    "Agumon",
+    "^(Agumon)\\b"
+   ],
+   [
+    "Greymon",
+    "^(Greymon)\\b"
+   ],
+   [
+    "MetalGreymon",
+    "^(MetalGreymon)\\b"
+   ],
+   [
+    "WarGreymon",
+    "^(WarGreymon)\\b"
+   ]
+  ]
+ },
+ {
+  "id": "dg_guilmon",
+  "g": "dg",
+  "sets": null,
+  "name": "La lignée de Guilmon",
+  "desc": "Réunir Guilmon, Growlmon, WarGrowlmon et Gallantmon",
+  "keys": 2,
+  "color": "#d02a3a",
+  "m": [
+   [
+    "Guilmon",
+    "^(Guilmon)\\b"
+   ],
+   [
+    "Growlmon",
+    "^(Growlmon)\\b"
+   ],
+   [
+    "WarGrowlmon",
+    "^(WarGrowlmon)\\b"
+   ],
+   [
+    "Gallantmon",
+    "^(Gallantmon)\\b"
+   ]
+  ]
  }
 ]
