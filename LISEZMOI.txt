@@ -222,3 +222,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Collections communes : champ "gs" dans themes.json (ex. ["mlp","kc"]) ; une carte de l'un ou l'autre jeu compte, la collection s'affiche dans les deux. Visuels : wikis Fandom des séries, Puella Magi Wiki, JoJo Wiki. Service worker v61.
 - 2026-12-21 : 35 collections à thème One Piece (20) et Digimon (15). Visuels : couvertures des tomes d'Oda (wiki One Piece, bandeau du titre coupé) et visuels clés / artworks officiels (wiki Digimon). Service worker v62.
 - 2026-12-21 : 44 collections à thème Fusion World (14), Union Arena (20) et Gundam (10). Visuels : affiches et visuels clés des wikis Fandom des séries. Service worker v63.
+- 2026-12-21 : 7 collections à thème Shadowverse Evolve (Umamusume, New Generations, Guilde gourmande) et Battle Spirits Saga (pilotes d'Evangelion, Evangelion, Anges, Gundam invités). Visuels : wikis Fandom des séries + image de Norah (Anges). Service worker v64.

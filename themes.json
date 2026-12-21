@@ -6602,5 +6602,254 @@
     "^(GQuuuuuuX)( \\(.*\\))*$"
    ]
   ]
+ },
+ {
+  "id": "sve_uma",
+  "g": "sve",
+  "sets": null,
+  "name": "Les Umamusume",
+  "desc": "Réunir neuf Umamusume (Umamusume: Pretty Derby)",
+  "keys": 2,
+  "color": "#e07aa8",
+  "m": [
+   [
+    "Special Week",
+    "^Special\\ Week(,| \\(| \\[|$)"
+   ],
+   [
+    "Silence Suzuka",
+    "^Silence\\ Suzuka(,| \\(| \\[|$)"
+   ],
+   [
+    "Tokai Teio",
+    "^Tokai\\ Teio(,| \\(| \\[|$)"
+   ],
+   [
+    "Gold Ship",
+    "^Gold\\ Ship(,| \\(| \\[|$)"
+   ],
+   [
+    "Mejiro McQueen",
+    "^Mejiro\\ McQueen(,| \\(| \\[|$)"
+   ],
+   [
+    "Vodka",
+    "^Vodka(,| \\(| \\[|$)"
+   ],
+   [
+    "Daiwa Scarlet",
+    "^Daiwa\\ Scarlet(,| \\(| \\[|$)"
+   ],
+   [
+    "Oguri Cap",
+    "^Oguri\\ Cap(,| \\(| \\[|$)"
+   ],
+   [
+    "Rice Shower",
+    "^Rice\\ Shower(,| \\(| \\[|$)"
+   ]
+  ]
+ },
+ {
+  "id": "sve_newgen",
+  "g": "sve",
+  "sets": null,
+  "name": "New Generations",
+  "desc": "Réunir Uzuki, Rin et Mio (The Idolmaster Cinderella Girls)",
+  "keys": 2,
+  "color": "#e05a8a",
+  "m": [
+   [
+    "Uzuki",
+    "^Uzuki\\ Shimamura(,| \\(| \\[|$)"
+   ],
+   [
+    "Rin",
+    "^Rin\\ Shibuya(,| \\(| \\[|$)"
+   ],
+   [
+    "Mio",
+    "^Mio\\ Honda(,| \\(| \\[|$)"
+   ]
+  ]
+ },
+ {
+  "id": "sve_gourmet",
+  "g": "sve",
+  "sets": null,
+  "name": "La Guilde gourmande",
+  "desc": "Réunir Pecorine, Kokkoro et Karyl (Princess Connect! Re:Dive)",
+  "keys": 2,
+  "color": "#e0a040",
+  "m": [
+   [
+    "Pecorine",
+    "^Pecorine(,| \\(| \\[|$)"
+   ],
+   [
+    "Kokkoro",
+    "^Kokkoro(,| \\(| \\[|$)"
+   ],
+   [
+    "Karyl",
+    "^Karyl(,| \\(| \\[|$)"
+   ]
+  ]
+ },
+ {
+  "id": "bss_pilotes",
+  "g": "bss",
+  "sets": null,
+  "name": "Les pilotes d'Evangelion",
+  "desc": "Réunir Shinji, Rei, Asuka, Kaworu et Misato",
+  "keys": 2,
+  "color": "#7a3ad0",
+  "m": [
+   [
+    "Shinji",
+    "Shinji\\ Ikari"
+   ],
+   [
+    "Rei",
+    "Rei\\ Ayanami"
+   ],
+   [
+    "Asuka",
+    "Asuka"
+   ],
+   [
+    "Kaworu",
+    "Kaworu"
+   ],
+   [
+    "Misato",
+    "Misato"
+   ]
+  ]
+ },
+ {
+  "id": "bss_evas",
+  "g": "bss",
+  "sets": null,
+  "name": "Les Evangelion",
+  "desc": "Réunir les EVA-00, 01, 02, 06, 08 et 13",
+  "keys": 2,
+  "color": "#5a2a8a",
+  "m": [
+   [
+    "EVA-00",
+    "^EVA\\-00"
+   ],
+   [
+    "EVA-01",
+    "^EVA\\-01"
+   ],
+   [
+    "EVA-02",
+    "^EVA\\-02"
+   ],
+   [
+    "EVA-06",
+    "^EVA\\-06"
+   ],
+   [
+    "EVA-08",
+    "^EVA\\-08"
+   ],
+   [
+    "EVA-13",
+    "^EVA\\-13"
+   ]
+  ]
+ },
+ {
+  "id": "bss_anges",
+  "g": "bss",
+  "sets": null,
+  "name": "Les Anges",
+  "desc": "Réunir douze Anges, du 1er au 13e",
+  "keys": 2,
+  "color": "#c0c0c0",
+  "m": [
+   [
+    "1er Ange",
+    "^1st Angel"
+   ],
+   [
+    "Lilith",
+    "^2nd Angel"
+   ],
+   [
+    "3e Ange",
+    "^3rd Angel"
+   ],
+   [
+    "4e Ange",
+    "^4th Angel"
+   ],
+   [
+    "5e Ange",
+    "^5th Angel"
+   ],
+   [
+    "6e Ange",
+    "^6th Angel"
+   ],
+   [
+    "7e Ange",
+    "^7th Angel"
+   ],
+   [
+    "8e Ange",
+    "^8th Angel"
+   ],
+   [
+    "9e Ange",
+    "^9th Angel"
+   ],
+   [
+    "10e Ange",
+    "^10th Angel"
+   ],
+   [
+    "12e Ange",
+    "^12th Angel"
+   ],
+   [
+    "13e Ange",
+    "^13th Angel"
+   ]
+  ]
+ },
+ {
+  "id": "bss_gundam",
+  "g": "bss",
+  "sets": null,
+  "name": "Les Gundam invités",
+  "desc": "Réunir Unicorn, Freedom, Barbatos, Exia et Wing",
+  "keys": 2,
+  "color": "#d0d0e0",
+  "m": [
+   [
+    "Unicorn",
+    "^Unicorn\\ Gundam"
+   ],
+   [
+    "Freedom",
+    "^Freedom\\ Gundam"
+   ],
+   [
+    "Barbatos",
+    "^Gundam\\ Barbatos"
+   ],
+   [
+    "Exia",
+    "^Gundam\\ Exia"
+   ],
+   [
+    "Wing",
+    "^Wing\\ Gundam"
+   ]
+  ]
  }
 ]
