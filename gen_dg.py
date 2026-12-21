@@ -1,5 +1,6 @@
 """Génère games/dg.json (Digimon Card Game, version anglaise) depuis la liste officielle (fetch_dg.py DOSSIER, puis python3 gen_dg.py DOSSIER).
-Images : site officiel world.digimoncard.com (pas de robots.txt, pas d'en-tête Cross-Origin-Resource-Policy).
+Images : site officiel world.digimoncard.com (pas de robots.txt, pas d'en-tête Cross-Origin-Resource-Policy),
+remplacées ensuite par le site japonais digimoncard.com (sans filigrane SAMPLE) quand la carte y existe : voir dg_jp.py.
 
 Booster de 12 cartes, display de 24 (officiel). Bandai ne publie AUCUN taux : tout le reste est ESTIMÉ d'après des ouvertures
 communautaires de boîtes anglaises (tcgtalk.com, Ignition of X sur 51 boîtes) :
@@ -35,7 +36,7 @@ def rar(c):
 
 
 out = {"meta": {"icon": "🦖", "short": "Digimon", "h1": "Digimon Card Game — Booster Sim", "packLabel": "DIGIMON CARD GAME", "back": "DIGIMON",
-                "footer": "Cartes et images : liste officielle world.digimoncard.com (version anglaise) · Taux NON publiés par Bandai : estimations communautaires (SR ~1/4 packs, UR ~1/12, SEC ~1/32, alt art ~1/12 au total) · DIGIMON © Akiyoshi Hongo, Toei Animation · Simulateur non officiel de fan, usage personnel",
+                "footer": "Cartes : liste officielle world.digimoncard.com (version anglaise) · Images : site officiel japonais digimoncard.com (sans filigrane), anglais à défaut · Taux NON publiés par Bandai : estimations communautaires (SR ~1/4 packs, UR ~1/12, SEC ~1/32, alt art ~1/12 au total) · DIGIMON © Akiyoshi Hongo, Toei Animation · Simulateur non officiel de fan, usage personnel",
                 "charExclude": []},
        "rarities": {
            "C": {"tier": "c", "order": 1, "name": "Commune"}, "U": {"tier": "u", "order": 2, "name": "Peu commune"},
@@ -104,3 +105,5 @@ out['sets']['PR'] = {'name': 'Promos Digimon', 'short': 'Promos', 'promo': 1, 'c
                      'types': [], 'off': {}, 'est': 0, 'weights': {}, 'alias': {}, 'cards': promos}
 print('promos', len(promos), sum(r[2] == 'Promo ★' for r in promos), '★')
 json.dump(out, open('games/dg.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+if os.path.exists('games/dg_jp.json'):  # images japonaises sans filigrane (python3 dg_jp.py pour revérifier)
+    os.system(sys.executable + ' dg_jp.py --apply')
