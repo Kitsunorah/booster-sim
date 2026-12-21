@@ -4,6 +4,8 @@ import json,os,sys
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 REPO=os.path.dirname(os.path.abspath(__file__));SRC=sys.argv[1]
 TH=json.load(open(REPO+'/themes.json',encoding='utf-8'))
+# cartes du croupier (succès communs, CROUPIER dans index.html)
+TH+=[{'id':'croupier_tour','name':'Tour de table','sub':'16 jeux visités'},{'id':'croupier_touche','name':'Touche-à-tout','sub':'14 jeux, une collection terminée dans chacun'},{'id':'croupier_biblio','name':'Bibliothèque infernale','sub':'10 000 cartes différentes'},{'id':'croupier_fidele','name':'Client fidèle','sub':'100 bonus du jour'}]
 F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ga':'Grand Archive','sve':'Shadowverse: Evolve','vg':'Cardfight!! Vanguard','bss':'Battle Spirits Saga','ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana','ff':'Final Fantasy TCG','swu':'Star Wars Unlimited','op':'One Piece Card Game','dg':'Digimon Card Game','fw':'Dragon Ball Fusion World','ua':'Union Arena','gd':'Gundam Card Game'}
 W,H=600,840
@@ -38,7 +40,7 @@ for th in TH:
     name=th['name'];sz=44
     while d.textlength(name,font=F('DejaVuSerif-Bold.ttf',sz))>W-80:sz-=2
     f=F('DejaVuSerif-Bold.ttf',sz);d.text(((W-d.textlength(name,font=f))/2,676),name,font=f,fill=(255,240,215),stroke_width=2,stroke_fill=(20,8,14))
-    f=F('DejaVuSans.ttf',15);s=('My Little Pony' if th.get('gs') else GN[th['g']])+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
+    f=F('DejaVuSans.ttf',15);s=th['sub']+' · Carte du croupier' if 'sub' in th else ('My Little Pony' if th.get('gs') else GN[th['g']])+' · Récompense de collection';d.text(((W-d.textlength(s,font=f))/2,734),s,font=f,fill=(235,205,215))
     f=F('DejaVuSans-Bold.ttf',13);d.text((40,784),'EX · '+th['id'].upper().replace('_','-'),font=f,fill=(255,210,90))
     s2='N° 001/001';d.text((W-40-d.textlength(s2,font=f),784),s2,font=f,fill=(255,210,90))
     for i,cc in enumerate([(120,80,20),(255,214,120),(180,130,40),(255,230,160)]):d.rounded_rectangle([i*3,i*3,W-1-i*3,H-1-i*3],radius=26-i*3,outline=cc,width=3)

@@ -409,7 +409,9 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 @media(max-width:640px){.hub-wrap{display:flex;flex-direction:column}}
 .door .art{height:86px;border-radius:10px;overflow:hidden;background:#0b0a12;margin-bottom:4px;display:flex;align-items:center;justify-content:center}
 .door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
-.hub-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:8px}.hub-ach div{font-size:13px;padding:6px 8px;border-radius:8px;background:#ffffff0d;opacity:.6}.hub-ach div.ok{opacity:1;background:#3a8f5a33}.hub-ach em{float:right;font-style:normal;color:#ffd25a}
+.hach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}.hach .ha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;font-size:13px;line-height:1.35;padding:9px 11px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff14;color:#d9c7d0}
+.hach .ha b{font-size:14px;color:#f3e9ee}.hach .ha em{font-style:normal;color:#ffd25a;text-align:right;font-size:12px}.hach .ha>span{grid-column:1/-1}.hach .ha .bar{grid-column:1/-1;height:6px;margin:4px 0 0}.hach .ha.ok{background:#3a8f5a33;border-color:#6fd39a55}.hach .ha.sec{border-style:dashed;opacity:.75}.hach .ha.sec.ok{opacity:1;border-color:#ffd25a88;background:#ffd25a1a}.hach .ha i.ln{grid-column:1/-1;font:italic 13px/1.4 Georgia,serif;color:#f3d9e3}
+.cr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:12px;margin-top:10px}.cr-grid .ex:not(.ok) img{filter:grayscale(.6) brightness(.4) blur(2px)}@media(max-width:640px){.cr-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cr-grid .ex{font-size:11px}.cr-grid .ex b{font-size:11px}}
 .trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}.trade-offer>span{min-width:0;overflow-wrap:anywhere}.trade-offer>button{flex-shrink:0}
 #tradeLB img{max-height:62vh;max-width:86vw;border-radius:14px;box-shadow:0 0 50px #ffd25a55;animation:promoIn .7s ease-out}
 .lockpanel{max-width:460px;margin:20px auto;text-align:center;background:#00000055;border:1px solid #ffffff22;border-radius:16px;padding:18px}
@@ -473,7 +475,7 @@ body.hdr-min header #gswWrap,body.hdr-min header .brk{display:none}
 #notif .x{margin-left:auto;background:none;border:0;color:#fff3d6aa;font-size:16px;min-height:0;cursor:pointer}
 body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .hub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;order:0}
-#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene,#hub[data-page=ach] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 #hubColl .hub-card{margin-top:14px}#hubColl .hub-card:first-child{margin-top:0}
 @media(max-width:640px){#notif{padding:5px 10px;gap:6px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#notif>span:nth-child(2){display:none}#notif .it{white-space:nowrap;font-size:12px;padding:4px 9px}#notif .x{margin-left:4px}
   .coll-sum div{flex-basis:28%;padding:6px}.coll-sum b{font-size:16px}#hub[data-page=back] .demon{max-width:160px}.hub-nav button{padding:7px 12px;font-size:14px}}
@@ -481,7 +483,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .hub-nav button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent}
 .hub-nav button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:#c8264f;color:#fff;font-size:12px}
 #hub[data-page=coll] .hub-scene,#hub[data-page=coll] #hubBanner,#hub[data-page=miss] .hub-scene,#hub[data-page=miss] #hubBanner,#hub[data-page=cal] .hub-scene,#hub[data-page=cal] #hubBanner{display:none}
-#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub[data-page=soul] #hubBanner{display:none}
+#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub[data-page=soul] #hubBanner{display:none}#hub:not([data-page=ach]) #hubAch{display:none}#hub[data-page=ach] #hubBanner{display:none}#hubAch{margin-top:14px}#hubAch .hub-card{margin-bottom:14px}#demonImg{cursor:pointer}
 #hubSoul{margin-top:14px}.soul-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .soul-gauge{position:relative;height:16px;border-radius:99px;background:#0008;border:1px solid #8a1c3c;margin:14px 0 6px}.soul-gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#7a0f2c,#c8264f,#ffd25a)}
 .soul-gauge .sm{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#ffffff55}.soul-gauge .sm.ok{background:#ffd25a}.soul-gauge .sm.rdy{background:#fff;box-shadow:0 0 8px #fff}
@@ -571,6 +573,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <div id="hubMiss"></div>
   <div id="hubCal"></div>
   <div id="hubSoul"></div>
+  <div id="hubAch"></div>
 </div>
 </section>
 <header>
@@ -1525,7 +1528,14 @@ function seaGain(n){
     if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>showPromo(s,true),1200)}});
   saveHub();
 }
-const EXCL_ALL=()=>THEMES.concat(SEASONAL);
+/* cartes du croupier : récompense des quatre succès communs les plus durs (champ card de HUB_ACH).
+   Images : images/promo/<id>.webp, à refaire avec gen_promo_art.py DOSSIER <id> quand une illustration arrive. */
+const CROUPIER=[
+  {id:'croupier_tour',name:'Tour de table',desc:'Ouvrir un booster dans chacun des 16 jeux',cr:1,keys:0},
+  {id:'croupier_touche',name:'Touche-à-tout',desc:'Terminer une collection exclusive dans 14 jeux',cr:1,keys:0},
+  {id:'croupier_biblio',name:'Bibliothèque infernale',desc:'Posséder 10 000 cartes différentes, tous jeux confondus',cr:1,keys:0},
+  {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0}];
+const EXCL_ALL=()=>THEMES.concat(SEASONAL,CROUPIER);
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
 function soulPromo(){                                       // carte promo au hasard d'un jeu débloqué qui en a
   const gs=GAME_IDS.filter(g=>gameOpen(g)&&promoPool(g).length);if(!gs.length){HUB.coins+=500;saveHub();toast('Aucun jeu débloqué n\'a de promos : +500 🪙 à la place');return}
@@ -1605,7 +1615,7 @@ function checkThemes(onlyG){
 function showPromo(th,isNew){
   let o=$('promoLB');if(o)o.remove();
   o=document.createElement('div');o.id='promoLB';
-  o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.from?'🎄 Cadeau de fin d\'année ! 🎄':'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
+  o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.cr?'🎩 Carte du croupier ! 🎩':th.from?'🎄 Cadeau de fin d\'année ! 🎄':'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(document.body.dataset.view==='hub')renderHub()}};
   document.body.appendChild(o);if(isNew)beep([523,659,784,1047,1319]);
 }
@@ -2250,7 +2260,7 @@ function showPack(){
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
-  if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;soulGain(1);seaGain(1)}
+  if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
   if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
@@ -2271,6 +2281,7 @@ function showPack(){
     statsPackDone(cur);
     autoSellRun();
     checkAch();
+    hubPackDone(cur);
   }
 }
 /* ---------- Commentaires du lièvre en direct : grand croupier sur PC (au choix), petite tête pixel animée ailleurs ---------- */
@@ -3593,25 +3604,124 @@ function doTrade(g,t){
   say('Un plaisir de faire affaire avec toi. Tes doublons iront… quelque part. Ne pose pas de questions.','','heureux');
 }
 /* ---------- succès de la boutique (communs à tous les jeux) ---------- */
+/* Un succès est atteint quand p(HUB) >= n. rw = {coins,keys,prize (boosters reflet),card (id de CROUPIER)}.
+   Les identifiants (id) sont enregistrés dans HUB.hach : ne pas les renommer, sinon la récompense serait donnée deux fois.
+   hide:1 = succès caché, affiché « ??? » tant qu'il n'est pas trouvé. */
+const HACH_CATS=[['voyage','🧭 Voyager entre les jeux'],['coll','📚 Collectionner partout'],['luck','🎲 Chance et malchance'],['shop','🤝 Avec le croupier'],['tourn','🏆 Les samedis de tournoi'],['hidden','❓ Succès cachés']];
+const hubPlayed=()=>GAME_IDS.filter(g=>(SAVES[g].packs||0)>0).length;
+const hubUnlocked=()=>GAME_IDS.filter(g=>lockState().games[g]).length;
+const hubExclGames=()=>{const s=new Set();THEMES.forEach(t=>{if(HUB.excl[t.id])themeGames(t).forEach(g=>s.add(g))});return s.size};   // une collection commune (MLP) compte pour ses deux jeux
+function hubUniq(){                                       // cartes différentes, tous jeux (une variante seule compte, comme dans chaque jeu)
+  let n=0;GAME_IDS.forEach(g=>{const sv=SAVES[g],cards=GAMES[g].CARD,ov=sv.ownedVariants||{};
+    for(const id in sv.col)if(sv.col[id]>0&&cards[id])n++;
+    for(const id in ov)if(!(sv.col[id]>0)&&cards[id]&&Object.values(ov[id]||{}).some(x=>x>0))n++});
+  return n;
+}
+const hubKinds=()=>ALL_VARIANTS.filter(v=>GAME_IDS.some(g=>(SAVES[g].variantKinds||{})[v])).length;
+const hubTopGames=()=>GAME_IDS.filter(g=>(SAVES[g].tops||0)>0).length;
+const tournWon=r=>!!r&&(r.rank?r.rank===1:r.w>=4);         // anciens tournois : pas de classement, 4 victoires = 1re place
+const hubTournGames=h=>{const s=new Set();Object.values(h.tourn||{}).forEach(d=>Object.keys(d).forEach(g=>{if(tournWon(d[g]))s.add(g)}));return s.size};
+const egg=k=>h=>(h.eggs&&h.eggs[k])?1:0;
 const HUB_ACH=[
-  ['rich','Trésorier','Avoir 3 000 pièces en même temps',100,h=>h.coins>=3000],
-  ['rich2','Coffre-fort','Avoir 10 000 pièces en même temps',300,h=>h.coins>=10000],
-  ['daily7','Fidèle','Récupérer 7 bonus du jour',100,h=>(h.dailyN||0)>=7],
-  ['daily30','Âme dévouée','Récupérer 30 bonus du jour',400,h=>(h.dailyN||0)>=30],
-  ['keys5','Trousseau','Avoir 5 clefs en même temps',100,h=>h.keys>=5],
-  ['games2','Curiosité','Débloquer 2 jeux',150,h=>Object.keys(lockState().games).length>=2],
-  ['gamesAll','Collectionneuse universelle','Débloquer tous les jeux',500,h=>GAME_IDS.every(gameOpen)],
-  ['tourn1','Premier tournoi','Participer à un tournoi local',50,h=>Object.values(h.tourn||{}).some(d=>Object.keys(d).length)],
-  ['tournWin','Invaincue','Finir un tournoi 4–0',300,h=>Object.values(h.tourn||{}).some(d=>Object.values(d).some(r=>r.w>=4))],
-  ['excl1','Exclusivité','Obtenir une carte promo exclusive',200,h=>Object.keys(h.excl||{}).length>=1],
-  ['excl5','Vitrine du démon','Obtenir 5 cartes promo exclusives',600,h=>Object.keys(h.excl||{}).length>=5],
-  ['trade1','Affaire conclue','Faire un échange avec le démon',50,h=>(h.trades||0)>=1],
-  ['trade10','Marchandage','Faire 10 échanges avec le démon',250,h=>(h.trades||0)>=10],
-  ['pact','Pacte signé','Signer le pacte du démon',20,h=>!!h.pact]
+  {id:'games2',cat:'voyage',nm:'Curiosité',ds:'Débloquer 2 jeux',n:2,p:hubUnlocked,rw:{coins:150}},
+  {id:'gamesAll',cat:'voyage',nm:'Trousseau complet',ds:'Débloquer tous les jeux',n:GAME_IDS.length,p:hubUnlocked,rw:{coins:500,keys:3}},
+  {id:'tour5',cat:'voyage',nm:'Tour de table I',ds:'Ouvrir un booster dans 5 jeux',n:5,p:hubPlayed,rw:{coins:200,keys:1}},
+  {id:'tour10',cat:'voyage',nm:'Tour de table II',ds:'Ouvrir un booster dans 10 jeux',n:10,p:hubPlayed,rw:{coins:600,keys:2}},
+  {id:'tour16',cat:'voyage',nm:'Tour de table III',ds:'Ouvrir un booster dans les 16 jeux',n:16,p:hubPlayed,rw:{coins:1000,card:'croupier_tour'}},
+  {id:'eclectic',cat:'voyage',nm:'Soirée éclectique',ds:'Ouvrir 5 jeux différents dans la même journée',n:5,p:h=>h.dayG&&h.dayG.d===todayStr()?Object.keys(h.dayG.g).length:0,rw:{coins:300,keys:1}},
+  {id:'excl1',cat:'coll',nm:'Exclusivité',ds:'Obtenir une carte promo exclusive',n:1,p:h=>Object.keys(h.excl||{}).length,rw:{coins:200}},
+  {id:'excl5',cat:'coll',nm:'Vitrine du démon',ds:'Obtenir 5 cartes promo exclusives',n:5,p:h=>Object.keys(h.excl||{}).length,rw:{coins:600}},
+  {id:'touche3',cat:'coll',nm:'Touche-à-tout I',ds:'Terminer une collection exclusive dans 3 jeux',n:3,p:hubExclGames,rw:{coins:500,keys:1}},
+  {id:'touche7',cat:'coll',nm:'Touche-à-tout II',ds:'Terminer une collection exclusive dans 7 jeux',n:7,p:hubExclGames,rw:{coins:1200,keys:3}},
+  {id:'touche14',cat:'coll',nm:'Touche-à-tout III',ds:'Terminer une collection exclusive dans 14 jeux',n:14,p:hubExclGames,rw:{coins:3000,card:'croupier_touche'}},
+  {id:'biblio1',cat:'coll',nm:'Bibliothèque infernale I',ds:'Posséder 1 000 cartes différentes, tous jeux confondus',n:1000,p:hubUniq,rw:{coins:300,keys:1}},
+  {id:'biblio5',cat:'coll',nm:'Bibliothèque infernale II',ds:'Posséder 5 000 cartes différentes, tous jeux confondus',n:5000,p:hubUniq,rw:{coins:1500,keys:3}},
+  {id:'biblio10',cat:'coll',nm:'Bibliothèque infernale III',ds:'Posséder 10 000 cartes différentes, tous jeux confondus',n:10000,p:hubUniq,rw:{coins:4000,card:'croupier_biblio'}},
+  {id:'rainbow',cat:'luck',nm:'Arc-en-ciel',ds:`Obtenir les ${ALL_VARIANTS.length} reflets au moins une fois, tous jeux confondus`,n:ALL_VARIANTS.length,p:hubKinds,rw:{coins:800,keys:2}},
+  {id:'stars5',cat:'luck',nm:'Pluie d\'étoiles',ds:'Obtenir une carte de rareté maximale dans 5 jeux différents',n:5,p:hubTopGames,rw:{coins:600,keys:1}},
+  {id:'house',cat:'luck',nm:'La maison gagne toujours',ds:'Ouvrir 20 boosters d\'affilée sans carte de rareté maximale',n:20,p:h=>h.dry||0,rw:{prize:1},mood:'arrogant',
+    line:'Vingt boosters, et pas une seule merveille. La maison gagne toujours, petite âme… Allez, sèche tes larmes : un booster reflet t\'attend au comptoir. Ne le dis à personne.'},
+  {id:'pact',cat:'shop',nm:'Pacte signé',ds:'Signer le pacte du démon',n:1,p:h=>h.pact?1:0,rw:{coins:20}},
+  {id:'daily7',cat:'shop',nm:'Client fidèle I',ds:'Récupérer 7 bonus du jour',n:7,p:h=>h.dailyN||0,rw:{coins:100}},
+  {id:'daily30',cat:'shop',nm:'Client fidèle II',ds:'Récupérer 30 bonus du jour',n:30,p:h=>h.dailyN||0,rw:{coins:400}},
+  {id:'daily100',cat:'shop',nm:'Client fidèle III',ds:'Récupérer 100 bonus du jour',n:100,p:h=>h.dailyN||0,rw:{coins:1500,card:'croupier_fidele'}},
+  {id:'trade1',cat:'shop',nm:'Affaire conclue',ds:'Faire un échange avec le démon',n:1,p:h=>h.trades||0,rw:{coins:50}},
+  {id:'trade10',cat:'shop',nm:'Marchandage',ds:'Faire 10 échanges avec le démon',n:10,p:h=>h.trades||0,rw:{coins:250}},
+  {id:'rich',cat:'shop',nm:'Trésorier',ds:'Avoir 3 000 pièces en même temps',n:3000,p:h=>h.coins,rw:{coins:100}},
+  {id:'rich2',cat:'shop',nm:'Coffre-fort',ds:'Avoir 10 000 pièces en même temps',n:10000,p:h=>h.coins,rw:{coins:300}},
+  {id:'keys5',cat:'shop',nm:'Trousseau',ds:'Avoir 5 clefs en même temps',n:5,p:h=>h.keys,rw:{coins:100}},
+  {id:'tourn1',cat:'tourn',nm:'Premier tournoi',ds:'Participer à un tournoi local',n:1,p:h=>Object.values(h.tourn||{}).some(d=>Object.keys(d).length)?1:0,rw:{coins:50}},
+  {id:'king1',cat:'tourn',nm:'Roi du samedi I',ds:'Gagner un tournoi',n:1,p:hubTournGames,rw:{coins:300,keys:1}},
+  {id:'king5',cat:'tourn',nm:'Roi du samedi II',ds:'Gagner un tournoi avec 5 jeux différents',n:5,p:hubTournGames,rw:{coins:2000,keys:3}},
+  {id:'tournWin',cat:'tourn',nm:'Invaincue',ds:'Finir un tournoi 4–0',n:1,p:h=>Object.values(h.tourn||{}).some(d=>Object.values(d).some(r=>r.w>=4))?1:0,rw:{coins:300}},
+  {id:'eggPet',cat:'hidden',hide:1,nm:'Bas les pattes',ds:'Caresser le croupier 10 fois',n:1,p:egg('pet'),rw:{coins:250,keys:1},mood:'agace',line:'Dix fois. Tu m\'as caressé dix fois. Prends ça et n\'en parlons plus… Derrière l\'oreille gauche, la prochaine fois.'},
+  {id:'egg666',cat:'hidden',hide:1,nm:'Le compte est bon',ds:'Avoir exactement 666 pièces',n:1,p:egg('n666'),rw:{coins:250,keys:1},mood:'seducteur',line:'Six cent soixante-six pièces, tout rond. Voilà une bourse qui a du goût.'},
+  {id:'eggMidnight',cat:'hidden',hide:1,nm:'L\'heure du pacte',ds:'Ouvrir un booster entre minuit et une heure',n:1,p:egg('midnight'),rw:{coins:250,keys:1},mood:'charmant',line:'Minuit passé… L\'heure où les contrats se signent tout seuls. Je t\'attendais.'},
+  {id:'egg13',cat:'hidden',hide:1,nm:'Même pas peur',ds:'Ouvrir un booster un vendredi 13',n:1,p:egg('fri13'),rw:{coins:250,keys:1},mood:'heureux',line:'Un vendredi 13 ! Les autres se cachent, toi tu déchires du plastique. Je t\'adore.'},
+  {id:'eggTwins',cat:'hidden',hide:1,nm:'Coup double',ds:'Trouver deux cartes de rareté maximale dans le même booster (hors God Pack)',n:1,p:egg('twins'),rw:{coins:250,keys:1},mood:'surpris',line:'Deux merveilles dans le même paquet ?! Je vais devoir parler à mon fournisseur.'}
 ];
+const setEgg=k=>{HUB.eggs=HUB.eggs||{};if(!HUB.eggs[k]){HUB.eggs[k]=Date.now();return true}return false};
+const achFr=n=>n.toLocaleString('fr-FR');
+const achGift=a=>[a.rw.coins&&`+${achFr(a.rw.coins)} 🪙`,a.rw.keys&&`+${a.rw.keys} 🗝️`,a.rw.prize&&`${a.rw.prize} booster reflet`,a.rw.card&&'🎩 carte'].filter(Boolean).join(' · ');
+const croupierSays=(txt,mood)=>{if(document.body.dataset.view==='hub')say(txt,'',mood);else bunny(txt,mood)};
+function promoSoon(th){if($('promoLB'))setTimeout(()=>promoSoon(th),1200);else showPromo(th,true)}   // attend la fin du gros plan en cours
 function checkHubAch(){
   if(!HUB.hach){HUB.hach={};GAME_IDS.forEach(g=>{const a=(SAVES[g]||{}).ach||{};if(a.rich)HUB.hach.rich=1;if(a.daily7)HUB.hach.daily7=1})}   // déjà gagnés dans un jeu : pas de double récompense
-  HUB_ACH.forEach(([id,nm,ds,rw,t])=>{if(!HUB.hach[id]&&t(HUB)){HUB.hach[id]=1;HUB.coins+=rw;toast(`🏆 ${nm} — +${rw} 🪙`);beep([660,880,1100])}});saveHub();
+  if(HUB.coins===666)setEgg('n666');
+  const got=HUB_ACH.filter(a=>!HUB.hach[a.id]&&a.p(HUB)>=a.n);
+  if(!got.length){saveHub();return}
+  got.forEach(a=>{
+    HUB.hach[a.id]=Date.now();HUB.coins+=a.rw.coins||0;HUB.keys+=a.rw.keys||0;
+    if(a.rw.prize)HUB.prizes.push({g:gameOpen(HUB.lastG)?HUB.lastG:GAME_IDS.find(gameOpen)||GAME_IDS[0],k:null,n:a.rw.prize,reflet:true,label:`Booster reflet (${a.nm})`});
+    if(a.rw.card&&!HUB.excl[a.rw.card]){HUB.excl[a.rw.card]=Date.now();setTimeout(()=>promoSoon(CROUPIER.find(c=>c.id===a.rw.card)),900)}
+  });
+  saveHub();
+  if(got.length>3){                                       // première visite après l'ajout de succès : un seul message
+    const c=got.reduce((s,a)=>s+(a.rw.coins||0),0),k=got.reduce((s,a)=>s+(a.rw.keys||0),0);
+    toast(`🏆 ${got.length} succès de la boutique d'un coup — +${achFr(c)} 🪙${k?` · +${k} 🗝️`:''}`);
+  }else got.forEach(a=>toast(`🏆 ${a.nm} — ${achGift(a)}`));
+  beep([660,880,1100]);if(S)updCoins();
+  const l=got.find(a=>a.line);if(l)setTimeout(()=>croupierSays(l.line,l.mood),document.body.dataset.view==='hub'?60:3600);   // en jeu : après son commentaire sur le booster
+}
+function hubPackOpen(){                                   // à chaque booster ouvert
+  const d=new Date(),td=todayStr();
+  if(!HUB.dayG||HUB.dayG.d!==td)HUB.dayG={d:td,g:{}};
+  HUB.dayG.g[G.id]=1;
+  if(d.getHours()===0)setEgg('midnight');
+  if(d.getDate()===13&&d.getDay()===5)setEgg('fri13');
+}
+function hubPackDone(pack){                               // toutes les cartes retournées : rien n'est dévoilé avant
+  const tops=pack.items.filter(i=>i.card.t==='top').length;
+  HUB.dry=tops?0:(HUB.dry||0)+1;
+  if(tops>1&&!pack.isGodPack)setEgg('twins');
+  checkHubAch();
+}
+function petDemon(){                                      // clic sur le croupier
+  if(!HUB.pact)return;
+  HUB.pet=(HUB.pet||0)+1;saveHub();
+  if(HUB.pet===10&&setEgg('pet')){checkHubAch();return}
+  if(HUB.pet%10===5)say('On touche avec les yeux, petite âme. Ce gilet est en soie.','','agace');
+  else setMood(['charmant','surpris','arrogant','seducteur'][HUB.pet%4],2500);
+}
+/* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
+const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
+const crProg=t=>{const a=crAch(t);return `${achFr(Math.min(a.n,a.p(HUB)))} / ${achFr(a.n)}`};
+const crRow=()=>`<div class="cr-grid">${CROUPIER.map(t=>{const ok=!!HUB.excl[t.id];return `<div class="ex${ok?' ok':''}" data-ex="${t.id}" title="${esc(t.desc)}"><img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" loading="lazy"><b>${ok?'🏅 ':'🔒 '}${esc(t.name)}</b>${ok?'Obtenue':crProg(t)}</div>`}).join('')}</div>`;
+function achTile(a){
+  const ok=!!HUB.hach[a.id];
+  if(a.hide&&!ok)return `<div class="ha sec"><b>❓ ???</b><em>${achGift(a)}</em><span>Le croupier sait. Il ne dira rien.</span></div>`;
+  const v=ok?a.n:Math.min(a.n,a.p(HUB));
+  return `<div class="ha${ok?' ok':''}${a.hide?' sec':''}"><b>${ok?'🏆':'🔒'} ${esc(a.nm)}</b><em>${achGift(a)}</em><span>${esc(a.ds)}${!ok&&a.n>1?` · <b style="font-size:13px">${achFr(v)} / ${achFr(a.n)}</b>`:''}</span>${ok&&a.line?`<i class="ln">« ${esc(a.line)} »</i>`:''}${!ok&&a.n>1?`<div class="bar"><i style="width:${v/a.n*100}%"></i></div>`:''}</div>`;
+}
+function hubAchCard(){
+  const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
+  const near=HUB_ACH.filter(a=>!HUB.hach[a.id]&&!a.hide).map(a=>[a,Math.min(1,a.p(HUB)/a.n)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3);
+  return `<div class="hub-card"><h3>🏆 Succès de la boutique — ${n} / ${HUB_ACH.length}</h3><div class="sub">Communs à tous les jeux. Les quatre plus durs cachent une carte exclusive du croupier.</div>${near.length?`<div class="hach">${near.map(x=>achTile(x[0])).join('')}</div>`:''}<div style="margin-top:10px"><button data-hgo="ach">🔍 Voir tous les succès</button></div></div>`;
+}
+function hubAchHtml(){
+  const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
+  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${CROUPIER.filter(t=>HUB.excl[t.id]).length} / ${CROUPIER.length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
+    HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
   if(!$('promoLB'))checkThemes();
@@ -3663,14 +3773,13 @@ function renderHub(){
       <div class="acts" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${ready?`<button class="blood" id="soulClaim">📜 Réclamer mon cadeau</button>`:''}<button data-hgo="soul">🔍 Voir le contrat en entier</button></div></div>`);}
   {const recent=(HUB.news||[]).filter(n=>Date.now()-n.at<14*864e5);
     if(recent.length)box.push(`<div class="hub-card event"><h3>📰 Nouveautés de la boutique</h3>${recent.map(n=>`<div class="sub" style="margin-top:6px"><b>${new Date(n.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b><br>${newsLines(n).join('<br>')}</div>`).join('')}</div>`);}
-  {const n=HUB_ACH.filter(a=>HUB.hach[a[0]]).length;
-    box.push(`<div class="hub-card"><h3>🏆 Succès de la boutique — ${n} / ${HUB_ACH.length}</h3><div class="sub">Communs à tous les jeux : portefeuille, fidélité, clefs, tournois, échanges.</div><details><summary class="sub" style="cursor:pointer;margin-top:6px">Voir la liste</summary><div class="hub-ach">${HUB_ACH.map(([id,nm,ds,rw])=>`<div class="${HUB.hach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${HUB.hach[id]?'🏆':'🔒'} ${esc(nm)}</b><br>${esc(ds)}</div>`).join('')}</div></details></div>`);}
+  box.push(hubAchCard());
   if(HUB.prizes.length){
     box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
-  $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();
+  $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
   $('hubDoors').innerHTML=GAME_IDS.map(g=>{
@@ -3790,16 +3899,16 @@ function hubCollHtml(){
       <div class="tiers">${[...TIERS].reverse().filter(t=>per[t][1]).map(t=>`<span class="${per[t][0]===per[t][1]?'full':''}" title="${esc(G0.tierLabels[t])}">${esc(tierLbl(g,t))} ${per[t][0]}/${per[t][1]}</span>`).join('')}</div></div></div>`;
   }).join('');
   const ex=EXCL_ALL(),got=ex.filter(t=>HUB.excl[t.id]).length,byG={};
-  ex.forEach(t=>(byG[t.g||'_']=byG[t.g||'_']||[]).push(t));
-  const exHtml=Object.keys(byG).sort((a,b)=>a==='_'?-1:b==='_'?1:GAME_IDS.indexOf(a)-GAME_IDS.indexOf(b)).map(g=>`<div class="ex-h">${g==='_'?'🎄 Événements':`${GAMES[g]?GAMES[g].icon+' '+esc(GAMES[g].short):esc(g)}`}</div><div class="ex-grid">${byG[g].map(t=>{
+  ex.forEach(t=>{const k=t.g||(t.cr?'_c':'_');(byG[k]=byG[k]||[]).push(t)});
+  const exHtml=Object.keys(byG).sort((a,b)=>a[0]==='_'||b[0]==='_'?(b[0]==='_')-(a[0]==='_')||a.length-b.length:GAME_IDS.indexOf(a)-GAME_IDS.indexOf(b)).map(g=>`<div class="ex-h">${g==='_'?'🎄 Événements':g==='_c'?'🎩 Cartes du croupier':`${GAMES[g]?GAMES[g].icon+' '+esc(GAMES[g].short):esc(g)}`}</div><div class="ex-grid">${byG[g].map(t=>{
       const ok=!!HUB.excl[t.id];let pr='';
-      if(!ok){if(t.m){const p=themeProgress(t);pr=p?`${p.n} / ${p.m.length} personnages${p.abs?` · 🔒 ${p.abs} absent${p.abs>1?'s':''} du jeu`:''}`:''}else pr=`${Math.min(t.n,(HUB.sea&&HUB.sea[t.id])||0)} / ${t.n} boosters`}
+      if(!ok){if(t.m){const p=themeProgress(t);pr=p?`${p.n} / ${p.m.length} personnages${p.abs?` · 🔒 ${p.abs} absent${p.abs>1?'s':''} du jeu`:''}`:''}else if(t.cr)pr=crProg(t);else pr=`${Math.min(t.n,(HUB.sea&&HUB.sea[t.id])||0)} / ${t.n} boosters`}
       return `<div class="ex${ok?' ok':''}" data-ex="${t.id}"><img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" loading="lazy"><b>${ok?'🏅 ':'🔒 '}${esc(t.name)}</b>${ok?'Obtenue':pr}</div>`}).join('')}</div>`).join('');
   const openN=GAME_IDS.filter(gameOpen).length;
   return `<div class="hub-card"><h3>📚 Ma collection — ${fr(O)} / ${fr(T)} cartes</h3><div class="sub">Tous tes jeux d'un coup d'œil. Clique sur un jeu pour ouvrir sa collection détaillée.</div>
     <div class="coll-sum"><div><b>${pcT(O,T)} %</b><span>de toutes les cartes</span></div><div><b>${fr(HUB.soul||0)}</b><span>boosters ouverts</span></div><div><b>${got} / ${ex.length}</b><span>exclusivités</span></div><div><b>${openN} / ${GAME_IDS.length}</b><span>jeux débloqués</span></div><div><b>${fr(nFav)}</b><span>favoris</span></div></div>
     <div class="cg-grid">${tiles}</div></div>
-  <div class="hub-card"><h3>🏅 Exclusivités du démon — ${got} / ${ex.length}</h3><div class="sub">Cartes promo inventées par le démon : réunis une équipe complète (ou finis un événement) pour la recevoir. Clique sur une carte grisée pour voir ce qu'il faut réunir.</div>${exHtml}</div>
+  <div class="hub-card"><h3>🏅 Exclusivités du démon — ${got} / ${ex.length}</h3><div class="sub">Cartes promo inventées par le démon : réunis une équipe complète, finis un événement ou décroche un grand succès de la boutique pour la recevoir. Clique sur une carte grisée pour voir ce qu'il faut réunir.</div>${exHtml}</div>
   <div class="hub-card"><h3>★ Favoris de tous les jeux${nFav?` — ${fr(nFav)}`:''}</h3>${favs.length?`<div class="fav-row">${favs.map(([g,c])=>{let u='';try{u=(GAMES[g].imgs(c)||[])[0]||''}catch(e){}return `<img src="${esc(u)}" alt="${esc(c.nm)}" title="${GAMES[g].icon} ${esc(c.nm)}" loading="lazy" data-fav="${g}|${esc(c.id)}">`}).join('')}</div>${nFav>favs.length?`<div class="sub" style="margin-top:6px">… et ${nFav-favs.length} autres dans la Vitrine de chaque jeu.</div>`:''}`:'<div class="sub">Aucun favori pour l\'instant : dans un jeu, ouvre une carte en grand et appuie sur « ☆ Ajouter aux favoris ».</div>'}</div>`;
 }
 /* ---------- pages du hub ---------- */
@@ -3913,6 +4022,7 @@ $('hubDaily').onclick=()=>{
   const c=GCFG(GAME_IDS[0]);HUB.lastDaily=todayStr();HUB.dailyN=(HUB.dailyN||0)+1;HUB.coins+=c.daily;saveHub();
   toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);dailyKey();renderHub();say('Voilà ta ration du jour. Reviens demain… tu reviendras, je le sais.','','seducteur');
 };
+$('demonImg').onclick=petDemon;
 $('btnHub').onclick=showHub;
 showHub();
 
