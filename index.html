@@ -46,7 +46,7 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 .pack.tear{animation:tear .7s forwards}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes tear{30%{transform:scale(1.15) rotate(3deg)}60%{transform:scale(1.2) rotate(-3deg);filter:brightness(2)}100%{transform:scale(1.6);opacity:0;filter:brightness(4)}}
-.hint{color:var(--dim);font-size:14px;text-align:center;max-width:620px}
+.hint{color:#c3c8da;text-shadow:0 1px 3px #000,0 0 8px #000;font-size:14px;text-align:center;max-width:620px}
 .god-banner{font-weight:800;letter-spacing:2px;color:#111;background:linear-gradient(90deg,#ffd25a,#fff3b0,#ff9a3c,#ffd25a);padding:6px 18px;border-radius:99px;box-shadow:0 0 24px #ffd25aaa;animation:pop .7s}
 
 /* ----- cartes ----- */
@@ -173,7 +173,7 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 #bunny.m-heureux img{animation:bnHop .45s ease 2}#bunny.m-surpris img{animation:bnShake .12s linear 5}#bunny.m-triste:not(.big) img{filter:saturate(.6) brightness(.85);transform:translateY(4px)}
 @keyframes bnHop{50%{transform:translateY(-10px)}}@keyframes bnShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 #lbX{position:absolute;top:12px;right:12px;z-index:20}
-footer{color:var(--dim);font-size:12px;text-align:center;padding:20px}
+footer{color:#b4bace;text-shadow:0 1px 3px #000,0 0 8px #000;font-size:12px;text-align:center;padding:20px}
 
 /* ===== variantes : élément .vfx dédié (indépendant du holo et de la brillance des raretés) ===== */
 .vfx{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit}
@@ -371,13 +371,17 @@ body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76
 #hub{display:none}
 body[data-view=hub] #hub{display:block}
 body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,body[data-view=hub] #backupBar{display:none!important}
-/* décor de la boutique : image fixe derrière le contenu ; data-skin (tenue du jour, voir SKINS) choisit la version, l'orientation choisit PC ou téléphone */
-#hub[data-skin]{--decor:url(images/boutique-pc.webp)}
-#hub[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
-#hub[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
-@media(orientation:portrait){#hub[data-skin]{--decor:url(images/boutique-tel.webp)}#hub[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}#hub[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}}
-#hub::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b071080),var(--decor,none) center/cover no-repeat}
-#hub{isolation:isolate;min-height:100vh;background:#0b0710;color:#f3e9ee;padding:18px 14px 60px}
+/* décor : image fixe derrière la boutique et les pages des jeux ; data-skin de body (tenue du jour, voir SKINS) choisit la version, l'orientation choisit PC ou téléphone */
+body[data-skin]{--decor:url(images/boutique-pc.webp)}
+body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
+body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
+@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}}
+body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--voile),var(--decor,none) center/cover no-repeat}
+/* voile : léger dans la boutique, plus dense et teinté par la couleur du jeu (ou du thème choisi) autour des cartes ; le thème AMOLED garde son noir pur */
+body{--voile:linear-gradient(180deg,color-mix(in srgb,var(--bg) 58%,transparent),color-mix(in srgb,var(--bg) 74%,transparent))}
+body[data-view=hub]{--voile:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b071080)}
+body[data-theme=amoled]:not([data-view=hub])::before{display:none}
+#hub{min-height:100vh;color:#f3e9ee;padding:18px 14px 60px}
 .hub-wrap{max-width:1180px;margin:0 auto}
 .hub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:#ffd9a0}
@@ -564,7 +568,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
-    <div class="demon"><img id="demonImg" draggable="false" src="images/demon.webp" width="864" height="1152" alt="Le démon croupier à tête de lièvre, en gilet, des cartes à la main" decoding="async"></div>
+    <div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div>
     <div class="bubble" id="hubBubble"></div>
   </div>
   <div class="doors" id="hubDoors"></div>
@@ -2296,10 +2300,11 @@ function bunny(txt,mood){
   const big=BUNNY_BIG();
   if(el&&el._big!==big){el.remove();el=null}
   if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>el.classList.remove('on');void el.offsetWidth}
-  if(big){const l=skinMoods(),u=l[mood==='neutre'?'charmant':mood]||l.charmant||l.neutre,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
-  el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'neutre');
+  if(big){const l=skinMoods(),u=l[mood]||l.charmant,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
+  el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'charmant');
   clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55));
 }
+function hushBunny(){const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
 function bunnyFlip(cur,item,info){
   cur._b=cur._b||{n:0,v:[],said:0};const B=cur._b;
@@ -2319,7 +2324,7 @@ function bunnyEnd(cur){
   else if(best===4){t=bPick([`${nm}, rien que ça. Je savais que tu reviendrais pour ce frisson.`,`Joli tirage. ${nm} te va à ravir.`,`${nm}… La dopamine, c'est bon, hein ? Un autre ?`]);m='heureux'}
   else if(topV){t=bPick(['Un reflet rare dans un booster ordinaire. Le hasard a du goût.','Ce reflet-là, je le vends très cher d\'habitude. Garde-le précieusement.']);m='heureux'}
   else if(best===3||nv){t=bPick([`Pas mal. ${nm} fera bonne figure dans ton classeur.`,`${nm}${nv?` et ${nv} reflet${nv>1?'s':''}`:''}. Correct… mais tu peux faire mieux.`,'Honnête. Ni trop, ni trop peu. Le prochain sera le bon, j\'en suis sûr.']);m='arrogant'}
-  else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='neutre'}
+  else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='charmant'}
   else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
   setTimeout(()=>bunny(t,m),450);
 }
@@ -2569,7 +2574,7 @@ $('btnReset').onclick=()=>{
 const TABS=[['open','Ouverture'],['coll','Collection'],['binder','Classeur'],['vit','Vitrine'],['shop','Boutique'],['stats','Stats'],['ach','Succès'],['opt','Options']];
 let curTab='open';
 TABS.forEach(([id,label])=>{const b=document.createElement('button');b.id='tab_'+id;b.textContent=label;b.onclick=()=>tab(id);$('nav').appendChild(b)});
-function tab(w){
+function tab(w){hushBunny();
   curTab=w;
   TABS.forEach(([id])=>{$('s_'+id).classList.toggle('hidden',id!==w);$('tab_'+id).classList.toggle('on',id===w)});
   $('btnPack').classList.toggle('offtab',w!=='open');$('btnBox').classList.toggle('offtab',w!=='open');   // gardent leur place : l'en-tête ne bouge plus d'un onglet à l'autre
@@ -2628,7 +2633,7 @@ window.addEventListener('storage',e=>{          // deux onglets ouverts : on sui
   }
 });
 
-function setGame(id){
+function setGame(id){hushBunny();
   if(!GAMES[id])return;
   closeLB();
   G=GAMES[id];S=SAVES[id];C=G.cfg;
@@ -3539,19 +3544,18 @@ const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAM
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeurs et tenues du démon croupier (images/demon-*.webp, préparées par gen_mascotte.py).
    Tenue : from/to = MM-JJ inclus, chaque année ; la première qui couvre la date du jour est portée, sinon la tenue habituelle.
-   moods = moodSet(préfixe) si la tenue a ses 8 expressions, sinon {neutre:'…'} : une humeur absente garde l'image neutre de la tenue. */
-const moodSet=b=>({neutre:`images/${b}.webp`,...Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]))});
+   moods = moodSet(préfixe), les 8 expressions de la tenue ; « charmant » est la pose de repos et remplace toute humeur absente. */
+const moodSet=b=>Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]));
 const MOODS=moodSet('demon');
 const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:moodSet('demon-noel')},
  {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')}];
 const skinNow=()=>{const t=todayMD();return SKINS.find(s=>s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to)};
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
-const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if($('hub').dataset.skin!==id)$('hub').dataset.skin=id};   // décor de la boutique assorti (CSS #hub[data-skin=…])
+const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id)document.body.dataset.skin=id};   // décor assorti (CSS body[data-skin=…])
 setDecor();
 const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp'],bss:['images/games/bss.webp']};
 Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
-let moodUntil=0;
-function setMood(m,ms=9000){const im=$('demonImg');if(!im)return;setDecor();if(m)moodUntil=ms?Date.now()+ms:0;else if(Date.now()<=moodUntil)return;const l=skinMoods(),u=l[m]||l.neutre;if(im.getAttribute('src')!==u)im.src=u;im.parentNode.className='demon'+(m?' m-'+m:'')}
+function setMood(m){const im=$('demonImg');if(!im)return;setDecor();const l=skinMoods(),k=l[m]?m:'charmant';if(im.getAttribute('src')!==l[k])im.src=l[k];im.parentNode.className='demon m-'+k}   // sans humeur : charmant (au repos)
 function hubSyncTimer(){                                 // même calcul que syncTimer, sans dépendre du jeu affiché
   const c=GCFG(GAME_IDS[0]),max=Math.max(1,c.timerMaxCharges|0),int=Math.max(1000,c.timerIntervalMs),tm=HUB.timer,now=Date.now();
   if(tm.charges>=max){tm.lastRechargeAt=now;return {max,int,left:0}}
@@ -3574,7 +3578,7 @@ function strengthOf(g){                                  // force de ta collecti
   return Math.min(1,own/best.length*3);
 }
 let hubTick=null;
-function showHub(page){const bn=$('bunny');if(bn)bn.classList.remove('on');
+function showHub(page){hushBunny();
   closeLB&&closeLB();hubSetPage(typeof page==='string'?page:'home');if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
   renderHub();if(HUB.amb){ambStart();chime()}
@@ -3595,7 +3599,8 @@ function renderHubTimer(){
   const d=$('hubDaily'),done=HUB.lastDaily===todayStr();
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
-function say(html,acts='',mood){setMood(mood);if(mood==='arrogant'||mood==='calcul')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
+let sayMood;                                             // humeur de la réplique affichée
+function say(html,acts='',mood){sayMood=mood;setMood(mood);if(mood==='arrogant'||mood==='calcul')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
 /* ---------- échange de doublons avec le démon ---------- */
 const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
 const RAR_ABBR={'Common':'C','Uncommon':'U','Rare':'R','Super Rare':'SR','Legendary':'L','Epic':'E','Enchanted':'Ench','Iconic':'Ico','Promo ★':'PR★','Promo':'PR','Alt Rune':'Rune alt','Token':'Tok','Alt Art':'AA','Special Alt':'SA','Overnumber':'ON','Signature':'Sig','Ultimate':'Ult'};
@@ -3722,19 +3727,23 @@ const PET_STEPS=[
   s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.'}},
  {u:12,m:'agace',l:['Ça suffit.','Mes oreilles ! PAS les oreilles !','Encore un doigt et j\'augmente le prix des displays.','Tu veux vraiment fâcher celui qui garde ton âme ?','Non. Non. Et non.']},
  {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
-let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0;
+let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0,petHtml='',petPrev=null;   // petPrev : ce qu'il disait avant qu'on le touche
+function petRest(ms){                                     // une fois calmé, il reprend sa réplique et son expression d'avant, sauf s'il a parlé d'autre chose entre-temps
+  const b=$('hubBubble');petHtml=b.innerHTML;clearTimeout(petT);
+  petT=setTimeout(()=>{if(b.innerHTML===petHtml&&petPrev){b.innerHTML=petPrev.h;setMood(sayMood=petPrev.m)}},ms);
+}
 function petSay(l,m){
   const p=l.length>1?l.filter(x=>x!==petLast):l;petLast=bPick(p);say(petLast,'',m);
-  const b=$('hubBubble'),h=b.innerHTML;clearTimeout(petT);           // il se remet en place une fois calmé, sauf s'il a parlé d'autre chose entre-temps
-  petT=setTimeout(()=>{if(b.innerHTML===h){moodUntil=0;setMood()}},petSulk>Date.now()?petSulk-Date.now():9000);
+  petRest(petSulk>Date.now()?petSulk-Date.now():9000);
 }
 function petDemon(){                                      // clic sur le croupier
   if(!HUB.pact)return;
   HUB.pet=(HUB.pet||0)+1;saveHub();
+  if($('hubBubble').innerHTML!==petHtml)petPrev={h:$('hubBubble').innerHTML,m:sayMood};
   const now=Date.now(),cross=petHeat>6&&(petSulk?now>=petSulk:now-petAt>PET_CALM);
   if(cross||now-petAt>PET_CALM&&now>=petSulk){petHeat=0;petSulk=0}
   petAt=now;
-  if(HUB.pet===10&&setEgg('pet')){petHeat=9;clearTimeout(petT);checkHubAch();return}
+  if(HUB.pet===10&&setEgg('pet')){petHeat=9;clearTimeout(petT);checkHubAch();setTimeout(()=>petRest(9000),100);return}
   if(petSulk){petSay(['…','Hmpf.','Je ne t\'entends pas.','(Il fixe très fort une étagère.)'],'agace');$('demonImg').parentNode.classList.add('boude');return}
   if(cross){petHeat=2;petSay(['Tu as fini ? Bien. Je te pardonne. Une fois.','Hm. Nous dirons que rien ne s\'est passé.','On reprend de zéro. Doucement, cette fois.'],'triste');return}
   petHeat++;

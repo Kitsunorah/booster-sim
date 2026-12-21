@@ -1,11 +1,9 @@
 """Mascotte (lièvre croupier) : prépare toutes les images à partir des originaux de Norah.
-Usage : python3 gen_mascotte.py sprite.png planche.png logo.png reaction.gif
-        python3 gen_mascotte.py tenue <id> tenue.png sprite.png planche-tenue.png [planche.png]
-          (tenue dessinée sur la même pose que le sprite, planche sur la même grille que l'originale ;
-          si une taille diffère, tout est recalé sur l'original, d'où planche.png)
-- images/demon-<id>.webp et demon-<id>-<humeur>.webp : la même chose dans une autre tenue (à déclarer dans SKINS, index.html et template.html)
-- images/demon.webp : sprite en pied (fond déjà transparent)
-- images/demon-<humeur>.webp : bustes détourés de la planche d'expressions
+Usage : python3 gen_mascotte.py planche.png logo.png reaction.gif
+        python3 gen_mascotte.py tenue <id> planche-tenue.png [planche.png]
+          (même grille que la planche d'origine ; si la taille diffère, tout est recalé sur l'originale, d'où planche.png)
+- images/demon-<humeur>.webp : bustes détourés de la planche d'expressions (« charmant » = au repos)
+- images/demon-<id>-<humeur>.webp : la même chose dans une autre tenue (à déclarer dans SKINS, index.html et template.html)
 - images/demon-pixel.webp (animé) et demon-pixel-fixe.webp : tête pixel des réactions aux tirages
 - icônes de l'appli, images/logo.webp
 Dépendances : pillow, numpy, opencv-python-headless"""
@@ -121,22 +119,6 @@ def icons(path):
     logo.resize((256, 256), Image.LANCZOS).save(f"{IMG}/logo.webp", quality=88, method=6)
 
 
-def outfit(path, sprite):
-    """Tenue sur fond blanc, même pose que le sprite : on reprend la transparence du sprite."""
-    a = np.array(Image.open(sprite).convert("RGBA"))
-    n = np.array(Image.open(path).convert("RGB"))
-    if a.shape[:2] != n.shape[:2]:
-        ref = np.where(a[..., 3:] > 0, (a[..., :3] * (a[..., 3:] / 255.) + 255 - a[..., 3:]), 255).astype(np.uint8)
-        x0, y0, x1, y1 = Image.fromarray(np.where(a[..., 3] > 8, 255, 0).astype(np.uint8)).getbbox()
-        a = a[y0:y1, x0:x1]
-        n = realign(n[..., ::-1].copy(), ref[..., ::-1].copy(), (x0, y0, x1, y1))[..., ::-1]
-    a, n = a.astype(np.float32), n.astype(np.float32)
-    al = a[..., 3:] / 255
-    col = np.clip((n - (1 - al) * 255) / np.maximum(al, .15), 0, 255)
-    col = np.where(al < .6, a[..., :3], col)                    # bords et moustaches : couleurs du sprite, sans liseré blanc
-    return Image.fromarray(np.dstack([col, a[..., 3]]).astype(np.uint8), "RGBA")
-
-
 def busts(sheet, prefix, ref=None):
     s = cv2.imread(sheet)
     if ref and s.shape != (r := cv2.imread(ref)).shape:              # planche d'une autre taille : chaque buste est recalé sur l'original
@@ -150,11 +132,9 @@ def busts(sheet, prefix, ref=None):
 
 if __name__ == "__main__":
     if sys.argv[1] == "tenue":
-        frame(outfit(sys.argv[3], sys.argv[4]), 16).save(f"{IMG}/demon-{sys.argv[2]}.webp", quality=88, method=6)
-        busts(sys.argv[5], f"demon-{sys.argv[2]}", sys.argv[6] if len(sys.argv) > 6 else None)
+        busts(sys.argv[3], f"demon-{sys.argv[2]}", sys.argv[4] if len(sys.argv) > 4 else None)
         sys.exit()
-    sprite, sheet, logo, gif = sys.argv[1:5]
-    frame(Image.open(sprite).convert("RGBA"), 16).save(f"{IMG}/demon.webp", quality=88, method=6)
+    sheet, logo, gif = sys.argv[1:4]
     busts(sheet, "demon")
     pixel_head(gif)
     icons(logo)
