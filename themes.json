@@ -1869,5 +1869,549 @@
     "^Alexander( \\(|,|$)"
    ]
   ]
+ },
+ {
+  "id": "swu_yavin",
+  "g": "swu",
+  "sets": null,
+  "name": "Héros de Yavin",
+  "desc": "Réunir les héros de la bataille de Yavin (Star Wars, épisode IV)",
+  "keys": 2,
+  "color": "#e8c040",
+  "m": [
+   [
+    "Luke",
+    "^(Luke Skywalker) - "
+   ],
+   [
+    "Leia",
+    "^(Leia Organa) - "
+   ],
+   [
+    "Han Solo",
+    "^(Han Solo) - "
+   ],
+   [
+    "Chewbacca",
+    "^(Chewbacca) - "
+   ],
+   [
+    "C-3PO",
+    "^(C-3PO) - "
+   ],
+   [
+    "R2-D2",
+    "^(R2-D2) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_spectres",
+  "g": "swu",
+  "sets": null,
+  "name": "Les Spectres",
+  "desc": "Réunir l'équipage du Ghost (Star Wars Rebels)",
+  "keys": 2,
+  "color": "#e08a3c",
+  "m": [
+   [
+    "Hera",
+    "^(Hera Syndulla) - "
+   ],
+   [
+    "Kanan",
+    "^(Kanan Jarrus) - "
+   ],
+   [
+    "Ezra",
+    "^(Ezra Bridger) - "
+   ],
+   [
+    "Sabine",
+    "^(Sabine Wren) - "
+   ],
+   [
+    "Zeb",
+    "^(Zeb Orrelios|Zeb Orellios) - "
+   ],
+   [
+    "Chopper",
+    "^(Chopper) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_rogue_one",
+  "g": "swu",
+  "sets": null,
+  "name": "Rogue One",
+  "desc": "Réunir l'équipe Rogue One",
+  "keys": 2,
+  "color": "#5fa8c8",
+  "m": [
+   [
+    "Jyn",
+    "^(Jyn Erso) - "
+   ],
+   [
+    "Cassian",
+    "^(Cassian Andor) - "
+   ],
+   [
+    "K-2SO",
+    "^(K-2SO) - "
+   ],
+   [
+    "Chirrut",
+    "^(Chirrut Îmwe) - "
+   ],
+   [
+    "Baze",
+    "^(Baze Malbus) - "
+   ],
+   [
+    "Bodhi",
+    "^(Bodhi Rook) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_bad_batch",
+  "g": "swu",
+  "sets": null,
+  "name": "Le Bad Batch",
+  "desc": "Réunir la Clone Force 99 et Omega",
+  "keys": 2,
+  "color": "#c0392b",
+  "m": [
+   [
+    "Hunter",
+    "^(Hunter) - "
+   ],
+   [
+    "Wrecker",
+    "^(Wrecker) - "
+   ],
+   [
+    "Tech",
+    "^(Tech) - "
+   ],
+   [
+    "Crosshair",
+    "^(Crosshair) - "
+   ],
+   [
+    "Echo",
+    "^(Echo) - "
+   ],
+   [
+    "Omega",
+    "^(Omega) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_inquisitorius",
+  "g": "swu",
+  "sets": null,
+  "name": "L'Inquisitorius",
+  "desc": "Réunir les Inquisiteurs de l'Empire",
+  "keys": 2,
+  "color": "#a01818",
+  "m": [
+   [
+    "Grand Inquisiteur",
+    "^(Grand Inquisitor) - "
+   ],
+   [
+    "Cinquième Frère",
+    "^(Fifth Brother) - "
+   ],
+   [
+    "Deuxième Sœur",
+    "^(Second Sister) - "
+   ],
+   [
+    "Troisième Sœur",
+    "^(Third Sister) - "
+   ],
+   [
+    "Septième Sœur",
+    "^(Seventh Sister) - "
+   ],
+   [
+    "Huitième Frère",
+    "^(Eighth Brother) - "
+   ],
+   [
+    "Neuvième Sœur",
+    "^(Ninth Sister) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_chasseurs",
+  "g": "swu",
+  "sets": null,
+  "name": "Chasseurs de primes",
+  "desc": "Réunir les chasseurs de primes de l'Executor",
+  "keys": 2,
+  "color": "#8a7a4a",
+  "m": [
+   [
+    "Boba Fett",
+    "^(Boba Fett) - "
+   ],
+   [
+    "Bossk",
+    "^(Bossk) - "
+   ],
+   [
+    "IG-88",
+    "^(IG-88) - "
+   ],
+   [
+    "Dengar",
+    "^(Dengar) - "
+   ],
+   [
+    "4-LOM",
+    "^(4-LOM) - "
+   ],
+   [
+    "Zuckuss",
+    "^(Zuckuss) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_sith",
+  "g": "swu",
+  "sets": null,
+  "name": "Seigneurs Sith",
+  "desc": "Réunir cinq seigneurs Sith",
+  "keys": 2,
+  "color": "#b01020",
+  "m": [
+   [
+    "Dark Vador",
+    "^(Darth Vader) - "
+   ],
+   [
+    "Dark Sidious",
+    "^(Darth Sidious|Emperor Palpatine|Chancellor Palpatine // Darth Sidious) - "
+   ],
+   [
+    "Maul",
+    "^(Maul|Darth Maul) - "
+   ],
+   [
+    "Dooku",
+    "^(Count Dooku|Darth Tyranus) - "
+   ],
+   [
+    "Savage Opress",
+    "^(Savage Opress) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_mandalorien",
+  "g": "swu",
+  "sets": null,
+  "name": "Le Mandalorien",
+  "desc": "Réunir Din Djarin, Grogu et leurs alliés (The Mandalorian)",
+  "keys": 2,
+  "color": "#7a8a99",
+  "m": [
+   [
+    "Le Mandalorien",
+    "^(The Mandalorian) - "
+   ],
+   [
+    "Grogu",
+    "^(Grogu) - "
+   ],
+   [
+    "Greef Karga",
+    "^(Greef Karga) - "
+   ],
+   [
+    "IG-11",
+    "^(IG-11) - "
+   ],
+   [
+    "Fennec Shand",
+    "^(Fennec Shand) - "
+   ],
+   [
+    "Bo-Katan",
+    "^(Bo-Katan Kryze) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_resistance",
+  "g": "swu",
+  "sets": null,
+  "name": "La Résistance",
+  "desc": "Réunir les héros de la Résistance",
+  "keys": 2,
+  "color": "#e05a2a",
+  "m": [
+   [
+    "Rey",
+    "^(Rey) - "
+   ],
+   [
+    "Finn",
+    "^(Finn) - "
+   ],
+   [
+    "Poe Dameron",
+    "^(Poe Dameron) - "
+   ],
+   [
+    "BB-8",
+    "^(BB-8) - "
+   ],
+   [
+    "Rose Tico",
+    "^(Rose Tico) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_premier_ordre",
+  "g": "swu",
+  "sets": null,
+  "name": "Le Premier Ordre",
+  "desc": "Réunir les chefs du Premier Ordre",
+  "keys": 2,
+  "color": "#d0d0d0",
+  "m": [
+   [
+    "Kylo Ren",
+    "^(Kylo Ren) - "
+   ],
+   [
+    "Snoke",
+    "^(Supreme Leader Snoke) - "
+   ],
+   [
+    "Hux",
+    "^(General Hux) - "
+   ],
+   [
+    "Phasma",
+    "^(Captain Phasma) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_conseil_jedi",
+  "g": "swu",
+  "sets": null,
+  "name": "Le Conseil Jedi",
+  "desc": "Réunir sept maîtres du Haut Conseil Jedi",
+  "keys": 2,
+  "color": "#4a9fe0",
+  "m": [
+   [
+    "Yoda",
+    "^(Yoda) - "
+   ],
+   [
+    "Mace Windu",
+    "^(Mace Windu) - "
+   ],
+   [
+    "Obi-Wan",
+    "^(Obi-Wan Kenobi) - "
+   ],
+   [
+    "Plo Koon",
+    "^(Plo Koon) - "
+   ],
+   [
+    "Kit Fisto",
+    "^(Kit Fisto) - "
+   ],
+   [
+    "Ki-Adi-Mundi",
+    "^(Ki-Adi-Mundi) - "
+   ],
+   [
+    "Shaak Ti",
+    "^(Shaak Ti) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_clone_wars",
+  "g": "swu",
+  "sets": null,
+  "name": "Héros de la guerre des clones",
+  "desc": "Réunir les héros de la guerre des clones",
+  "keys": 2,
+  "color": "#3f7fd0",
+  "m": [
+   [
+    "Anakin",
+    "^(Anakin Skywalker) - "
+   ],
+   [
+    "Ahsoka",
+    "^(Ahsoka Tano) - "
+   ],
+   [
+    "Rex",
+    "^(Captain Rex) - "
+   ],
+   [
+    "Cody",
+    "^(Clone Commander Cody) - "
+   ],
+   [
+    "Padmé",
+    "^(Padmé Amidala) - "
+   ],
+   [
+    "Obi-Wan",
+    "^(Obi-Wan Kenobi) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_confederation",
+  "g": "swu",
+  "sets": null,
+  "name": "La Confédération",
+  "desc": "Réunir les chefs de la Confédération des systèmes indépendants",
+  "keys": 2,
+  "color": "#8a6a3a",
+  "m": [
+   [
+    "Dooku",
+    "^(Count Dooku|Darth Tyranus) - "
+   ],
+   [
+    "Grievous",
+    "^(General Grievous) - "
+   ],
+   [
+    "Asajj Ventress",
+    "^(Asajj Ventress) - "
+   ],
+   [
+    "Nute Gunray",
+    "^(Nute Gunray) - "
+   ],
+   [
+    "Wat Tambor",
+    "^(Wat Tambor) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_andor",
+  "g": "swu",
+  "sets": null,
+  "name": "Andor",
+  "desc": "Réunir les figures de la série Andor",
+  "keys": 2,
+  "color": "#b06a3a",
+  "m": [
+   [
+    "Cassian",
+    "^(Cassian Andor) - "
+   ],
+   [
+    "Luthen",
+    "^(Luthen Rael) - "
+   ],
+   [
+    "Mon Mothma",
+    "^(Mon Mothma) - "
+   ],
+   [
+    "Bix",
+    "^(Bix Caleen) - "
+   ],
+   [
+    "Syril",
+    "^(Syril Karn) - "
+   ],
+   [
+    "Dedra",
+    "^(Dedra Meero) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_jabba",
+  "g": "swu",
+  "sets": null,
+  "name": "La cour de Jabba",
+  "desc": "Réunir la cour du palais de Jabba",
+  "keys": 2,
+  "color": "#c89a4a",
+  "m": [
+   [
+    "Jabba",
+    "^(Jabba the Hutt) - "
+   ],
+   [
+    "Bib Fortuna",
+    "^(Bib Fortuna) - "
+   ],
+   [
+    "Salacious Crumb",
+    "^(Salacious Crumb) - "
+   ],
+   [
+    "Max Rebo",
+    "^(Max Rebo) - "
+   ],
+   [
+    "Boba Fett",
+    "^(Boba Fett) - "
+   ]
+  ]
+ },
+ {
+  "id": "swu_solo",
+  "g": "swu",
+  "sets": null,
+  "name": "L'équipée de Solo",
+  "desc": "Réunir la bande de Solo: A Star Wars Story",
+  "keys": 2,
+  "color": "#e0602a",
+  "m": [
+   [
+    "Han Solo",
+    "^(Han Solo) - "
+   ],
+   [
+    "Chewbacca",
+    "^(Chewbacca) - "
+   ],
+   [
+    "Lando Calrissian",
+    "^(Lando Calrissian) - "
+   ],
+   [
+    "Qi'ra",
+    "^(Qi'ra) - "
+   ],
+   [
+    "Tobias Beckett",
+    "^(Tobias Beckett) - "
+   ],
+   [
+    "L3-37",
+    "^(L3-37) - "
+   ]
+  ]
  }
 ]

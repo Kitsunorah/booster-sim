@@ -216,3 +216,5 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Écartés : box toppers, decks, Expansion Set, Lore Set, avant-premières. Sachets : photos TCGplayer (5 sets ; BSS06 et CB01 improvisés). 2 dates au calendrier. Service worker v44.
 - 2026-12-21 : 14 collections à thème Final Fantasy TCG (FF II à XVI + Chimères légendaires), chacune avec sa promo exclusive.
   Visuels : artworks officiels hors TCG (Amano, Nomura, Itahana, visuels clés) pris sur le wiki Final Fantasy (Fandom), originaux dans le dossier des exclusives, cartes via python3 gen_promo_art.py DOSSIER <id>. Service worker v58.
+- 2026-12-21 : 16 collections à thème Star Wars Unlimited (Héros de Yavin, Spectres, Rogue One, Bad Batch, Inquisitorius, Chasseurs de primes, Sith, Mandalorien, Résistance, Premier Ordre, Conseil Jedi, Guerre des clones, Confédération, Andor, Cour de Jabba, Solo).
+  Visuels : affiches sans texte, couvertures de comics et art de McQuarrie pris sur Wookieepedia (Fandom), pas les peintures des cartes. Service worker v60.
