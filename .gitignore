@@ -1,3 +1,4 @@
 .stfolder/
 .stignore
 __pycache__/
+.ws_src/
