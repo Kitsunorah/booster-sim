@@ -3322,6 +3322,39 @@
   ]
  },
  {
+  "id": "ws_team_avatar",
+  "g": "ws",
+  "sets": [
+   "ATLA_WX04"
+  ],
+  "name": "La Team Avatar",
+  "desc": "Réunir Aang, Katara, Sokka, Toph et Zuko (Avatar, le dernier maître de l'air)",
+  "keys": 2,
+  "color": "#e0902a",
+  "m": [
+   [
+    "Aang",
+    "Aang"
+   ],
+   [
+    "Katara",
+    "Katara"
+   ],
+   [
+    "Sokka",
+    "Sokka"
+   ],
+   [
+    "Toph",
+    "Toph"
+   ],
+   [
+    "Zuko",
+    "Zuko"
+   ]
+  ]
+ },
+ {
   "id": "mlp_villains",
   "g": "mlp",
   "gs": [
