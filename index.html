@@ -550,6 +550,51 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #confirmLB .wh-set{border-top:1px solid #ffffff1f;padding:8px 0}#confirmLB .wh-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}#confirmLB .wh-st{font-size:12px;opacity:.75}#confirmLB .wh-st.ok{color:#7be38f;opacity:1}#confirmLB .wh-go{margin-left:auto;padding:4px 10px;font-size:13px}#confirmLB .wh-c{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#ffffff0a;border:1px solid #ffffff14;border-radius:8px;padding:6px 10px;margin:3px 0;color:inherit;cursor:pointer;font-size:14px}#confirmLB .wh-c:hover{border-color:var(--gold,#ffd25a)}#confirmLB .wh-c .sub{font-size:12px;white-space:nowrap}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
+/* ===== partie du jour contre le croupier (plus haut ou plus bas) ===== */
+#duelLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
+#duelLB .du-box{position:relative;width:min(860px,100%);outline:none}
+#duelLB .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
+#duelLB .demon{max-width:none;margin:0 0 -22px}
+#duelLB .bubble{min-height:104px;box-sizing:border-box}
+#duelLB .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
+#duelLB .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a);box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
+.du-play{display:flex;justify-content:center;gap:34px}
+.du-spot{width:min(158px,33vw,23vh);min-width:96px;aspect-ratio:5/7;position:relative;border-radius:10px;perspective:900px}
+.du-spot::before{content:"";position:absolute;inset:-6px;border:1px dashed #e8bd6a55;border-radius:14px}
+.du-deck::after{content:"";position:absolute;inset:0;border-radius:10px;background:#2a0a16;box-shadow:3px 3px 0 #d9c3a0,4px 4px 0 #2a0a16,7px 7px 0 #d9c3a0,8px 8px 0 #2a0a16,8px 12px 20px #000a}
+.du-fl{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.1,.2,1.15)}
+.du-fl.on{transform:rotateY(180deg)}
+.du-c,.du-bk{position:absolute;inset:0;border-radius:10px;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.du-c{background:linear-gradient(160deg,#fffaf0,#f1e3cb);color:#2b1a22;box-shadow:0 6px 16px #0008,inset 0 0 0 1px #c9a86a;font-family:Georgia,serif}
+.du-fl .du-c{transform:rotateY(180deg)}
+.du-c.red{color:#b3152f}
+.du-c .ix{position:absolute;top:4cqw;left:4cqw;width:17cqw;text-align:center;font:700 17cqw/.95 Georgia,serif}.du-c .ix small{display:block;font-size:14cqw;line-height:1}
+.du-c .ix.b{top:auto;left:auto;bottom:4cqw;right:4cqw;transform:rotate(180deg)}
+.du-c .pp{position:absolute;font-size:20cqw;line-height:1;transform:translate(-50%,-50%)}.du-c .pp.r{transform:translate(-50%,-50%) rotate(180deg)}.du-c .pp.as{font-size:58cqw}
+.du-c .fg{position:absolute;inset:11% 21%;border:1px solid #c9a86a;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f7dfb0,#d8a86a 60%,#8a3a4a)}
+.du-c .fg img{position:absolute;left:-8%;top:3%;width:116%;height:auto;max-width:none}
+.du-c .fg b{position:absolute;inset:auto 0 0;text-align:center;font:700 8.5cqw/1.6 Georgia,serif;letter-spacing:.5px;color:#ffe9b8;background:#3a0a1ae0}
+.du-bk{background:repeating-linear-gradient(45deg,#6d1531 0 7px,#5a0f27 7px 14px);box-shadow:0 6px 16px #0008,inset 0 0 0 5px #f1e3cb,inset 0 0 0 7px #c9a04a}
+.du-bk img{position:absolute;left:21%;top:29.3%;width:58%;height:auto;border-radius:50%;box-shadow:0 0 0 2px #c9a04a}
+.du-fl.sus{animation:duSus .42s ease-in-out infinite}
+@keyframes duSus{0%,100%{transform:translateY(-6px) rotate(-1.2deg) scale(1.04)}50%{transform:translateY(-9px) rotate(1.2deg) scale(1.06)}}
+.du-fl.win .du-c{box-shadow:0 0 0 3px #ffd25a,0 0 34px #ffd25acc}.du-fl.lose .du-c{box-shadow:0 0 0 3px #1a0008,0 0 34px #ff2a4a}.du-fl.tie .du-c{box-shadow:0 0 0 3px #cfd6ff,0 0 26px #cfd6ff99}
+.du-acts{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;align-content:center;min-height:92px;margin:10px 0 8px}
+.du-acts button{min-height:48px;padding:8px 20px;border:0;border-radius:12px;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(180deg,#c8264f,#7a0f2c);box-shadow:inset 0 0 0 1px #ffffff33,0 4px 12px #0006}
+.du-acts button.gold{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406}
+.du-acts button:disabled{opacity:.4;cursor:default}
+.du-acts .res{flex-basis:100%;text-align:center;font:700 24px/1.2 Georgia,serif;color:#ffd25a;animation:promoIn .5s ease-out}
+.du-lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.du-st{text-align:center;padding:7px 4px;border-radius:10px;background:#0000003d;border:1px solid #ffffff1c;font-size:13px;line-height:1.35;color:#e6cfd6}
+.du-st b{display:block;font:700 17px/1.3 Georgia,serif;color:#fff3d6}.du-st i{font-style:normal;font-weight:700}
+.du-st.nx{border-color:#ffd25a;box-shadow:0 0 14px #ffd25a44}.du-st.ok{background:#ffd25a2b;border-color:#ffd25a99}.du-st.ko{background:#0008;border-color:#ff5a72;color:#ffb3bf}
+.du-rule{margin:11px 0 0;text-align:center;font-size:13px;line-height:1.4;color:#f0d3db}
+.du-coin{position:absolute;top:-30px;z-index:4;font-size:24px;pointer-events:none;animation:duCoin 1.9s ease-in forwards}
+@keyframes duCoin{to{transform:translateY(720px) rotate(540deg);opacity:.2}}
+@media(max-width:640px){#duelLB{padding:6px}#duelLB .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}#duelLB .demon{margin-bottom:-12px}#duelLB .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
+  #duelLB .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
+@media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
+@media(max-height:720px) and (min-width:641px){#duelLB{padding:4px}#duelLB .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}#duelLB .bubble{min-height:88px}#duelLB .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -3752,6 +3797,140 @@ function petDemon(){                                      // clic sur le croupie
   petSay(x?st.l.concat(x):st.l,st.m);
   if(petSulk)$('demonImg').parentNode.classList.add('boude');
 }
+/* ---------- partie du jour contre le croupier : plus haut ou plus bas ----------
+   Un paquet de 52 cartes, l'as est la plus forte. Cinq cartes à deviner ; après chaque bonne réponse, on encaisse ou on continue.
+   Égalité : personne ne perd, la carte est remplacée. Aucune mise : une erreur fait perdre le pot, pas les pièces déjà gagnées.
+   HUB.duel = {d: jour, deck: cartes restantes, trail: cartes jouées, end: ''|'cash'|'full'|'lost', win: pièces, keys, paid}. Tout est enregistré AVANT
+   l'animation : recharger la page ne permet pas de rejouer une carte. HUB.duelS = bilan de toutes les parties. */
+const DUEL={pot:[30,70,140,250,400],keys:1,loss:15};
+const DU_SUIT=['♠','♥','♦','♣'].map(s=>s+'\uFE0E'),DU_SN=['pique','cœur','carreau','trèfle'],DU_FIG={11:['V','Valet','charmant'],12:['D','Dame','seducteur'],13:['R','Roi','arrogant'],14:['A','As']};
+const duRank=c=>c%13+2,duSuit=c=>c/13|0,duIx=c=>(DU_FIG[duRank(c)]||[duRank(c)])[0];
+const duName=c=>`${(DU_FIG[duRank(c)]||[0,duRank(c)])[1]} de ${DU_SN[duSuit(c)]}`;
+const DU_PIPS=(()=>{const c=[[31,20],[69,20],[31,80],[69,80]],m=[50,50],s=[[31,50],[69,50]],n=[...c,[31,40],[69,40],[31,60],[69,60]];
+  return {2:[[50,20],[50,80]],3:[[50,20],m,[50,80]],4:c,5:[...c,m],6:[...c,...s],7:[...c,...s,[50,35]],8:[...c,...s,[50,35],[50,65]],9:[...n,m],10:[...n,[50,30],[50,70]]}})();
+const DU_LINES={
+  first:{m:'calcul',l:['Assieds-toi. Je retourne une carte, tu devines si la suivante est plus haute ou plus basse. Cinq bonnes réponses, et tu repars avec une clef. Personne ne va jamais jusqu\'à cinq.']},
+  deal:{m:'charmant',l:['Une partie, une seule. Je bats les cartes, tu bats des cils.','Le tapis est brossé, les cartes sont tièdes. À toi l\'honneur.','Pas de mise, pas de piège. Enfin… pas de mise.']},
+  afterLost:{m:'arrogant',l:['Tu reviens pour ta revanche ? Comme c\'est touchant.','La même chaise qu\'hier. Le même résultat aussi, j\'imagine.']},
+  afterCash:{m:'calcul',l:['Tu es partie avec mes pièces, la dernière fois. J\'ai compté. Deux fois.','Tiens, la prudente. Tu iras jusqu\'au bout, aujourd\'hui ?']},
+  afterFull:{m:'agace',l:['Ah. Toi. J\'ai changé de jeu de cartes depuis la dernière fois. Par hygiène.','Je t\'attendais. J\'ai mal dormi. Aucun rapport.']},
+  resume:{m:'calcul',l:['Tu avais laissé tes cartes en plan. Je n\'ai touché à rien. Vérifie, si tu veux.']},
+  sus:{m:'calcul',l:['Voyons voir…','Sûre de toi ?','Je la retourne… doucement…','Tu entends ? C\'est ton âme qui retient son souffle.']},
+  sus5:{m:'seducteur',l:['La dernière. Tu peux encore fermer les yeux.','Cinquième carte… Regarde-moi, pas le paquet.']},
+  w1:{m:'charmant',l:['Bien vu. La première est toujours facile.','Correct. Je te mets en confiance, c\'est tout.']},
+  w2:{m:'surpris',l:['Oh ? Encore juste. Le hasard est poli, ce soir.','Deux de suite. Tu ne regardes pas les reflets dans mes yeux, au moins ?']},
+  w3:{m:'triste',l:['Trois. Hm. Ces cartes ont pourtant été battues par mes soins.','Encore ? À ta place, j\'encaisserais. Vraiment. Va-t\'en avec tes pièces.']},
+  w4:{m:'agace',l:['Quatre ?! Remonte tes manches. Les deux.','Quatre. Il fait chaud ici, non ? Arrête-toi là, c\'est un conseil d\'ami.']},
+  bold:{m:'surpris',l:['Contre toute logique, et ça passe ?! Qui t\'a appris à jouer ?','Personne ne fait ce pari-là. Personne de raisonnable.']},
+  tie:{m:'charmant',l:['Égalité. Chez moi, la maison devrait gagner… mais on me regarde. Je repioche.','La même valeur ! Disons que cette carte n\'a jamais existé.']},
+  lost:{m:'arrogant',l:['Perdu ! La maison gagne toujours, petite âme. Tiens, quelques pièces pour le trajet.','Oh non. Quel dommage. Je suis bouleversé. Ça se voit, non ?','Raté. Prends ça, et sèche tes larmes loin du tapis : c\'est du velours.']},
+  lostLate:{m:'heureux',l:['Si près du but ! Oh, c\'est encore meilleur que si tu avais perdu tout de suite.','Tu avais tout ce pot, là, devant toi… Je vais encadrer cette carte.']},
+  cash:{m:'seducteur',l:['Déjà ? Tu pars au moment où ça devenait intéressant.','Sage décision. Ennuyeuse, mais sage. Voilà tes pièces.']},
+  cashLate:{m:'agace',l:['C\'est ça, prends. Prends tout. Je n\'aimais pas ces pièces, de toute façon.','Tu encaisses maintenant ? Lâche. Brillante, mais lâche.']},
+  full:{m:'agace',l:['CINQ ?! Non. Non, non, non. Ce paquet est défectueux. Je veux voir le responsable… C\'est moi, le responsable.','Cinq sur cinq. Tu as triché. Je ne sais pas comment, mais je le saurai. Prends ta clef et ne souris pas.']},
+  sulk:{m:'agace',l:['Je ne boude pas. Je recompte les cartes. Il en manque forcément une.','La table est fermée. Le croupier aussi.']},
+  bye:{m:'agace',l:['On ne reparlera pas de cette partie. Jamais. Tu voulais quelque chose ?']}};
+const duReady=()=>!!HUB.pact&&!(HUB.duel&&HUB.duel.end&&HUB.duel.d===todayStr());
+const duPot=n=>n>0?DUEL.pot[n-1]:0;
+function duelPay(){                                       // verse le gain d'une partie finie, une seule fois
+  const D=HUB.duel;if(!D||!D.end||D.paid)return;
+  const s=HUB.duelS=HUB.duelS||{n:0,cash:0,lost:0,full:0,coins:0};
+  D.paid=1;s.n++;s[D.end]++;s.coins+=D.win;HUB.coins+=D.win;HUB.keys+=D.keys||0;saveHub();
+  if(S)updCoins();checkHubAch();
+}
+function duelEnd(end){
+  const D=HUB.duel,ok=D.trail.length-1;
+  D.end=end;D.win=end==='lost'?DUEL.loss:duPot(ok);D.keys=end==='full'?DUEL.keys:0;delete D.deck;saveHub();
+}
+function duelDeal(){
+  const deck=shuffle([...Array(52).keys()]);
+  HUB.duel={d:todayStr(),trail:[deck.pop()],deck,end:''};saveHub();
+}
+function duCard(c){
+  const r=duRank(c),s=DU_SUIT[duSuit(c)],f=DU_FIG[r],ix=`${duIx(c)}<small>${s}</small>`;
+  const mid=r===14?`<span class="pp as" style="left:50%;top:50%">${s}</span>`:f?`<div class="fg"><img src="${skinMoods()[f[2]]}" alt=""><b>${f[1]}</b></div>`:DU_PIPS[r].map(([x,y])=>`<span class="pp${y>50?' r':''}" style="left:${x}%;top:${y}%">${s}</span>`).join('');
+  return `<div class="du-c${duSuit(c)===1||duSuit(c)===2?' red':''}" role="img" aria-label="${duName(c)}"><span class="ix">${ix}</span>${mid}<span class="ix b">${ix}</span></div>`;
+}
+const duelCard=()=>{                                      // carte de l'arrière-boutique
+  const s=HUB.duelS,D=HUB.duel,rdy=duReady(),on=D&&!D.end;
+  return `<div class="hub-card${rdy?' event':''}"><h3>🃏 Une partie contre le croupier</h3><div class="sub">Plus haut ou plus bas ? Une partie offerte par jour, sans mise. Devine jusqu'à cinq cartes et encaisse quand tu veux : jusqu'à <b>${DUEL.pot[4]} 🪙 et ${DUEL.keys} 🗝️</b>.</div>
+    <div class="acts" style="margin-top:10px"><button class="gold" id="duelGo" ${rdy?'':'disabled'}>${rdy?on?'🃏 Reprendre la partie':'🃏 S\'asseoir à la table':'Prochaine partie demain'}</button></div>
+    ${s&&s.n?`<div class="sub" style="margin-top:8px">${s.n} partie${s.n>1?'s':''} · ${s.cash+s.full} gagnée${s.cash+s.full>1?'s':''} · ${s.full} sans faute · ${s.coins.toLocaleString('fr-FR')} 🪙 empochées</div>`:''}</div>`;
+};
+function duelOpen(){
+  if($('duelLB')||!duReady())return;
+  hushBunny();
+  const lb=document.createElement('div'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false,D,last='';
+  lb.id='duelLB';
+  lb.innerHTML=`<div class="du-box" role="dialog" aria-modal="true" aria-label="Partie contre le croupier" tabindex="-1"><button class="du-x" aria-label="Quitter la table">✕</button>
+    <div class="du-top"><div class="demon"><img alt="Le croupier" width="648" height="864" draggable="false"></div><div class="bubble" aria-live="polite"></div></div>
+    <div class="du-table"><div class="du-play"><div class="du-spot du-cur"></div><div class="du-spot du-deck"><div class="du-fl"></div></div></div>
+      <div class="du-acts"></div><div class="du-lad"></div>
+      <p class="du-rule">Du 2 au roi, puis l'as, le plus fort. Même valeur : on repioche. Une erreur et le pot est perdu.</p></div></div>`;
+  document.body.appendChild(lb);
+  const q=s=>lb.querySelector(s),fl=q('.du-fl'),box=q('.du-box'),wait=(ms,f)=>setTimeout(()=>{if(lb.isConnected)f()},ms);
+  const talk=k=>{const x=DU_LINES[k],p=x.l.length>1?x.l.filter(t=>t!==last):x.l;last=pickLine(p);
+    const im=q('.demon img'),u=skinMoods()[x.m];if(im.getAttribute('src')!==u)im.src=u;q('.demon').className='demon m-'+x.m+(k==='sulk'?' boude':'');
+    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${last}`;if(x.m==='arrogant')laugh()};
+  const back=()=>{fl.style.transition='none';fl.style.transform='';fl.className='du-fl';fl.innerHTML='<div class="du-bk"><img src="images/logo.webp" alt=""></div>';void fl.offsetWidth;fl.style.transition=''};
+  const ladder=()=>{const ok=D.trail.length-1-(D.end==='lost'?1:0);
+    q('.du-lad').innerHTML=DUEL.pot.map((p,i)=>{const c=D.trail[i+1],ko=D.end==='lost'&&i===ok;
+      return `<div class="du-st${ko?' ko':i<ok?' ok':i===ok&&!D.end?' nx':''}">${c===undefined?`Carte ${i+1}`:`<i>${duIx(c)}${DU_SUIT[duSuit(c)]}</i>`}<b>${p} 🪙</b>${i===4?`+ ${DUEL.keys} 🗝️`:ko?'perdu':i<ok?'gagné':'&nbsp;'}</div>`}).join('')};
+  const acts=()=>{const ok=D.trail.length-1,a=q('.du-acts');
+    if(D.end){
+      a.innerHTML=`<div class="res">${D.end==='lost'?'Perdu · lot de consolation ':D.end==='full'?'Sans faute ! ':'Encaissé ! '}+${D.win} 🪙${D.keys?` · +${D.keys} 🗝️`:''}</div>${duReady()?'<button class="du-again">🃏 Jouer la partie du jour</button>':''}<button class="gold du-quit">Quitter la table</button>`;
+      a.querySelector('.du-quit').onclick=close;const g=a.querySelector('.du-again');if(g)g.onclick=()=>{duelDeal();start('deal')};
+    }else{
+      a.innerHTML=`<button data-up="1" ${busy?'disabled':''}>▲ Plus haut</button><button data-up="" ${busy?'disabled':''}>▼ Plus bas</button>${ok?`<button class="gold du-cash" ${busy?'disabled':''}>Encaisser ${duPot(ok)} 🪙</button>`:''}`;
+      a.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>play(!!b.dataset.up));const c=a.querySelector('.du-cash');if(c)c.onclick=cash;
+    }
+    if(!lb.contains(document.activeElement))box.focus({preventScroll:true})};
+  const start=k=>{D=HUB.duel;busy=false;q('.du-cur').innerHTML=duCard(D.trail[D.trail.length-1]);back();ladder();acts();talk(k);beep([330,392])};
+  const finish=()=>{busy=false;duelPay();ladder();acts();
+    if(D.end==='full'){beep([523,659,784,1047,1319,1568]);
+      if(!reduced)for(let i=0;i<26;i++){const s=document.createElement('span');s.className='du-coin';s.textContent=i%9?'🪙':'🗝️';s.style.left=Math.random()*96+'%';s.style.animationDelay=Math.random()*1.1+'s';s.onanimationend=()=>s.remove();q('.du-table').appendChild(s)}
+      wait(4600,()=>{if(D===HUB.duel)talk('sulk')})}};
+  function cash(){if(busy||D.end||D.trail.length<2)return;const late=D.trail.length>4;duelEnd('cash');beep([659,784,988]);talk(late?'cashLate':'cash');finish()}
+  function play(up){
+    if(busy||D.end)return;busy=true;
+    const cur=D.trail[D.trail.length-1],c=D.deck.pop(),a=duRank(cur),b=duRank(c),n=D.trail.length,tie=a===b,win=!tie&&(b>a)===up;
+    const higher=D.deck.concat(c).filter(x=>duRank(x)>a).length,lower=D.deck.concat(c).filter(x=>duRank(x)<a).length,bold=win&&(up?higher<lower:lower<higher)&&Math.abs(higher-lower)>10;
+    if(tie)D.trail[n-1]=c;else D.trail.push(c);
+    if(!tie&&!win)duelEnd('lost');else if(win&&n===5)duelEnd('full');else saveHub();
+    lb.querySelectorAll('.du-acts button').forEach(b=>b.disabled=true);   // mêmes boutons, grisés : rien ne trahit la carte avant qu'elle se retourne
+    talk(n===5?'sus5':'sus');fl.classList.add('sus');
+    const sus=650+n*230,ticks=Math.floor(sus/260);for(let i=0;i<ticks;i++)wait(i*260,()=>beep([180+i*18+n*12],.05,.05));   // plus on avance, plus il fait durer
+    wait(sus,()=>{
+      fl.insertAdjacentHTML('beforeend',duCard(c));fl.classList.remove('sus');void fl.offsetWidth;fl.classList.add('on');
+      wait(reduced?80:580,()=>{
+        fl.classList.add(tie?'tie':win?'win':'lose');
+        beep(tie?[392,392]:win?SND.rr.map(f=>f*(1+n*.06)):[220,185,147]);
+        if(D.end){talk(win?'full':n>=4?'lostLate':'lost');finish();return}
+        talk(tie?'tie':bold?'bold':'w'+n);ladder();
+        wait(tie?1000:750,()=>{
+          const x=q('.du-cur').getBoundingClientRect().left-q('.du-deck').getBoundingClientRect().left;
+          fl.style.transform=`translateX(${x}px) rotateY(180deg)`;
+          wait(reduced?0:560,()=>{q('.du-cur').innerHTML=duCard(c);back();busy=false;acts()});
+        });
+      });
+    });
+  }
+  function close(){
+    const full=D.end==='full';duelPay();document.removeEventListener('keydown',key,true);lb.remove();
+    if(document.body.dataset.view==='hub'){renderHub();if(D.end)say(full?DU_LINES.bye.l[0]:'La table t\'attend demain. Moi aussi, d\'ailleurs.','',full?'agace':'charmant');const b=$('duelGo');if(b)b.focus({preventScroll:true})}
+  }
+  function key(e){
+    if($('promoLB'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowUp')play(true);else if(e.key==='ArrowDown')play(false);
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled)')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    else return;
+    e.preventDefault();e.stopPropagation();
+  }
+  q('.du-x').onclick=close;document.addEventListener('keydown',key,true);
+  const P=HUB.duel;
+  if(P&&!P.end)start('resume');
+  else{duelDeal();start(!P?'first':P.end==='full'?'afterFull':Math.random()<.5?'deal':P.end==='lost'?'afterLost':'afterCash')}
+}
 /* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
 const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
 const crProg=t=>{const a=crAch(t);return `${achFr(Math.min(a.n,a.p(HUB)))} / ${achFr(a.n)}`};
@@ -3773,6 +3952,7 @@ function hubAchHtml(){
     HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
+  duelPay();
   if(!$('promoLB'))checkThemes();
   if(HUB.pact&&!HUB.comp1220&&Date.now()<Date.UTC(2027,0,31)){const og=GAME_IDS.filter(g=>lockState().games[g]);if(og.length){const g=og.includes(HUB.lastG)?HUB.lastG:og[0],n=GCFG(g).multi||20;HUB.comp1220=1;HUB.prizes.push({g,k:null,n,label:`Display offerte par le démon (${n} boosters, pour ceux perdus au rechargement)`});saveHub()}}
   renderHubTimer();
@@ -3828,6 +4008,7 @@ function renderHub(){
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
+  back.unshift(duelCard());
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
@@ -3851,6 +4032,7 @@ function renderHub(){
   $('hub').querySelectorAll('[data-ugk]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugk,'key')){say('Une porte de plus s\'ouvre… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugk),1400)}});
   $('hub').querySelectorAll('[data-ugc]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugc,'coins')){say('Ah, le doux tintement des pièces… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugc),1400)}});
   const sc=$('soulClaim');if(sc)sc.onclick=soulClaim;$('hub').querySelectorAll('[data-soulclaim]').forEach(b=>b.onclick=soulClaim);
+  const dg=$('duelGo');if(dg)dg.onclick=duelOpen;
   const hm=$('hubMystery');if(hm)hm.onclick=buyMystery;
   $('hub').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>wkClaim(b.dataset.wk));
   $('hub').querySelectorAll('.coll-row[data-enter]').forEach(r=>{if(r.dataset.enter)r.onclick=()=>enterGame(r.dataset.enter)});
@@ -3967,7 +4149,7 @@ function hubSetPage(p){
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===p));
 }
 $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{const p=b.dataset.hp;if(p===hubPage)return;hubSetPage(p);
-  if(p==='back')say(document.querySelector('[data-tourn]')?'Le tournoi du samedi t\'attend, et mon sac à mystères aussi. Alors, petite âme, on joue ?':'Bienvenue derrière le comptoir. Ici, on échange tes doublons, on pioche à l\'aveugle… et le samedi, on se bat.','','calcul');
+  if(p==='back')say(document.querySelector('[data-tourn]')?'Le tournoi du samedi t\'attend, et mon sac à mystères aussi. Alors, petite âme, on joue ?':'Bienvenue derrière le comptoir. Ici, on joue aux cartes, on échange tes doublons, on pioche à l\'aveugle… et le samedi, on se bat.','','calcul');
   else renderHub();
   window.scrollTo({top:0,behavior:'smooth'})});
 /* ---------- notification : ce qu'il y a à réclamer ---------- */
@@ -3976,6 +4158,7 @@ function claimables(){
   const L=[],td=todayStr();
   if(HUB.lastDaily!==td)L.push({k:'daily',p:'home',txt:'🎁 Bonus du jour',sel:'#hubDaily'});
   const ev=todayEvent();if(ev&&!HUB.gifts[td]&&GAME_IDS.some(gameOpen))L.push({k:'gift',p:'home',txt:'🎉 Cadeau du jour',sel:'[data-gift]'});
+  if(duReady()||$('duelLB'))L.push({k:'duel',p:'back',txt:'🃏 Partie du jour',sel:'#duelGo'});
   if(HUB.prizes.length)L.push({k:'prize'+HUB.prizes.length,p:'home',txt:`🎒 ${HUB.prizes.length} lot${HUB.prizes.length>1?'s':''} à ouvrir`,sel:'[data-prize]'});
   const t=soulNext();if(t&&HUB.soul>=t.n)L.push({k:'soul'+t.n,p:'soul',txt:'📜 Palier du contrat',sel:'[data-soulclaim]'});
   if(HUB.wk&&HUB.wk.id===weekKey()){const n=HUB.wk.ids.filter(i=>{const x=WK_POOL.find(y=>y.id===i);return x&&!HUB.wk.claimed[i]&&wkProg(x)>=x.n}).length;if(n)L.push({k:'wk'+n,p:'miss',txt:`🗓️ ${n} mission${n>1?'s':''} à réclamer`,sel:'[data-wk]:not([disabled])'})}
