@@ -2022,6 +2022,7 @@ const MUS_SRC='musique/theme-boutique.webm',MUS_XF=3,MUS_RMS=.076,MUS_VOL=45;   
 let musDeck=null,musGo=false,musSeq=0,musRetry=0,musTheme=null,lastLaugh=0;
 const musMine={};                                        // tenue ('base' ou id de SKINS) -> {name,blob,lvl,t}
 const musOn=()=>lsGet('booster_sim_musique')!=='0';
+const musBg=()=>{const v=lsGet('booster_sim_musique_fond');return v==null?!matchMedia('(pointer:coarse)').matches:v==='1'};   // continuer en arrière-plan : oui sur PC, non au téléphone, sauf choix contraire
 const musVol=()=>{const v=lsGet('booster_sim_musique_vol');return v==null||v===''||isNaN(v)?MUS_VOL:Math.min(100,Math.max(0,+v))};
 const musGain=()=>Math.pow(musVol()/100,2);
 const musKey=()=>{const s=skinNow();return s?s.id:'base'};
@@ -2052,7 +2053,7 @@ function musDrop(d){if(d===musDeck)musDeck=null;d.dead=true;musFade(d,0,.4);setT
 /* met la musique en accord avec l'état du moment : réglage, son coupé, page cachée, tenue portée */
 async function musSync(){
   const n=++musSeq;
-  if(!musGo||!musOn()||muted||document.hidden){if(musDeck)musPause(musDeck);return}
+  if(!musGo||!musOn()||muted||(document.hidden&&!musBg())){if(musDeck)musPause(musDeck);return}
   await musReady;if(n!==musSeq)return;
   const k=musKey(),m=musMine[k]&&!musMine[k].bad?musMine[k]:null,id=m?k+'|'+m.t:'theme';
   if(musDeck&&musDeck.id!==id)musDrop(musDeck);
@@ -2094,15 +2095,16 @@ async function musClear(id){
   delete musMine[id];skinRender();musSync();toast('🎵 Musique retirée : le thème de la boutique reprend sa place');
 }
 /* réglages : mêmes commandes dans la garde-robe et dans les Options, plus le bouton de la boutique */
-const musCtl=()=>`<div class="mus"><label><input type="checkbox" data-muson> Musique de fond</label><label class="mus-v">Volume <input type="range" data-musvol min="0" max="100" step="1" aria-label="Volume de la musique"></label></div>`;
+const musCtl=()=>`<div class="mus"><label><input type="checkbox" data-muson> Musique de fond</label><label class="mus-v">Volume <input type="range" data-musvol min="0" max="100" step="1" aria-label="Volume de la musique"></label><label><input type="checkbox" data-musbg> Continuer quand l'appli n'est plus au premier plan</label></div>`;
 function musUi(){
   const on=musOn(),b=$('hubAmb');
   document.querySelectorAll('[data-muson]').forEach(x=>x.checked=on);
   document.querySelectorAll('[data-musvol]').forEach(x=>{x.value=musVol();x.disabled=!on});
+  document.querySelectorAll('[data-musbg]').forEach(x=>{x.checked=musBg();x.disabled=!on});
   if(b){b.textContent=on?'🎵':'🔈';b.title=on?'Couper la musique':'Remettre la musique'}
 }
 function musSet(on){lsSet('booster_sim_musique',on?'1':'0');if(on&&muted){muted=false;$('btnMute').textContent='🔊'}musUi();musSync();if(on)chime()}
-document.addEventListener('change',e=>{if(e.target.matches('[data-muson]'))musSet(e.target.checked)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-muson]'))musSet(e.target.checked);else if(e.target.matches('[data-musbg]')){lsSet('booster_sim_musique_fond',e.target.checked?'1':'0');musUi()}});
 document.addEventListener('input',e=>{if(!e.target.matches('[data-musvol]'))return;lsSet('booster_sim_musique_vol',e.target.value);if(musDeck)musDeck.vol.gain.setTargetAtTime(musGain()*(musDeck.mine?musDeck.mine.lvl:1),ac.currentTime,.05)});
 ['click','keydown','pointerup'].forEach(t=>document.addEventListener(t,()=>{musGo=true;if(!musDeck||musDeck.paused)musSync()}));   // les navigateurs n'autorisent le son qu'après un geste
 $('optMus').innerHTML=musCtl();$('hubAmb').onclick=()=>musSet(!musOn());musUi();
