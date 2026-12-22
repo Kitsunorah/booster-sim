@@ -402,11 +402,12 @@ body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76
 body[data-skin]{--bord:url(images/comptoir/bord-base.webp)}
 body[data-skin=noel]{--bord:url(images/comptoir/bord-noel.webp)}
 body[data-skin=nouvelan]{--bord:url(images/comptoir/bord-nouvelan.webp)}
+body[data-skin=velvet]{--bord:url(images/comptoir/bord-velvet.webp)}
 #s_open{overflow-x:clip}
 .cptr{position:relative;max-width:1150px;margin:80px auto 24px}
 #stage{padding:39px 17px 24px}
 .t-felt{position:absolute;inset:0 0 68px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom:0;border-radius:20px 20px 0 0;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,#7d1f39,#5a142b 55%,#38091a);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--feutre,radial-gradient(ellipse at 50% 45%,#7d1f39,#5a142b 55%,#38091a));
  box-shadow:0 -4px 22px #0008,inset 0 0 0 2px #c99a4699,inset 0 14px 30px #0007,inset 0 0 60px #0006}
 body[data-theme=amoled] .t-felt{background:radial-gradient(ellipse at 50% 45%,#2a0a15,#12040a 70%)}
 .t-bord{height:68px;background:#2b1710 var(--bord,none) center/auto 100%;border-radius:0 0 10px 10px;box-shadow:0 22px 40px #000a}
@@ -449,7 +450,10 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 body[data-skin]{--decor:url(images/boutique-pc.webp)}
 body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
 body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
-@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}}
+body[data-skin=velvet]{--decor:url(images/boutique-velvet-pc.webp)}
+@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}}
+/* Velvet Room : tapis et halo du croupier en bleu, comme le décor */
+body[data-skin=velvet]{--feutre:radial-gradient(ellipse at 50% 45%,#23409f,#172a72 55%,#0b1440)}body[data-skin=velvet] .demon{background:radial-gradient(closest-side,#5070e880,#2f3f8a4d 55%,transparent)}
 body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--voile),var(--decor,none) center/cover no-repeat}
 /* voile : léger dans la boutique, plus dense et teinté par la couleur du jeu (ou du thème choisi) autour des cartes ; le thème AMOLED garde son noir pur */
 body{--voile:linear-gradient(180deg,color-mix(in srgb,var(--bg) 58%,transparent),color-mix(in srgb,var(--bg) 74%,transparent))}
@@ -555,10 +559,10 @@ body.hdr-min header #gswWrap,body.hdr-min header .brk{display:none}
 #notif .x{margin-left:auto;background:none;border:0;color:#fff3d6aa;font-size:16px;min-height:0;cursor:pointer}
 body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .hub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;order:0}
-#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene,#hub[data-page=skin] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 #hubColl .hub-card{margin-top:14px}#hubColl .hub-card:first-child{margin-top:0}
 @media(max-width:640px){#notif{padding:5px 10px;gap:6px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#notif>span:nth-child(2){display:none}#notif .it{white-space:nowrap;font-size:12px;padding:4px 9px}#notif .x{margin-left:4px}
-  .coll-sum div{flex-basis:28%;padding:6px}.coll-sum b{font-size:16px}#hub[data-page=back] .demon{max-width:160px}.hub-nav button{padding:7px 12px;font-size:14px}}
+  .coll-sum div{flex-basis:28%;padding:6px}.coll-sum b{font-size:16px}#hub[data-page=back] .demon,#hub[data-page=skin] .demon{max-width:160px}.hub-nav button{padding:7px 12px;font-size:14px}}
 .hub-nav button{border-radius:99px;padding:8px 16px;background:#140a14d9;border:1px solid #ffffff2a;color:#f3e9ee;font-weight:600}
 .hub-nav button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent}
 .hub-nav button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:#c8264f;color:#fff;font-size:12px}
@@ -586,6 +590,19 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #hub:not([data-page=home]) #hubDoors,#hub:not([data-page=home]) #hubEvents{display:none}
 #hub:not([data-page=coll]) #hubColl{display:none}
 #hub:not([data-page=back]) #hubBack{display:none}
+/* garde-robe : une vignette par tenue, le croupier l'essaie à côté */
+#hub:not([data-page=skin]) #hubSkin{display:none}#hubSkin{margin-top:14px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:12px}
+.sk{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#140a14;border:1px solid #ffffff1f}
+.sk.on{border-color:#ffd25a;box-shadow:0 0 0 1px #ffd25a,0 0 26px #ffd25a33}
+.sk-pic{position:relative;height:210px;background:#241019 center/cover;overflow:hidden}
+.sk-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#140a14)}
+.sk-pic img{position:absolute;left:50%;bottom:-6px;height:200px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 6px 14px #000a)}
+.sk.lock .sk-pic img{filter:brightness(.16) drop-shadow(0 0 12px #7f9bff)}
+.sk-tag{position:absolute;z-index:1;top:10px;left:10px;border-radius:99px;padding:3px 10px;background:#0b050bcc;color:#f3e9ee;font-size:12px;font-weight:600}.sk.on .sk-tag{background:#ffd25a;color:#2a1406}
+.sk-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:4px 14px 14px}.sk-body>b{font:700 17px/1.25 Georgia,serif;color:#ffe9b8}.sk-body>button{margin-top:auto}
+.sk-need{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:13px}.sk-need .bar{grid-column:1/-1;margin:0;height:5px;border-radius:99px;background:#ffffff18;overflow:hidden}.sk-need .bar i{display:block;height:100%;background:linear-gradient(90deg,#3f63e8,#9db4ff)}
+@media(max-width:640px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sk-pic{height:150px}.sk-pic img{height:144px}.sk-body{padding:4px 10px 12px}.sk-body>b{font-size:15px}.sk[data-sk=velvet]{grid-column:1/-1;order:-1}}
 .hub-flash{animation:hubFlash 1.6s ease-out}
 @keyframes hubFlash{0%,40%{box-shadow:0 0 0 3px #ffd25a,0 0 30px #ffd25a88}100%{box-shadow:none}}
 .cg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
@@ -772,7 +789,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Ambiance sonore de la boutique">🎵</button>
   </div>
-  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button></nav>
+  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div>
@@ -788,6 +805,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <div id="hubCal"></div>
   <div id="hubSoul"></div>
   <div id="hubAch"></div>
+  <div id="hubSkin"></div>
 </div>
 </section>
 <header>
@@ -4029,18 +4047,27 @@ const allEvents=()=>[...EVENT_DAYS,...(HUB.cal||[]).map(e=>({...e,mine:1}))];
 const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAMES[e.g]));return l.find(e=>!e.g||gameOpen(e.g))||l[0]||null};
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeurs et tenues du démon croupier (images/demon-*.webp, préparées par gen_mascotte.py).
-   Tenue : from/to = MM-JJ inclus, chaque année ; la première qui couvre la date du jour est portée, sinon la tenue habituelle.
+   Tenue de saison : from/to = MM-JJ inclus, chaque année ; sans choix dans la garde-robe, la première qui couvre la date du jour est portée, sinon la tenue habituelle.
+   Tenue à gagner : th = collections à thème (THEMES) à terminer, l = réplique quand il l'enfile, won = réplique quand elle est gagnée.
+   HUB.skin = choix de la garde-robe (absent : au fil des saisons, 'base' : tenue habituelle, sinon id d'une tenue gagnée) ; HUB.skinS = tenues gagnées déjà vues.
    moods = moodSet(préfixe), les 8 expressions de la tenue ; « charmant » est la pose de repos et remplace toute humeur absente. */
 const moodSet=b=>Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]));
 const MOODS=moodSet('demon');
 const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:moodSet('demon-noel')},
- {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')}];
-const skinNow=()=>{const t=todayMD();return SKINS.find(s=>s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to)};
+ {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')},
+ {id:'velvet',name:'Intendant de la Velvet Room',th:['p5_thieves','ws_seees','ws_it_team'],moods:moodSet('demon-velvet'),
+  l:'Bienvenue dans la Velvet Room. Un lieu entre le rêve et la réalité, entre l\'esprit et la matière… et juste à côté de la caisse.',
+  won:'Les Voleurs Fantômes, le SEES, l\'Équipe d\'investigation : tu les as tous réunis. Un monsieur au très long nez m\'a fait livrer un uniforme bleu. Il attend dans ma garde-robe.'}];
+const skinWon=s=>!!s.th&&s.th.every(id=>HUB.excl[id]);
+const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to))};
+const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
+const skinNew=()=>SKINS.find(s=>skinWon(s)&&!(HUB.skinS||{})[s.id]);   // gagnée, pas encore vue dans la garde-robe
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
 const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id)document.body.dataset.skin=id};   // décor assorti (CSS body[data-skin=…])
 setDecor();
 const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp'],bss:['images/games/bss.webp']};
-Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
+const skinLoad=()=>Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
+skinLoad();
 function setMood(m){const im=$('demonImg');if(!im)return;setDecor();const l=skinMoods(),k=l[m]?m:'charmant';if(im.getAttribute('src')!==l[k])im.src=l[k];im.parentNode.className='demon m-'+k}   // sans humeur : charmant (au repos)
 function hubSyncTimer(){                                 // même calcul que syncTimer, sans dépendre du jeu affiché
   const c=GCFG(GAME_IDS[0]),max=Math.max(1,c.timerMaxCharges|0),int=Math.max(1000,c.timerIntervalMs),tm=HUB.timer,now=Date.now();
@@ -4210,7 +4237,7 @@ const PET_STEPS=[
  {u:4,m:'seducteur',l:['Continue, petite âme. Je pourrais y prendre goût.','Tu sais que je facture ce genre de choses, d\'habitude ?','Je ne ronronne pas. C\'est le plancher qui grince.']},
  {u:6,m:'surpris',l:['Encore ? Tu… tu n\'as pas des boosters à ouvrir ?','Hé ! Attention à la cravate !','Mes moustaches ! On ne touche pas aux moustaches !']},
  {u:9,m:'triste',l:['Bon. C\'était charmant. C\'était.','Je suis un démon millénaire, pas une peluche.','Tu comptes acheter quelque chose, ou seulement me décoiffer ?','On touche avec les yeux, petite âme.'],
-  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.'}},
+  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.',velvet:'Ce bleu ne se froisse pas. C\'est dans le contrat. Celui que tu as signé sans lire.'}},
  {u:12,m:'agace',l:['Ça suffit.','Mes oreilles ! PAS les oreilles !','Encore un doigt et j\'augmente le prix des displays.','Tu veux vraiment fâcher celui qui garde ton âme ?','Non. Non. Et non.']},
  {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
 let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0,petHtml='',petPrev=null;   // petPrev : ce qu'il disait avant qu'on le touche
@@ -4735,6 +4762,8 @@ function renderHub(){
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
   }else if((()=>{const n=checkNews()||(HUB.news&&HUB.news[0]&&!HUB.newsSeen?HUB.news[0]:null);if(!n)return false;HUB.newsSeen=1;saveHub();say(`Psst… du nouveau est arrivé dans ma boutique !<br>${newsLines(n).join('<br>')}<br><span class="sub">Les nouveaux boosters se débloquent comme les autres : une clef ou des pièces.</span>`,'','heureux');return true})()){
   }else if((()=>{if(crNew)crVisit();crNew=false;if(!crHold||Date.now()>crHold.t)return false;say(crHold.h,'',crHold.m);return true})()){
+  }else if(hubPage==='skin'){say(SKIN_HELLO,'','charmant')
+  }else if(skinNew()){say(skinNew().won,'<button class="gold" data-hgo="skin">👔 Ouvrir la garde-robe</button>','surpris')
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
   else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
   else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat),'','charmant');
@@ -4775,7 +4804,7 @@ function renderHub(){
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
   back.unshift(duelCard());renderJars();
   $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
-  $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();
+  $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();$('hubSkin').innerHTML=hubSkinHtml();
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
   $('hubDoors').innerHTML=GAME_IDS.map(g=>{
@@ -4833,7 +4862,41 @@ function renderHub(){
   $('hub').querySelectorAll('[data-fav]').forEach(im=>im.onclick=()=>{const [g,...r]=im.dataset.fav.split('|'),c=GAMES[g]&&GAMES[g].CARD[r.join('|')];if(c)showCardWin(c,null,`${GAMES[g].icon} ${GAMES[g].short}`,g)});
   $('hub').querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>{const [g,t]=b.dataset.mgo.split('|');if(gameOpen(g))enterGame(g,()=>tab(t))});
   $('hub').querySelectorAll('[data-hgo]').forEach(b=>b.onclick=()=>{hubSetPage(b.dataset.hgo);renderHub();window.scrollTo({top:0,behavior:'smooth'})});
+  skinBind();
   renderVitHub();renderNotif();
+}
+/* ---------- garde-robe : choix de la tenue du croupier (SKINS) ---------- */
+const SKIN_HELLO='Ma garde-robe. On touche avec les yeux, petite âme. Et on reste de ce côté du paravent.';
+const SKIN_SAY={auto:'Une tenue pour chaque saison, donc. Je connais mon calendrier mieux que toi ton contrat.',base:'Le gilet prune. On ne change pas une soie qui gagne.'};
+const skinDay=md=>{const [m,d]=md.split('-').map(Number);return new Date(2024,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ')};
+const skinSel=()=>HUB.skin==='base'?'base':(SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||{id:'auto'}).id;
+function hubSkinHtml(){
+  const sel=skinSel(),au=skinAuto(),decor=id=>` style="background-image:url(images/boutique-${id?id+'-':''}pc.webp)"`;
+  const tile=(id,name,img,bg,body,o={})=>`<div class="sk${o.on?' on':''}${o.lock?' lock':''}" data-sk="${id}"><div class="sk-pic"${decor(bg)}><img src="${img}" alt="" loading="lazy">${o.on||o.tag?`<span class="sk-tag">${o.on?o.sel||'✓ Portée':o.tag}</span>`:''}</div><div class="sk-body"><b>${esc(name)}</b>${body}</div></div>`;
+  const wear=(id,l='Porter cette tenue')=>sel===id?'':`<button class="gold" data-wear="${id}">${l}</button>`;
+  const won=SKINS.filter(s=>s.th).map(s=>{
+    if(skinWon(s))return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Gagnée en terminant ${s.th.length} collections.</div>${wear(s.id)}`,{on:sel===s.id});
+    const ths=s.th.map(id=>THEMES.find(t=>t.id===id)),g=ths[0].g,n=ths.filter(t=>HUB.excl[t.id]).length;
+    return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ces ${ths.length} collections de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">Voir les collections</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
+  }).join('');
+  const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
+  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages.</div><div class="sk-grid">${
+    tile('auto','Au fil des saisons',(au?au.moods:MOODS).charmant,au?au.id:'',`<div class="sub">Il suit le calendrier : tenue habituelle, et tenues de fête à leurs dates.</div>${wear('auto','Suivre les saisons')}`,{on:sel==='auto',sel:'✓ Choisie'})
+    }${tile('base','Tenue habituelle',MOODS.charmant,'','<div class="sub">Le gilet prune, toute l\'année, même pendant les fêtes.</div>'+wear('base'),{on:sel==='base'})}${won}${sea}</div></div>`;
+}
+function skinBind(){
+  $('hubSkin').querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>skinWear(b.dataset.wear));
+  $('hubSkin').querySelectorAll('[data-skgo]').forEach(b=>b.onclick=()=>enterGame(b.dataset.skgo,()=>{tab('ach');setTimeout(()=>$('themeTitle').scrollIntoView({behavior:'smooth',block:'center'}),150)}));
+}
+function skinWear(id){
+  if(!HUB.pact){toast('Signe d\'abord le pacte');return}
+  if(id==='auto')delete HUB.skin;else HUB.skin=id;
+  saveHub();skinLoad();
+  const s=SKINS.find(x=>x.id===id);clearTimeout(petT);say(s?s.l:SKIN_SAY[id],'','charmant');
+  const im=$('demonImg');if(im.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)im.animate([{opacity:0,filter:'brightness(2.4)',transform:'translateY(10px)'},{opacity:1,filter:'none',transform:'none'}],{duration:480,easing:'ease-out'});
+  beep([523,659,784]);
+  $('hubSkin').innerHTML=hubSkinHtml();
+  skinBind();
 }
 /* ---------- page « Missions » : missions du jour et défis de la semaine de chaque jeu, avec raccourci vers la bonne page ---------- */
 const MISSION_GO={packs:['open','Ouvrir'],variant:['open','Ouvrir'],rr:['open','Ouvrir'],new:['open','Ouvrir'],sell:['shop','Boutique'],buy:['shop','Boutique'],fuse:['shop','Atelier']};
@@ -4912,6 +4975,7 @@ function hubCollHtml(){
 let hubPage='home';
 function hubSetPage(p){
   hubPage=p;$('hub').dataset.page=p;
+  if(p==='skin'&&skinNew()){HUB.skinS=HUB.skinS||{};SKINS.filter(skinWon).forEach(s=>HUB.skinS[s.id]=1);saveHub()}
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===(p==='ach'?'miss':p)));
 }
 $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{const p=b.dataset.hp;if(p===hubPage)return;hubSetPage(p);
@@ -4926,6 +4990,7 @@ function claimables(){
   const ev=todayEvent();if(ev&&!HUB.gifts[td]&&GAME_IDS.some(gameOpen))L.push({k:'gift',p:'home',txt:'🎉 Cadeau du jour',sel:'[data-gift]'});
   if(duReady()||$('duelLB'))L.push({k:'duel',p:'back',txt:'🃏 Partie du jour',sel:'#duelGo'});
   if(HUB.prizes.length)L.push({k:'prize'+HUB.prizes.length,p:'home',txt:`🎒 ${HUB.prizes.length} lot${HUB.prizes.length>1?'s':''} à ouvrir`,sel:'[data-prize]'});
+  const nk=skinNew();if(nk)L.push({k:'skin'+nk.id,p:'skin',txt:'👔 Nouvelle tenue',sel:`[data-sk=${nk.id}]`});
   const t=soulNext();if(t&&HUB.soul>=t.n)L.push({k:'soul'+t.n,p:'home',txt:'📜 Palier du contrat',sel:'#soulClaim'});
   if(HUB.wk&&HUB.wk.id===weekKey()){const n=HUB.wk.ids.filter(i=>{const x=WK_POOL.find(y=>y.id===i);return x&&!HUB.wk.claimed[i]&&wkProg(x)>=x.n}).length;if(n)L.push({k:'wk'+n,p:'miss',txt:`🗓️ ${n} mission${n>1?'s':''} à réclamer`,sel:'[data-wk]:not([disabled])'})}
   if(new Date().getDay()===TOURNEY.day&&!Object.keys(HUB.tourn[td]||{}).length&&TOURN_GAMES().some(gameOpen))L.push({k:'tourn',p:'back',txt:'🏆 Tournoi du samedi',sel:'[data-tourn]'});

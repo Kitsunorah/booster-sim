@@ -63,6 +63,6 @@ if __name__ == "__main__":
         skin = re.search(r"fond-boutique-?(.*)-pc", p).group(1) or "base"
         im = Image.open(p).convert("RGB")
         assert im.size == (1344, 756), "décor à ramener au cadrage d'origine"
-        x = 80 if skin == "base" else 60                                 # sans guirlande, les rideaux se verraient aux deux bouts
+        x = 80 if skin in ("base", "velvet") else 60                                 # sans guirlande, les rideaux se verraient aux deux bouts
         im.crop((x, 683, 1346 - x, 756)).save(f"{OUT}/bord-{skin}.webp", quality=90, method=6)
         print("bord", skin)
