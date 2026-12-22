@@ -29,6 +29,10 @@ PLANS = {
     "nouvelan-tel": dict(sym=863, c=(343, 427, 734, 386, 307), l=(221, 270, 740, 386, 322), r=(431.5, 268, 44, 44), rl=(220, 268, 28, 37),
                          p=[[(180, 305), (192, 318), (207, 365), (207, 390), (180, 368)], [(377, 272), (344, 338), (388, 310)], [(418, 324), (446, 324), (432, 354)], [(253, 290), (268, 330), (250, 312)]],
                          lune=(454, 384, 502, 442)),
+    "lunaire-tel": dict(sym=864, c=(360, 427, 718, 430, 363), l=(261, 300, 722, 420, 370), r=(432, 328, 34, 40), rl=(260, 335, 21, 32),
+                        p=[[(235, 360), (244, 378), (248, 395), (254, 410), (254, 726), (237, 726), (237, 500), (244, 475), (240, 455), (246, 440), (240, 415), (231, 378)],
+                           [(387, 322), (393, 350), (380, 358), (365, 382), (372, 350)], [(418, 380), (446, 380), (432, 402)], [(289, 345), (297, 382), (284, 362)]],
+                        lune=(448, 430, 494, 482)),
     # une seule fenêtre : vitraux latéraux et rosaces latérales hors de l'image
     "lapin-tel": dict(sym=864, c=(322, 425, 736, 338, 256), l=(-60, -40, 700, 330, 270), r=(432, 214, 53, 47), rl=(-60, 240, 10, 10),
                       p=[[(-60, 300), (-50, 300), (-50, 400)], [(365, 206), (347, 226), (335, 252), (327, 282), (345, 260), (372, 243)], [(414, 272), (450, 272), (432, 304)]],
@@ -47,6 +51,7 @@ PLANS = {
 # (x0, x1, haut, bas) : colonne de ciel vide, à lire entre ces hauteurs ; le paysage commence sous « haut » ; seuils d'écart au ciel, si besoin
 SCENES = {"lapin-pc": (683, 694, 300, 372), "lapin-tel": (453, 463, 535, 640), "pilier-pc": (683, 694, 298, 352), "pilier-tel": (453, 463, 495, 625),
           "gala-pc": (624, 632, 272, 360, .06, .13), "gala-tel": (449, 482, 470, 598, .07, .14),
+          "lunaire-pc": (686, 692, 262, 372), "lunaire-tel": (444, 451, 530, 622),
           "exorciste-pc": (683, 690, 300, 352), "exorciste-tel": (453, 463, 478, 630)}
 # feux d'artifice, invisibles en plein jour : rectangles de ciel à vider
 FEUX = {"gala-pc": [(596, 225, 668, 275), (623, 225, 668, 304), (678, 215, 752, 374), (478, 235, 530, 305), (815, 235, 868, 345)],
@@ -159,7 +164,10 @@ def rays(mask, P):
 
 
 def paint(skin, fmt, folder):
-    src = Image.open(f"{folder}/fond-boutique-{'' if skin == 'base' else skin + '-'}{fmt}.png").convert("RGB"); a = f32(src); P = PLANS[plan_of(skin, fmt)]
+    src = Image.open(f"{folder}/fond-boutique-{'' if skin == 'base' else skin + '-'}{fmt}.png").convert("RGB"); P = PLANS[plan_of(skin, fmt)]
+    if skin == "lunaire":                                              # la lune passe sur un plomb et l'efface : on reprend le vitrail voisin
+        x0, y0, x1, y1 = P["lune"]; b = np.array(src); b[y0:y1, x0:x1] = b[y0:y1, P["sym"] - np.arange(x0, x1)]; src = Image.fromarray(b)
+    a = f32(src)
     c, o = shapes(P, src.size); l = lum(a); cold = smooth(a[..., 2] - a[..., 0], .0, .06)
     glass = smooth((l + f32(img(l).filter(ImageFilter.MinFilter(3)))) / 2, .08, .165); k = max(3, round((P["c"][1] - P["c"][0]) * .1) * 2 + 1)
     soft = lambda m: f32(m.filter(ImageFilter.GaussianBlur(.6)))
