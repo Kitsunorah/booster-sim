@@ -6,7 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE);import g
 UA={'User-Agent':'Mozilla/5.0 (booster-sim, usage perso)'}
 def get(u,raw=False):
     b=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read();return b if raw else b.decode('utf-8','replace')
-s=open(os.path.join(HERE,'index.html'),encoding='utf-8').read();i=s.index('const DATA = ')+13
+s=open(os.path.join(HERE,'index.html'),encoding='utf-8').read();i=s.index('id="donnees">')+13
 D,_=json.JSONDecoder().raw_decode(s[i:]);ws=D['ws']
 def clean(n):
     n=re.sub(r'^(\[EX\]\s*)?(Premium Booster\s+|Booster Pack\s+)?','',n)

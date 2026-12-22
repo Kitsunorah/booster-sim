@@ -6,9 +6,10 @@ Les images du MLP TCG sont dans cards/, les sachets dans packs/.
 Chaque jeu a sa collection, ses succès et ses réglages. Pièces, clefs, réserve de boosters et bonus du jour sont communs.
 L'export de l'onglet Options contient tous les jeux.
 
-Mettre à jour les données : git pull dans WeissSchwarz-ENG-DB et/ou MLP-DB, puis
-  python3 build.py --ws chemin/WeissSchwarz-ENG-DB/DB --mlp chemin/MLP-DB
-(sans option, build.py cherche ces dossiers à côté de lui ; chaque série est facultative).
+Modifier le code : dans template.html seulement, puis python3 inject_data.py code (reporte le code dans index.html, sans toucher aux données).
+Mettre à jour les données : python3 inject_data.py (ws, site, game, kc, packart ; voir l'en-tête du script). Elles sont dans index.html, balise <script id="donnees">.
+À chaque mise en ligne : augmenter le numéro V de sw.js.
+build.py n'existe plus (retiré le 2026-12-22) : là où une ancienne note ci-dessous dit de le relancer, utiliser inject_data.py.
 
 Réglages (taux, prix, timer, variantes, événements) : bloc CFG_SHARED / CFG_GAME en haut du script de template.html.
 
@@ -25,14 +26,14 @@ MLP KAYOU 🌈 (cartes à collectionner)
 - 11 sets. Recettes OFFICIELLES (tes tableaux) : Moon 003B, Moon 004A, Fun Moments 004A, Rainbow 002A.
   Recettes tirées d'une SOURCE NON OFFICIELLE (texte fourni, détails invérifiables) : Moon 001 (box de 18), Moon 002,
   Rainbow 001, Star 001 (cette dernière largement inventée). Recettes ESTIMÉES par moi : Fun Moments 001 à 003.
-  Remplace-les dès que tu as les vrais tableaux (kc_recipes.json puis build.py). Le champ "weights" d'un produit
+  Remplace-les dès que tu as les vrais tableaux (kc_recipes.json puis inject_data.py kc). Le champ "weights" d'un produit
   permet de rendre une rareté plus ou moins fréquente dans les slots à choix (ex. {"◇ZR":0.02}).
 - Dans un slot « A/B/C », la répartition entre raretés est ESTIMÉE (proportionnelle au nombre de cartes de chaque rareté).
-  Pour la forcer, modifie les recettes dans kc_recipes.json puis relance build.py.
+  Pour la forcer, modifie les recettes dans kc_recipes.json puis relance inject_data.py kc.
 - Rainbow 002A : les SSR (15) et UR (19) ne sont dans aucune recette : elles s'achètent en boutique.
 - Cartes en paysage : détectées automatiquement au chargement de l'image (et mémorisées).
 - Les images viennent de data.mlpmerch.com (Blogger/Google) : il faut du réseau la première fois.
-- Mettre à jour les cartes : python3 fetch_kayou.py (4 requêtes) puis python3 build.py.
+- Mettre à jour les cartes : python3 fetch_kayou.py (4 requêtes) puis python3 inject_data.py kc.
 - Les cartes communes à plusieurs produits (ex. les R/SR Moon présentes dans Fun Moments et Rainbow) comptent comme une seule carte.
 
 
@@ -59,7 +60,7 @@ NOUVEAUTÉS (v5) — visuels de boosters
 - MLP Kayou : même principe avec les photos des boîtes (data.mlpmerch.com) et 3 belles cartes (packs/kc/<set>.webp).
 - Pour remplacer un visuel par une vraie photo : mets un webp de même nom dans packs/ws/ ou packs/kc/.
   Pour un nouveau set : python3 gen_pack.py image_du_set.png packs/ws/CODE.webp "WEISS SCHWARZ" "Nom" "BOOSTER PACK" carte1 carte2 carte3
-  puis relance build.py (il liste automatiquement les visuels présents).
+  puis relance inject_data.py packart (il liste automatiquement les visuels présents).
 
 NOUVEAUTÉS (v6.1) — reflets par rareté
 - Chaque rareté a son propre reflet (liseré coloré + reflet qui suit le doigt/la souris, et qui bouge tout seul sur téléphone).
@@ -287,3 +288,8 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Il parle à l'arrivée à la boutique, puis toutes les 2 minutes sans action, à la boutique et dans les jeux (onglet Ouverture, jamais tant qu'une carte est face cachée). Après 12 répliques sans un geste, il se tait jusqu'au prochain clic. Rythme dans Options (1, 2, 5, 10 minutes, jamais). Une réplique dite ne revient pas tant qu'il en reste d'autres du même genre (mémoire de l'appareil).
   Selon : heure et jour, saison et fêtes, jeu et série du booster choisi, jour d'événement, tenue, habitués déjà venus.
   Ajouter une réplique : "humeur:texte" (c charmant, h heureux, s surpris, k calcul, a arrogant, t triste, g agacé, d séducteur) ; une étoile après l'humeur = anecdote vraie, à vérifier dans une source notée en commentaire « src ». Nouveau set WS ou Union Arena : ajouter ou étendre une entrée de CAUSE.licences. Service worker v101.
+- 2026-12-22 : grand ménage et optimisation.
+  Démarrage environ trois fois plus rapide : données lues avec JSON.parse (balise <script id="donnees">), tris avec Intl.Collator, collections à thème calculées à partir des cartes possédées, et seule la page affichée de la boutique est construite (renderHub).
+  Hors ligne (sw.js) : les images de cards/, packs/ et images/ ont leur propre cache (booster-sim-fichiers), gardé d'une version à l'autre ; avant, chaque mise en ligne effaçait tout, préchargement compris. Chaque image est revérifiée une fois par version. Une page d'erreur du serveur n'est plus jamais gardée.
+  Corrigé : tirage des Premium et Extra Boosters Weiss Schwarz (mélange inégal, les premières cartes de la liste sortaient jusqu'à 2,5 fois trop souvent) ; prix d'une display affiché dans la boutique (il ne tenait pas compte de la taille du box de chaque set) ; statistiques « attendu » après un changement de taux ; message si la partie ne peut plus s'enregistrer (stockage plein).
+  Retirés : build.py (il aurait remis d'anciennes recettes Kayou et perdu les sets ajoutés depuis), pwa/ et gen_promo.py. kc_recipes.json contient maintenant les vraies recettes en ligne. Service worker v102.
