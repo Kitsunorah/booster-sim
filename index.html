@@ -377,19 +377,6 @@ header{padding-top:max(0px,env(safe-area-inset-top))}
 .chaserow:first-of-type{border-top:0}
 #dayBar{border-color:var(--gold)}
 #dayBar.hidden{display:none!important}
-.boxprog{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 auto 10px;max-width:420px;font-size:13px;color:var(--dim)}
-.boxprog .bar{flex:1;margin:0}
-.boxanim{display:flex;flex-direction:column;align-items:center;padding:24px 0 8px}
-.bx{position:relative;width:250px;height:190px;margin-top:70px}
-.bx-body{position:absolute;inset:34px 0 0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,var(--m1),var(--bg2));box-shadow:0 18px 50px #0009,inset 0 0 0 2px #ffffff30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:6px;color:#fff;text-shadow:0 2px 8px #000}
-.bx-body small{letter-spacing:2px;font-size:11px;opacity:.9}.bx-body b{font-size:16px;line-height:1.2}
-.bx-lid{position:absolute;left:-6px;right:-6px;top:0;height:42px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--gold),var(--m1));box-shadow:0 4px 14px #0008,inset 0 0 0 2px #ffffff40;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.4,.5,1);z-index:3}
-.bx.open .bx-lid{transform:rotateX(-115deg) translateY(-8px)}
-.bx-packs{position:absolute;left:30px;right:30px;top:34px;height:60px;z-index:1;display:flex;gap:8px;justify-content:center}
-.bx-packs i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--r),var(--bg2));box-shadow:inset 0 0 0 2px #ffffff30;transform:translateY(0);transition:transform .9s .15s ease-out}
-.bx-packs i:nth-child(2){background:linear-gradient(180deg,var(--u),var(--bg2));transition-delay:.25s}
-.bx-packs i:nth-child(3){background:linear-gradient(180deg,var(--gold),var(--bg2));transition-delay:.35s}
-.bx.open .bx-packs i{transform:translateY(-62px)}
 /* ===== couleurs de l'interface assorties à la tenue du croupier (thème « Assorti au croupier », celui par défaut : pas de data-theme) =====
    Placées après les couleurs de :root et des jeux, qui ne servent plus qu'au thème « Selon la série ». --bar = dégradé des barres de progression.
    Nouvelle tenue : une ligne ici (interface) et une dans les couleurs de la boutique plus bas (--h-*). Les raretés (--rr, --r, --u) ne changent jamais. */
@@ -455,6 +442,39 @@ body[data-room=rr] #bunny{filter:brightness(.7)}body[data-room=top] #bunny{filte
 #stage .pack.rip{position:absolute;margin:0;z-index:2;pointer-events:none}
 @media(max-width:640px){.cptr{margin:58px -4px 20px}#stage{padding:30px 8px 18px}.t-felt{border-width:6px;border-radius:16px 16px 0 0}.t-felt,.t-lum{inset:0 0 46px}.t-bord{height:46px}.t-lan{width:40px;right:20px;top:-64px}.t-can{width:26px;left:20px;top:-27px}.t-can.b{width:21px;left:54px;top:-17px}}
 @media(prefers-reduced-motion:reduce){.cptr .fl,.cptr .t-lum,.cptr .t-prop::before{animation:none!important}}
+
+/* ===================== la display : boîte de Norah découpée en couches (gen_display.py), au même cadre de 781 x 766 =====================
+   fond, sachets, façade, puis fronton (illustration du set dans le cadre percé) ; .closed ajoute le couvercle et le sceau. Elle reste bordeaux et or avec toutes les tenues. */
+.dsp{position:relative;display:block;aspect-ratio:781/766;container-type:inline-size;filter:drop-shadow(0 10px 12px #0009)}
+.dsp>img,.dsp-top,.dsp-top>img,.dsp-seal,.dsp-seal img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
+.dsp-top{transform-origin:50% 46.2%}
+.dsp-art{position:absolute;left:23.4%;top:11.1%;width:53.2%;height:27.1%;background:#3a1020 no-repeat 50% 50%/108% auto}
+.dsp-nm{position:absolute;left:24.2%;width:51.6%;bottom:62.3%;padding:4cqw 4cqw .9cqw;box-sizing:border-box;background:linear-gradient(transparent,#1a0610cc 55%,#1a0610ee);color:#ffe2a0;font:700 3.5cqw/1.1 Georgia,'Times New Roman',serif;text-align:center;text-shadow:0 1px 2px #000}
+.dsp-nm.lg{font-size:2.7cqw}
+.dsp-in{position:absolute;inset:0;isolation:isolate;transition:transform .45s .25s cubic-bezier(.2,.9,.3,1)}
+.dsp-p{position:absolute;transform-origin:50% 100%;border-radius:3%;overflow:hidden}.dsp-p.out{visibility:hidden}
+.dsp-p img{display:block;width:100%;height:100%}.dsp-p.nb{border:1px solid #0008;box-sizing:border-box}.dsp-p.nb img{object-fit:cover}
+.dsp-glow{position:absolute;left:4%;right:4%;top:38%;height:52%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,#ffbe5c,#ff9c3a77 45%,transparent);opacity:.16;transition:opacity .5s}
+.dsp-pl{position:absolute;left:38.7%;width:22.6%;top:87.7%;height:6.6%;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#4a2409;font:700 3.3cqw/1 Georgia,'Times New Roman',serif;text-shadow:0 1px 0 #ffe9b088}
+.dsp-lid{transform-origin:50% 46.2%}
+.dsp.closed .dsp-top,.dsp.open .dsp-top{transition:transform .42s .26s cubic-bezier(.3,1.45,.5,1)}.dsp.closed .dsp-top{transform:scaleY(0)}
+.dsp.closed .dsp-in{transform:translateY(3%)}.dsp.closed .dsp-glow{opacity:0}
+.dsp.closed .dsp-lid,.dsp.open .dsp-lid{transition:transform .28s ease-in,visibility 0s .28s}.dsp.open .dsp-lid{transform:scaleY(0);visibility:hidden}
+.dsp.open.flare .dsp-glow{opacity:.85}
+.dsp-seal img:first-child{clip-path:polygon(0 0,50.5% 0,50.5% 67%,48.6% 70.5%,51.4% 73.5%,48.8% 77%,50.8% 80%,49.6% 84%,0 84%)}
+.dsp-seal img:last-child{clip-path:polygon(100% 0,50.5% 0,50.5% 67%,48.6% 70.5%,51.4% 73.5%,48.8% 77%,50.8% 80%,49.6% 84%,100% 84%)}
+.dsp-seal img{transform-origin:50% 74%}
+.crack .dsp-seal img:first-child{animation:sealL .62s cubic-bezier(.3,.1,.8,.6) forwards}.crack .dsp-seal img:last-child{animation:sealR .62s cubic-bezier(.3,.1,.8,.6) forwards}
+@keyframes sealL{18%{transform:translateX(-.8%) rotate(-3deg)}100%{transform:translate(-9%,24%) rotate(-48deg);opacity:0}}
+@keyframes sealR{18%{transform:translateX(.8%) rotate(3deg)}100%{transform:translate(9%,24%) rotate(48deg);opacity:0}}
+.dsp.big{width:min(440px,84vw)}.boxanim{display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer}
+/* pendant l'ouverture, elle est posée au bord du tapis et se vide */
+#disp{position:relative;width:210px;top:-62px;margin:0 auto -78px}#disp:empty{display:none}
+#disp .dsp-nm,.dsp.mini .dsp-nm{display:none}#disp .dsp-pl{font-size:4.6cqw}.dsp.mini .dsp-pl{display:none}
+.pk .dsp{width:100%;max-width:170px}.pk .dsp img{max-width:none;aspect-ratio:auto;filter:none}.pk-grid.dg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pk-grid.dg .pk{content-visibility:auto;contain-intrinsic-size:auto 200px}
+.prize .dsp{width:58px;flex:none;margin:-4px 0}.prize .dsp+span{flex:1}
+.lockpanel .dsp,#confirmLB .dsp{width:min(250px,70vw);margin:0 auto 10px}.lockpanel .dsp img{max-width:none;margin:0;border-radius:0;filter:none}
+@media(max-width:640px){#disp{width:118px;top:-44px;margin-bottom:-50px}.pk-grid.dg{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 
 /* ===================== HUB : la boutique du démon lièvre ===================== */
 /* couleurs de la boutique, selon la tenue (quel que soit le thème choisi) : cartes, fond des pastilles, texte discret, titres, scène, intérieur de la vitrine */
@@ -852,7 +872,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <div class="panel hidden" id="dayBar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between"></div>
     <div class="panel chase hidden" id="chaseBar"></div>
     <div id="table" class="cptr"><div class="t-felt" aria-hidden="true"></div><div class="t-lum" id="tLum" aria-hidden="true"></div><div class="t-prop t-can" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-can b" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-lan" aria-hidden="true"><img src="images/comptoir/lanterne.webp" width="194" height="410" alt=""></div>
-      <div id="stage"></div><div class="t-bord" aria-hidden="true"></div></div>
+      <div id="disp"></div><div id="stage"></div><div class="t-bord" aria-hidden="true"></div></div>
     <div id="dim" aria-hidden="true"></div>
     <div class="panel hidden" id="boxPanel"><h3 id="boxTitle">Bilan</h3><div class="hits" id="boxHits"></div><div class="opt-sub" id="boxTally" style="margin-top:10px"></div></div>
     <div class="panel"><h3>Dernières belles cartes</h3><div class="hits" id="log"><span class="stats">Rien pour l'instant…</span></div></div>
@@ -2734,7 +2754,7 @@ function genPack0(k){
 
 function resetStage(){
   epoch++;revealNextFn=null;laid=null;stage.onclick=null;stage.style.minHeight='';$('table').classList.remove('near');
-  queue=[];qi=0;boxHits=[];boxAll=[];cur=null;$('boxPanel').classList.add('hidden');
+  queue=[];qi=0;boxHits=[];boxAll=[];cur=null;dispClear();$('boxPanel').classList.add('hidden');
   const k=sel.value,set=G.SETS[k];
   updBtns();renderDayBar();
   $('ratesPanel').classList.toggle('hidden',!G.renderRates);
@@ -2756,7 +2776,7 @@ function resetStage(){
   }
   if(S.pending&&S.pending.packs&&S.pending.packs.length){
     const P=S.pending,left=P.packs.length-(P.qi||0),sn=G.SETS[P.k]?(G.SETS[P.k].name||G.SETS[P.k].n):P.k;
-    stage.innerHTML=`<div class="lockpanel"><div class="big">📦</div><b>Ouverture interrompue</b><div class="sub">Il te reste <b>${left} booster${left>1?'s':''}</b> de « ${esc(sn)} » qui n'${left>1?'ont':'a'} pas été ouvert${left>1?'s':''} jusqu'au bout. Rien n'est perdu.</div><div class="acts"><button class="main" id="pendGo">▶️ Reprendre l'ouverture</button></div></div>`;
+    stage.innerHTML=`<div class="lockpanel">${P.packs.length>1&&G.SETS[P.k]?dispHtml(G.id,P.k,P.packs.length,{out:P.qi||0,pl:`Encore ${left}`}):'<div class="big">📦</div>'}<b>Ouverture interrompue</b><div class="sub">Il te reste <b>${left} booster${left>1?'s':''}</b> de « ${esc(sn)} » qui n'${left>1?'ont':'a'} pas été ouvert${left>1?'s':''} jusqu'au bout. Rien n'est perdu.</div><div class="acts"><button class="main" id="pendGo">▶️ Reprendre l'ouverture</button></div></div>`;
     $('pendGo').onclick=()=>pendRestore();updStats();return;
   }
   G.mountPack(k);
@@ -2776,8 +2796,12 @@ function readyPack(open){                                    // clic, Entrée, o
   pk.onpointerdown=e=>{x=e.clientX};pk.onpointerleave=pk.onpointerup=pk.onpointercancel=()=>{x=null};
   pk.onpointermove=e=>{if(x!==null&&Math.abs(e.clientX-x)>40){x=null;open()}};
 }
-function slideIn(pk,ms=480){
+function slideIn(pk,ms=480,from){                            // from : place du sachet dans la display d'où il sort
   if(!pk||!pk.animate||CALM())return;
+  if(from&&from.width){
+    const r=pk.getBoundingClientRect(),x=from.left+from.width/2-r.left-r.width/2,y=from.top+from.height/2-r.top-r.height/2,z=(from.width/r.width).toFixed(3);
+    pk.animate([{transform:`translate(${x}px,${y}px) scale(${z})`},{transform:`translate(${x*.9}px,${y-26}px) scale(${z*1.25})`,offset:.3}],{duration:ms,easing:'cubic-bezier(.3,.3,.3,1)'});return;
+  }
   pk.animate([{transform:'translateY(-170px) rotate(10deg) scale(.8)',opacity:0},{opacity:1,offset:.3}],{duration:ms,easing:'cubic-bezier(.16,.8,.3,1)'});
 }
 function tearPack(pk,done,ms=460){
@@ -2796,8 +2820,7 @@ function tearPack(pk,done,ms=460){
 function layPack(auto){                                      // auto : boosters d'une display, il se déchire sans attendre
   const ep=epoch;
   revealNextFn=null;$('table').classList.remove('near');stage.style.minHeight=stage.offsetHeight+'px';   // même hauteur que les cartes d'avant : la page ne saute pas
-  G.mountPack(queue[qi].k);
-  if(queue.length>1)stage.insertAdjacentHTML('afterbegin',boxProg());
+  const from=dispSync();G.mountPack(queue[qi].k);
   const h=stage.querySelector('.hint');if(h)h.textContent=auto?'':COARSE?'Touche le booster, ou glisse le doigt en travers pour le déchirer':'Clique sur le booster pour le déchirer';
   const go=laid=()=>{
     if(laid!==go)return;laid=null;stage.onclick=null;revealNextFn=null;
@@ -2806,12 +2829,13 @@ function layPack(auto){                                      // auto : boosters 
   };
   stage.onclick=e=>{if(laid&&stage.contains(e.target))laid()};   // le clic du bouton qui vient de disparaître ne compte pas
   revealNextFn=go;voxStop();readyPack(go);
-  const pk=$('pack');slideIn(pk,auto?260:480);sndSlide(auto?.24:.4);
-  if(pk){pk.focus({preventScroll:true});const b=pk.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight)pk.scrollIntoView({block:'center',behavior:CALM()?'auto':'smooth'})}
-  if(auto)setTimeout(go,280);
+  const pk=$('pack');slideIn(pk,auto?380:480,from);sndSlide(auto?.24:.4);
+  if(pk){pk.focus({preventScroll:true});const b=pk.getBoundingClientRect(),dp=queue.length>1&&$('disp').firstChild;
+    if(dp){const hd=document.querySelector('header').getBoundingClientRect().bottom,y=dp.getBoundingClientRect().top-hd-8;if(y<-8||b.bottom>innerHeight)window.scrollBy({top:y,behavior:CALM()?'auto':'smooth'})}   // la display reste visible sous l'en-tête
+    else if(b.top<90||b.bottom>innerHeight)pk.scrollIntoView({block:'center',behavior:CALM()?'auto':'smooth'})}
+  if(auto)setTimeout(go,400);
   else if(layN++%5===0){const l=bPick(LAY_LINES);bunny(l[0],l[1])}
 }
-const boxProg=()=>`<div class="boxprog"><span>${icoHtml('booster')} Pack ${qi+1} / ${queue.length}</span><div class="bar"><i style="width:${qi/queue.length*100}%"></i></div></div>`;
 function dealCards(els,ep){                                  // face cachée, une par une depuis le sachet
   if(CALM()||!els.length||!els[0].animate)return;
   const s=stage.getBoundingClientRect(),ox=s.left+s.width/2,oy=s.top+s.height/2,step=Math.min(55,520/els.length);
@@ -2893,8 +2917,8 @@ function showPack(){
   const banner=cur.isGodPack?'<div class="god-banner">✨ GOD PACK ! ✨</div>'
     :(cur.event?`<div class="god-banner ${EVT[cur.event][0]}">${EVT[cur.event][1]}</div>`:'');
   const pityBanner=cur.pity?'<div class="god-banner ev-pity">🍀 COMPTEUR DE MALCHANCE : carte top garantie !</div>':'';
-  const prog=queue.length>1?boxProg():'';
-  stage.innerHTML=`${prog}${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
+  dispSync();
+  stage.innerHTML=`${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
   if(RES){}
   else if(cur.isGodPack){flash();S.godPacks=(S.godPacks||0)+1}
   else if(cur.event){
@@ -3503,7 +3527,7 @@ function buyDisplay(){if(laid){toast('Un booster t\'attend déjà sur le tapis :
 function askBuy(go){
   const k=sel.value,set=G.SETS[k],nm=set?(set.name||set.n||k):'',cost=S.econ?null:C.multiCost;
   let o=$('confirmLB');if(o)o.remove();o=document.createElement('div');o.id='confirmLB';
-  o.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true" style="width:min(440px,100%);text-align:center"><h3 style="margin:0 0 6px">📦 Acheter une display ?</h3><div class="sub">${G.icon} ${esc(nm)}<br>${C.multi} boosters${cost!=null?` pour <b>${cost.toLocaleString('fr-FR')} 🪙</b> (il t'en restera ${(S.coins-cost).toLocaleString('fr-FR')})`:''}</div><div class="cf-acts"><button class="cf-no">Annuler</button><button class="main cf-yes" disabled>Acheter</button></div></div>`;
+  o.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true" style="width:min(440px,100%);text-align:center">${dispHtml(G.id,k,C.multi)}<h3 style="margin:0 0 6px">📦 Acheter une display ?</h3><div class="sub">${G.icon} ${esc(nm)}<br>${C.multi} boosters${cost!=null?` pour <b>${cost.toLocaleString('fr-FR')} 🪙</b> (il t'en restera ${(S.coins-cost).toLocaleString('fr-FR')})`:''}</div><div class="cf-acts"><button class="cf-no">Annuler</button><button class="main cf-yes" disabled>Acheter</button></div></div>`;
   document.body.appendChild(o);
   const close=()=>{o.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
   document.addEventListener('keydown',kd,true);
@@ -4147,14 +4171,73 @@ function weeklyHtml(){
   }).join('')+`<div class="opt-sub" style="margin-top:8px">${w.all?`Tous les défis de la semaine sont terminés (+${WEEK_BONUS} 🪙 de bonus récupérés).`:`Terminer les 3 défis rapporte ${WEEK_BONUS} 🪙 de plus. Ils changent chaque lundi.`}</div>`;
 }
 
-/* ---------- box / display : animation d'ouverture ---------- */
-function boxIntro(count,ep){
-  const set=G.SETS[sel.value];
-  stage.innerHTML=`<div class="boxanim"><div class="bx"><div class="bx-packs"><i></i><i></i><i></i></div><div class="bx-lid"></div><div class="bx-body"><small>${esc(G.short)}</small><b>${esc(set.name||set.n)}</b><small>${count} PACKS</small></div></div><div class="hint">Ouverture du box…</div></div>`;
-  beep([180,140],.12,.08);
-  setTimeout(()=>{if(ep!==epoch)return;const bx=stage.querySelector('.bx');if(bx)bx.classList.add('open');beep([392,523,659],.09)},450);
-  setTimeout(()=>{if(ep===epoch)layPack(true)},1650);
+/* ---------- la display (couches de gen_display.py) : illustration du set sur le fronton, vrais sachets dans la boîte ---------- */
+/* hauteur du sujet dans le sachet (0 = haut, 1 = bas), pour cadrer le fronton ; un set absent prend la valeur de son jeu */
+const DSP_Y={ws:.6,mlp:.385,kc:.42,lc:.5,rb:.44,ff:.24,swu:.45,op:.33,dg:.33,ga:.36,fw:.32,ua:.35,gd:.32,sve:.36,vg:.42,bss:.36};
+const DSP_YS={
+  ff:{'13':.32,'18':.45,'22':.45,'25':.34,'26':.45,'28':.38,'9':.17,'21':.4,'29':.32,'27':.45,'30':.32,'8':.4,'19':.2,'20':.32,'12':.27},
+  lc:{'8':.42},
+  ua:{'UE18BT':.24,'UE22BT':.25,'UEX07BT':.38,'UEX06BT':.27,'UEX08BT':.27,'UE16BT':.25,'UE04BT':.29,'UE20BT':.3,'UE17BT':.3,'UEX03BT':.3,'UE14BT':.45,'UE08BT':.25},
+  vg:{'DZ-BT03':.25,'DZ-BT12':.55},
+  kc:{'fun3':.6,'rainbow2':.6,'moon4':.62,'moon1':.5},
+  rb:{'unl':.36,'rad':.38},
+  op:{'OP-07':.42,'OP-04':.4,'EB-01':.42,'OP-02':.42},
+  bss:{'BSS05':.26},
+  dg:{'BT-26':.25},
+  ga:{'DOA':.42},
+  swu:{'IC27':.5}};
+const packSrc=(g,k)=>{const s=GAMES[g].SETS[k],u=s&&s.pk&&s.pk.artUrl;return typeof u==='string'&&u?u:((DATA.packArt||{})[g]||[]).includes(k)?`packs/${g}/${encodeURIComponent(k)}.webp`:''};
+function dspSlots(n){                                        // place de chaque sachet, dans l'ordre où ils sortent : rang de devant d'abord, de droite à gauche
+  const cols=n<=6?n:[6,5,7,4,8].find(c=>n%c===0&&n/c>=2)||6,R=Math.ceil(n/cols),deep=Math.min(1,(R-1)*.3),out=[];
+  for(let i=0;i<n;i++){
+    const r=Math.floor(i/cols),m=Math.min(cols,n-r*cols),c=m-1-i%cols,t=R>1?r/(R-1)*deep:.25,z=1-.2*t,p=Math.min(640/cols,n<5?152:128)*z,w=Math.min(p*.97,(n<5?142:118)*z),h=w*1010/511;
+    const x=390.5+(c-(m-1)/2)*p-w/2,b=(706-160*t),a=((i*37%11)-5)*.28;
+    out.push({z:R-r,l:x/781*100,t:(b-h)/766*100,w:w/781*100,h:h/766*100,a,br:1-.32*t});
+  }
+  return out;
 }
+function dispHtml(g,k,n,o={}){                               // o : out = déjà sortis, cls = classes, closed = fermée et scellée, few = sachets dessinés au plus
+  const s=GAMES[g].SETS[k],nm=(s&&(s.name||s.n))||k,src=packSrc(g,k),im=src||`images/${g}-back.webp`,L=c=>`<img src="images/display/${c}.webp" alt="" draggable="false">`;
+  const y=(DSP_YS[g]||{})[k]||DSP_Y[g]||.38,pos=src?Math.max(0,Math.min(100,(2.134*y-.255)/1.625*100)):40;
+  const ps=dspSlots(Math.min(n,o.few||n)).map((p,i)=>`<span class="dsp-p${src?'':' nb'}${i<(o.out||0)?' out':''}" style="left:${p.l.toFixed(2)}%;top:${p.t.toFixed(2)}%;width:${p.w.toFixed(2)}%;height:${p.h.toFixed(2)}%;z-index:${p.z};transform:rotate(${p.a.toFixed(2)}deg);filter:brightness(${p.br.toFixed(2)})"><img src="${esc(im)}" alt="" draggable="false"></span>`).join('');
+  return `<span class="dsp ${o.cls||''}${o.closed?' closed':''}" role="img" aria-label="${esc(`Display ${nm}`)}"><span class="dsp-top"><span class="dsp-art" style="background-image:url('${esc(im).replace(/'/g,'%27')}');background-position:50% ${pos.toFixed(1)}%"></span>${L('fronton')}<span class="dsp-nm${nm.length>24?' lg':''}">${esc(nm)}</span></span>${L('fond')}<span class="dsp-in">${ps}</span><span class="dsp-glow"></span>${L('facade')}<span class="dsp-pl">${o.pl||`${n} boosters`}</span>${o.closed?`<img class="dsp-lid" src="images/display/couvercle.webp" alt="">`+`<span class="dsp-seal">${L('sceau')}${L('sceau')}</span>`:''}</span>`;
+}
+/* la display posée au bord du tapis suit la file de boosters ; renvoie la place qu'occupait le sachet qui vient d'en sortir */
+function dispSync(){
+  const el=$('disp'),n=queue.length;
+  if(n<2){el.innerHTML='';el._q=null;return null}
+  const left=n-qi-1,pl=left?`Encore ${left}`:'Vide !';
+  if(el._q!==queue){el._q=queue;el.innerHTML=dispHtml(G.id,queue[0].k,n,{out:qi,pl})}
+  const ps=el.querySelectorAll('.dsp-p'),p=ps[qi],r=p&&!p.classList.contains('out')?p.getBoundingClientRect():null;
+  ps.forEach((x,i)=>x.classList.toggle('out',i<=qi));el.querySelector('.dsp-pl').textContent=pl;
+  return r;
+}
+setTimeout(()=>['fond','facade','fronton','couvercle','sceau'].forEach(n=>{new Image().src=`images/display/${n}.webp`}),2500);   // déjà là au premier achat
+/* achat : la boîte scellée glisse sur le tapis, le sceau casse, le couvercle devient le fronton, puis elle se range. Un clic passe à la suite. */
+function boxIntro(count,ep){
+  let end=0;const T=[],at=(ms,f)=>T.push(setTimeout(()=>{if(ep===epoch&&!end)f()},ms));
+  dispClear();stage.innerHTML=`<div class="boxanim">${dispHtml(G.id,queue[0].k,count,{cls:'big',closed:true})}<div class="hint">${COARSE?'Touche':'Clique'} pour passer</div></div>`;
+  const d=stage.querySelector('.dsp'),q=queue;
+  const done=()=>{
+    if(end||ep!==epoch||q!==queue)return;end=1;T.forEach(clearTimeout);stage.onclick=null;revealNextFn=null;
+    const a=d.getBoundingClientRect(),el=$('disp');stage.style.minHeight=stage.offsetHeight+'px';stage.innerHTML='';
+    el._q=queue;el.innerHTML=dispHtml(G.id,queue[0].k,count,{pl:`${count} boosters`});
+    const b=el.getBoundingClientRect(),calm=CALM()||!el.animate;
+    if(!calm)el.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:340,easing:'cubic-bezier(.4,0,.2,1)'});
+    setTimeout(()=>{if(ep===epoch&&q===queue&&qi===0&&!cur)layPack(true)},calm?0:340);
+  };
+  cur=null;revealNextFn=done;at(250,()=>{stage.onclick=done});
+  const b=d.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight)d.scrollIntoView({block:'center',behavior:CALM()?'auto':'smooth'});
+  if(CALM()){d.classList.replace('closed','open');d.querySelector('.dsp-seal').remove();at(900,done);return}
+  if(d.animate)d.animate([{transform:'translateY(-150px) scale(.92)',opacity:0},{opacity:1,offset:.4},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,.7,.4,1)'});
+  at(330,sndThud);
+  at(720,()=>{d.classList.add('crack');sndSeal();haptic('charge')});
+  at(1000,()=>{d.classList.replace('closed','open');d.classList.add('flare');sndSlide(.3);beep([392,523,659],.09);if($('tLum').animate)$('tLum').animate([{filter:'brightness(1)'},{filter:'brightness(2.2)',offset:.4},{filter:'brightness(1)'}],{duration:1100,easing:'ease-out'})});
+  at(1750,()=>d.classList.remove('flare'));
+  at(2150,done);
+}
+const dispClear=()=>{const el=$('disp');el.innerHTML='';el._q=null};
+const sndSeal=()=>{noise('highpass',2400,.07,.2,0,1);noise('bandpass',1300,.05,.24,.05,2);noise('lowpass',420,.12,.22,.01)};   // cire qui casse
 function boxExtras(){
   const tally={};boxAll.forEach(x=>{tally[x.card.t]=(tally[x.card.t]||0)+1});
   const vr=boxAll.filter(x=>x.variant).length;
@@ -5202,7 +5285,7 @@ function renderHub(){
   {const recent=(HUB.news||[]).filter(n=>Date.now()-n.at<14*864e5);
     if(recent.length)box.push(`<div class="hub-card event"><h3>📰 Nouveautés de la boutique</h3>${recent.map(n=>`<div class="sub" style="margin-top:6px"><b>${new Date(n.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b><br>${newsLines(n).join('<br>')}</div>`).join('')}</div>`);}
   if(HUB.prizes.length){
-    box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
+    box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize">${p.k&&p.n>1&&GAMES[p.g]&&GAMES[p.g].SETS[p.k]?dispHtml(p.g,p.k,p.n,{cls:'mini',few:6}):''}<span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
@@ -5243,7 +5326,7 @@ function renderHub(){
   $('hub').querySelectorAll('[data-display]').forEach(b=>b.onclick=()=>{
     const g0=b.dataset.display,cost0=GAMES[g0].cfg.multiCost;
     if(HUB.coins<cost0){say(`Une display, c'est ${cost0.toLocaleString('fr-FR')} 🪙. Il te manque ${(cost0-HUB.coins).toLocaleString('fr-FR')} 🪙, petite âme.`,'','triste');return}
-    pickSet({g:g0,title:`📦 Display ${GAMES[g0].short} · ${cost0.toLocaleString('fr-FR')} 🪙`,sub:'De quel booster veux-tu ta display ?',btn:'Acheter cette display'},(g,k)=>enterGame(g,()=>{
+    pickSet({g:g0,title:`📦 Display ${GAMES[g0].short} · ${cost0.toLocaleString('fr-FR')} 🪙`,sub:'De quel booster veux-tu ta display ?',btn:'Acheter cette display',display:true},(g,k)=>enterGame(g,()=>{
       if(k&&sel.value!==k){sel.value=k;sel.dispatchEvent(new Event('change'))}
       setTimeout(()=>{const cost=C.multiCost;
         if(S.coins<cost){toast(`Le démon secoue la tête : il te manque ${cost-S.coins} 🪙`);return}
@@ -5435,7 +5518,7 @@ function pickSet(o,cb){
     lb.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true"><button class="pk-x" aria-label="Fermer">✕</button><h3>${esc(o.title)}</h3><div class="sub">${esc(o.sub||'')}</div>
       ${o.any?`<div class="pk-games">${GAME_IDS.filter(gameOpen).map(x=>`<button data-pg="${x}" class="${x===g?'on':''}">${GAMES[x].icon} ${esc(GAMES[x].short)}</button>`).join('')}</div>`:''}
       ${ks.length>12?`<input class="pk-f" placeholder="Chercher un booster…" value="${esc(flt)}">`:''}
-      <div class="pk-grid">${list.map(k=>`<button class="pk${k===pre?' pre':''}" data-pk="${esc(k)}" title="${esc(nm(k))}">${art.includes(k)?`<img src="packs/${g}/${encodeURIComponent(k)}.webp" alt="" loading="lazy">`:`<span class="pk-ico">${G0.icon}</span>`}<span class="pk-n">${esc(nm(k))}</span>${k===pre&&tag?`<span class="pk-tag">${tag}</span>`:''}</button>`).join('')||'<div class="sub">Aucun booster débloqué ne correspond.</div>'}</div>
+      <div class="pk-grid${o.display?' dg':''}">${list.map(k=>`<button class="pk${k===pre?' pre':''}" data-pk="${esc(k)}" title="${esc(nm(k))}">${o.display?dispHtml(g,k,5,{cls:'mini'}):art.includes(k)?`<img src="packs/${g}/${encodeURIComponent(k)}.webp" alt="" loading="lazy">`:`<span class="pk-ico">${G0.icon}</span>`}<span class="pk-n">${esc(nm(k))}</span>${k===pre&&tag?`<span class="pk-tag">${tag}</span>`:''}</button>`).join('')||'<div class="sub">Aucun booster débloqué ne correspond.</div>'}</div>
       <div class="sub" style="margin-top:8px">Seuls les boosters débloqués sont proposés. ✕ ou Échap : le lot reste dans ta réserve.</div></div>`;
     lb.querySelector('.pk-x').onclick=close;
     lb.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{g=b.dataset.pg;draw()});
