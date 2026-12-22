@@ -1,0 +1,993 @@
+{
+"MRD_S111": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250722135917/BP-BAV_Mxx.png"
+],
+"BAV_W112": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240906161040/BP-BAV_SFN.png"
+],
+"BD_W125": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250619154026/BP-BDAM_SFN.png"
+],
+"FD_SX08": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/10/08150610/BP-box_AEWxNJPW.png"
+],
+"ARI_S103": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822213450/BP-box_ARI-resize.png"
+],
+"AZL_S102": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822200818/BP-box_AZL-resize.png"
+],
+"AZL_S119": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/08/26153914/BP-box_AZL2.png"
+],
+"BAV_W129": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/06/03154117/BP-box_BAVA.png"
+],
+"CSM_S96": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822223630/BP-box_CSM-resize.png",
+{
+"wide": 1,
+"col": [
+58,
+140,
+72
+]
+}
+],
+"DDD_S118": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/08/19101457/BP-box_DDD.png",
+{
+"nom": "DANDADAN"
+}
+],
+"EIS_SX07": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/09/11110347/BP-box_EIS.png"
+],
+"F_W120": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/01/13110731/BP-box_FJM.png"
+],
+"FT_S120": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/11/19105401/BP-box_FT100.png"
+],
+"GGST_SX06": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822220028/BP-box_GGST-resize.png"
+],
+"G_WS02": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823145028/BP-box_Gxx.png"
+],
+"SIX_W109": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240925093440/BP-box_LL2.png"
+],
+"MAR_S89": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823144658/BP-box_MAR.png"
+],
+"MKI_W126": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/11/19102127/BP-box_MKI.png"
+],
+"NIK_S117": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250314152629/BP-box_NIK.png"
+],
+"NIK_S135": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/07/29151507/BP-box_NIK2.png"
+],
+"OSK_S121": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/12/30145848/BP-box_ONK2.png"
+],
+"PJS_S91": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250526164705/BP-box_PJS.png"
+],
+"RZ_S116": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/06/03154109/BP-box_RZ3.png",
+{
+"nom": "Re:ZERO -Starting Life in Another World- Vol.3"
+}
+],
+"SFN_S108": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240925093709/BP-box_SFN.png"
+],
+"UMA_W106": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/03/30143924/BP-box_UMA.png"
+],
+"PXR_S94": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823153407/BP-box_px.png",
+{
+"wide": 1
+}
+],
+"RSL_S98": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822195750/BP-box_rstm-resize.png"
+],
+"SPY_S106": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822222044/BP-box_spy-resize.png",
+{
+"wide": 1
+}
+],
+"SBY_W136": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/06/08153605/BP-box_svy4.png"
+],
+"UMA_W119": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/05/08152039/BP-box_uma2.png"
+],
+"KS_W75": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/08/26153920/BP_KSR.png"
+],
+"SBY_W114": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250314152809/BP_RAS.png",
+{
+"wide": 1
+}
+],
+"TSK_S101": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240822171112/Kumitate-BP-box_TSKv3-resize.png"
+],
+"OSK_S107": [
+"display",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823143752/WSE_ONK_BP.png"
+],
+"5HY_WE43": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20241029142523/ID-box_5HYPB_kumitate.png",
+{
+"cut": 0.565
+}
+],
+"BD_WE49": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/04/24164210/ID-box_BD10_kumitate.png",
+{
+"cut": 0.565
+}
+],
+"GCR_SE48": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250623105326/ID-box_GBC.png",
+{
+"cut": 0.7
+}
+],
+"GGO_SE50": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250812103332/ID-box_GGO2_kumitate.png",
+{
+"cut": 0.6
+}
+],
+"JJ_SE41": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823144348/ID-box_JJSC_kumitate.png",
+{
+"cut": 0.61,
+"col": [
+22,
+18,
+28
+]
+}
+],
+"JJ_SE42": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823144109/ID-box_JJSO_kumitate.png",
+{
+"cut": 0.61,
+"col": [
+238,
+244,
+244
+]
+}
+],
+"LRC_WE47": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20250526164303/ID-box_LR.png",
+{
+"cut": 0.575
+}
+],
+"MAR_SE40": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2025/08/26153905/ID-box_MARPB_kumitate_v2.png",
+{
+"cut": 0.765,
+"col": [
+34,
+34,
+40
+],
+"nom": "MARVEL"
+}
+],
+"MDE_SE45": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20241023154633/ID-box_MDE_kumitate.png",
+{
+"cut": 0.6
+}
+],
+"OVL_SE51": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/2026/01/08165521/ID-box_NT3_kumitate.png",
+{
+"cut": 0.585
+}
+],
+"P3_SE46": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20241017163113/ID-box_p3.png",
+{
+"cut": 0.77
+}
+],
+"GGO_S59": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/GGO_kumitate_BP.png",
+{
+"quad": [
+[
+102,
+546
+],
+[
+102,
+2318
+],
+[
+976,
+2670
+],
+[
+976,
+832
+]
+],
+"cut": 0.72,
+"ratio": 0.5
+}
+],
+"CCS_WX01": [
+"face",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/ccs_cn_bp_kumitate.png",
+{
+"quad": [
+[
+176,
+690
+],
+[
+176,
+1640
+],
+[
+908,
+1850
+],
+[
+908,
+920
+]
+],
+"cut": 0.87,
+"ratio": 0.76,
+"framed": 1,
+"col": [
+250,
+205,
+190
+]
+}
+],
+"KNK_W86": [
+"affiche",
+"https://ws-tcg.com/wordpress/wp-content/uploads/2026/03/11163110/knkbox.png",
+{
+"quad": [
+[
+1336,
+20
+],
+[
+1336,
+1272
+],
+[
+2326,
+1424
+],
+[
+2326,
+56
+]
+],
+"ratio": 0.78,
+"col": [
+226,
+38,
+104
+]
+}
+],
+"TSK_S82": [
+"cover",
+"https://ws-tcg.com/wordpress/wp-content/uploads/2026/03/11163046/BP_E38391E38383E382B1E383BCE382B8E3839CE38383E382AFE382B9_E7B584E7AB8BE59BB3.png",
+{
+"quad": [
+[
+1462,
+34
+],
+[
+1462,
+1308
+],
+[
+2180,
+1412
+],
+[
+2180,
+60
+]
+],
+"ratio": 0.55
+}
+],
+"HOL_WE44": [
+"affiche",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823154426/WSE_HOLSC_L_720x1120.jpg",
+{
+"box": [
+0,
+0.085,
+1,
+0.8
+],
+"col": [
+90,
+190,
+236
+]
+}
+],
+"LNJ_WE39": [
+"affiche",
+"https://en.ws-tcg.com/wordpress/wp-content/uploads/20240823154024/WSE_LLSIF10_720x1120.jpg",
+{
+"box": [
+0.07,
+0.12,
+0.93,
+0.735
+],
+"col": [
+250,
+226,
+238
+]
+}
+],
+"5HY_W83": [
+"affiche",
+"https://static.wikia.nocookie.net/5toubun-no-hanayome/images/2/25/5toubun_anime_poster_clean.jpg/revision/latest?cb=20190212041059"
+],
+"5HY_W90": [
+"affiche",
+"https://static.wikia.nocookie.net/5toubun-no-hanayome/images/3/34/Anime_S2_Teaser_Visual.png/revision/latest/scale-to-width-down/1400?cb=20200929122634",
+{
+"box": [
+0,
+0.17,
+1,
+1
+]
+}
+],
+"5HY_W101": [
+"cover",
+"https://static.wikia.nocookie.net/5toubun-no-hanayome/images/3/3a/Movie_Visual_4_%28Clean%29.png/revision/latest?cb=20260502193424"
+],
+"AB_W31": [
+"affiche",
+"https://static.wikia.nocookie.net/angelbeats/images/e/ef/Angel_Beats%21_REBORN%21_Cover_Pic.jpg/revision/latest?cb=20141029094346",
+{
+"box": [
+0,
+0.1,
+1,
+1
+]
+}
+],
+"AOT_S35": [
+"cover",
+"https://static.wikia.nocookie.net/shingekinokyojin/images/1/12/Season_1_key_visual_%28clean_version%29.jpeg/revision/latest?cb=20180601153934"
+],
+"AOT2_S50": [
+"cover",
+"https://static.wikia.nocookie.net/shingekinokyojin/images/4/46/Movie_2_textless_poster.jpg/revision/latest/scale-to-width-down/1400?cb=20211001122327"
+],
+"AOT_SX04": [
+"cover",
+"https://static.wikia.nocookie.net/shingekinokyojin/images/a/a0/Attack_on_Titan_Final_Season_Key_Visual_2_with_Logo_%28Version_2%29.png/revision/latest/scale-to-width-down/1400?cb=20201227173354"
+],
+"APO_S53": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/b/b8/Fate_Apocrypha_Poster.jpg/revision/latest?cb=20190514182357"
+],
+"FGO_S75": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/c/ca/FGO_Babylonia_Anime_Visual_2.jpg/revision/latest/scale-to-width-down/1400?cb=20190907160516"
+],
+"FGO_S87": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/f/f4/Paladin_Agateram_Key_Visual_2.jpg/revision/latest/scale-to-width-down/1400?cb=20210327065804"
+],
+"PIDX_S04": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/0/0a/Fate_kaleid_liner_PRISMA_ILLYA_Visual.jpg/revision/latest?cb=20170616094455"
+],
+"FS_S64": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/0/03/Fate-Stay_Night_Realta_Nua_Heaven%27s_Feel.jpg/revision/latest?cb=20231231215155"
+],
+"FS_S77": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/e/e3/Fate_Stay_Night_Heavens_Feel_Key_Visual_Heavens_Feel_Illustration_by_Takeuchi.jpg/revision/latest?cb=20190511165327"
+],
+"FZ_S17": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/3/37/Fate_Zero_blu_ray_box_I.jpg/revision/latest/scale-to-width-down/1400?cb=20121224235118"
+],
+"FSU_S34": [
+"cover",
+"https://static.wikia.nocookie.net/typemoon/images/8/80/Fate_stay_night_UBW_Ufotable.jpg/revision/latest?cb=20190511164723"
+],
+"FSU2_S36": [
+"affiche",
+"https://static.wikia.nocookie.net/typemoon/images/e/e1/UBW_Anime_Visual_Guide_cover.jpg/revision/latest?cb=20230209115129",
+{
+"box": [
+0,
+0.2,
+1,
+1
+]
+}
+],
+"ATLA_WX04": [
+"affiche",
+"https://static.wikia.nocookie.net/avatar/images/9/9e/Avatar_In_Concert_20th_Anniversary_Tour.png/revision/latest?cb=20250505203618",
+{
+"box": [
+0.13,
+0.235,
+0.87,
+0.74
+]
+}
+],
+"AT_WX02": [
+"cover",
+"https://static.wikia.nocookie.net/adventuretimewithfinnandjake/images/e/ee/Adventure_Time_Series_Finale_Poster.jpeg/revision/latest?cb=20180319222436"
+],
+"AW_S18": [
+"affiche",
+"https://static.wikia.nocookie.net/accelworld/images/c/cf/Accel_World_Manga_-_Volume_08_Cover.jpg/revision/latest/scale-to-width-down/1400?cb=20260626193501",
+{
+"box": [
+0,
+0.14,
+1,
+1
+]
+}
+],
+"AW2_S43": [
+"affiche",
+"https://static.wikia.nocookie.net/accelworld/images/d/d4/Accel_World_Infinite_Burst_Poster_Sunrise.jpg/revision/latest?cb=20260130165313"
+],
+"AYT_W110": [
+"affiche",
+"https://static.wikia.nocookie.net/ayakashi-triangle/images/f/f2/Ayakashi_Triangle_Key_Visual_1.png/revision/latest/scale-to-width-down/1400?cb=20220902071912"
+],
+"BD_W47": [
+"affiche",
+"https://static.wikia.nocookie.net/bandori/images/0/0a/Anime_Key_Visual_2.jpg/revision/latest?cb=20170413050900"
+],
+"BD2_W73": [
+"affiche",
+"https://static.wikia.nocookie.net/bandori/images/8/8a/Season_2%263_Key_Visual.jpg/revision/latest?cb=20180514071116"
+],
+"BDG_W54": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/2/23/Megami_Magazine_May_2017_Poster.jpg/revision/latest/scale-to-width-down/1400?cb=20210823151712"
+],
+"BDG_W63": [
+"affiche",
+"https://static.wikia.nocookie.net/bandori/images/4/40/Megami-Nyantype_September_2016_Poster.jpg/revision/latest/scale-to-width-down/1400?cb=20210823161634"
+],
+"BDML_W03": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/6/63/New_Key_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20180524130009"
+],
+"BD_W95": [
+"affiche",
+"https://static.wikia.nocookie.net/bandori/images/7/7d/Poppin%27Dream%21_Main_Visual.jpg/revision/latest?cb=20211014140211"
+],
+"BD_WE34": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/0/02/Morfonica_ZEPP_TOUR_2023_forte_Key_Visual.jpg/revision/latest?cb=20230627190430"
+],
+"BD_WE35": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/8/83/BanG_Dream%21_Second_Season_Kasumi_and_Yukina_Key_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20181229200455"
+],
+"BD_WE42": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/7/74/EoR_2_Visual.jpg/revision/latest?cb=20210428054335"
+],
+"BD_WE32": [
+"cover",
+"https://static.wikia.nocookie.net/bandori/images/6/65/Pastel%E2%9C%BDPalettes_Special_Live_%22TITLE_DREAM%22_Key_Visual.jpg/revision/latest?cb=20210423124856"
+],
+"BFR_S78": [
+"cover",
+"https://static.wikia.nocookie.net/bofuri/images/b/bb/Bofuri_Anime.jpg/revision/latest/scale-to-width-down/1400?cb=20200110000622"
+],
+"BM_S15": [
+"cover",
+"https://static.wikia.nocookie.net/bakemonogatari1645/images/7/72/Special_cover_WSM2_cleaned.jpg/revision/latest/scale-to-width-down/1400?cb=20200605083139"
+],
+"NM_S24": [
+"cover",
+"https://static.wikia.nocookie.net/bakemonogatari1645/images/1/14/Nisemonogatari_cover.jpg/revision/latest?cb=20240629182103"
+],
+"BNJ_SX01": [
+"affiche",
+"https://static.wikia.nocookie.net/batman/images/3/30/Batman_Ninja_Poster_03.webp/revision/latest?cb=20240614015108",
+{
+"box": [
+0,
+0,
+1,
+0.95
+]
+}
+],
+"BTR_W107": [
+"affiche",
+"https://static.wikia.nocookie.net/bocchi-the-rock/images/1/1a/Bocchi_the_Rock%21_Re-_Main_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20240324091155",
+{
+"box": [
+0,
+0.04,
+1,
+0.8
+]
+}
+],
+"DAL_W79": [
+"cover",
+"https://static.wikia.nocookie.net/date-a-live/images/8/8f/Date_A_Live_Key_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20211203052025"
+],
+"DAL_W99": [
+"cover",
+"https://static.wikia.nocookie.net/date-a-live/images/a/ab/Date_A_Live_Season_3_poster.jpg/revision/latest?cb=20211203052001"
+],
+"DAL_WE33": [
+"cover",
+"https://static.wikia.nocookie.net/date-a-live/images/6/69/DAB_key_visual.jpg/revision/latest?cb=20200321192940"
+],
+"FJM_W65": [
+"affiche",
+"https://static.wikia.nocookie.net/date-a-live/images/f/f8/Movie_Second_Key_Visual.png/revision/latest?cb=20150715062737"
+],
+"DDM_S88": [
+"affiche",
+"https://static.wikia.nocookie.net/dungeon-ni-deai-o-motomeru/images/d/d7/Arrow_of_Orion_Visual_2.jpg/revision/latest/scale-to-width-down/1400?cb=20181203145305"
+],
+"DG_S03": [
+"cover",
+"https://static.wikia.nocookie.net/disgaea/images/3/39/D4R_Promotional_Art.png/revision/latest?cb=20131121021056&path-prefix=en"
+],
+"FT_S02": [
+"cover",
+"https://static.wikia.nocookie.net/fairytail/images/8/89/Fairy_Tail_%282014%29_Promotional_Poster.png/revision/latest?cb=20140302014014"
+],
+"GBS_S63": [
+"affiche",
+"https://static.wikia.nocookie.net/goblin-slayer/images/0/0d/Anime_poster.jpg/revision/latest/scale-to-width-down/1400?cb=20181101111437",
+{
+"box": [
+0,
+0.12,
+1,
+1
+]
+}
+],
+"GL_S52": [
+"cover",
+"https://static.wikia.nocookie.net/gurennlagann/images/a/a1/Gurren-hen.jpg/revision/latest/scale-to-width-down/1400?cb=20230406000731"
+],
+"GRI_S72": [
+"cover",
+"https://static.wikia.nocookie.net/grisaia/images/0/04/LACA-92078-03.jpg/revision/latest/scale-to-width-down/1400?cb=20180525040818",
+{
+"box": [
+0.45,
+0,
+0.96,
+1
+]
+}
+],
+"HOL_W91": [
+"cover",
+"https://static.wikia.nocookie.net/virtualyoutuber/images/f/f9/Hololive_1st_fes._Nonstop_Story.jpg/revision/latest/scale-to-width-down/1400?cb=20191106075356"
+],
+"HOL_W104": [
+"cover",
+"https://static.wikia.nocookie.net/virtualyoutuber/images/c/c1/Hololive_Connect_Brand_Key_Visual_by_HATSUKA.jpg/revision/latest/scale-to-width-down/1400?cb=20240908031837"
+],
+"HOL_WE36": [
+"affiche",
+"https://static.wikia.nocookie.net/virtualyoutuber/images/f/f4/Hololive_Meet_Ambassadors_2022_Key_Visual_by_Ordan.png/revision/latest/scale-to-width-down/1400?cb=20240909071208"
+],
+"IMC_W41": [
+"affiche",
+"https://static.wikia.nocookie.net/idolmaster/images/7/73/THE_IDOLM%40STER_CINDERELLA_GIRLS_Anime_Blu-ray_Vol.2_Cover.jpg/revision/latest/scale-to-width-down/1400?cb=20200229063257"
+],
+"JJ_S66": [
+"cover",
+"https://static.jojowiki.com/images/5/5b/latest/20260113024939/Golden_Wind_2nd_Key_Visual_Alt.jpg"
+],
+"KGL_S79": [
+"cover",
+"https://static.wikia.nocookie.net/kaguyasama-wa-kokurasetai/images/3/31/Anime_Key_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20200419071526"
+],
+"KGL_S95": [
+"affiche",
+"https://static.wikia.nocookie.net/kaguyasama-wa-kokurasetai/images/1/17/Season_3_Key_Visual.png/revision/latest?cb=20211023190733",
+{
+"box": [
+0,
+0.1,
+1,
+0.93
+]
+}
+],
+"KLK_S27": [
+"cover",
+"https://static.wikia.nocookie.net/kill-la-kill/images/9/9e/Ry%C5%ABko_ready_to_fight_Uzu_in_Round_3_.jpg/revision/latest?cb=20230215063246"
+],
+"KMD_W96": [
+"affiche",
+"https://static.wikia.nocookie.net/maid-dragon/images/0/08/Season_2_Key_Visual_2.png/revision/latest?cb=20210605201230"
+],
+"KS_W49": [
+"cover",
+"https://static.wikia.nocookie.net/konosuba/images/8/88/Konosuba_Season_3_Bonus_Stage_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20241212150014"
+],
+"KS2_W55": [
+"cover",
+"https://static.wikia.nocookie.net/konosuba/images/0/0c/Konosuba_Season_3_Key_Visual_1.jpg/revision/latest/scale-to-width-down/1400?cb=20250709014319"
+],
+"KS_W76": [
+"cover",
+"https://static.wikia.nocookie.net/konosuba/images/d/dd/Konosuba_Explosion_Season_1_Key_Visual_2.png/revision/latest?cb=20230720220028"
+],
+"LH_SE20": [
+"affiche",
+"https://static.wikia.nocookie.net/log-horizon/images/d/d9/LHS3_key_visual.jpg/revision/latest?cb=20200615032240"
+],
+"KC_S25": [
+"affiche",
+"https://static.wikia.nocookie.net/kancolle/images/0/0e/Kancolle-side_kongou-vol1.png/revision/latest/scale-to-width-down/1400?cb=20140822171310"
+],
+"KC2_S31": [
+"affiche",
+"https://static.wikia.nocookie.net/kancolle/images/b/bc/Kancolle-torpedo_squadron_chronicle-vol1.png/revision/latest/scale-to-width-down/1400?cb=20140822171624"
+],
+"KC3_S42": [
+"affiche",
+"https://static.wikia.nocookie.net/kancolle/images/6/6f/Zui_no_Umi_Ootori_no_Sora-vol1-cover.jpg/revision/latest?cb=20150123175416"
+],
+"KCE1_SE28": [
+"affiche",
+"https://static.wikia.nocookie.net/kancolle/images/b/b2/Kancolle-itsuka_shizukana_umi_de-vol1.jpg/revision/latest?cb=20191110182730"
+],
+"LL_W24": [
+"cover",
+"https://static.wikia.nocookie.net/love-live/images/3/38/Muse_Season_1_Key_Illustration.jpg/revision/latest/scale-to-width-down/1400?cb=20150508122650"
+],
+"LL2_W34": [
+"cover",
+"https://static.wikia.nocookie.net/love-live/images/d/d7/Muse_Anime_Season_2_Key_Visual.jpg/revision/latest/scale-to-width-down/1400?cb=20150506132111"
+],
+"LLDX_W01": [
+"affiche",
+"https://static.wikia.nocookie.net/love-live/images/4/44/Love_Live%21_Movie_key_visual_2.jpg/revision/latest/scale-to-width-down/1400?cb=20150610172436",
+{
+"box": [
+0,
+0.125,
+1,
+1
+]
+}
+],
+"LLDX2_W02": [
+"cover",
+"https://static.wikia.nocookie.net/love-live/images/6/60/School_Idol_Movie_Poster_4.jpg/revision/latest?cb=20150910135722"
+],
+"LSS_W45": [
+"cover",
+"https://static.wikia.nocookie.net/love-live/images/e/e2/Aqours_2nd_Love_Live%21_HAPPY_PARTY_TRAIN_TOUR_Poster.jpg/revision/latest/scale-to-width-down/1400?cb=20171103185150"
+],
+"LSSE1_WE27": [
+"cover",
+"https://static.wikia.nocookie.net/love-live/images/a/a5/Aqours_3rd_LoveLive%21_Tour_%EF%BD%9EWONDERFUL_STORIES%EF%BD%9E_Poster.png/revision/latest/scale-to-width-down/1400?cb=20180301123018"
+],
+"LRC_W105": [
+"cover",
+"https://static.wikia.nocookie.net/lycoris-recoil/images/5/53/Lycoris_Recoil_Key_Visual_2.png/revision/latest/scale-to-width-down/1400?cb=20220621162716"
+],
+"MMR_W35": [
+"affiche",
+"https://images.puella-magi.net/3/30/The_Rebellion_Story_Poster_4.jpg?v=dfes1lms4mzxzdvbio54ffdzn4kxgw9"
+],
+"MM_W17": [
+"affiche",
+"https://images.puella-magi.net/1/11/Madoka_Movie_1_Key_Visual_US_larger.jpg?v=ozctib6zcxkvjfnmmugxav5nk9zc9zu"
+],
+"MR_W59": [
+"affiche",
+"https://images.puella-magi.net/b/bd/MagiReco_Manga_Vol_7_Cover_Jap.jpg?v=1uc1dj4no8v213mbzs1mnv1mwd5llqh"
+],
+"MR_W80": [
+"cover",
+"https://images.puella-magi.net/1/18/Magireco_Anth_Illus_3.jpeg?v=l3v02zrbstzkommslhgm23520pwq31s"
+],
+"MOB_SX02": [
+"cover",
+"https://static.wikia.nocookie.net/mob-psycho-100/images/5/5d/Second_Season_Poster.jpg/revision/latest?cb=20190309165118"
+],
+"MTI_S83": [
+"affiche",
+"https://static.wikia.nocookie.net/mushokutensei/images/7/7f/MT_Anime_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20201206103446",
+{
+"box": [
+0,
+0,
+1,
+0.93
+]
+}
+],
+"NGL_S58": [
+"cover",
+"https://static.wikia.nocookie.net/no-game-no-life/images/9/90/Anime_Main_Visual_-_2.jpg/revision/latest?cb=20171113081331"
+],
+"NK_W30": [
+"affiche",
+"https://static.wikia.nocookie.net/nisekoi/images/5/59/Volume_20.PNG/revision/latest?cb=20151115040159",
+{
+"box": [
+0,
+0.08,
+1,
+1
+]
+}
+],
+"NKE1_WE22": [
+"affiche",
+"https://static.wikia.nocookie.net/nisekoi/images/2/2d/Volume_16.PNG/revision/latest?cb=20150531142347",
+{
+"box": [
+0,
+0.08,
+1,
+1
+]
+}
+],
+"OVL_S62": [
+"cover",
+"https://static.wikia.nocookie.net/overlordmaruyama/images/8/82/Overlord_%28Season_1%29.png/revision/latest/scale-to-width-down/1400?cb=20171111043427"
+],
+"OVL_S99": [
+"cover",
+"https://static.wikia.nocookie.net/overlordmaruyama/images/1/14/Overlord_II_%28Season_2%29.png/revision/latest?cb=20171111043428"
+],
+"P4_S01": [
+"affiche",
+"https://static.wikia.nocookie.net/megamitensei/images/8/8d/P4-JP.jpg/revision/latest?cb=20250515164256",
+{
+"box": [
+0,
+0.1,
+1,
+0.93
+]
+}
+],
+"P5_S45": [
+"cover",
+"https://static.wikia.nocookie.net/megamitensei/images/8/8a/P5R_XboxArt.png/revision/latest?cb=20220905174448",
+{
+"box": [
+0,
+0.1,
+1,
+1
+]
+}
+],
+"PD1_S22": [
+"affiche",
+"https://static.wikia.nocookie.net/vocaloid/images/f/fa/MIKU_EXPO_Rewind_Key_Visual.jpg/revision/latest?cb=20220507195940"
+],
+"PD2_S29": [
+"cover",
+"https://static.wikia.nocookie.net/vocaloid/images/b/b9/Miku_Expo_Europe_Main_Visual.png/revision/latest?cb=20180621203951"
+],
+"RKN_S115": [
+"cover",
+"https://static.wikia.nocookie.net/kenshin/images/5/57/Rurouni_Kenshin_2023_Key_Visual_3.png/revision/latest/scale-to-width-down/1400?cb=20230618101530"
+],
+"RSL_S56": [
+"affiche",
+"https://static.wikia.nocookie.net/revuestarlight/images/b/bf/Sh%C5%8Djo%E2%98%86Kageki_Revue_Starlight_Rondo_Rondo_Rondo_Poster.jpg/revision/latest?cb=20200419214610"
+],
+"RSL_S69": [
+"affiche",
+"https://static.wikia.nocookie.net/revuestarlight/images/c/cd/El_Dorado_Key_Visual.jpg/revision/latest?cb=20231210045904"
+],
+"RWBY_WX03": [
+"affiche",
+"https://static.wikia.nocookie.net/rwby/images/4/48/RWBY_Volume_1-3_The_Beginning_poster.jpg/revision/latest/scale-to-width-down/1400?cb=20170610035754"
+],
+"RWBY_WXE01": [
+"cover",
+"https://static.wikia.nocookie.net/rwby/images/2/2e/Volume_7_poster.png/revision/latest?cb=20190705185404"
+],
+"RZ_S46": [
+"affiche",
+"https://static.wikia.nocookie.net/rezero/images/3/37/Re_Zero_Newtype_Poster_1.jpg/revision/latest/scale-to-width-down/1400?cb=20170715042713"
+],
+"RZ2_S55": [
+"cover",
+"https://static.wikia.nocookie.net/rezero/images/b/b7/Re_Zero_Megami_Poster_4.png/revision/latest?cb=20220623164228"
+],
+"RZ_S68": [
+"cover",
+"https://static.wikia.nocookie.net/rezero/images/6/6a/BD_Memory_Snow_art.png/revision/latest?cb=20211224102707"
+],
+"RZ_SE35": [
+"cover",
+"https://static.wikia.nocookie.net/rezero/images/9/90/ReZero_OVA_Bond_of_Ice_Key_Visual_3.jpg/revision/latest/scale-to-width-down/1400?cb=20191101154448"
+],
+"SAO1_S20": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/2/2d/Sword_Art_Online_Anime_Aincrad_Arc_Key_Visual.png/revision/latest?cb=20200402121955"
+],
+"SAO2_S26": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/b/b1/Sword_Art_Online_Anime_Fairy_Dance_Arc_Key_Visual.png/revision/latest?cb=20200402123553"
+],
+"SAOR_S47": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/a/ae/Sword_Art_Online_Progressive_Anime_Announcement_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20200919224151"
+],
+"SAOM_S51": [
+"affiche",
+"https://static.wikia.nocookie.net/swordartonline/images/1/19/Ordinal_Scale_Roadshow_Main_Visual.png/revision/latest?cb=20170113121503"
+],
+"SAO_S100": [
+"affiche",
+"https://static.wikia.nocookie.net/swordartonline/images/b/be/Hollow_Fragment_Poster.png/revision/latest/scale-to-width-down/1400?cb=20140329032208"
+],
+"SAO_S65": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/5/56/Sword_Art_Online_Alicization_Anime_1st_Cour_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20180707114335"
+],
+"SAO_S80": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/9/96/Sword_Art_Online_Alicization_Anime_3rd_Cour_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20261202204417"
+],
+"SAOE1_SE23": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/8/80/Sword_Art_Online_II_Anime_Phantom_Bullet_Arc_Key_Visual.png/revision/latest/scale-to-width-down/1400?cb=20261202203253"
+],
+"SAOE2_SE26": [
+"cover",
+"https://static.wikia.nocookie.net/swordartonline/images/a/a0/Sword_Art_Online_II_Anime_Mother%27s_Rosario_Key_Visual.png/revision/latest?cb=20141004181233"
+],
+"SBY_W64": [
+"cover",
+"https://static.wikia.nocookie.net/aobuta/images/f/f7/Bunny_Girl_Senpai_anime_poster.jpg/revision/latest/scale-to-width-down/1400?cb=20181020221022"
+],
+"SBY_W77": [
+"cover",
+"https://static.wikia.nocookie.net/aobuta/images/2/2c/Seishun_Buta_Yarou_wa_Bunny_Girl_Senpai_no_Yume_wo_Minai_no_text_movie_poster.jpg/revision/latest/scale-to-width-down/1400?cb=20181227232159"
+],
+"SDS_SX03": [
+"cover",
+"https://static.wikia.nocookie.net/nanatsu-no-taizai/images/6/6f/NnT_Key_Visual_2.png/revision/latest?cb=20141011142359"
+],
+"SDS_SX05": [
+"cover",
+"https://static.wikia.nocookie.net/nanatsu-no-taizai/images/3/3f/Nanatsu_no_Taizai_Anime_Third_Season_Poster.png/revision/latest/scale-to-width-down/1400?cb=20190513042554"
+],
+"SHS_W56": [
+"affiche",
+"https://static.wikia.nocookie.net/saekano/images/2/22/Anime_Cover.jpg/revision/latest?cb=20230823104533"
+],
+"SHS_W71": [
+"affiche",
+"https://static.wikia.nocookie.net/saekano/images/0/0c/Saekano_07_cover_nt.jpg/revision/latest/scale-to-width-down/1400?cb=20150218135718"
+],
+"SHS_W98": [
+"affiche",
+"https://static.wikia.nocookie.net/saekano/images/4/43/Saekano_Fine_key_visual.jpeg/revision/latest/scale-to-width-down/1400?cb=20230308112101"
+],
+"SS_WE41": [
+"cover",
+"https://static.wikia.nocookie.net/shakugan/images/3/3e/Anime_Series_First_Season_key_visual_Kaen_30.png/revision/latest?cb=20160115135802"
+],
+"SY_W08": [
+"cover",
+"https://static.wikia.nocookie.net/haruhi/images/1/14/Noizi_Ito_illustration_7.jpg/revision/latest?cb=20240328013156"
+],
+"SYE_WE09": [
+"affiche",
+"https://static.wikia.nocookie.net/haruhi/images/a/a4/Noizi_Ito_illustration_17.jpg/revision/latest?cb=20240328014911"
+],
+"TL1_W37": [
+"affiche",
+"https://static.wikia.nocookie.net/to-loveru/images/8/81/TLRD_V17_Cover.png/revision/latest?cb=20161203200709"
+],
+"TRV_S92": [
+"affiche",
+"https://static.wikia.nocookie.net/tokyo-revengers/images/7/71/Tokyo_Revengers_Anime_Key_Visual_3.png/revision/latest?cb=20210704011944"
+],
+"TSK_S70": [
+"cover",
+"https://static.wikia.nocookie.net/tensei-shitara-slime-datta-ken/images/f/fb/OAD_3_Visual.jpeg/revision/latest/scale-to-width-down/1400?cb=20191127025635"
+]
+}
