@@ -2,6 +2,9 @@
 usage :
   python3 inject_data.py ws CHEMIN/DB/<SET>.json [...]   ajoute/met à jour des sets Weiss Schwarz (même filtre que build.py)
   python3 inject_data.py game lc|rb                       recharge games/<id>.json
+  python3 inject_data.py site CLÉ RELEVÉ.json "Nom" [ex=N] [groupe] [rarete=SR]
+                                                          ajoute un set depuis un relevé du site officiel (fetch_ws_paralleles.py) : cartes de base seulement.
+                                                          ex=N : Premium/Extra Booster de N cartes ; groupe : booster composé d'un seul groupe ; rarete : rareté de base si ce n'est pas C à RR ou N
   python3 inject_data.py packart                          relit packs/<jeu>/*.webp pour DATA.packArt"""
 import json,os,re,sys
 here=os.path.dirname(os.path.abspath(__file__));IDX=os.path.join(here,'index.html')
@@ -22,6 +25,15 @@ if cmd=='ws':
         elif len(nrows)>=20:data['ws'][key]={'n':exp,'c':nrows,'x':1};print('WS (N)',key,len(nrows))
         else:print('ignoré (pas un booster)',key)
         if old and key in data['ws']:data['ws'][key]['s']=old
+elif cmd=='site':
+    key,src,name,*opt=sys.argv[2:];o=dict((x.split('=')+['1'])[:2] for x in opt)
+    ok=re.compile('^('+(o.get('rarete') or 'C|CC|U|R|CR|RR|N')+')$')
+    rows=[c for c in json.load(open(src,encoding='utf-8'))['cards'] if ok.match(c[2]) and re.search(r'-E?\d+[a-z]?'+('S' if 'rarete' in o else '')+'$',c[0])]
+    old=data['ws'].get(key,{});e={'n':name,'c':rows}
+    if 'ex' in o:e.update(x=1,z=int(o['ex']))
+    if 'groupe' in o:e['b']=1
+    if old.get('s'):e['s']=old['s']
+    data['ws'][key]=e;print('WS (site officiel)',key,len(rows),'cartes')
 elif cmd=='game':
     for g in sys.argv[2:]:data['games'][g]=json.load(open(os.path.join(here,'games',g+'.json'),encoding='utf-8'));print('jeu',g,len(data['games'][g]['sets']),'sets')
 elif cmd=='packart':

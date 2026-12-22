@@ -99,7 +99,8 @@
   "sets": [
    "KS_W49",
    "KS2_W55",
-   "KS_W76"
+   "KS_W76",
+   "KS_W75"
   ],
   "name": "La bande de Kazuma",
   "desc": "Réunir Kazuma, Aqua, Megumin et Darkness (KonoSuba)",
@@ -2535,7 +2536,9 @@
    "SAOM_S51",
    "SAO_S65",
    "SAO_S80",
-   "SAO_S100"
+   "SAO_S100",
+   "SAOE1_SE23",
+   "SAOE2_SE26"
   ],
   "name": "Les héros d'Aincrad",
   "desc": "Réunir Kirito, Asuna, Sinon, Leafa, Lisbeth, Silica et Yui (Sword Art Online)",
@@ -2869,7 +2872,8 @@
    "BD_W95",
    "BD_WE35",
    "BD_WE42",
-   "BD_WE49"
+   "BD_WE49",
+   "BD_WE32"
   ],
   "name": "Poppin'Party",
   "desc": "Réunir Kasumi, Tae, Rimi, Saya et Arisa (BanG Dream!)",
@@ -2909,7 +2913,8 @@
    "BD_W95",
    "BD_WE35",
    "BD_WE42",
-   "BD_WE49"
+   "BD_WE49",
+   "BD_WE32"
   ],
   "name": "Roselia",
   "desc": "Réunir Yukina, Sayo, Lisa, Ako et Rinko (BanG Dream!)",
@@ -2976,7 +2981,8 @@
   "id": "ws_sos",
   "g": "ws",
   "sets": [
-   "SY_W08"
+   "SY_W08",
+   "SYE_WE09"
   ],
   "name": "La Brigade SOS",
   "desc": "Réunir Haruhi, Kyon, Yuki, Mikuru et Itsuki (La Mélancolie de Haruhi Suzumiya)",
