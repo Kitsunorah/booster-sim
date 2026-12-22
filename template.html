@@ -948,6 +948,11 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
       <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
     </div>
+    <div class="panel"><h3>🔔 Réserve pleine</h3>
+      <label class="sw"><input type="checkbox" id="optBell"><span><b>Clochette</b><br><span class="opt-sub">Deux coups de clochette quand la réserve de boosters offerts vient de se remplir. Elle se tait si le son général est coupé.</span></span></label>
+      <label class="sw"><input type="checkbox" id="optNotif"><span><b>Notification</b><br><span class="opt-sub" id="notifInfo"></span></span></label>
+      <div class="row" style="justify-content:flex-start"><button id="btnResTest">Essayer</button></div>
+      <div class="opt-sub" style="margin-top:6px">Ces réglages valent pour tous les jeux, sur cet appareil.</div></div>
     <div class="panel"><h3>🎵 Musique et voix</h3><div id="optMus"></div><div id="optVox"></div>
       <div class="opt-sub" style="margin-top:6px">Pour donner sa propre musique à une tenue du croupier, passe par sa garde-robe, dans la boutique. Quand le croupier parle, un clic sur sa bulle affiche tout le texte. Ces réglages sont propres à cet appareil.</div></div>
     <div class="panel" id="ratePanel"><h3>🎚 Taux des belles cartes</h3>
@@ -1973,7 +1978,7 @@ function updateTimerBadge(){
   }
   updBtns();
 }
-setInterval(updateTimerBadge,1000);
+setInterval(()=>{updateTimerBadge();resWatch()},1000);
 
 function hasVariant(id){const v=S.ownedVariants[id];return v?Object.values(v).some(n=>n>0):false}
 function isOwnedBase(id){return (S.col[id]||0)>0||(C.variantUnlocksBase&&hasVariant(id))}
@@ -2011,6 +2016,16 @@ function noise(type,freq,dur,vol,at=0,q=.7){
 const sndFelt=()=>noise('lowpass',620+Math.random()*260,.1,.2),sndSlide=d=>noise('bandpass',900,d,.13);
 const sndPage=()=>{noise('bandpass',1500,.34,.1,0,.6);noise('highpass',3200,.16,.03,.05)},sndThud=()=>{noise('lowpass',210,.16,.4);beep([92],.12,.05)};   // page qui tourne, classeur posé
 const sndTear=d=>{noise('highpass',2600,d*.7,.09);for(let i=0;i<7;i++)noise('bandpass',2200+Math.random()*2600,.035,.16,i*d*.09+Math.random()*.02,1.5)};
+/* clochette de comptoir : deux coups, partiels inharmoniques d'un timbre en métal, plus le petit choc du marteau */
+function bell(){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    [[0,1],[.3,.7]].forEach(([at,k])=>{noise('highpass',5000,.03,.05*k,at);
+      [[2093,.075,1.5],[2093*2.01,.03,.9],[2093*2.76,.028,.55],[2093*4.1,.012,.25]].forEach(([f,v,d])=>{
+        const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;
+        g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*k,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+        o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)})})}catch(e){}
+}
 const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319]};
 const RISE={rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
 $('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊';musSync()};
@@ -2294,6 +2309,64 @@ $('voxTry').onclick=()=>voxTry(true);voxUi();
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
 document.addEventListener('visibilitychange',musSync);
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
+
+/* ---- réserve pleine : clochette et notification de l'appareil ----
+   Le remplissage est calculé d'après l'heure (syncTimer) : une page en arrière-plan, ralentie par le navigateur, sonne au plus une minute en retard.
+   Une seule fois par remplissage ; rien si la réserve s'est remplie pendant que l'appli était fermée ou en veille.
+   Appli fermée : impossible sans serveur d'envoi (Web Push), que le projet n'a pas. */
+const RES_TAG='reserve-pleine';
+const resBell=()=>lsGet('booster_sim_clochette')!=='0';
+const resNotif=()=>lsGet('booster_sim_notif_reserve')==='1'&&'Notification' in window&&Notification.permission==='granted';
+let resWas=null,resTick=0;                               // resWas : réserve pleine au dernier passage (null : pas encore regardé)
+function resWatch(){
+  if(!HUB)return;
+  const now=Date.now(),gap=now-resTick,full=HUB.timer.charges>=tMax(),rang=full&&resWas===false;resWas=full;resTick=now;
+  if(!rang)return;
+  const away=document.hidden||!document.hasFocus();
+  if(!away&&gap>120000)return;                           // retour de veille devant l'écran : la réserve se voit déjà
+  resRing(away);
+}
+async function acReady(){                                // faux si le navigateur bloque encore le son (aucun geste depuis l'ouverture)
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state!=='running')await Promise.race([ac.resume(),new Promise(ok=>setTimeout(ok,500))]);return ac.state==='running'}catch(e){return false}
+}
+async function resRing(away){
+  const want=resBell()&&!muted,can=want&&await acReady();if(can)bell();   // la page ne peut pas sonner : la notification garde le son de l'appareil
+  toast(`🔔 Réserve pleine : ${tMax()} boosters offerts t'attendent`);
+  if(away&&resNotif())resShow(!want||can);
+}
+async function resShow(silent){
+  const o={body:`Tes ${tMax()} boosters offerts t'attendent sur le comptoir.`,icon:'croupier-192.png',tag:RES_TAG,silent};
+  try{const r=await resReg();if(r){await r.showNotification('Réserve pleine',o);return true}
+    const n=new Notification('Réserve pleine',o);n.onclick=()=>{window.focus();n.close()};return true}catch(e){return false}
+}
+const resReg=async()=>'serviceWorker' in navigator?navigator.serviceWorker.getRegistration():null;
+async function resClear(){                               // de retour dans l'appli : la notification n'a plus lieu d'être
+  if(document.hidden||!resNotif())return;
+  try{const r=await resReg();if(r)(await r.getNotifications({tag:RES_TAG})).forEach(n=>n.close())}catch(e){}
+}
+document.addEventListener('visibilitychange',resClear);addEventListener('focus',resClear);
+function resUi(){
+  $('optBell').checked=resBell();$('optNotif').checked=resNotif();
+  const no=!('Notification' in window),den=!no&&Notification.permission==='denied';$('optNotif').disabled=no;
+  $('notifInfo').textContent=no?'Ce navigateur ne gère pas les notifications. Sur iPhone, il faut d\'abord ajouter l\'appli à l\'écran d\'accueil.':
+    den?'Les notifications sont bloquées pour cette appli : autorise-les dans les réglages du site, dans ton navigateur, puis coche à nouveau.':
+    'Affichée par ton appareil quand tu es dans une autre fenêtre. L\'appli doit rester ouverte ; sur téléphone, elle peut être mise en sommeil et se taire.';
+}
+$('optBell').onchange=e=>{lsSet('booster_sim_clochette',e.target.checked?'1':'0');if(e.target.checked)bell()};
+$('optNotif').onchange=async e=>{
+  const on=e.target.checked;lsSet('booster_sim_notif_reserve',on?'1':'0');
+  if(on){let p=Notification.permission;if(p==='default')try{p=await Notification.requestPermission()}catch(_){}
+    if(p!=='granted')lsSet('booster_sim_notif_reserve','0')}
+  resUi();
+};
+$('btnResTest').onclick=async()=>{
+  if(resBell())bell();
+  if(muted)toast('Le son général est coupé : la clochette se tait aussi');
+  if(resNotif()&&!await resShow(true))toast('La notification n\'a pas pu s\'afficher');
+  if(!resBell()&&!resNotif())toast('Coche d\'abord la clochette ou la notification');
+};
+resUi();
 
 /* ---- images : on essaie chaque source dans l'ordre ---- */
 function loadImg(im,c,fail){
@@ -3298,6 +3371,7 @@ function detectGame(o){
   return ids.length?'mlp':null;
 }
 function applyImport(o){
+  resWas=null;                                           // réserve remplacée : ce n'est pas un remplissage
   if(o&&o.format==='booster-sim-bundle'){
     const ids=GAME_IDS.filter(id=>o[id]&&typeof o[id].col==='object');
     if(!ids.length)throw 0;
