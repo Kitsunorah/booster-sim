@@ -19,7 +19,7 @@ K = 3                                  # agrandissement de la planche
 # humeur -> cadre dans la planche (x0, y0, x1, y1)
 CROPS = {"charmant": (70, 92, 300, 431), "heureux": (322, 92, 552, 431), "surpris": (575, 92, 850, 431),
          "calcul": (860, 92, 1092, 431), "arrogant": (75, 470, 300, 800), "triste": (322, 470, 552, 800),
-         "agace": (573, 545, 852, 800), "seducteur": (862, 466, 1092, 803)}
+         "agace": (573, 530, 852, 800), "seducteur": (862, 466, 1092, 803)}
 POCKETS = {"agace": [(660, 652), (764, 650), (649, 658)]}   # bouts de fond enfermés entre les bras et la tête
 # manches coupées sans trait en bas du buste : (x0, x1, y) à garder pleines
 SLEEVES = {"charmant": (88, 280, 405), "heureux": (339, 540, 405), "arrogant": (92, 286, 775), "triste": (342, 538, 775)}
