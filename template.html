@@ -683,13 +683,13 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 /* ===== partie du jour contre le croupier (plus haut ou plus bas) ===== */
-#duelLB,#tournLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
-:is(#duelLB,#tournLB) .du-box{position:relative;width:min(860px,100%);outline:none}
-:is(#duelLB,#tournLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
-:is(#duelLB,#tournLB) .demon{max-width:none;margin:0 0 -22px}
-:is(#duelLB,#tournLB) .bubble{min-height:104px;box-sizing:border-box}
-:is(#duelLB,#tournLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
-:is(#duelLB,#tournLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
+#duelLB,#tournLB,#visLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
+:is(#duelLB,#tournLB,#visLB) .du-box{position:relative;width:min(860px,100%);outline:none}
+:is(#duelLB,#tournLB,#visLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
+:is(#duelLB,#tournLB,#visLB) .demon{max-width:none;margin:0 0 -22px}
+:is(#duelLB,#tournLB,#visLB) .bubble{min-height:104px;box-sizing:border-box}
+:is(#duelLB,#tournLB,#visLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
+:is(#duelLB,#tournLB,#visLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
 .du-play{display:flex;justify-content:center;gap:34px}
 .du-spot{width:min(158px,33vw,23vh);min-width:96px;aspect-ratio:5/7;position:relative;border-radius:10px;perspective:900px}
 .du-spot::before{content:"";position:absolute;inset:-6px;border:1px dashed #e8bd6a55;border-radius:14px}
@@ -723,10 +723,10 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .du-rule{margin:11px 0 0;text-align:center;font-size:13px;line-height:1.4;color:#f0d3db}
 .du-coin{position:absolute;top:-30px;z-index:4;font-size:24px;pointer-events:none;animation:duCoin 1.9s ease-in forwards}
 @keyframes duCoin{to{transform:translateY(720px) rotate(540deg);opacity:.2}}
-@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
-  :is(#duelLB,#tournLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
+@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB,#visLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB,#visLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB,#visLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
+  :is(#duelLB,#tournLB,#visLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
 @media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
-@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB) .bubble{min-height:88px}:is(#duelLB,#tournLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB,#visLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB,#visLB) .bubble{min-height:88px}:is(#duelLB,#tournLB,#visLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
 /* ===== soirée du tournoi (samedi) : même table que la partie du jour ===== */
 #tournLB .du-top{grid-template-columns:min(190px,21vh) minmax(0,1fr)}#tournLB .bubble{min-height:88px}#tournLB .du-table{padding:14px 18px 12px}
 .tv-h{display:flex;justify-content:space-between;gap:12px;font:700 17px/1.3 Georgia,serif;color:#ffe9b8}.tv-h span:last-child{color:#ffd25a;text-align:right}
@@ -777,6 +777,37 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   .tv-news{min-height:40px}.tv-pod{gap:8px}.tv-pod .tv-pic{width:84px}.tv-pod b{min-height:34px}.hb-grid{grid-template-columns:1fr}.pal-l{grid-template-columns:1fr}}
 @media(max-height:820px) and (min-width:641px){.tv-pod .tv-pic{width:11vh}.tv-pod .step{height:58px}.tv-pod .p2 .step{height:46px}.tv-pod .p3 .step{height:36px}.tv-board{margin:15px 0 4px}#tournLB .bubble{min-height:80px}.tv-pod{min-height:0}#tournLB .du-acts{gap:6px}}
 @media(prefers-reduced-motion:reduce){#tournLB *{animation:none!important;transition:none!important}}
+/* ===== les habitués passent à la boutique (HUB.vis) : accoudés devant le croupier, puis au comptoir ===== */
+.dm-cell{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:0}.dm-cell .demon{flex:0 1 auto;width:100%}
+#hub:not([data-page=home]) #hubVis{display:none}
+#hub .vis-b{position:absolute;z-index:3;right:-6px;bottom:-8px;width:min(58%,196px);padding:0;border:0;background:none;color:#fff3d6;cursor:pointer;display:block;transition:transform .25s}
+.vis-b img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px #000) drop-shadow(0 8px 14px #000c);margin-bottom:-26px}
+.vis-b.in img{animation:visIn .9s cubic-bezier(.2,1.1,.4,1)}@keyframes visIn{from{opacity:0;transform:translate(46px,14px)}}
+.vis-n{position:relative;display:block;padding:7px 8px 8px;border-radius:10px;border:2px solid #c99a46;background:linear-gradient(180deg,#6b3821,#3b1c11);box-shadow:0 8px 20px #000b;font:13px/1.3 system-ui,sans-serif;text-align:center;color:#f0d9bd}.vis-n b{display:block;font:700 15px/1.2 Georgia,serif;color:#ffe9b8}
+.vis-b.hot .vis-n{animation:visHot 2.4s ease-in-out infinite}@keyframes visHot{50%{border-color:#ffd25a;box-shadow:0 0 22px #ffd25a99,0 8px 20px #000b}}
+@media(hover:hover){#hub .vis-b:hover{transform:translateY(-4px)}}#hub .vis-b:focus-visible{outline:none}.vis-b:focus-visible .vis-n{outline:3px solid #ffd25a;outline-offset:3px}
+#visLB .du-top{grid-template-columns:min(218px,25vh) minmax(0,1fr)}#visLB .bubble{min-height:96px}#visLB .bubble .who{color:#7a4a12}
+#visLB .vi-who{animation:none;background:radial-gradient(closest-side,#d9a84440,transparent);margin-bottom:-14px}#visLB .vi-who img{filter:drop-shadow(0 0 1px #000);animation:visIn .7s cubic-bezier(.2,1.1,.4,1)}
+.vi-m{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;margin:16px 0 6px;min-height:min(250px,31vh);max-height:40vh;overflow:auto;padding:6px;scrollbar-width:thin;scrollbar-color:#c99a46 transparent}.vi-m:empty{min-height:20px}
+.vi-c{width:min(142px,18vh);text-align:center;transition:opacity .3s,filter .3s}.vi-c .card{width:100%;height:auto;margin:0;cursor:pointer}.vi-c .card.flipped[data-t]{animation:none}.vi-c .favmark{display:none}
+.vi-c.sm{width:min(86px,12vh)}.vi-c.sm .vi-l{font-size:11px}.vi-c.sm .vi-l b{font-size:12px}.vi-c.got{width:min(186px,25vh)}.vi-c.off{opacity:.5;filter:saturate(.5)}
+.vi-l{margin-top:8px;font-size:12px;line-height:1.35;color:#f0d3db}.vi-l b{display:block;font:700 13px/1.25 Georgia,serif;color:#fff3d6;overflow-wrap:anywhere}.vi-l em{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:14px;color:#ffd25a}
+.vi-c.opt{padding:5px;margin:-5px;border-radius:12px;border:2px solid transparent}.vi-c.opt.sel,.vi-c.sel{border-color:#ffd25a;background:#ffd25a1f;box-shadow:0 0 18px #ffd25a55}.vi-c.opt:not(.sel){opacity:.8}@media(hover:hover){.vi-c.opt:hover{opacity:1}}
+.vi-c .card:focus-visible{outline:3px solid #ffd25a;outline-offset:3px;border-radius:7px}
+.vi-ar{align-self:center;margin-bottom:46px;text-align:center;font-size:30px;line-height:1;color:#ffd25a}.vi-ar b{display:block;font:italic 14px/1.4 Georgia,serif;color:#f0d3db}
+.vi-t{text-align:center;font-size:14px;line-height:1.5;color:#fff3d6}.vi-t .big{display:block;font:700 28px/1.4 Georgia,serif;color:#ffd25a;animation:promoIn .5s ease-out}.vi-t .tv-s{justify-content:center;margin-bottom:8px}
+.vi-odds{display:flex;justify-content:center;gap:10px;margin-top:8px}.vi-odds>span{flex:0 1 180px;padding:7px 8px;border-radius:10px;background:#0000003d;border:1px solid #ffd25a55;font-size:12.5px;line-height:1.35}.vi-odds b{display:block;font:700 19px/1.3 Georgia,serif;color:#ffd25a}.vi-odds .ko{border-color:#ff5a7288}.vi-odds .ko b{color:#ff9aad}
+.vi-pl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#f7ecd6,#d9c39c)!important;color:#3a1c24;font-size:44px}.vi-pl b{font:italic 700 15px Georgia,serif}
+.vi-pk{width:min(168px,22vh)}.vi-pk img{display:block;width:100%;max-height:27vh;object-fit:contain;filter:drop-shadow(0 10px 16px #000a)}
+.vi-env{position:relative;width:min(270px,70%);aspect-ratio:1.5;margin:14px auto;border-radius:8px;background:linear-gradient(180deg,#f3e2c0,#dcc292);box-shadow:0 14px 28px #000a;display:grid;place-items:center;transform:rotate(-2deg);transition:transform .8s,opacity .8s}
+.vi-env::before,.vi-env::after{content:"";position:absolute;inset:0;border-radius:8px}.vi-env::before{background:linear-gradient(180deg,#e6cfa2,#cdb07c);clip-path:polygon(0 100%,50% 45%,100% 100%)}.vi-env::after{background:linear-gradient(180deg,#fff3d8,#e2c997);clip-path:polygon(0 0,100% 0,50% 62%);filter:drop-shadow(0 2px 2px #0006)}
+.vi-env .jar-seal{z-index:2;font-size:26px;margin-top:22px}.vi-env.gift{background:linear-gradient(180deg,#f6d9df,#dca9b6)}.vi-env.gift::before{background:linear-gradient(180deg,#ecc3cc,#cf94a3)}.vi-env.gift::after{background:linear-gradient(180deg,#fdeaee,#e6b8c3)}
+.vi-env.open{transform:rotate(3deg) scale(1.12);opacity:0}
+#visLB .du-acts{min-height:62px;margin:10px 0 6px}.vi-cr{display:flex;align-items:center;justify-content:center;gap:9px;font:italic 14px/1.4 Georgia,serif;color:#f0d3db}.vi-cr .tv-t{width:38px;height:38px}.vi-cr .tv-t img{object-position:50% 34%;transform:scale(1.55)}
+@media(max-width:640px){#hub .vis-b{width:min(60%,142px);right:2px;bottom:-6px}.vis-n{font-size:12px;padding:5px 4px 6px}.vis-n b{font-size:13px}
+  #visLB{align-items:flex-start;padding:6px}#visLB .du-top{grid-template-columns:112px minmax(0,1fr)}#visLB .vi-who{margin-bottom:-6px}#visLB .bubble{min-height:104px}#visLB .du-table{padding:12px 8px 10px}
+  .vi-m{gap:12px 9px;min-height:0;max-height:none;overflow:visible;padding:4px}.vi-c{width:min(98px,28vw)}.vi-c.sm{width:72px}.vi-c.got{width:170px}.vi-c.vi-pk{width:150px}.vi-ar{flex-basis:100%;margin:0;font-size:22px}.vi-ar b{display:inline;margin-right:6px}.vi-odds{gap:6px}.vi-odds>span{padding:6px 5px;font-size:11.5px}#visLB .du-acts button{flex:1 1 0;white-space:normal}.vi-env{width:220px}}
+@media(prefers-reduced-motion:reduce){#visLB *,.vis-b *{animation:none!important;transition:none!important}}
 /* ===================== la vitrine de la boutique : les cartes choisies par le joueur, tous jeux confondus (HUB.vit) =====================
    Aucun contexte d'empilement sur .vt-in ni .vt-row : la carte survolée (z-index 8) passe au-dessus de la pénombre .vt-lum et prend la lumière. */
 .scene-r{display:flex;flex-direction:column;gap:36px;min-width:0}.scene-r .bubble{min-height:74px}
@@ -882,7 +913,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
-    <div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div>
+    <div class="dm-cell"><div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div><div id="hubVis"></div></div>
     <div class="scene-r"><div class="bubble" id="hubBubble"></div><div id="hubVit"></div></div>
     <div id="hubJars"></div>
   </div>
@@ -4795,6 +4826,7 @@ function hubPackOpen(){                                   // à chaque booster o
   if(d.getDate()===13&&d.getDay()===5)setEgg('fri13');
 }
 function hubPackDone(pack){                               // toutes les cartes retournées : rien n'est dévoilé avant
+  visPack(pack);
   const tops=pack.items.filter(i=>i.card.t==='top').length;
   HUB.dry=tops?0:(HUB.dry||0)+1;
   if(tops>1&&!pack.isGodPack)setEgg('twins');
@@ -5321,7 +5353,7 @@ function hubAchHtml(){
     HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
-  duelPay();
+  duelPay();visTick();
   if(!$('promoLB'))checkThemes();
   renderHubTimer();
   const ev=todayEvent(),td=todayStr(),sat=new Date().getDay()===TOURNEY.day;
@@ -5335,6 +5367,7 @@ function renderHub(){
   }else if(hubPage==='skin'){say(SKIN_HELLO,'','charmant')
   }else if(skinNew()){say(skinNew().won,'<button class="gold" data-hgo="skin">👔 Ouvrir la garde-robe</button>','surpris')
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
+  else if(hubPage==='home'&&HUB.vis&&HUB.vis.cur&&!HUB.vis.cur.said){const c=HUB.vis.cur;c.said=1;saveHub();const l=pickLine(VISITORS[c.id].cr);say(l[0],'<button class="gold" data-vis>🤝 Aller le voir</button>'.replace('le voir',/chatte|biche/.test(c.id)?'la voir':'le voir'),l[1])}
   else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
   else if(sat&&tvReady())say(pickLine(DLINES.sat),'','charmant');
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
@@ -5363,7 +5396,7 @@ function renderHub(){
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
-  back.unshift(duelCard());renderJars();
+  back.unshift(duelCard());renderJars();renderVis();
   $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();$('hubSkin').innerHTML=hubSkinHtml();
   /* portes */
@@ -5832,12 +5865,263 @@ function tournCards(){                                   // arrière-boutique : 
   const hab=HUB.hab||{};
   out.push(`<div class="hub-card pal"><h3>🏅 Palmarès du samedi</h3>${A.length?`<div class="pal-sum"><div><b>${A.length}</b>tournoi${A.length>1?'s':''}</div><div><b>🏆 ${c(1)}</b>victoire${c(1)>1?'s':''}</div><div><b>🥈 ${c(2)}</b>argent</div><div><b>🥉 ${c(3)}</b>bronze</div></div>
       <div class="pal-l">${A.slice(0,6).map(row).join('')}</div>${A.length>6?`<details><summary>Voir les ${A.length-6} plus anciens</summary><div class="pal-l">${A.slice(6).map(row).join('')}</div></details>`:''}`:'<div class="sub">Aucun tournoi joué pour l\'instant. Tes places, tes médailles et tes coupes s\'afficheront ici.</div>'}
-    <h3 style="margin-top:18px">Les habitués</h3><div class="sub">Ils se dévoilent quand tu les affrontes. Retiens leurs manies, elles servent.</div>
-    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id];if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
+    <h3 style="margin-top:18px">Les habitués</h3><div class="sub">Ils se dévoilent quand tu les affrontes, ou quand ils passent à la boutique. Retiens leurs manies, elles servent.</div>
+    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id],vn=(HUB.vis&&HUB.vis.n||{})[id]||0,vt=vn?`<span class="sub">Passages à la boutique : ${vn}</span>`:'';if(!h&&vn)return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Pas encore affronté au tournoi</span>${vt}</div></div>`;if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
       const s=Object.entries(h.s||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${TV_ST[k].nm} ×${n}`).join(' · ');
-      return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Toi ${h.w} – ${h.l} ${esc(H.nm.split(' ')[H.nm.startsWith('Madame')||H.nm.startsWith('Dame')?1:0])}</span>${s?`<span class="sub">Déjà vu : ${s}</span>`:''}</div></div>`}).join('')}</div></div>`);
+      return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Toi ${h.w} – ${h.l} ${esc(H.nm.split(' ')[H.nm.startsWith('Madame')||H.nm.startsWith('Dame')?1:0])}</span>${s?`<span class="sub">Déjà vu : ${s}</span>`:''}${vt}</div></div>`}).join('')}</div></div>`);
   return out;
 }
+/* ---------- les habitués passent à la boutique ----------
+   Un seul visiteur à la fois. Il arrive quand le joueur ouvre la boutique (donc jamais manqué), reste VISITS.stay heures, puis le suivant attend VISITS.gap heures.
+   Refuser ou l'ignorer ne coûte rien. Ne partent que des doublons des boosters débloqués : jamais le dernier exemplaire, un favori, une carte en vitrine, un reflet ou une promo.
+   HUB.vis = {cur: visite en cours, next: prochaine arrivée au plus tôt, last: derniers venus, n: {id: visites}, ok: {id: affaires conclues}, due: 1 si une faveur est à rendre}.
+   cur = {id, g: jeu, end: départ, said: annoncé par le croupier, …demande}. bet = pari ou commande de boosters en cours {n, i: ouverts, end: 'w' | 'l'} : le visiteur ne part plus une fois le résultat connu.
+   Tout est enregistré AVANT l'animation : recharger la page ne rejoue rien. */
+const VISITS={min:8,stay:60,gap:[18,50],pay:3,cap:.85,bulk:8,env:{price:.8,top:.1,rr:.4},bet:100,edge:1.05,read:25};   // min : boosters ouverts avant la 1re visite ; pay : fois le prix de vente ; cap : part du prix d'achat à ne pas dépasser ; read : pièces par booster ouvert pour Anselme
+/* hi : à l'arrivée ; ok : affaire conclue ; no : refus ; cr : annonce du croupier ; side : son aparté pendant la visite */
+const VISITORS={
+  souris:{t:'Un échange',hi:['P-pardon de déranger. Il me manque CETTE carte. J\'en rêve la nuit. Tu l\'as en double, non ?','Bonsoir. J\'ai répété ma phrase dehors. Voilà : tu échangerais ? Ouf. Je l\'ai dite.','J\'ai apporté trois cartes. Je les ai comptées. Trois. Je recompte ?'],
+    ok:['Oh ! Oh, merci ! Je vais lui mettre deux pochettes. Trois !','C\'est vrai ? Pour de vrai ? Mon écharpe et moi, on te remercie.'],no:['Je comprends. Je comprends tout à fait. Pardon d\'avoir existé si fort.','Pas de souci ! Aucun ! Je pars à reculons, c\'est plus poli.'],
+    cr:[['Pépin est au comptoir. Il tremble. Ne t\'inquiète pas, c\'est sa position de repos.','charmant'],['La souris est là. Parle doucement, la dernière fois il a eu peur de la clochette.','calcul']],side:['Il a dormi avec sa liste de cartes sous l\'oreiller.','Échange honnête. Ça me gêne un peu, dans ma boutique.']},
+  renard:{t:'Une affaire en or',hi:['Une enveloppe scellée. Je sais ce qu\'il y a dedans. Enfin, je sais ce que j\'en dis.','Pour toi, prix d\'ami. J\'ai beaucoup d\'amis. Ils ne me parlent plus, mais je les ai.','Je ne force jamais personne. Je pose l\'enveloppe là, et je souris.'],
+    ok:['Tu vois ? Parole de Goupil. Pour une fois qu\'elle vaut quelque chose.','J\'aurais dû la vendre plus cher. Bien joué.'],bad:['Ah. Celle-là. Elle a… une valeur sentimentale. Pour quelqu\'un, quelque part.','Je n\'ai jamais dit laquelle était dedans. Réécoute-moi bien.'],no:['Sage. Très sage. Presque vexant.','Dommage. Elle ira à quelqu\'un de moins malin.'],
+    cr:[['Florimond est au comptoir avec une enveloppe. Compte tes doigts avant de lui serrer la patte.','arrogant'],['Le renard veut te vendre quelque chose. Je n\'ai rien vu, je n\'étais pas là, je suis en réserve.','calcul']],side:['Les chances sont écrites dessous. C\'est moi qui l\'ai obligé.','Je touche une commission. Non. Si. Un peu.']},
+  chatte:{t:'Une commande',hi:['Il me faut une belle pièce pour ce soir. Ne me montre pas les autres.','Je paie bien, et je paie une fois. Voyons ce que tu as.','On m\'a dit que tu avais du goût. On m\'a aussi dit que tu étais bavarde. Voyons.'],
+    ok:['Convenable. De ma part, c\'est une ovation.','Elle ira avec mes perles. Garde la monnaie, il n\'y en a pas.'],no:['Tu refuses ? Comme c\'est original. Je m\'en vais, avant de trouver ça charmant.','Soit. Je n\'en avais pas envie. Je n\'ai jamais envie.'],
+    cr:[['Madame Onyx t\'attend. Elle a regardé l\'horloge deux fois. À la troisième, elle l\'achète.','surpris'],['Tiens-toi droite, Madame Onyx est au comptoir. Et ne parle pas du tapis.','calcul']],side:['Elle paie le triple. Moi, elle ne me paie jamais.','Ne marchande pas. Le dernier a fini en écharpe.']},
+  blaireau:{t:'Un lot pour les copains',hi:['Ha ! Te voilà ! J\'ai une tablée de débutants ce soir, et pas une carte à leur donner !','Tes doublons prennent la poussière ? Donne ! Je leur trouve une famille !','Il me faut des petites cartes, plein ! Et c\'est ma tournée, évidemment !'],
+    ok:['Magnifique ! Ils vont les corner en cinq minutes, et ils vont adorer ça !','Ha ha ! Tope là ! Et ouvre celui-là à ma santé !'],no:['Pas grave ! Je leur ferai dessiner des cartes ! Ce sera affreux ! Ha !','T\'en fais pas ! À samedi, on se rattrapera !'],
+    cr:[['Barnabé est au comptoir. Tu l\'as sûrement entendu depuis la rue. Depuis la tienne.','charmant'],['Le blaireau cherche des doublons. Il a déjà ri trois fois. Il n\'y avait pas de blague.','agace']],side:['Il paie sa tournée. Accepte, sinon il en paie deux.','Mes bougies tremblent quand il rit.']},
+  serpent:{t:'Un pari',hi:['J\'ai compté. Voici tes chances. Elles sont exactes.','Je ne parie que lorsque je connais déjà la réponse. Prouve-moi le contraire.','Tu as cillé en me voyant. C\'est noté. Parions.'],
+    go:['Bien. Ouvre. Je regarde d\'ici.'],wait:['Je n\'ai pas bougé. Toi non plus, semble-t-il.','J\'attends. C\'est ce que je fais de mieux.'],
+    ok:['Un écart statistique. Prends. Je vais refaire mes calculs.','Tu avais tort d\'accepter, et tu as gagné. C\'est très irritant.'],bad:['Prévu. Le chiffre était écrit devant toi.','La probabilité te salue. Moi aussi.'],no:['Prudent. Je l\'avais parié avec moi-même.','Tu refuses. Soixante-dix-huit pour cent. Je le savais.'],
+    cr:[['Silas est là. Depuis quand ? Je ne l\'ai pas entendu entrer. Personne ne l\'entend.','surpris'],['Le serpent propose un pari. Il ne triche pas. C\'est bien ce qui m\'inquiète.','calcul']],side:['Il dit vrai, pour les chances. J\'ai vérifié en transpirant.','Il fait plus froid de ce côté du comptoir, non ?']},
+  corbeau:{t:'Trois cartes, une bonne',hi:['Croa ! Trois cartes, un joli lot, et une plume. Une mise, et tu choisis !','Approche, approche ! Rien dans les manches ! Enfin, rien que tu puisses voir !'],
+    tip:['La bonne ? POS. Parole de corbeau. Une sur deux est vraie !','Je t\'aide : c\'est POS. Croa ! Ou alors je mens. Une fois sur deux !'],
+    ok:['Croa ! Tu l\'as trouvée ! Rends-moi mon chapeau. Ah non, il est là.','Bien vu ! Je t\'avais tout dit. Ou pas. Je ne sais plus.'],mid:['Ni la gloire, ni la plume. Un honnête milieu. Quelle horreur.'],bad:['Une plume ! Elle est très belle. Elle est à moi, d\'ailleurs. Garde-la.','Croa croa ! Envolée, ta carte ! Sans rancune ?'],no:['Tu ne joues pas ? Tu as déjà perdu quelque chose, alors : une occasion !','Croa. Je remballe. Vérifie quand même tes poches.'],
+    cr:[['Jasper s\'installe au comptoir avec trois cartes. J\'ai rangé l\'argenterie.','agace'],['Le corbeau veut jouer. Regarde ses ailes, pas son chapeau. Ou l\'inverse.','calcul']],side:['Un sur deux est vrai. Ça, au moins, c\'est vrai.','Il m\'a pris une petite cuillère en 1911. Je n\'oublie pas.']},
+  hibou:{t:'Une étude',hi:['Hou… J\'écris un traité sur ce booster. J\'en suis au titre. Ouvre-m\'en quelques-uns, veux-tu ?','Mon monocle fatigue. Ouvre à ma place, je prendrai des notes. Les yeux fermés.'],
+    go:['Parfait. Réveille-moi quand ce sera fait.'],wait:['Zzz… Hm ? Non, je ne dors pas. Je réfléchis vers l\'intérieur.','Prends ton temps. Le mien est déjà vieux.'],
+    ok:['Fascinant. J\'ajoute une virgule au chapitre un. Voici pour ta peine.','Excellent travail. Je te citerai en note de bas de page. En petit.'],no:['Cela attendra. Cela attend depuis quarante ans.','Hou. Très bien. Je rentre me coucher. Il est à peine demain.'],
+    cr:[['Anselme est au comptoir. Il dort. Fais comme si tu ne l\'avais pas remarqué, puis réveille-le.','charmant'],['Le hibou a besoin de toi pour son traité. Le précédent faisait neuf cents pages. Sur les pochettes.','triste']],side:['Il ronfle en latin.','Il paie toujours. Parfois deux fois, quand il oublie. Ne lui dis rien.']},
+  biche:{t:'Un cadeau',hi:['Je passais, et j\'ai pensé à toi. C\'est pour toi. Vraiment. Prends.','Oh, trois fois rien. Tu me rendras la pareille un jour. Ou pas. Mais je m\'en souviendrai.'],
+    hi2:['Tu te souviens de mon petit cadeau ? Je ne réclame rien. Je le mentionne, simplement.','Aujourd\'hui, c\'est moi qui ai besoin d\'une petite carte. Comme c\'est amusant, n\'est-ce pas ?'],
+    ok:['Tu as l\'air si contente. Cela me fait très plaisir. Tu vois comme c\'est simple, avec moi ?'],ok2:['Je savais que je pouvais compter sur toi. Tiens, un petit quelque chose. Nous voilà quittes. Presque.'],no:['Oh. Bien sûr. Je ne suis pas du tout déçue. Pas du tout.','Une autre fois, alors. J\'ai une excellente mémoire.'],
+    cr:[['Dame Églantine t\'apporte quelque chose. Elle sourit. J\'ai fait trois pas en arrière.','surpris'],['Dame Églantine est là. Quelle douceur. J\'ai fermé la caisse à clef.','calcul']],side:['Même moi, je lui rends ses faveurs.','C\'est gentil. C\'est toujours gentil. Voilà le problème.']}
+};
+const viPos=['celle de gauche','celle du milieu','celle de droite'],viR=n=>Math.max(5,Math.round(n/5)*5),viFr=n=>n.toLocaleString('fr-FR');
+const viWho=c=>HABITUES[c.id].nm,viShort=id=>{const w=HABITUES[id].nm.split(' ');return /^(Madame|Dame)$/.test(w[0])?w[0]+' '+w[1]:w[0]};
+const visState=()=>HUB.vis=HUB.vis||{cur:null,next:0,last:[],n:{},ok:{}};
+const visIds=g=>new Set(openSetsOf(g).flatMap(k=>GAMES[g].SETS[k].ids));
+function visDup(g,tiers){                                 // doublons qui peuvent partir, les plus nombreux d'abord
+  const sv=SAVES[g],K=GAMES[g].CARD,L=visIds(g),shown=new Set(vitItems().filter(i=>i.g===g).map(i=>i.c.id));
+  return Object.keys(sv.col).filter(id=>sv.col[id]>1&&K[id]&&tiers.includes(K[id].t)&&L.has(id)&&!sv.fav[id]&&!shown.has(id)).map(id=>K[id]).sort((a,b)=>sv.col[b.id]-sv.col[a.id]);
+}
+const visMiss=(g,t)=>missingOf(g,t).filter(c=>!asGame(g,()=>hasVariant(c.id)));
+const visGames=()=>shuffle(GAME_IDS.filter(g=>lockState().games[g]&&(SAVES[g].packs||0)>0&&openSetsOf(g).length));
+const visTry=f=>{for(const g of visGames()){const o=f(g,GCFG(g));if(o)return {g,...o}}return null};
+const visPrice=(g,c)=>{const q=GCFG(g);return viR(Math.min(q.sell[c.t]*VISITS.pay,q.buy[c.t]*VISITS.cap))};
+function visRar(g,t){                                     // raretés réellement présentes dans les boosters débloqués ; ['rr','top'] = « … ou mieux »
+  const T=[].concat(t),up=T.includes('rr')&&T.includes('top'),K=GAMES[g].CARD,L=[...new Set([...visIds(g)].map(i=>K[i]).filter(c=>c&&(up?c.t==='rr':T.includes(c.t))).map(c=>c.r))];
+  return L.slice(0,3).join(' / ')+(L.length>3?'…':'')+(up?' ou mieux':'');
+}
+function visBulk(g){                                      // les petites cartes les plus en double, une par une
+  const D=visDup(g,['c','u']).map(c=>({c,x:SAVES[g].col[c.id]-1,n:0})),out=[];let left=VISITS.bulk;
+  while(left&&D.some(d=>d.x>d.n)){let b=null;D.forEach(d=>{if(d.x>d.n&&(!b||d.x-d.n>b.x-b.n))b=d});b.n++;left--}
+  D.forEach(d=>{if(d.n)out.push([d.c,d.n])});return left?null:out;
+}
+/* chance réelle d'au moins une carte de ce niveau en n boosters, mesurée sur des tirages d'essai avec les réglages du moment */
+function visOdds(g,k){
+  const N=500;let rr=0,top=0;
+  asGame(g,()=>{for(let i=0;i<N;i++){const t=Math.max(...G.draw(k,false).map(x=>TIERS.indexOf(x.card.t)));if(t>=3)rr++;if(t>=4)top++}});
+  const L=[];[['rr',rr/N],['top',top/N]].forEach(([t,p])=>{for(let n=1;n<=5;n++)L.push({t,n,p:1-Math.pow(1-p,n)})});
+  const ok=L.filter(x=>x.p>=.3&&x.p<=.6);return ok.length?rnd(ok):null;
+}
+const VIS_MAKE={
+  souris:()=>visTry(g=>{for(const t of [rnd(['r','r','u','rr']),'r','u','rr','c']){const d=visDup(g,[t]),m=visMiss(g,t);if(d.length&&m.length)return {give:rnd(d).id,get:shuffle(m).slice(0,3).map(c=>c.id)}}}),
+  chatte:()=>visTry(g=>{const t=visDup(g,['top']).length&&Math.random()<.4?'top':'rr';return visDup(g,t==='top'?['top']:['rr','top']).length&&{t}}),
+  renard:()=>visTry((g,q)=>visMiss(g,'rr').length&&visMiss(g,'top').length&&visDup(g,['c','u']).length&&{price:viR(q.buy.rr*VISITS.env.price)}),
+  corbeau:()=>visTry(g=>{const a=visMiss(g,'rr'),b=visMiss(g,'u');if(!a.length||!b.length||!visDup(g,['r']).length)return null;
+    const good=Math.floor(Math.random()*3),o=[0,1,2].filter(i=>i!==good),mid=rnd(o);return {win:rnd(a).id,mid:rnd(b).id,good,midAt:mid,tip:Math.random()<.5?good:rnd(o)}}),
+  blaireau:()=>visTry(g=>visBulk(g)&&{}),
+  serpent:()=>visTry(g=>{const k=rnd(openSetsOf(g)),o=visOdds(g,k);return o&&{k,t:o.t,n:o.n,p:Math.round(o.p*100),stake:VISITS.bet,pay:viR(VISITS.bet*VISITS.edge/o.p)}}),
+  hibou:()=>visTry(g=>{const n=3+Math.floor(Math.random()*3);return {k:rnd(openSetsOf(g)),n,pay:n*VISITS.read}}),
+  biche:()=>visState().due?visTry(g=>visDup(g,['r']).length&&{back:1}):visTry(g=>{const m=visMiss(g,'r');return m.length&&{get:rnd(m).id}})
+};
+function visTick(){                                       // départs et arrivées, à l'ouverture de la boutique
+  if(!HUB.pact||$('visLB'))return;
+  const V=visState(),now=Date.now(),c=V.cur;
+  if(c){
+    if(!HABITUES[c.id]||!GAMES[c.g]||c.k&&!GAMES[c.g].SETS[c.k]||[c.give,c.win,c.mid].concat(c.get||[]).some(i=>i&&!GAMES[c.g].CARD[i])){if(c.bet&&c.stake)HUB.coins+=c.stake;visGone(12);return}
+    if(c.bet&&c.bet.end||c.paid||now<c.end)return;                // résultat connu ou mise posée : il attend
+    if(c.bet&&c.stake){HUB.coins+=c.stake;toast(`${viWho(c)} a dû partir : ta mise t'est rendue (+${c.stake} 🪙)`)}   // pari jamais terminé : la mise revient
+    visGone();return;
+  }
+  if(now<V.next||(HUB.soul||0)<VISITS.min||tvReady())return;
+  const first=!Object.keys(V.n).length;
+  for(const id of Object.keys(VIS_MAKE).filter(i=>!V.last.includes(i)).map(i=>[i,first&&i==='souris'?-9:(V.n[i]||0)+Math.random()*2]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])){
+    const o=VIS_MAKE[id]();if(!o)continue;
+    V.cur={id,...o,end:now+VISITS.stay*36e5};V.last=[id,...V.last].slice(0,3);V.n[id]=(V.n[id]||0)+1;saveHub();return;
+  }
+  V.next=now+36e5;saveHub();                              // rien à demander pour l'instant : on repasse dans une heure
+}
+function visGone(h){const V=visState(),[a,b]=VISITS.gap;V.cur=null;V.next=Date.now()+(h||a+Math.random()*(b-a))*36e5;saveHub()}
+const visLeft=c=>{const h=Math.max(1,Math.ceil((c.end-Date.now())/36e5));return h>24?`encore ${Math.round(h/24)} jour${Math.round(h/24)>1?'s':''}`:`encore ${h} h`};
+function visPack(pack){                                   // appelée quand toutes les cartes d'un booster sont retournées
+  const c=HUB.vis&&HUB.vis.cur,b=c&&c.bet;if(!b||b.end||G.id!==c.g||pack.k!==c.k)return;
+  b.i++;const hit=c.t&&pack.items.some(x=>TIERS.indexOf(x.card.t)>=TIERS.indexOf(c.t));
+  if(hit||b.i>=c.n)b.end=!c.t||hit?'w':'l';
+  saveHub();
+  setTimeout(()=>toast(!b.end?`🤝 ${viShort(c.id)} : ${b.i} / ${c.n} booster${c.n>1?'s':''}`:!c.t?`🤝 ${viShort(c.id)} a tout ce qu'il lui faut : passe le voir à la boutique`:b.end==='w'?`🤝 Pari gagné contre ${viShort(c.id)} ! Tes ${c.pay} 🪙 t'attendent à la boutique`:`🤝 Pari perdu : ${viShort(c.id)} s'y attendait`),1200);
+}
+function renderVis(){                                     // accoudé au comptoir, devant le croupier
+  const box=$('hubVis'),c=HUB.pact&&HUB.vis&&HUB.vis.cur;if(!box)return;
+  const st=c?c.bet?c.bet.end?'t\'attend':`${c.bet.i} / ${c.n} booster${c.n>1?'s':''}`:c.paid?'attend ton choix':'voudrait te parler':'',sig=c?c.id+'|'+st:'';
+  if(box.dataset.sig===sig)return;const same=box.dataset.id===(c&&c.id);box.dataset.sig=sig;box.dataset.id=c?c.id:'';
+  box.innerHTML=c?`<button class="vis-b${same?'':' in'}${c.bet&&!c.bet.end?'':' hot'}" data-vis aria-label="${esc(viWho(c))} ${esc(st)}"><img src="images/habitues/${c.id}-buste.webp" width="414" height="480" alt="" draggable="false"><span class="vis-n"><b>${esc(viWho(c))}</b>${esc(st)}</span></button>`:'';
+}
+function visOpen(){
+  const c=HUB.vis&&HUB.vis.cur;if(!c||$('visLB'))return;
+  hushBunny();
+  const L=VISITORS[c.id],g=c.g,G0=GAMES[g],K=G0.CARD,sv=SAVES[g],lb=document.createElement('div'),reduced=CALM();let done=false,pick='';
+  lb.id='visLB';
+  lb.innerHTML=`<div class="du-box" role="dialog" aria-modal="true" aria-label="${esc(viWho(c))} au comptoir" tabindex="-1"><button class="du-x" aria-label="Fermer" title="Plus tard">✕</button>
+    <div class="du-top"><div class="demon vi-who"><img alt="${esc(viWho(c))}" src="images/habitues/${c.id}-buste.webp" width="414" height="480" draggable="false"></div><div class="bubble" aria-live="polite"></div></div>
+    <div class="du-table"><div class="tv-h"><span>${G0.icon} ${esc(L.t)} · ${esc(G0.short)}</span><span class="vi-when"></span></div><div class="vi-m"></div><div class="vi-t"></div><div class="du-acts"></div>
+      <div class="vi-cr"><span class="tv-t"><img src="${skinMoods().calcul}" alt=""></span><span>${pickLine(L.side)}</span></div></div></div>`;
+  document.body.appendChild(lb);
+  const q=s=>lb.querySelector(s),box=q('.du-box'),wait=(ms,f)=>setTimeout(()=>{if(lb.isConnected)f()},reduced?Math.min(ms,80):ms);
+  const talk=t=>{q('.bubble').innerHTML=`<span class="who">${esc(viWho(c))}</span>${t.replace(/ ([?!:;])/g,'\u00a0$1')}`};
+  const when=t=>{q('.vi-when').textContent=t};
+  const info=t=>{q('.vi-t').innerHTML=t};
+  const acts=(...B)=>{const a=q('.du-acts');a.innerHTML='';B.filter(Boolean).forEach(([t,f,cls,off])=>{const b=document.createElement('button');b.innerHTML=t;b.className=cls||'';b.disabled=!!off;b.onclick=f;a.appendChild(b)});if(!lb.contains(document.activeElement))box.focus({preventScroll:true})};
+  const nm=id=>`«\u00a0${esc(K[id].nm)}\u00a0»`,rar=x=>esc(x.r);
+  const have=id=>sv.col[id]||0,tl=t=>esc(visRar(g,t)),coins=n=>`${viFr(n)} 🪙`;
+  const slot=(card,cap,o={})=>{                           // une carte posée sur le tapis ; clic : gros plan, ou choix si o.on
+    const d=document.createElement('div');d.className='vi-c'+(o.cls?' '+o.cls:'');let el;
+    if(card){el=vitEl({g,c:card,v:''});if(o.down)el.classList.remove('flipped')}
+    else{el=document.createElement('div');el.className='card';el.style.setProperty('--ar',g==='mlp'||g==='kc'?'780/1075':'63/88');el.innerHTML=`<div class="inner">${asGame(g,()=>G.backHtml(Object.values(K)[0]))}<div class="face front vi-pl">✍️<b>Une plume</b></div></div>`}
+    el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',o.lab||card&&card.nm||'Carte');
+    const go=o.on?()=>o.on(d,el):()=>{if(card&&el.classList.contains('flipped'))showCardWin(card,null,`${G0.icon} ${G0.short}`,g)};
+    el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go()}};
+    d.appendChild(el);d.insertAdjacentHTML('beforeend',`<div class="vi-l">${cap||''}</div>`);d.el=el;return d;
+  };
+  const put=(...N)=>{const m=q('.vi-m');m.replaceChildren(...N.filter(Boolean).map(n=>{if(typeof n!=='string')return n;const s=document.createElement('span');s.className='vi-ar';s.innerHTML=n;return s}))};
+  const cap=(x,t)=>`<b>${esc(x.nm)}</b>${rar(x)}${t?` · ${t}`:''}`;
+  const take=id=>{if(have(id)<2)return false;sv.col[id]--;return true};
+  const give=id=>{asGame(g,()=>{const x=K[id];grantCard(x,null);if(chaseGet(id))chaseHit(x,'visite')});if(S&&G.id===g)renderChaseBar()};
+  const seal=ok=>{const V=visState();if(ok)V.ok[c.id]=(V.ok[c.id]||0)+1;done=true;visGone();persist(g);if(S)updCoins();renderHubTimer();when('');q('.vi-cr').style.visibility='hidden'};   // la visite est finie et enregistrée
+  const bye=['Au revoir',()=>close(),'gold'];
+  const no=['Non merci',()=>{seal(0);talk(pickLine(L.no));put();info('Aucune conséquence : un autre habitué passera un de ces jours.');acts(bye);beep([330,262])}];
+  const sure=(t,y,f)=>{info(`<b>${t}</b>`);acts([y,f,'gold'],['Attends…',()=>main()])};   // toujours une confirmation avant de céder quoi que ce soit
+  const coinsRain=n=>{if(reduced)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='du-coin';s.textContent='🪙';s.style.left=Math.random()*96+'%';s.style.animationDelay=Math.random()*.9+'s';s.onanimationend=()=>s.remove();q('.du-table').appendChild(s)}};
+  const won=(id,t)=>{const d=slot(K[id],cap(K[id],'nouvelle carte'),{down:1,cls:'got'});put(d);info(t||'');acts();wait(650,()=>{d.el.classList.add('flipped');beep(SND[K[id].t]);acts(bye)})};
+  const goOpen=()=>{close();enterGame(g,()=>{if(sel.value!==c.k){sel.value=c.k;sel.dispatchEvent(new Event('change'))}})};
+  const packPic=()=>{const u=packSrc(g,c.k),s=G0.SETS[c.k],d=document.createElement('div');d.className='vi-c vi-pk';d.innerHTML=`${u?`<img src="${esc(u)}" alt="">`:`<span class="pk-ico">${G0.icon}</span>`}<div class="vi-l"><b>${esc(s.name||s.n||c.k)}</b></div>`;return d};
+  const pips=()=>`<span class="tv-s">${Array.from({length:c.n},(_,i)=>`<i class="${c.bet&&i<c.bet.i?c.bet.end==='l'?'l':'w':''}">${i+1}</i>`).join('')}</span>`;
+  const VIEW={
+    souris(){
+      const x=K[c.give],ok=have(c.give)>1&&!sv.fav[c.give];if(!pick)pick=c.get[0];
+      const row=c.get.map(id=>slot(K[id],cap(K[id],have(id)?'déjà obtenue':'te manque'),{cls:'opt'+(id===pick?' sel':''),lab:'Choisir '+K[id].nm,on:()=>{pick=id;lb.querySelectorAll('.vi-c.opt').forEach((d,i)=>d.classList.toggle('sel',c.get[i]===id))}}));
+      put(slot(x,cap(x,`tu en as ${have(c.give)}`)),'<b>contre</b>⇄',...row);
+      info(ok?`${c.get.length>1?`Il en pose ${c.get.length} sur le comptoir : choisis celle que tu veux.`:'Voilà ce qu\'il propose en échange.'} Tu garderas ${have(c.give)-1} exemplaire${have(c.give)>2?'s':''} de la tienne.`:`Tu n'as plus de doublon de ${nm(c.give)} à céder. Il attend, au cas où.`);
+      acts(['Échanger',()=>sure(`Donner ${nm(c.give)} et recevoir ${nm(pick)} ?`,'Marché conclu',()=>{if(!take(c.give))return main();give(pick);seal(1);talk(pickLine(L.ok));won(pick)}),'gold',!ok],no);
+    },
+    chatte(){
+      const D=visDup(g,c.t==='top'?['top']:['rr','top']).sort((a,b)=>sv.col[b.id]-sv.col[a.id]).slice(0,24);
+      if(!D.some(x=>x.id===pick))pick=D.length?D[0].id:'';
+      put(...D.map(x=>slot(x,cap(x,`×${have(x.id)}`)+`<em>${coins(visPrice(g,x))}</em>`,{cls:'opt'+(x.id===pick?' sel':''),lab:'Choisir '+x.nm,on:()=>{pick=x.id;lb.querySelectorAll('.vi-c.opt').forEach((d,i)=>d.classList.toggle('sel',D[i].id===pick));btn()}})));
+      const btn=()=>{info(D.length?`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}, et paie trois fois le prix de la boutique. Tu gardes toujours un exemplaire.`:`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}. Tu n'en as pas à céder pour l'instant : elle attend.`);
+        acts([pick?`Vendre pour ${coins(visPrice(g,K[pick]))}`:'Vendre',()=>sure(`Céder ${nm(pick)} pour ${coins(visPrice(g,K[pick]))} ? Il t'en restera ${have(pick)-1}.`,'Vendre',()=>{const p=visPrice(g,K[pick]);if(!take(pick))return main();HUB.coins+=p;seal(1);talk(pickLine(L.ok));put();info(`<b class="big">+${coins(p)}</b>`);acts(bye);coinsRain(22);beep(SND.rr)}),'gold',!pick],no)};btn();
+    },
+    renard(){
+      const e=VISITS.env,pc=x=>Math.round(x*100)+' %';
+      const d=document.createElement('div');d.className='vi-env';d.innerHTML='<span class="jar-seal">F</span>';put(d);
+      info(`<span class="vi-odds"><span><b>${pc(e.top)}</b>${tl('top')} qui te manque</span><span><b>${pc(e.rr)}</b>${tl('rr')} qui te manque</span><span class="ko"><b>${pc(1-e.top-e.rr)}</b>une petite carte que tu as déjà</span></span>`);
+      acts([`Acheter ${coins(c.price)}`,()=>sure(`Risquer ${coins(c.price)} ? Une fois sur deux, l'enveloppe ne vaut rien.`,'Je prends le risque',()=>{
+        if(HUB.coins<c.price)return main();
+        const r=Math.random(),T=visMiss(g,'top'),R=visMiss(g,'rr'),t=r<e.top?'top':r<e.top+e.rr?'rr':'',w=t==='top'&&T.length?rnd(T):t&&(R.length||T.length)?rnd(R.length?R:T):null,D=visDup(g,['c','u']),id=(w||D[0]||rnd([...visIds(g)].map(i=>K[i]).filter(x=>x.t==='c'))).id;
+        HUB.coins-=c.price;give(id);seal(1);acts();info('');talk('…');d.classList.add('open');beep([196,220,247,262],.12,.05);
+        wait(900,()=>{const s=slot(K[id],cap(K[id],w?'nouvelle carte':`tu en as ${have(id)}`),{down:1,cls:'got'});put(s);wait(750,()=>{s.el.classList.add('flipped');talk(pickLine(w?L.ok:L.bad));beep(w?SND[K[id].t]:[220,185,147]);acts(bye)})});
+      }),'gold',HUB.coins<c.price],no);
+      if(HUB.coins<c.price)q('.vi-t').insertAdjacentHTML('beforeend',`<div>Il te manque ${coins(c.price-HUB.coins)}.</div>`);
+    },
+    corbeau(){
+      const D=visDup(g,['r']),m=D[0];
+      put(...[0,1,2].map(i=>slot(null,`<b>${['Gauche','Milieu','Droite'][i]}</b>`,{lab:'Carte '+viPos[i]})));
+      info(m?`Une carte ${tl('rr')} et une carte ${tl('u')} qui te manquent, et une plume. Une fois ta mise posée, il te souffle une place, vraie une fois sur deux.<br>Ta mise : un doublon de ${nm(m.id)} (tu en as ${have(m.id)}).`:`Il veut un doublon ${tl('r')} pour mise. Tu n'en as pas à céder pour l'instant : il attend.`);
+      acts(['Miser ma carte',()=>sure(`Miser ${nm(m.id)} ? Elle est perdue quoi qu'il arrive.`,'Je joue',()=>{
+        if(!take(m.id))return main();
+        c.paid=1;saveHub();persist(g);beep([330,392,494]);choose();
+      }),'gold',!m],no);
+    },
+    blaireau(){
+      const B=visBulk(g);
+      if(!B){put();info(`Il cherche ${VISITS.bulk} petits doublons ${tl(['c','u'])}. Tu n'en as pas assez pour l'instant : il attend.`);acts(no);return}
+      const pay=viR(B.reduce((s,[x,n])=>s+GCFG(g).sell[x.t]*n,0)*VISITS.pay),k=gameDaySet(g),sn=esc(G0.SETS[k].name||k);
+      put(...B.map(([x,n])=>slot(x,`<b>${esc(x.nm)}</b>×${n} sur ${have(x.id)}`,{cls:'sm'})));
+      info(`${VISITS.bulk} petits doublons contre <b>${coins(pay)}</b> et <b>un booster ${sn}</b>. Il te reste toujours au moins un exemplaire de chaque.`);
+      acts(['Donner le lot',()=>sure(`Donner ces ${VISITS.bulk} doublons ?`,'Tope là',()=>{
+        if(!B.every(([x,n])=>have(x.id)>n))return main();
+        B.forEach(([x,n])=>sv.col[x.id]-=n);HUB.coins+=pay;HUB.prizes.push({g,k,n:1,label:`1 booster ${G0.SETS[k].name||k} (tournée de Barnabé)`});seal(1);talk(pickLine(L.ok));
+        put(Object.assign(document.createElement('div'),{className:'vi-c vi-pk',innerHTML:packSrc(g,k)?`<img src="${esc(packSrc(g,k))}" alt="">`:''}));info(`<b class="big">+${coins(pay)}</b><div>Ton booster t'attend sous la vitrine, dans tes lots.</div>`);acts(bye);coinsRain(14);beep(SND.r);
+      }),'gold'],no);
+    },
+    serpent(){
+      const b=c.bet,what=`${c.n>1?`au moins une carte ${tl(c.t==='top'?'top':['rr','top'])} dans tes ${c.n} prochains boosters`:`une carte ${tl(c.t==='top'?'top':['rr','top'])} dans ton prochain booster`} de ce set`;
+      put(packPic());
+      if(!b){info(`Il parie que tu n'auras pas ${what}.<span class="vi-odds"><span><b>${c.p} %</b>de chances de gagner</span><span><b>${coins(c.pay)}</b>si tu gagnes</span><span class="ko"><b>${coins(c.stake)}</b>ta mise</span></span>`);
+        acts(['Tenir le pari',()=>sure(`Miser ${coins(c.stake)} ? Si tu perds, elles sont à lui.`,'Pari tenu',()=>{if(HUB.coins<c.stake)return main();HUB.coins-=c.stake;c.bet={i:0,end:''};c.end=Date.now()+7*864e5;saveHub();if(S)updCoins();renderHubTimer();beep([262,247,233]);talk(pickLine(L.go));main(1)}),'gold',HUB.coins<c.stake],no);return}
+      if(!b.end){info(`${pips()}<div>Il te faut ${what}. Tu gagnes ${coins(c.pay)}.</div>`);acts(['Ouvrir ces boosters',goOpen,'gold'],['Plus tard',()=>close()]);return}
+      const w=b.end==='w';talk(pickLine(w?L.ok:L.bad));info(`${pips()}<b class="big">${w?'+'+coins(c.pay):'Pari perdu'}</b>`);
+      acts([w?'Empocher':'Bien joué, Silas',()=>{if(w){HUB.coins+=c.pay;coinsRain(26);beep(SND.rr)}seal(w);acts(bye)},'gold']);
+    },
+    hibou(){
+      const b=c.bet;put(packPic());
+      if(!b){info(`Ouvre <b>${c.n} boosters</b> de ce set, tu gardes les cartes, et il te donne <b>${coins(c.pay)}</b>.`);acts(['D\'accord',()=>{c.bet={i:0,end:''};c.end=Date.now()+7*864e5;saveHub();beep([392,494]);talk(pickLine(L.go));main(1)},'gold'],no);return}
+      if(!b.end){info(`${pips()}<div>Encore ${c.n-b.i} booster${c.n-b.i>1?'s':''} de ce set pour ${coins(c.pay)}.</div>`);acts(['Ouvrir ces boosters',goOpen,'gold'],['Plus tard',()=>close()]);return}
+      talk(pickLine(L.ok));info(`${pips()}<b class="big">+${coins(c.pay)}</b>`);acts(['Merci, Anselme',()=>{HUB.coins+=c.pay;seal(1);coinsRain(18);beep(SND.rr);acts(bye)},'gold']);
+    },
+    biche(){
+      if(c.back){
+        const m=visDup(g,['r'])[0];put(m&&slot(m,cap(m,`tu en as ${have(m.id)}`)));
+        info(m?`Elle t'avait fait un cadeau. Aujourd'hui, elle aimerait ce doublon. Tu peux refuser.`:`Elle aimerait un doublon ${tl('r')}. Tu n'en as pas à céder pour l'instant : elle attend.`);
+        acts(['Lui offrir',()=>sure(`Offrir ${nm(m.id)} ? Il t'en restera ${have(m.id)-1}.`,'De bon cœur',()=>{if(!take(m.id))return main();visState().due=0;HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (Dame Églantine)'});seal(1);talk(pickLine(L.ok2));put();info('<b class="big">Un booster reflet !</b><div>Il t\'attend sous la vitrine, dans tes lots.</div>');acts(bye);beep(SND.rr)}),'gold',!m],
+          ['Pas cette fois',()=>{visState().due=0;no[1]()}]);return}
+      const env=document.createElement('div');env.className='vi-env gift';env.innerHTML='<span class="jar-seal">É</span>';put(env);
+      info(`Une carte ${tl('r')} qui te manque, sans rien demander. Pour l'instant.`);
+      acts(['Accepter',()=>{let id=c.get;if(have(id)){const m=visMiss(g,'r');if(m.length)id=rnd(m).id}visState().due=1;give(id);seal(1);talk(pickLine(L.ok));won(id)},'gold'],no);
+    }
+  };
+  function choose(){                                      // la mise est posée : il faut choisir, même après un rechargement
+    talk(pickLine(L.tip).replace('POS',viPos[c.tip]));info('<b>Choisis une carte.</b>');acts();when('');
+    const N=[0,1,2].map(i=>{const id=i===c.good?c.win:i===c.midAt?c.mid:'';return slot(id?K[id]:null,`<b>${['Gauche','Milieu','Droite'][i]}</b>`,{down:1,cls:'opt',lab:'Retourner '+viPos[i],on:()=>flip(i)})});
+    put(...N);
+    const flip=i=>{if(done)return;const id=i===c.good?c.win:i===c.midAt?c.mid:'';if(id)give(id);seal(i===c.good);
+      N.forEach(d=>d.classList.remove('opt'));N[i].classList.add('sel');info('');beep([262,294,330],.1,.05);
+      wait(500,()=>{N[i].el.classList.add('flipped');if(id)N[i].querySelector('.vi-l').innerHTML=cap(K[id],'nouvelle carte');talk(pickLine(i===c.good?L.ok:id?L.mid:L.bad));beep(id?SND[K[id].t]:[220,185,147]);
+        wait(900,()=>{N.forEach((d,j)=>{if(j!==i){d.el.classList.add('flipped');d.classList.add('off')}});acts(bye)})})};
+  }
+  function main(quiet){
+    when(c.bet&&c.bet.end||c.paid?'':visLeft(c));
+    if(!quiet&&!q('.bubble').firstChild)talk(pickLine(c.bet?L.wait:c.back?L.hi2:L.hi));
+    if(c.paid)choose();else VIEW[c.id]();
+  }
+  function close(){
+    document.removeEventListener('keydown',key,true);lb.remove();
+    if(document.body.dataset.view==='hub'){renderHub();const b=$('hubVis').firstChild;if(b)b.focus({preventScroll:true})}
+  }
+  function key(e){
+    if($('promoLB')){if(e.key==='Escape'){$('promoLB').remove();e.preventDefault();e.stopPropagation()}return}
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled),[tabindex="0"]')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    else return;
+    e.preventDefault();e.stopPropagation();
+  }
+  q('.du-x').onclick=close;document.addEventListener('keydown',key,true);
+  main();beep([330,415]);
+}
+$('hub').addEventListener('click',e=>{if(e.target.closest('[data-vis]'))visOpen()});
 $('hubDaily').onclick=()=>{
   if(HUB.lastDaily===todayStr())return;
   const c=GCFG(GAME_IDS[0]);HUB.lastDaily=todayStr();HUB.dailyN=(HUB.dailyN||0)+1;HUB.coins+=c.daily;saveHub();
