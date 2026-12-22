@@ -36,11 +36,12 @@ if __name__=='__main__':
     cand=candidates(sys.argv[1])
     todo={k:{r:[x[0] for x in L] for r,L in s.items() if r not in tri.get(k,{})} for k,s in cand.items()};todo={k:v for k,v in todo.items() if v}
     if '--voir' in sys.argv:print(json.dumps(todo,ensure_ascii=False,indent=1));sys.exit()
-    res={}
+    S=os.path.join(here,'ws_signees.json');res=json.load(open(S,encoding='utf-8')) if os.path.exists(S) else {}   # un set absent du relevé garde ses signées
     for k,s in sorted(cand.items()):
+        res.pop(k,None)
         L=[x for r,xs in s.items() for x in xs if (t:=tri.get(k,{}).get(r)) and (t==1 or x[0] in t)]
         if L:res[k]=L
-    json.dump(res,open(os.path.join(here,'ws_signees.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    res=dict(sorted(res.items()));json.dump(res,open(S,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     for k,s in ws.items():
         s.pop('s',None)
         if k in res:s['s']=res[k]
