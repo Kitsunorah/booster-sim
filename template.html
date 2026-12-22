@@ -621,6 +621,8 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .sk-tag{position:absolute;z-index:1;top:10px;left:10px;border-radius:99px;padding:3px 10px;background:#0b050bcc;color:#f3e9ee;font-size:12px;font-weight:600}.sk.on .sk-tag{background:#ffd25a;color:#2a1406}
 .sk-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:4px 14px 14px}.sk-body>b{font:700 17px/1.25 Georgia,serif;color:#ffe9b8}.sk-body>button{margin-top:auto}
 .sk-need{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:13px}.sk-need .bar{grid-column:1/-1;margin:0;height:5px;border-radius:99px;background:#ffffff18;overflow:hidden}.sk-need .bar i{display:block;height:100%;background:linear-gradient(90deg,#3f63e8,#9db4ff)}
+.mus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:10px}.mus label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.mus-v input{width:min(220px,46vw);accent-color:#ffd25a}
+.sk-mus{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #ffffff1f;padding-top:9px;font-size:13px}.sk-mus span{flex:1 1 100%;overflow-wrap:anywhere}.sk-mus button{flex:1 1 auto}
 @media(max-width:640px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sk-pic{height:150px}.sk-pic img{height:144px}.sk-body{padding:4px 10px 12px}.sk-body>b{font-size:15px}.sk[data-sk=velvet]{grid-column:1/-1;order:-1}}
 .hub-flash{animation:hubFlash 1.6s ease-out}
 @keyframes hubFlash{0%,40%{box-shadow:0 0 0 3px #ffd25a,0 0 30px #ffd25a88}100%{box-shadow:none}}
@@ -806,7 +808,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <span class="hub-pill" id="hubTimer">boosters offerts</span>
     <span class="hub-pill" title="Les clefs débloquent jeux et boosters">🗝️ <b id="hubKeys">0</b> clef(s)</span>
     <button id="hubDaily" class="gold">Bonus du jour</button>
-    <button id="hubAmb" title="Ambiance sonore de la boutique">🎵</button>
+    <button id="hubAmb" title="Musique">🎵</button>
   </div>
   <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
   <div id="hubBanner"></div>
@@ -946,6 +948,8 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
       <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
     </div>
+    <div class="panel"><h3>🎵 Musique</h3><div id="optMus"></div>
+      <div class="opt-sub" style="margin-top:6px">Pour donner sa propre musique à une tenue du croupier, passe par sa garde-robe, dans la boutique. Ces réglages sont propres à cet appareil.</div></div>
     <div class="panel" id="ratePanel"><h3>🎚 Taux des belles cartes</h3>
       <div class="opt-sub" id="luckInfo"></div>
       <div class="row" style="justify-content:flex-start;margin:10px 0"><span class="stats">Chance globale :</span>
@@ -2009,33 +2013,109 @@ const sndPage=()=>{noise('bandpass',1500,.34,.1,0,.6);noise('highpass',3200,.16,
 const sndTear=d=>{noise('highpass',2600,d*.7,.09);for(let i=0;i<7;i++)noise('bandpass',2200+Math.random()*2600,.035,.16,i*d*.09+Math.random()*.02,1.5)};
 const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319]};
 const RISE={rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
-$('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊';if(muted)ambStop()};
-/* ambiance de la boutique (sons générés, aucun fichier) : bourdon grave, crépitement de bougie, carillon, rire du démon */
-let amb=null,lastLaugh=0;
-function ambStart(){
-  if(amb||muted)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-    const out=ac.createGain();out.gain.value=0;out.connect(ac.destination);out.gain.linearRampToValueAtTime(.05,ac.currentTime+2);
-    const nodes=[];
-    [[55,'sine',.55],[82.4,'sine',.35],[110.3,'triangle',.12]].forEach(([f,t,v])=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
-      o.type=t;o.frequency.value=f;g.gain.value=v;l.frequency.value=.07+Math.random()*.08;lg.gain.value=v*.5;l.connect(lg).connect(g.gain);o.connect(g).connect(out);o.start();l.start();nodes.push(o,l)});
-    const len=ac.sampleRate*.05,buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
-    const crackle=()=>{if(!amb)return;const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;bp.type='bandpass';bp.frequency.value=1500+Math.random()*3500;bp.Q.value=2;
-      g.gain.value=.25+Math.random()*.6;s.connect(bp).connect(g).connect(out);s.start();amb.t=setTimeout(crackle,60+Math.random()*(Math.random()<.2?900:260))};
-    amb={out,nodes,t:0};crackle();
-  }catch(e){amb=null}
+$('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊';musSync()};
+/* ---- musique de fond (boutique et jeux) ----
+   Thème général : MUS_SRC, chargé seulement quand il faut le jouer. Musique choisie pour une tenue (garde-robe) : gardée dans IndexedDB
+   sur cet appareil, jamais envoyée et absente des sauvegardes. Elle joue quand la tenue est portée, sinon c'est le thème.
+   Deux lecteurs se recouvrent MUS_XF secondes à la fin du morceau : la boucle ne laisse pas de blanc. */
+const MUS_SRC='musique/theme-boutique.webm',MUS_XF=3,MUS_RMS=.076,MUS_VOL=45;   // MUS_RMS : niveau moyen du thème, visé aussi pour les musiques choisies
+let musDeck=null,musGo=false,musSeq=0,musRetry=0,musTheme=null,lastLaugh=0;
+const musMine={};                                        // tenue ('base' ou id de SKINS) -> {name,blob,lvl,t}
+const musOn=()=>lsGet('booster_sim_musique')!=='0';
+const musVol=()=>{const v=lsGet('booster_sim_musique_vol');return v==null||v===''||isNaN(v)?MUS_VOL:Math.min(100,Math.max(0,+v))};
+const musGain=()=>Math.pow(musVol()/100,2);
+const musKey=()=>{const s=skinNow();return s?s.id:'base'};
+function musDb(mode,fn){
+  return new Promise((ok,ko)=>{const o=indexedDB.open('booster_sim_musique',1);
+    o.onupgradeneeded=()=>o.result.createObjectStore('pistes');o.onerror=()=>ko(o.error);
+    o.onsuccess=()=>{const db=o.result,t=db.transaction('pistes',mode),r=fn(t.objectStore('pistes'));
+      t.oncomplete=()=>{db.close();ok(r&&r.result)};t.onabort=t.onerror=()=>{db.close();ko(t.error)}}});
 }
-function ambStop(){if(!amb)return;const a=amb;amb=null;clearTimeout(a.t);try{a.out.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});a.out.disconnect()},700)}catch(e){}}
-function chime(){if(muted||!HUB||!HUB.amb)return;beep([1319,1760,2093,2637],.22,.035)}
+const musReady=(async()=>{try{
+  const ks=await musDb('readonly',s=>s.getAllKeys()),vs=await musDb('readonly',s=>s.getAll());ks.forEach((k,i)=>musMine[k]=vs[i]);
+}catch(e){}})();
+function musPart(d,first){                               // un passage du morceau ; le suivant démarre avant la fin de celui-ci
+  const el=new Audio(d.url),g=ac.createGain(),src=ac.createMediaElementSource(el);src.connect(g).connect(d.vol);
+  if(!first){g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(1,ac.currentTime+1)}
+  let chained=false;
+  const next=()=>{if(chained||d.dead)return;chained=true;musPart(d)};
+  el.ontimeupdate=()=>{const left=el.duration-el.currentTime;
+    if(!chained&&el.duration>MUS_XF*4&&left<MUS_XF){next();g.gain.setValueAtTime(1,ac.currentTime);g.gain.linearRampToValueAtTime(0,ac.currentTime+Math.max(.1,left))}};
+  el.onended=()=>{next();d.els=d.els.filter(x=>x!==el);src.disconnect();g.disconnect()};
+  el.onerror=()=>{if(d.dead)return;if(d.mine)d.mine.bad=true;else musRetry=Date.now()+30000;musDrop(d);musSync()};
+  d.els.push(el);if(!d.paused)el.play().catch(()=>{d.paused=true});
+}
+function musFade(d,v,tc){const p=d.out.gain;p.cancelScheduledValues(ac.currentTime);p.setTargetAtTime(v,ac.currentTime,tc)}
+function musPlay(d){if(!d.paused)return;d.paused=false;musFade(d,1,.6);d.els.forEach(el=>el.play().catch(()=>{d.paused=true}))}
+function musPause(d){if(d.paused)return;d.paused=true;musFade(d,0,.08);setTimeout(()=>{if(d.paused)d.els.forEach(el=>el.pause())},350)}
+function musDrop(d){if(d===musDeck)musDeck=null;d.dead=true;musFade(d,0,.4);setTimeout(()=>{d.els.forEach(el=>{el.pause();el.removeAttribute('src')});d.out.disconnect();URL.revokeObjectURL(d.url)},2000)}
+/* met la musique en accord avec l'état du moment : réglage, son coupé, page cachée, tenue portée */
+async function musSync(){
+  const n=++musSeq;
+  if(!musGo||!musOn()||muted||document.hidden){if(musDeck)musPause(musDeck);return}
+  await musReady;if(n!==musSeq)return;
+  const k=musKey(),m=musMine[k]&&!musMine[k].bad?musMine[k]:null,id=m?k+'|'+m.t:'theme';
+  if(musDeck&&musDeck.id!==id)musDrop(musDeck);
+  if(musDeck){musPlay(musDeck);return}
+  if(!m&&Date.now()<musRetry)return;
+  try{
+    const blob=m?m.blob:await(musTheme=musTheme||fetch(MUS_SRC).then(r=>{if(!r.ok)throw 0;return r.blob()}));
+    if(n!==musSeq)return;
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const out=ac.createGain(),vol=ac.createGain();out.gain.value=0;vol.gain.value=musGain()*(m?m.lvl:1);vol.connect(out).connect(ac.destination);
+    const d=musDeck={id,mine:m,out,vol,url:URL.createObjectURL(blob),els:[],paused:true,dead:false};
+    musPart(d,true);musPlay(d);
+  }catch(e){if(!m){musTheme=null;musRetry=Date.now()+30000}}
+}
+/* niveau d'une musique choisie, ramené à celui du thème ; échoue si le navigateur ne sait pas lire le fichier */
+async function musLevel(buf){
+  const b=await new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,8000).decodeAudioData(buf),W=4000;let sum=0,n=0,peak=0;
+  const ch=[...Array(b.numberOfChannels)].map((_,i)=>b.getChannelData(i));
+  for(let i=0;i<b.length;i+=W){let s=0,c=0;for(const x of ch)for(let j=i,e=Math.min(b.length,i+W);j<e;j++){s+=x[j]*x[j];c++;const a=Math.abs(x[j]);if(a>peak)peak=a}
+    if(s/c>1e-5){sum+=s;n+=c}}                           // les silences ne comptent pas
+  return n?Math.max(.05,Math.min(4,1/peak,MUS_RMS/Math.sqrt(sum/n))):1;
+}
+const MUS_TYPE={flac:'audio/flac',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',opus:'audio/ogg',wav:'audio/wav'};
+const musInput=document.createElement('input');musInput.type='file';musInput.accept='audio/*,.flac';
+function musPick(id){
+  musInput.value='';musInput.onchange=async()=>{
+    const f=musInput.files[0];if(!f)return;toast('Je prépare ta musique…');
+    let rec;
+    try{const buf=await f.arrayBuffer(),blob=new Blob([buf],{type:f.type||MUS_TYPE[f.name.split('.').pop().toLowerCase()]||''});rec={name:f.name.replace(/\.[^.]+$/,''),blob,lvl:await musLevel(buf),t:Date.now()}}
+    catch(e){toast('Ce fichier ne se lit pas dans ce navigateur. Essaie en .flac, .mp3, .ogg ou .wav.');return}
+    try{await musDb('readwrite',s=>s.put(rec,id))}catch(e){toast('Impossible de garder ce fichier : il n\'y a sans doute plus assez de place sur cet appareil.');return}
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // demande au navigateur de ne pas l'effacer pour faire de la place
+    musMine[id]=rec;skinRender();musSync();
+    toast(id===musKey()?`🎵 « ${rec.name} » joue maintenant`:`🎵 « ${rec.name} » jouera avec cette tenue`);
+  };musInput.click();
+}
+async function musClear(id){
+  try{await musDb('readwrite',s=>s.delete(id))}catch(e){toast('Impossible de retirer cette musique pour l\'instant.');return}
+  delete musMine[id];skinRender();musSync();toast('🎵 Musique retirée : le thème de la boutique reprend sa place');
+}
+/* réglages : mêmes commandes dans la garde-robe et dans les Options, plus le bouton de la boutique */
+const musCtl=()=>`<div class="mus"><label><input type="checkbox" data-muson> Musique de fond</label><label class="mus-v">Volume <input type="range" data-musvol min="0" max="100" step="1" aria-label="Volume de la musique"></label></div>`;
+function musUi(){
+  const on=musOn(),b=$('hubAmb');
+  document.querySelectorAll('[data-muson]').forEach(x=>x.checked=on);
+  document.querySelectorAll('[data-musvol]').forEach(x=>{x.value=musVol();x.disabled=!on});
+  if(b){b.textContent=on?'🎵':'🔈';b.title=on?'Couper la musique':'Remettre la musique'}
+}
+function musSet(on){lsSet('booster_sim_musique',on?'1':'0');if(on&&muted){muted=false;$('btnMute').textContent='🔊'}musUi();musSync();if(on)chime()}
+document.addEventListener('change',e=>{if(e.target.matches('[data-muson]'))musSet(e.target.checked)});
+document.addEventListener('input',e=>{if(!e.target.matches('[data-musvol]'))return;lsSet('booster_sim_musique_vol',e.target.value);if(musDeck)musDeck.vol.gain.setTargetAtTime(musGain()*(musDeck.mine?musDeck.mine.lvl:1),ac.currentTime,.05)});
+['click','keydown','pointerup'].forEach(t=>document.addEventListener(t,()=>{musGo=true;if(!musDeck||musDeck.paused)musSync()}));   // les navigateurs n'autorisent le son qu'après un geste
+$('optMus').innerHTML=musCtl();$('hubAmb').onclick=()=>musSet(!musOn());musUi();
+function chime(){if(muted||!musOn())return;beep([1319,1760,2093,2637],.22,.035)}
 function laugh(){
-  if(muted||!HUB||!HUB.amb||!ac||Date.now()-lastLaugh<15000)return;lastLaugh=Date.now();
+  if(muted||!musOn()||!ac||Date.now()-lastLaugh<15000)return;lastLaugh=Date.now();
   try{[0,1,2,3].forEach(i=>{const t=ac.currentTime+.1+i*.19,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
     o.type='sawtooth';o.frequency.setValueAtTime(190-i*14,t);o.frequency.exponentialRampToValueAtTime(120-i*10,t+.15);
     f.type='bandpass';f.frequency.value=700;f.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
     o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)})}catch(e){}
 }
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)ambStop();else if(HUB&&HUB.amb&&document.body.dataset.view==='hub')ambStart()});
+document.addEventListener('visibilitychange',musSync);
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
 
 /* ---- images : on essaie chaque source dans l'ordre ---- */
@@ -4124,7 +4204,7 @@ const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to
 const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
 const skinNew=()=>SKINS.find(s=>skinWon(s)&&!(HUB.skinS||{})[s.id]);   // gagnée, pas encore vue dans la garde-robe
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
-const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor()}};   // décor assorti (CSS body[data-skin=…])
+const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor();musSync()}};   // décor assorti (CSS body[data-skin=…])
 setDecor();
 const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp'],bss:['images/games/bss.webp']};
 const skinLoad=()=>Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
@@ -4149,13 +4229,13 @@ let hubTick=null;
 function showHub(page){hushBunny();
   closeLB&&closeLB();hubSetPage(typeof page==='string'?page:'home');if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
-  crNew=true;crHold=null;renderHub();if(HUB.amb){ambStart();chime()}
+  crNew=true;crHold=null;renderHub();chime();
   clearInterval(hubTick);hubTick=setInterval(()=>{if(document.body.dataset.view==='hub')renderHubTimer();else clearInterval(hubTick)},1000);
   window.scrollTo(0,0);
 }
 function enterGame(id,after){
   if(!gameOpen(id)){toast('🔒 Ce jeu est verrouillé');return}
-  delete document.body.dataset.view;clearInterval(hubTick);ambStop();
+  delete document.body.dataset.view;clearInterval(hubTick);
   if(G!==GAMES[id])setGame(id);else{updStats();updateTimerBadge();resetStage()}
   tab('open');window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
   if(after)setTimeout(after,60);
@@ -4886,7 +4966,6 @@ function renderHub(){
   const hm=$('hubMystery');if(hm)hm.onclick=buyMystery;
   $('hub').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>wkClaim(b.dataset.wk));
   $('hub').querySelectorAll('.coll-row[data-enter]').forEach(r=>{if(r.dataset.enter)r.onclick=()=>enterGame(r.dataset.enter)});
-  const am=$('hubAmb');if(am){am.textContent=HUB.amb?'🎵':'🔈';am.title=HUB.amb?'Couper l\'ambiance sonore':'Activer l\'ambiance sonore de la boutique';am.onclick=()=>{HUB.amb=!HUB.amb;saveHub();if(HUB.amb){if(muted){muted=false;$('btnMute').textContent='🔊'}ambStart();chime()}else ambStop();am.textContent=HUB.amb?'🎵':'🔈'}}
   const tgs=$('tradeG');if(tgs)tgs.onchange=()=>{HUB.tradeG=tgs.value;saveHub();renderHub()};
   $('hub').querySelectorAll('[data-trade]').forEach(b=>b.onclick=()=>doTrade(tgs.value,TRADES[+b.dataset.trade]));
   $('hub').querySelectorAll('[data-excl]').forEach(im=>im.onclick=()=>{const th=EXCL_ALL().find(t=>t.id===im.dataset.excl);if(HUB.excl[th.id])showPromo(th,false);else toast('Ouvre '+th.n+' boosters pendant l\'événement pour la recevoir')});
@@ -4925,9 +5004,10 @@ const SKIN_HELLO='Ma garde-robe. On touche avec les yeux, petite âme. Et on res
 const SKIN_SAY={auto:'Une tenue pour chaque saison, donc. Je connais mon calendrier mieux que toi ton contrat.',base:'Le gilet prune. On ne change pas une soie qui gagne.'};
 const skinDay=md=>{const [m,d]=md.split('-').map(Number);return new Date(2024,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er ')};
 const skinSel=()=>HUB.skin==='base'?'base':(SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||{id:'auto'}).id;
+const musTile=id=>{const m=musMine[id];return `<div class="sk-mus">${m?`<span>🎵 ${esc(m.name)}</span><button data-muspick="${id}">Changer</button><button data-musdel="${id}">Retirer</button>`:`<button data-muspick="${id}">🎵 Choisir ma musique</button>`}</div>`};
 function hubSkinHtml(){
   const sel=skinSel(),au=skinAuto(),decor=id=>` style="background-image:url(images/boutique-${id?id+'-':''}pc.webp)"`;
-  const tile=(id,name,img,bg,body,o={})=>`<div class="sk${o.on?' on':''}${o.lock?' lock':''}" data-sk="${id}"><div class="sk-pic"${decor(bg)}><img src="${img}" alt="" loading="lazy">${o.on||o.tag?`<span class="sk-tag">${o.on?o.sel||'✓ Portée':o.tag}</span>`:''}</div><div class="sk-body"><b>${esc(name)}</b>${body}</div></div>`;
+  const tile=(id,name,img,bg,body,o={})=>`<div class="sk${o.on?' on':''}${o.lock?' lock':''}" data-sk="${id}"><div class="sk-pic"${decor(bg)}><img src="${img}" alt="" loading="lazy">${o.on||o.tag?`<span class="sk-tag">${o.on?o.sel||'✓ Portée':o.tag}</span>`:''}</div><div class="sk-body"><b>${esc(name)}</b>${body}${id==='auto'?'':musTile(id)}</div></div>`;
   const wear=(id,l='Porter cette tenue')=>sel===id?'':`<button class="gold" data-wear="${id}">${l}</button>`;
   const won=SKINS.filter(s=>s.th).map(s=>{
     if(skinWon(s))return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Gagnée en terminant ${s.th.length} collections.</div>${wear(s.id)}`,{on:sel===s.id});
@@ -4935,11 +5015,15 @@ function hubSkinHtml(){
     return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ces ${ths.length} collections de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">Voir les collections</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
   }).join('');
   const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
-  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages.</div><div class="sk-grid">${
+  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}<div class="sk-grid">${
     tile('auto','Au fil des saisons',(au?au.moods:MOODS).charmant,au?au.id:'',`<div class="sub">Il suit le calendrier : tenue habituelle, et tenues de fête à leurs dates.</div>${wear('auto','Suivre les saisons')}`,{on:sel==='auto',sel:'✓ Choisie'})
     }${tile('base','Tenue habituelle',MOODS.charmant,'','<div class="sub">Le gilet prune, toute l\'année, même pendant les fêtes.</div>'+wear('base'),{on:sel==='base'})}${won}${sea}</div></div>`;
 }
+function skinRender(){$('hubSkin').innerHTML=hubSkinHtml();skinBind()}
 function skinBind(){
+  musUi();
+  $('hubSkin').querySelectorAll('[data-muspick]').forEach(b=>b.onclick=()=>musPick(b.dataset.muspick));
+  $('hubSkin').querySelectorAll('[data-musdel]').forEach(b=>b.onclick=()=>musClear(b.dataset.musdel));
   $('hubSkin').querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>skinWear(b.dataset.wear));
   $('hubSkin').querySelectorAll('[data-skgo]').forEach(b=>b.onclick=()=>enterGame(b.dataset.skgo,()=>{tab('ach');setTimeout(()=>$('themeTitle').scrollIntoView({behavior:'smooth',block:'center'}),150)}));
 }
@@ -4950,8 +5034,7 @@ function skinWear(id){
   const s=SKINS.find(x=>x.id===id);clearTimeout(petT);say(s?s.l:SKIN_SAY[id],'','charmant');
   const im=$('demonImg');if(im.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)im.animate([{opacity:0,filter:'brightness(2.4)',transform:'translateY(10px)'},{opacity:1,filter:'none',transform:'none'}],{duration:480,easing:'ease-out'});
   beep([523,659,784]);
-  $('hubSkin').innerHTML=hubSkinHtml();
-  skinBind();
+  skinRender();musSync();
 }
 /* ---------- page « Missions » : missions du jour et défis de la semaine de chaque jeu, avec raccourci vers la bonne page ---------- */
 const MISSION_GO={packs:['open','Ouvrir'],variant:['open','Ouvrir'],rr:['open','Ouvrir'],new:['open','Ouvrir'],sell:['shop','Boutique'],buy:['shop','Boutique'],fuse:['shop','Atelier']};

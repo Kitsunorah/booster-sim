@@ -1,8 +1,9 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v87';
+const V = 'booster-sim-v88';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
+const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
 const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com', 'swudb.com', 'cdn.swu-db.com', 'limitlesstcg.nyc3.cdn.digitaloceanspaces.com', 'world.digimoncard.com', 'digimoncard.com', 'api.gatcg.com', 'www.dbs-cardgame.com', 'tcgplayer-cdn.tcgplayer.com'];
 let puts = 0;
@@ -15,7 +16,7 @@ self.addEventListener('install', e => {
     .catch(() => {})));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== IMG && k !== SON).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
@@ -33,6 +34,10 @@ self.addEventListener('fetch', e => {
       }
       return res;
     }))));
+    return;
+  }
+  if (u.pathname.includes('/musique/')) {   // téléchargée à la première écoute, puis disponible hors ligne
+    e.respondWith(caches.open(SON).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) e.waitUntil(c.put(r, res.clone())); return res; }))));
     return;
   }
   const isPage = r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html');
