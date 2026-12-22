@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v88';
+const V = 'booster-sim-v89';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
@@ -52,4 +52,11 @@ self.addEventListener('fetch', e => {
       return net();
     }));
   }
+});
+self.addEventListener('notificationclick', e => {   // « Réserve pleine » : revenir à l'appli déjà ouverte, sinon l'ouvrir
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    const c = cs.find(c => c.url.startsWith(self.registration.scope));
+    return c ? c.focus() : self.clients.openWindow('./');
+  }));
 });
