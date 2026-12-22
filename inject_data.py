@@ -17,9 +17,11 @@ if cmd=='ws':
             row=[c['code'],c['name'],r,img,(c.get('color') or '')[:1]]
             (rows if KEEP.match(r) else nrows if r=='N' else []).append(row)
         exp=cards[0].get('expansion',key)
+        old=data['ws'].get(key,{}).get('s')            # cartes signées (gen_ws_signees.py) : gardées à la mise à jour
         if len(rows)>=40:data['ws'][key]={'n':exp,'c':rows};print('WS',key,len(rows))
         elif len(nrows)>=20:data['ws'][key]={'n':exp,'c':nrows,'x':1};print('WS (N)',key,len(nrows))
         else:print('ignoré (pas un booster)',key)
+        if old and key in data['ws']:data['ws'][key]['s']=old
 elif cmd=='game':
     for g in sys.argv[2:]:data['games'][g]=json.load(open(os.path.join(here,'games',g+'.json'),encoding='utf-8'));print('jeu',g,len(data['games'][g]['sets']),'sets')
 elif cmd=='packart':

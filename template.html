@@ -94,6 +94,12 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 /* suspense */
 .card.charge-top{animation:shake .12s infinite,auraT 1.3s forwards;z-index:9}
 .card.charge-rr{animation:shake .2s infinite,auraR .5s forwards;z-index:9}
+/* carte signée : suspense plus long, puis un trait de plume doré traverse la carte */
+.card.charge-sign{animation:shake .1s infinite,auraS 2.5s forwards}
+@keyframes auraS{0%{box-shadow:0 0 0 #ffd25a00}55%{box-shadow:0 0 34px 8px #ffd25a}80%{box-shadow:0 0 60px 18px #fff2c0}100%{box-shadow:0 0 90px 30px #fff}}
+.plume{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,#ffe9a8cc 49%,#fff 50%,#ffe9a8cc 51%,transparent 58%) no-repeat;background-size:300% 100%;animation:plume 1.5s .35s both ease-in-out}
+@keyframes plume{0%{background-position:110% 0}100%{background-position:-10% 0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.plume{display:none}}
 @keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px) rotate(-1.5deg)}40%{transform:translate(3px,-2px) rotate(1.5deg)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px) rotate(1deg)}}
 @keyframes auraT{from{box-shadow:0 0 0 0 #ffd25a00}to{box-shadow:0 0 60px 18px #ffd25acc}}
 @keyframes auraR{from{box-shadow:0 0 0 0 #b57cff00}to{box-shadow:0 0 36px 10px #b57cffcc}}
@@ -1129,7 +1135,8 @@ const CFG_GAME = {
     exSize: 8,                                  // cartes d'un Premium Booster EX (valeur supposée)
     pityAfter: 30,                              // compteur de malchance (option) : carte « top » garantie après N boosters
     buy:  {c:6, u:12, r:35, rr:140, top:700},
-    sell: {c:2, u:5,  r:14, rr:56,  top:280}   // relevé le 2026-12-20 (Norah) : médiane ~46 🪙 par booster, comme les autres jeux
+    sell: {c:2, u:5,  r:14, rr:56,  top:280, sign:900},  // relevé le 2026-12-20 (Norah) : médiane ~46 🪙 par booster, comme les autres jeux ; sign = doublon signé
+    signed: {std:1/85, ex:1/45, rare:.2}        // cartes signées, par booster (ESTIMATION, environ 3 par carton de 256) ; ex = Premium/Extra Booster ; rare = part des SSP, SEC… quand le set en a
   },
   mlp: {
     multi: 20,                                  // une display = 20 boosters
@@ -1179,7 +1186,7 @@ const VARIANTS=[
 /* Reflet de base selon la rareté (toutes les cartes de cette rareté l'ont, en plus d'une éventuelle variante).
    Reflets possibles : shimmer (léger), silver, gold, sapphire, emerald, ruby, rainbow, starlight. « ※ » = Shining : reflet + paillettes. */
 const FOIL_BY_RARITY={
-  ws:{RR:'shimmer','RR+':'silver',RRR:'gold',SR:'silver',SP:'rainbow','RR/SP':'rainbow','R/SP':'rainbow','U/SP':'rainbow','C/SP':'rainbow'},
+  ws:{RR:'shimmer','RR+':'silver',RRR:'gold',SR:'silver',SP:'rainbow',SSP:'starlight',SEC:'starlight','SEC+':'starlight',SIR:'starlight',AGR:'starlight','RR/SP':'rainbow','R/SP':'rainbow','U/SP':'rainbow','C/SP':'rainbow'},
   mlp:{SPR:'sapphire',ER:'emerald',SR:'silver',GR:'gold',RR:'ruby',CR:'rainbow',PR:'shimmer'},
   kc:{SR:'shimmer',TR:'shimmer',BP:'shimmer',FR:'shimmer',HR:'silver',SSR:'gold',TGR:'gold',SGR:'gold',UGR:'gold',LSR:'starlight',SCR:'starlight',USR:'starlight',ZR:'starlight','◇ZR':'starlight',
       UR:'rainbow',CR:'rainbow','◇CR':'rainbow',AR:'rainbow','◇AR':'rainbow',XR:'rainbow',SC:'rainbow',OR:'rainbow'}
@@ -1274,7 +1281,7 @@ const GAMES={};
 
 /* ---------- Weiss Schwarz ---------- */
 if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
-  const D=DATA.ws,IMG_BASE='https://en.ws-tcg.com/cardlist/cardimages/';
+  const D=DATA.ws,IMG_BASE='https://en.ws-tcg.com/cardlist/cardimages/',SIGN_BASE='https://en.ws-tcg.com/wordpress/wp-content/images/cardimages/';
   const tierWS=r=>/SP|SR|RRR|RR\+/.test(r)?'top':r==='RR'?'rr':(r==='R'||r==='CR')?'r':r==='U'?'u':'c';
   const SETS={},CARD={};
   const keys=Object.keys(D).sort((a,b)=>D[a].n.localeCompare(D[b].n));
@@ -1286,7 +1293,13 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
       if(!CARD[id])CARD[id]={id,nm:row[1],r:row[2],t:tierWS(row[2]),land:0,code:row[0],set:k,raw:row};
       if(!seen.has(id)){seen.add(id);ids.push(id)}
     });
-    SETS[k]={k,name:D[k].n,n:`${D[k].n} (${k})`,ids,openable:true,x:D[k].x?1:0};
+    /* cartes signées (ws_signees.json) : hors du compte du set (sg), ni achat, ni échange, ni fusion ; elles ne sortent que des boosters */
+    const sg=[],base={};D[k].c.forEach(r=>{base[r[0]]=base[r[0]]||r});
+    (D[k].s||[]).forEach(row=>{
+      const id=row[0]+'|'+row[2],b=base[row[4]]||[];if(CARD[id])return;
+      CARD[id]={id,nm:row[1]||b[1]||row[0],r:row[2],t:'top',sg:1,land:0,code:row[0],set:k,raw:[row[0],row[1],row[2],SIGN_BASE+row[3],b[4]||'']};sg.push(id);
+    });
+    SETS[k]={k,name:D[k].n,n:`${D[k].n} (${k})`,ids,sg,openable:true,x:D[k].x?1:0};
   });
   const remote=c=>{const im=c.raw[3];return !im?'':(im.startsWith('http')?im:IMG_BASE+im)};
   const PCOL={Y:['#f2c230','#b9770e'],G:['#3fbf6a','#1b6b3a'],R:['#e5484d','#7f1727'],B:['#4a8dff','#23358f']};
@@ -1306,14 +1319,22 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
     },
     uniq:[[100,'u100','Petit collectionneur',100],[500,'u500','Collectionneur',300],[1000,'u1000','Archiviste',800]],
     cmp:(a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true})||a.r.localeCompare(b.r),
-    slotLabel:c=>c.code.split('-').pop()+' '+c.r,
+    slotLabel:c=>c.sg?'✍️ '+c.code.split('-').pop():c.code.split('-').pop()+' '+c.r,
     rarLabel:c=>esc(c.r),
     capExtra:()=>'',
     backHtml:()=>'<div class="face back"><img alt="" src="images/ws-back.webp"></div>',
     imgs(c){const rem=remote(c);if(!rem)return[];return[rem]},
     packSize,
+    /* une signée prend parfois la place d'une petite carte du booster ; toujours en dernier */
+    sign(k,items){
+      const set=SETS[k],o=cfg.signed;if(!set.sg.length||Math.random()>=(set.x?o.ex:o.std)*luckM())return items;
+      const all=set.sg.map(i=>CARD[i]),sp=all.filter(c=>c.r==='SP'),hi=all.filter(c=>c.r!=='SP');
+      const card=rnd(hi.length&&(!sp.length||Math.random()<o.rare)?hi:sp),i=items.findIndex(x=>!x.bonus);
+      items.splice(Math.max(0,i),1);items.push({card,bonus:false});return items;
+    },
+    draw(k,wantBonus){return this.sign(k,this.draw0(k,wantBonus))},
     /* tirage d'un pack standard : renvoie [{card, bonus}] trié du moins rare au plus rare */
-    draw(k,wantBonus){
+    draw0(k,wantBonus){
       const set=SETS[k];let items=[];
       if(set.x){
         const all=set.ids.map(i=>CARD[i]);
@@ -1713,6 +1734,8 @@ if(!GAME_IDS.length){document.body.innerHTML='<p style="padding:30px;color:#fff"
 
 /* pools par niveau de rareté, pour un set de la série courante */
 const poolCache={};
+const baseIds=G0=>Object.keys(G0.CARD).filter(i=>!G0.CARD[i].sg);      // sans les cartes signées, comptées à part
+const sgCards=(set,G0=G)=>(set.sg||[]).map(i=>G0.CARD[i]);
 function pools(k){
   const ck=G.id+'|'+k;if(poolCache[ck])return poolCache[ck];
   const p={c:[],u:[],r:[],rr:[],top:[]};
@@ -1999,7 +2022,7 @@ function themeProgress(th){
   const gs=themeGames(th).filter(g=>GAMES[g]&&SAVES[g]);if(!gs.length)return null;
   const all=[],own=[];
   gs.forEach(g=>{const G0=GAMES[g],sv=SAVES[g];
-    const ids=th.sets?th.sets.filter(k=>G0.SETS[k]).flatMap(k=>G0.SETS[k].ids):Object.keys(G0.CARD);
+    const ids=th.sets?th.sets.filter(k=>G0.SETS[k]).flatMap(k=>[...G0.SETS[k].ids,...(G0.SETS[k].sg||[])]):Object.keys(G0.CARD);
     ids.forEach(id=>{const c=G0.CARD[id];if(!c)return;all.push(c);if((sv.col[id]||0)>0||(sv.ownedVariants&&sv.ownedVariants[id]&&Object.values(sv.ownedVariants[id]).some(n=>n>0)))own.push(c)})});
   if(!th._abs)th._abs=th.m.map(([,rx])=>{const r=new RegExp(rx);return !all.some(c=>r.test(c.nm))});   // personnage introuvable dans les données du ou des jeux
   const m=th.m.map(([lab,rx],i)=>{const r=new RegExp(rx);return [lab,own.some(c=>r.test(c.nm)),th._abs[i]]});
@@ -2126,8 +2149,8 @@ function bell(){
         g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*k,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);
         o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)})})}catch(e){}
 }
-const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319]};
-const RISE={rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
+const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319],sign:[523,659,784,1047,1319,1568,2093]};
+const RISE={sign:[196,247,294,330,392,494,587,659,784,988,1175,1319],rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
 $('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊';musSync()};
 /* ---- musique de fond (boutique et jeux) ----
    Thème général : MUS_SRC, chargé seulement quand il faut le jouer. Musique choisie pour une tenue (garde-robe) : gardée dans IndexedDB
@@ -3011,10 +3034,11 @@ function showPack(){
   const doFlip=(el,item)=>{
     if(ep!==epoch)return;
     const {card:c,variant}=item;
-    el.classList.remove('charge-top','charge-rr');delete el.dataset.busy;
+    el.classList.remove('charge-top','charge-rr','charge-sign');delete el.dataset.busy;
     el.classList.add('flipped');flipped++;
     const t=c.t;beep(SND[t]);haptic(t,variant);
     if(t==='top'){flash();S.tops++}
+    if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
     if(t==='top'||t==='rr'||variant){
       if(t==='top'||t==='rr')S.rrs++;
       S.log.unshift([c.code,c.nm,c.r,sel.value,variant||'']);
@@ -3051,8 +3075,8 @@ function showPack(){
     if(ep!==epoch||el.classList.contains('flipped')||el.dataset.busy)return;
     lazeFlip();const ch=chargeOf(item);if(el._deal){el._deal.cancel();el._deal=null}
     if(ch){room(ch,1);
-      el.dataset.busy=1;el.classList.add('charge-'+ch);beep(RISE[ch],.1,.07);haptic('charge');
-      setTimeout(()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)},ch==='top'?1300:500);
+      el.dataset.busy=1;el.classList.add('charge-'+ch);if(item.card.sg)el.classList.add('charge-sign');beep(RISE[item.card.sg?'sign':ch],item.card.sg?.16:.1,.07);haptic('charge');
+      setTimeout(()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)},item.card.sg?2500:ch==='top'?1300:500);
     }else doFlip(el,item);
   };
   cur.items.forEach(item=>{
@@ -3082,7 +3106,7 @@ function showPack(){
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
   stage.style.minHeight='';dealCards(els.filter(e=>!e.classList.contains('flipped')),ep);near();
   if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
-  if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
+  if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).filter(c=>c.t==='top').sort((a,b)=>(b.sg||0)-(a.sg||0))[0];if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
   function finish(){
@@ -3129,21 +3153,24 @@ function bunnyFlip(cur,item,info){
   if(item.variant)B.v.push(item.variant);
   if(B.said>=1||cur.isGodPack)return;
   const c=item.card,nm='<b>'+esc(c.nm)+'</b>';
-  if(c.t==='top'){B.said++;bunny(bPick([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`]),'surpris')}
+  if(c.sg){B.said++;bunny(bPick([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`]),'surpris')}
+  else if(c.t==='top'){B.said++;bunny(bPick([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`]),'surpris')}
   else if(item.variant&&TOP_VARIANTS.includes(item.variant)){B.said++;bunny(bPick([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`]),'surpris')}
 }
 function bunnyEnd(cur){
   const B=cur._b||{n:0,v:[]},its=cur.items,best=its.reduce((m,i)=>Math.max(m,TIERS.indexOf(i.card.t)),0),bestC=its.find(i=>TIERS.indexOf(i.card.t)===best).card,nm='<b>'+esc(bestC.nm)+'</b>';
+  const sgC=(its.find(i=>i.card.sg)||{}).card;
   const nv=B.v.length,topV=B.v.some(v=>TOP_VARIANTS.includes(v));
   let t,m;
   if(cur.isGodPack){t=bPick(['Un God Pack… En mille ans de commerce, j\'en ai vu si peu. Signe ici, vite, avant que la chance ne tourne.','Que des variantes ! Tu es sûre de ne pas avoir triché ? Hm. Je ne dirai rien.']);m='surpris'}
+  else if(sgC){const sn='<b>'+esc(sgC.nm)+'</b>';t=bPick([`${sn}, signée. Range-la tout de suite, avant que je ne te propose un très mauvais marché.`,`Je vends des boosters depuis des siècles, et l'encre me fait toujours cet effet-là. ${sn}… magnifique.`,`Une signature contre une autre ? Non ? Dommage. ${sn} est à toi.`]);m='heureux'}
   else if(best===4&&nv){t=bPick([`${nm} ET des reflets ? Tu me ruines, petite âme. Continue.`,`Quel booster ! ${nm} et ${nv} reflet${nv>1?'s':''}. Je note ça dans ton dossier.`]);m='heureux'}
   else if(best===4){t=bPick([`${nm}, rien que ça. Je savais que tu reviendrais pour ce frisson.`,`Joli tirage. ${nm} te va à ravir.`,`${nm}… La dopamine, c'est bon, hein ? Un autre ?`]);m='heureux'}
   else if(topV){t=bPick(['Un reflet rare dans un booster ordinaire. Le hasard a du goût.','Ce reflet-là, je le vends très cher d\'habitude. Garde-le précieusement.']);m='heureux'}
   else if(best===3||nv){t=bPick([`Pas mal. ${nm} fera bonne figure dans ton classeur.`,`${nm}${nv?` et ${nv} reflet${nv>1?'s':''}`:''}. Correct… mais tu peux faire mieux.`,'Honnête. Ni trop, ni trop peu. Le prochain sera le bon, j\'en suis sûr.']);m='arrogant'}
   else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='charmant'}
   else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
-  if(!cur.isGodPack&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
+  if(!cur.isGodPack&&!sgC&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
   setTimeout(()=>bunny(t,m),450);
 }
 /* ---------- il s'impatiente quand des cartes restent face cachée ----------
@@ -3207,7 +3234,7 @@ function renderColl(){
     cards=set.ids.map(i=>G.CARD[i]);
     const own=cards.filter(c=>isOwnedBase(c.id)).length;
     const vCount=cards.reduce((sum,c)=>sum+Object.values(S.ownedVariants[c.id]||{}).filter(q=>q>0).length,0);
-    $('collTitle').textContent=`${set.n} — ${own} / ${cards.length} (${Math.round(own/(cards.length||1)*100)}%) · ★ ${vCount} variante(s)`;
+    $('collTitle').textContent=`${set.n} — ${own} / ${cards.length} (${Math.round(own/(cards.length||1)*100)}%) · ★ ${vCount} variante(s)`+(set.sg&&set.sg.length?` · ✍️ ${set.sg.filter(isOwnedBase).length} / ${set.sg.length} signée(s)`:'');
     $('collBar').style.width=(own/(cards.length||1)*100)+'%';
   }
   if(charFilter&&filt!=='fav'){
@@ -3216,7 +3243,7 @@ function renderColl(){
     $('collTitle').textContent=`${charFilter} — ${own} / ${cards.length} ${charAll?'(tous les sets)':'('+set.n+')'}`;
     $('collBar').style.width=(own/(cards.length||1)*100)+'%';
   }
-  const order=[...cards].sort((a,b)=>-byTierDesc(a,b)||G.cmp(a,b));
+  const order=[...cards].sort((a,b)=>-byTierDesc(a,b)||G.cmp(a,b));if(filt!=='fav'&&!charFilter)order.push(...sgCards(set));
   const shown=[];
   order.forEach(c=>{
     const id=c.id,owned=isOwnedBase(id),n=S.col[id]||0;
@@ -3233,7 +3260,7 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{
   filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));renderColl()});
 
 let bi=0;const binderCache={};                             // bi : première page visible
-const binderList=k=>binderCache[G.id+'|'+k]||(binderCache[G.id+'|'+k]=G.SETS[k].ids.map(i=>G.CARD[i]).sort(G.cmp));
+const binderList=k=>binderCache[G.id+'|'+k]||(binderCache[G.id+'|'+k]=G.SETS[k].ids.map(i=>G.CARD[i]).sort(G.cmp).concat(sgCards(G.SETS[k])));   // les signées ferment le classeur
 /* ---------- le classeur sur le comptoir ---------- */
 const BOOK2=matchMedia('(min-width:820px)'),bkStep=()=>BOOK2.matches?2:1;   // deux pages face à face, ou une seule sur petit écran
 let bk=null,bkTurn=null,bkShown='',bkSeen=0;                 // bk : contenu affiché ; bkTurn : feuille en train de tourner ; bkShown : classeur déjà ouvert sur le comptoir
@@ -3271,7 +3298,8 @@ function renderBinder(){
   bkDrop();
   const list=curBinderList(k),owned=list.filter(c=>isOwnedBase(c.id)),two=bkStep()===2;
   bk={list,owned,pages:Math.max(1,Math.ceil(list.length/9))};bi=bkClamp(bi);
-  $('bTitle').textContent=charFilter?`Classeur — ${charFilter} ${charAll?'(tous les sets)':'— '+set.n} — ${owned.length} / ${list.length}`:`Classeur — ${set.n} — ${owned.length} / ${list.length}`;
+  const lb=list.filter(c=>!c.sg),ob=lb.filter(c=>isOwnedBase(c.id)).length,ns=list.length-lb.length;
+  $('bTitle').textContent=(charFilter?`Classeur — ${charFilter} ${charAll?'(tous les sets)':'— '+set.n} — ${owned.length} / ${list.length}`:`Classeur — ${set.n} — ${ob} / ${lb.length}`)+(ns?` · ✍️ ${owned.length-ob} / ${ns} signée(s)`:'');
   $('spread').classList.toggle('one',!two);
   $('bkL').replaceChildren(...(two?[binderPage(bi,'l')]:[]));$('bkR').replaceChildren(binderPage(two?bi+1:bi,'r'));
   binderBar();bkReady();
@@ -3449,10 +3477,10 @@ function eyeZoomEnd(){
 }
 
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const sellValue=(c,v)=>C.sell[c.t]*(v?(VMULT[v]||1):1);
+const sellValue=(c,v)=>(c.sg?C.sell.sign:C.sell[c.t])*(v?(VMULT[v]||1):1);
 /* doublons à vendre : onlyCur = seulement les cartes du set affiché */
 function scanDupes(onlyCur,keep,apply){
-  const inSet=onlyCur?new Set(G.SETS[sel.value].ids):null;
+  const inSet=onlyCur?new Set([...G.SETS[sel.value].ids,...(G.SETS[sel.value].sg||[])]):null;
   let n=0,val=0;
   for(const id in S.col){
     const c=G.CARD[id];if(!c||(inSet&&!inSet.has(id)))continue;
@@ -3855,7 +3883,7 @@ function renderMissions(){
 function packStarted(pack){
   const st=S.st;
   if(!pack.isGodPack){const o=st.sets[pack.k]=st.sets[pack.k]||{p:0,c:0,u:0,r:0,rr:0,top:0};o.p++}
-  (S.chases||[]).forEach(t=>{if(G.SETS[pack.k].ids.includes(t.id))t.packs++});
+  (S.chases||[]).forEach(t=>{if(G.SETS[pack.k].ids.concat(G.SETS[pack.k].sg||[]).includes(t.id))t.packs++});
   missionAdd('packs');
   renderChaseBar();renderCase();
 }
@@ -4445,7 +4473,7 @@ let preBusy=false;
 async function preloadImages(scope){
   if(preBusy)return;
   const k=sel.value,out=$('preInfo');
-  const ids=scope==='set'?(G.SETS[k]?G.SETS[k].ids:[]):[...new Set(Object.values(G.SETS).flatMap(s=>s.ids))];
+  const ids=scope==='set'?(G.SETS[k]?[...G.SETS[k].ids,...(G.SETS[k].sg||[])]:[]):[...new Set(Object.values(G.SETS).flatMap(s=>s.ids))];
   if(!ids.length)return;
   if(scope==='all'&&ids.length>800&&!confirm(`Précharger ${ids.length} cartes de ce jeu ? Cela peut représenter beaucoup de données et de temps.`))return;
   preBusy=true;
@@ -4478,7 +4506,7 @@ function progHtml(){
   GAME_IDS.forEach(gid=>{
     const g=GAMES[gid],sv=SAVES[gid];if(!g||!sv)return;
     const own=id=>(sv.col[id]||0)>0||(GCFG(gid).variantUnlocksBase&&sv.ownedVariants[id]&&Object.values(sv.ownedVariants[id]).some(n=>n>0));
-    const allIds=Object.keys(g.CARD),tot=allIds.length;let have=0;allIds.forEach(id=>{if(own(id))have++});
+    const allIds=baseIds(g),tot=allIds.length;let have=0;allIds.forEach(id=>{if(own(id))have++});
     const sets=Object.values(g.SETS).map(s=>{let o=0;s.ids.forEach(id=>{if(own(id))o++});return {s,o,n:s.ids.length}}).filter(x=>x.n);
     const complete=sets.filter(x=>x.o===x.n).length;
     const prog=sets.filter(x=>x.o>0&&x.o<x.n).sort((a,b)=>b.o/b.n-a.o/a.n).slice(0,4);
@@ -5402,7 +5430,7 @@ function renderHub(){
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
   $('hubDoors').innerHTML=GAME_IDS.map(g=>{
-    const G0=GAMES[g],sv=SAVES[g],all=Object.keys(G0.CARD),own=all.filter(id=>(sv.col[id]||0)>0).length,pc=all.length?own/all.length*100:0;
+    const G0=GAMES[g],sv=SAVES[g],all=baseIds(G0),own=all.filter(id=>(sv.col[id]||0)>0).length,pc=all.length?own/all.length*100:0;
     const cost=G0.cfg.multiCost;
     if(!gameOpen(g)){
       const nb=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable).length;
@@ -5545,7 +5573,7 @@ function hubCollHtml(){
   const fr=n=>n.toLocaleString('fr-FR'),pcT=(o,t)=>{const p=t?o/t*100:0;return p<1&&o?p.toFixed(1):Math.round(p)};
   let O=0,T=0,nFav=0;const favs=[];
   const tiles=GAME_IDS.map(g=>{
-    const G0=GAMES[g],sv=SAVES[g]||{col:{}},ids=Object.keys(G0.CARD),open=gameOpen(g),art=GAME_ART[g];
+    const G0=GAMES[g],sv=SAVES[g]||{col:{}},ids=baseIds(G0),open=gameOpen(g),art=GAME_ART[g];
     const per={};TIERS.forEach(t=>per[t]=[0,0]);let o=0;
     ids.forEach(id=>{const c=G0.CARD[id],own=(sv.col[id]||0)>0;if(own)o++;const x=per[c.t];if(x){x[1]++;if(own)x[0]++}});
     O+=o;T+=ids.length;

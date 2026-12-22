@@ -60,6 +60,10 @@ if ws_dir:
             ws[key] = {"n": exp, "c": rows}
         elif len(nrows) >= 20:         # set EX / Premium Booster : cartes N uniquement
             ws[key] = {"n": exp, "c": nrows, "x": 1}
+    sg = os.path.join(here, "ws_signees.json")      # cartes signées (gen_ws_signees.py)
+    for k, s in (json.load(open(sg, encoding="utf-8")) if os.path.exists(sg) else {}).items():
+        if k in ws:
+            ws[k]["s"] = s
     data["ws"] = ws
     print(f"WS  : {len(ws)} sets, {sum(len(v['c']) for v in ws.values())} cartes")
 else:
