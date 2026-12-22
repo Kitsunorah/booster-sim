@@ -438,6 +438,7 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .hub-scene{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(180deg,#2a0f2280,#14081299);border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:inset 0 -40px 60px -30px #000}
 .demon img{width:100%;height:auto;display:block}
 .demon{animation:dsway 7s ease-in-out infinite;background:radial-gradient(closest-side,#a8506a80,#7a2f4a4d 55%,transparent)}
+.demon .vh{position:absolute;bottom:45%;color:#ff6f91;text-shadow:0 0 10px #ff3d6e99;opacity:0;pointer-events:none;animation:vhUp 2.2s ease-out forwards}@keyframes vhUp{15%{opacity:1}100%{opacity:0;transform:translateY(-170px) rotate(14deg)}}
 .demon.m-agace img{animation:bnShake .1s linear 3}.demon.boude img{animation:none;transform:scaleX(-1);filter:brightness(.7) saturate(.7)}.demon.m-heureux img{animation:bnHop .45s ease 2}.demon.m-surpris img{animation:bnShake .12s linear 5}
 @keyframes dsway{50%{transform:translateY(-3px)}}
 .bubble{position:relative;background:#fff6ea;color:#2a1420;border-radius:16px;padding:14px 16px;font:16px/1.5 Georgia,serif;box-shadow:0 10px 30px #0008}
@@ -3900,11 +3901,42 @@ function petSay(l,m){
   const p=l.length>1?l.filter(x=>x!==petLast):l;petLast=bPick(p);say(petLast,'',m);
   petRest(petSulk>Date.now()?petSulk-Date.now():9000);
 }
+/* 14 février seulement : il ne se lasse pas, il se laisse charmer, et il offre un cadeau, une fois par an (HUB.vd = année du dernier cadeau).
+   Volontairement secret : rien dans le calendrier, les succès ni les nouveautés. u = dernier clic du palier, m = humeur, l = répliques, t = répliques en plus s'il est attaché (crLv) */
+const VAL_GIFT=7,VAL_COINS=214;
+const VAL_STEPS=[
+ {u:2,m:'charmant',l:['Tiens. Aujourd\'hui, tu as le droit. Ne le répète pas.','Oh. Le quatorze. Je me disais bien que tes mains étaient plus douces.','Tu as choisi ton jour, petite âme. Continue.']},
+ {u:4,m:'seducteur',l:['On m\'a offert des roses, autrefois. Je les ai mangées. Ta méthode est meilleure.','Un peu plus près. Je ne mords que sur rendez-vous.','D\'ordinaire, je facture. Aujourd\'hui, la caisse est fermée.'],t:['Je n\'ai gardé qu\'une seule bougie allumée. Il se trouve qu\'elle éclaire ton côté du comptoir.']},
+ {u:6,m:'seducteur',l:['Tu sais que j\'ai déjà ton âme. Il ne te reste plus grand-chose à me prendre… essaie quand même.','Si mes oreilles rougissent, c\'est la lampe. Uniquement la lampe.','Mille ans de métier, et c\'est toi qui me fais perdre le fil de mes comptes.'],t:['Je pourrais tirer le rideau et dire que la boutique est fermée. Je le pourrais très bien.']},
+ {u:1/0,m:'seducteur',l:['Encore ? Je n\'ai plus rien à t\'offrir. Sauf ma soirée.','Demain, je nierai tout. Il te reste jusqu\'à minuit.','Les cartes peuvent attendre. Moi aussi, mais j\'en ai moins envie.','Garde ta main là. J\'ai froid. Les démons ont très froid, c\'est connu.'],t:['Personne ne reste aussi longtemps, d\'habitude. Je ne me plains pas. Je constate.']}];
+const VAL_GIVE='Ferme les yeux. Tends la main… Voilà. Un booster qui brille, et de quoi t\'en offrir d\'autres. Il est dans tes lots. Si on te demande, c\'était une erreur de caisse.';
+function petHearts(n){                                    // quelques cœurs qui montent au-dessus de lui
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const d=$('demonImg').parentNode;
+  for(let i=0;i<n;i++){const h=document.createElement('span');h.className='vh';h.textContent='♥\uFE0E';h.style.cssText=`left:${15+Math.random()*65}%;font-size:${16+Math.random()*18}px;animation-delay:${i*.09}s`;d.appendChild(h);setTimeout(()=>h.remove(),2400+i*90)}
+}
+function petValentine(now){
+  if(now-petAt>PET_CALM||petSulk){petHeat=0;petSulk=0}
+  petAt=now;petHeat++;
+  const y=new Date().getFullYear();
+  if(petHeat>=VAL_GIFT&&HUB.vd!==y){
+    const og=GAME_IDS.filter(gameOpen);
+    HUB.vd=y;HUB.coins+=VAL_COINS;
+    if(og.length)HUB.prizes.push({g:og.includes(HUB.lastG)?HUB.lastG:og[0],k:null,n:1,reflet:true,label:'Booster reflet (une erreur de caisse)'});
+    saveHub();
+    crHold={h:VAL_GIVE,m:'seducteur',t:now+5e3};renderHub();crHold=null;   // redessine la boutique pour montrer le lot, sans perdre sa réplique
+    toast(`+${VAL_COINS} 🪙 · 🎒 1 booster reflet dans tes lots`);beep([523,659,784,1047]);petHearts(14);petRest(14000);return;
+  }
+  const st=VAL_STEPS.find(s=>petHeat<=s.u);
+  petSay(st.l.concat(crLv()>3&&st.t||[]),st.m);if(petHeat>2)petHearts(petHeat>4?4:2);
+}
 function petDemon(){                                      // clic sur le croupier
   if(!HUB.pact)return;
   HUB.pet=(HUB.pet||0)+1;saveHub();
   if($('hubBubble').innerHTML!==petHtml)petPrev={h:$('hubBubble').innerHTML,m:sayMood};
-  const now=Date.now(),cross=petHeat>6&&(petSulk?now>=petSulk:now-petAt>PET_CALM);
+  const now=Date.now();
+  if(todayMD()==='02-14'){if(HUB.pet>=10&&setEgg('pet')){checkHubAch();setTimeout(()=>petValentine(Date.now()),120)}else petValentine(now);return}
+  const cross=petHeat>6&&(petSulk?now>=petSulk:now-petAt>PET_CALM);
   if(cross||now-petAt>PET_CALM&&now>=petSulk){petHeat=0;petSulk=0}
   petAt=now;
   if(HUB.pet===10&&setEgg('pet')){petHeat=9;clearTimeout(petT);checkHubAch();setTimeout(()=>petRest(9000),100);return}
