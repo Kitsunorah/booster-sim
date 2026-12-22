@@ -9,7 +9,7 @@ here=os.path.dirname(os.path.abspath(__file__));IDX=os.path.join(here,'index.htm
 CDN='https://en.ws-tcg.com/wordpress/wp-content/images/cardimages/'
 # raretés jamais signées (vérifié sur des échantillons) : tout le reste est candidat
 NON=re.compile(r'^(C|CC|U|R|CR|RR|RR\+|N|TD|-|PR.*|SR.*|RRR.*|H[A-Z]{1,2}|GBCR|BDR|OFR|DCR|PER|LRP|IGP|JJR|VR|PXR|LUXO|ABR|GGR|DAN|ENX|SHR|IFP)$')
-d=open(IDX,encoding='utf-8').read();i=d.index('const DATA = ')+len('const DATA = ');data,end=json.JSONDecoder().raw_decode(d,i);ws=data['ws']
+d=open(IDX,encoding='utf-8').read();i=d.index('id="donnees">')+13;data,end=json.JSONDecoder().raw_decode(d,i);ws=data['ws']
 home={}
 for k,s in ws.items():
     for r in s['c']:home.setdefault(r[0].upper(),(k,r[0],r[1]))

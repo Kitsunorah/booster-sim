@@ -6,7 +6,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Mozilla/5.0 (booster-sim, usage perso)'}
 ORD = ['SC', 'SGR', 'LSR', 'UR', 'SSR', 'HR', 'SR', 'R']
-s = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read(); i = s.index('const DATA = ') + 13
+s = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read(); i = s.index('id="donnees">') + 13
 D, _ = json.JSONDecoder().raw_decode(s[i:]); sets = D['kc']['sets']
 os.makedirs(os.path.join(HERE, '.kc_src'), exist_ok=True)
 for k in sys.argv[1:] or list(sets):
