@@ -565,7 +565,7 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
 .hach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}.hach .ha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;font-size:13px;line-height:1.35;padding:9px 11px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff14;color:#d9c7d0}
 .hach .ha b{font-size:14px;color:#f3e9ee}.hach .ha em{font-style:normal;color:#ffd25a;text-align:right;font-size:12px}.hach .ha>span{grid-column:1/-1}.hach .ha .bar{grid-column:1/-1;height:6px;margin:4px 0 0}.hach .ha.ok{background:#3a8f5a33;border-color:#6fd39a55}.hach .ha.sec{border-style:dashed;opacity:.75}.hach .ha.sec.ok{opacity:1;border-color:#ffd25a88;background:#ffd25a1a}.hach .ha i.ln{grid-column:1/-1;font:italic 13px/1.4 Georgia,serif;color:#f3d9e3}
-.cr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:12px;margin-top:10px}.cr-grid .ex:not(.ok) img{filter:grayscale(.6) brightness(.4) blur(2px)}@media(max-width:640px){.cr-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cr-grid .ex{font-size:11px}.cr-grid .ex b{font-size:11px}}
+.cr-grid{display:grid;grid-template-columns:repeat(5,minmax(0,170px));gap:12px;margin-top:10px}.cr-grid .ex:not(.ok) img{filter:grayscale(.6) brightness(.4) blur(2px)}@media(max-width:640px){.cr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cr-grid .ex{font-size:11px}.cr-grid .ex b{font-size:11px}}
 .trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}.trade-offer>span{min-width:0;overflow-wrap:anywhere}.trade-offer>button{flex-shrink:0}
 #tradeLB img{max-height:62vh;max-width:86vw;border-radius:14px;box-shadow:0 0 50px #ffd25a55;animation:promoIn .7s ease-out}
 .lockpanel{max-width:460px;margin:20px auto;text-align:center;background:#00000055;border:1px solid #ffffff22;border-radius:16px;padding:18px}
@@ -1988,13 +1988,14 @@ function seaGain(n){
     if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>showPromo(s,true),1200)}});
   saveHub();
 }
-/* cartes du croupier : récompense des quatre succès communs les plus durs (champ card de HUB_ACH).
+/* cartes du croupier : récompense des cinq succès communs les plus durs (champ card de HUB_ACH).
    Images : images/promo/<id>.webp, à refaire avec gen_promo_art.py DOSSIER <id> quand une illustration arrive. */
 const CROUPIER=[
   {id:'croupier_tour',name:'Tour de table',desc:'Ouvrir un booster dans chacun des 16 jeux',cr:1,keys:0},
   {id:'croupier_touche',name:'Touche-à-tout',desc:'Terminer une collection exclusive dans 14 jeux',cr:1,keys:0},
   {id:'croupier_biblio',name:'Bibliothèque infernale',desc:'Posséder 10 000 cartes différentes, tous jeux confondus',cr:1,keys:0},
-  {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0}];
+  {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0},
+  {id:'croupier_habitues',name:'La table des habitués',desc:'Faire deux fois affaire avec chacun des huit habitués',cr:1,keys:0}];
 const EXCL_ALL=()=>THEMES.concat(SEASONAL,crCards());
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
 function soulPromo(title){                                       // carte promo au hasard d'un jeu débloqué qui en a
@@ -4914,7 +4915,7 @@ function doTrade(g,t){
 /* Un succès est atteint quand p(HUB) >= n. rw = {coins,keys,prize (boosters reflet),card (id de CROUPIER)}.
    Les identifiants (id) sont enregistrés dans HUB.hach : ne pas les renommer, sinon la récompense serait donnée deux fois.
    hide:1 = succès caché, affiché « ??? » tant qu'il n'est pas trouvé. */
-const HACH_CATS=[['voyage','🧭 Voyager entre les jeux'],['coll','📚 Collectionner partout'],['luck','🎲 Chance et malchance'],['shop','🤝 Avec le croupier'],['tourn','🏆 Les samedis de tournoi'],['hidden','❓ Succès cachés']];
+const HACH_CATS=[['voyage','🧭 Voyager entre les jeux'],['coll','📚 Collectionner partout'],['luck','🎲 Chance et malchance'],['shop','🤝 Avec le croupier'],['visit','🔔 Les habitués au comptoir'],['tourn','🏆 Les samedis de tournoi'],['hidden','❓ Succès cachés']];
 const hubPlayed=()=>GAME_IDS.filter(g=>(SAVES[g].packs||0)>0).length;
 const hubUnlocked=()=>GAME_IDS.filter(g=>lockState().games[g]).length;
 const hubExclGames=()=>{const s=new Set();THEMES.forEach(t=>{if(HUB.excl[t.id])themeGames(t).forEach(g=>s.add(g))});return s.size};   // une collection commune (MLP) compte pour ses deux jeux
@@ -4928,6 +4929,10 @@ const hubKinds=()=>ALL_VARIANTS.filter(v=>GAME_IDS.some(g=>(SAVES[g].variantKind
 const hubTopGames=()=>GAME_IDS.filter(g=>(SAVES[g].tops||0)>0).length;
 const tournWon=r=>!!r&&(r.rank?r.rank===1:r.w>=4);         // anciens tournois : pas de classement, 4 victoires = 1re place
 const hubTournGames=h=>{const s=new Set();Object.values(h.tourn||{}).forEach(d=>Object.keys(d).forEach(g=>{if(tournWon(d[g]))s.add(g)}));return s.size};
+/* visites des habitués : une affaire compte dès qu'elle est jouée, même perdue (ok + ko) ; un refus ne compte pas */
+const visDeals=(h,id)=>{const v=h.vis||{};return ((v.ok||{})[id]||0)+((v.ko||{})[id]||0)};
+const visSum=(h,max)=>Object.keys(HABITUES).reduce((s,id)=>s+Math.min(max,visDeals(h,id)),0);
+const visOk=(h,id)=>((h.vis||{}).ok||{})[id]||0;
 const egg=k=>h=>(h.eggs&&h.eggs[k])?1:0;
 const HUB_ACH=[
   {id:'games2',cat:'voyage',nm:'Curiosité',ds:'Débloquer 2 jeux',n:2,p:hubUnlocked,rw:{coins:150}},
@@ -4957,6 +4962,20 @@ const HUB_ACH=[
   {id:'rich',cat:'shop',nm:'Trésorier',ds:'Avoir 3 000 pièces en même temps',n:3000,p:h=>h.coins,rw:{coins:100}},
   {id:'rich2',cat:'shop',nm:'Coffre-fort',ds:'Avoir 10 000 pièces en même temps',n:10000,p:h=>h.coins,rw:{coins:300}},
   {id:'keys5',cat:'shop',nm:'Trousseau',ds:'Avoir 5 clefs en même temps',n:5,p:h=>h.keys,rw:{coins:100}},
+  {id:'vis1',cat:'visit',nm:'Ding, la clochette',ds:'Faire une première affaire avec un habitué',n:1,p:h=>visSum(h,1/0),rw:{coins:50}},
+  {id:'vis10',cat:'visit',nm:'Bonne adresse I',ds:'Faire 10 affaires avec les habitués',n:10,p:h=>visSum(h,1/0),rw:{coins:200,keys:1}},
+  {id:'vis30',cat:'visit',nm:'Bonne adresse II',ds:'Faire 30 affaires avec les habitués',n:30,p:h=>visSum(h,1/0),rw:{coins:600,keys:2}},
+  {id:'visMeet',cat:'visit',nm:'Les présentations sont faites',ds:'Recevoir la visite de chacun des huit habitués',n:8,p:h=>Object.keys(HABITUES).filter(id=>((h.vis||{}).n||{})[id]).length,rw:{coins:300,keys:1}},
+  {id:'visAll',cat:'visit',nm:'La table des habitués',ds:'Faire deux fois affaire avec chacun des huit habitués',n:16,p:h=>visSum(h,2),rw:{coins:1500,card:'croupier_habitues'},mood:'heureux',
+    line:'Huit chaises, huit tasses, et pas une seule dispute. Je ne sais pas comment tu fais. Moi, il m\'a fallu un siècle et un extincteur.'},
+  {id:'visSouris',cat:'visit',hide:1,nm:'Trois pochettes',ds:'Conclure 3 échanges avec Pépin',n:3,p:h=>visOk(h,'souris'),rw:{coins:150},mood:'charmant',line:'Pépin a dit « bonjour » sans s\'excuser. À moi, il lui a fallu onze ans.'},
+  {id:'visRenard',cat:'visit',hide:1,nm:'Parole de Goupil',ds:'Acheter à Florimond une enveloppe qui ne valait rien',n:1,p:egg('vRenard'),rw:{coins:150},mood:'arrogant',line:'Je t\'avais dit de compter tes doigts. Tiens, j\'ai retrouvé ça dans sa poche. Il ne s\'en est pas encore aperçu.'},
+  {id:'visChatte',cat:'visit',hide:1,nm:'Digne des perles',ds:'Céder à Madame Onyx une carte de rareté maximale',n:1,p:egg('vChatte'),rw:{coins:150},mood:'surpris',line:'Elle a dit « merci ». Je l\'ai entendu. Il y a des témoins, et j\'ai noté l\'heure.'},
+  {id:'visBlaireau',cat:'visit',hide:1,nm:'La tournée des copains',ds:'Donner 3 lots de doublons à Barnabé',n:3,p:h=>visOk(h,'blaireau'),rw:{coins:150},mood:'heureux',line:'Toute sa tablée joue avec tes cartes, maintenant. Ils perdent tous. Ils sont ravis.'},
+  {id:'visSerpent',cat:'visit',hide:1,nm:'Erreur de calcul',ds:'Gagner contre Silas un pari à moins d\'une chance sur deux',n:1,p:egg('vSerpent'),rw:{coins:150},mood:'seducteur',line:'Silas a refait son calcul quatre fois. Puis il a cillé. Je garde ce souvenir pour les soirs difficiles.'},
+  {id:'visCorbeau',cat:'visit',hide:1,nm:'Croa menteur',ds:'Trouver la bonne carte de Jasper malgré un faux conseil',n:1,p:egg('vCorbeau'),rw:{coins:150},mood:'calcul',line:'Il t\'a menti, et tu ne l\'as pas cru. Tu progresses. Vérifie quand même tes poches.'},
+  {id:'visHibou',cat:'visit',hide:1,nm:'Note de bas de page',ds:'Terminer 3 études pour Anselme',n:3,p:h=>visOk(h,'hibou'),rw:{coins:150},mood:'triste',line:'Tu es citée page six cent douze, en bas, en petit. J\'ai lu les six cent onze autres pour vérifier. Ne me remercie pas.'},
+  {id:'visBiche',cat:'visit',hide:1,nm:'Quittes. Presque.',ds:'Rendre une faveur à Dame Églantine',n:1,p:egg('vBiche'),rw:{coins:150},mood:'calcul',line:'Tu lui as rendu sa faveur ? Bien. Très bien. Je dormirai mieux. Elle aussi, et c\'est ce qui m\'inquiète.'},
   {id:'tourn1',cat:'tourn',nm:'Premier tournoi',ds:'Participer à un tournoi local',n:1,p:h=>Object.values(h.tourn||{}).some(d=>Object.keys(d).length)?1:0,rw:{coins:50}},
   {id:'king1',cat:'tourn',nm:'Roi du samedi I',ds:'Gagner un tournoi',n:1,p:hubTournGames,rw:{coins:300,keys:1}},
   {id:'king5',cat:'tourn',nm:'Roi du samedi II',ds:'Gagner un tournoi avec 5 jeux différents',n:5,p:hubTournGames,rw:{coins:2000,keys:3}},
@@ -5595,7 +5614,7 @@ function achTile(a){
 }
 function hubAchHtml(){
   const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
-  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
+  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des cinq plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
     HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
@@ -6116,7 +6135,7 @@ function tournCards(){                                   // arrière-boutique : 
   out.push(`<div class="hub-card pal"><h3>🏅 Palmarès du samedi</h3>${A.length?`<div class="pal-sum"><div><b>${A.length}</b>tournoi${A.length>1?'s':''}</div><div><b>🏆 ${c(1)}</b>victoire${c(1)>1?'s':''}</div><div><b>🥈 ${c(2)}</b>argent</div><div><b>🥉 ${c(3)}</b>bronze</div></div>
       <div class="pal-l">${A.slice(0,6).map(row).join('')}</div>${A.length>6?`<details><summary>Voir les ${A.length-6} plus anciens</summary><div class="pal-l">${A.slice(6).map(row).join('')}</div></details>`:''}`:'<div class="sub">Aucun tournoi joué pour l\'instant. Tes places, tes médailles et tes coupes s\'afficheront ici.</div>'}
     <h3 style="margin-top:18px">Les habitués</h3><div class="sub">Ils se dévoilent quand tu les affrontes, ou quand ils passent à la boutique. Retiens leurs manies, elles servent.</div>
-    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id],vn=(HUB.vis&&HUB.vis.n||{})[id]||0,vt=vn?`<span class="sub">Passages à la boutique : ${vn}</span>`:'';if(!h&&vn)return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Pas encore affronté au tournoi</span>${vt}</div></div>`;if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
+    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id],vn=(HUB.vis&&HUB.vis.n||{})[id]||0,vt=vn?`<span class="sub">Passages à la boutique : ${vn} · affaires : ${visDeals(HUB,id)}</span>`:'';if(!h&&vn)return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Pas encore affronté au tournoi</span>${vt}</div></div>`;if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
       const s=Object.entries(h.s||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${TV_ST[k].nm} ×${n}`).join(' · ');
       return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Toi ${h.w} – ${h.l} ${esc(H.nm.split(' ')[H.nm.startsWith('Madame')||H.nm.startsWith('Dame')?1:0])}</span>${s?`<span class="sub">Déjà vu : ${s}</span>`:''}${vt}</div></div>`}).join('')}</div></div>`);
   return out;
@@ -6124,7 +6143,7 @@ function tournCards(){                                   // arrière-boutique : 
 /* ---------- les habitués passent à la boutique ----------
    Un seul visiteur à la fois. Il arrive quand le joueur ouvre la boutique (donc jamais manqué), reste VISITS.stay heures, puis le suivant attend VISITS.gap heures.
    Refuser ou l'ignorer ne coûte rien. Ne partent que des doublons des boosters débloqués : jamais le dernier exemplaire, un favori, une carte en vitrine, un reflet ou une promo.
-   HUB.vis = {cur: visite en cours, next: prochaine arrivée au plus tôt, last: derniers venus, n: {id: visites}, ok: {id: affaires conclues}, due: 1 si une faveur est à rendre}.
+   HUB.vis = {cur: visite en cours, next: prochaine arrivée au plus tôt, last: derniers venus, n: {id: visites}, ok: {id: affaires conclues}, ko: {id: paris et jeux perdus}, due: 1 si une faveur est à rendre}.
    cur = {id, g: jeu, end: départ, said: annoncé par le croupier, …demande}. bet = pari ou commande de boosters en cours {n, i: ouverts, end: 'w' | 'l'} : le visiteur ne part plus une fois le résultat connu.
    Tout est enregistré AVANT l'animation : recharger la page ne rejoue rien. */
 const VISITS={min:8,stay:60,gap:[18,50],pay:3,cap:.85,bulk:8,env:{price:.8,top:.1,rr:.4},bet:100,edge:1.05,read:25};   // min : boosters ouverts avant la 1re visite ; pay : fois le prix de vente ; cap : part du prix d'achat à ne pas dépasser ; read : pièces par booster ouvert pour Anselme
@@ -6260,7 +6279,7 @@ function visOpen(){
   const cap=(x,t)=>`<b>${esc(x.nm)}</b>${rar(x)}${t?` · ${t}`:''}`;
   const take=id=>{if(have(id)<2)return false;sv.col[id]--;return true};
   const give=id=>{asGame(g,()=>{const x=K[id];grantCard(x,null);if(chaseGet(id))chaseHit(x,'visite')});if(S&&G.id===g)renderChaseBar()};
-  const seal=ok=>{const V=visState();if(ok)V.ok[c.id]=(V.ok[c.id]||0)+1;done=true;visGone();persist(g);if(S)updCoins();renderHubTimer();when('');q('.vi-cr').style.visibility='hidden'};   // la visite est finie et enregistrée
+  const seal=(ok,played)=>{const V=visState(),r=ok?V.ok:played?V.ko=V.ko||{}:null;if(r)r[c.id]=(r[c.id]||0)+1;done=true;visGone();persist(g);if(S)updCoins();renderHubTimer();when('');q('.vi-cr').style.visibility='hidden'};   // la visite est finie et enregistrée
   const bye=['Au revoir',()=>close(),'gold'];
   const no=['Non merci',()=>{seal(0);talk(pickLine(L.no));put();info('Aucune conséquence : un autre habitué passera un de ces jours.');acts(bye);beep([330,262])}];
   const sure=(t,y,f)=>{info(`<b>${t}</b>`);acts([y,f,'gold'],['Attends…',()=>main()])};   // toujours une confirmation avant de céder quoi que ce soit
@@ -6282,7 +6301,7 @@ function visOpen(){
       if(!D.some(x=>x.id===pick))pick=D.length?D[0].id:'';
       put(...D.map(x=>slot(x,cap(x,`×${have(x.id)}`)+`<em>${coins(visPrice(g,x))}</em>`,{cls:'opt'+(x.id===pick?' sel':''),lab:'Choisir '+x.nm,on:()=>{pick=x.id;lb.querySelectorAll('.vi-c.opt').forEach((d,i)=>d.classList.toggle('sel',D[i].id===pick));btn()}})));
       const btn=()=>{info(D.length?`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}, et paie trois fois le prix de la boutique. Tu gardes toujours un exemplaire.`:`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}. Tu n'en as pas à céder pour l'instant : elle attend.`);
-        acts([pick?`Vendre pour ${coins(visPrice(g,K[pick]))}`:'Vendre',()=>sure(`Céder ${nm(pick)} pour ${coins(visPrice(g,K[pick]))} ? Il t'en restera ${have(pick)-1}.`,'Vendre',()=>{const p=visPrice(g,K[pick]);if(!take(pick))return main();HUB.coins+=p;seal(1);talk(pickLine(L.ok));put();info(`<b class="big">+${coins(p)}</b>`);acts(bye);coinsRain(22);beep(SND.rr)}),'gold',!pick],no)};btn();
+        acts([pick?`Vendre pour ${coins(visPrice(g,K[pick]))}`:'Vendre',()=>sure(`Céder ${nm(pick)} pour ${coins(visPrice(g,K[pick]))} ? Il t'en restera ${have(pick)-1}.`,'Vendre',()=>{const p=visPrice(g,K[pick]);if(!take(pick))return main();HUB.coins+=p;if(K[pick].t==='top')setEgg('vChatte');seal(1);talk(pickLine(L.ok));put();info(`<b class="big">+${coins(p)}</b>`);acts(bye);coinsRain(22);beep(SND.rr)}),'gold',!pick],no)};btn();
     },
     renard(){
       const e=VISITS.env,pc=x=>Math.round(x*100)+' %';
@@ -6291,7 +6310,7 @@ function visOpen(){
       acts([`Acheter ${coins(c.price)}`,()=>sure(`Risquer ${coins(c.price)} ? Une fois sur deux, l'enveloppe ne vaut rien.`,'Je prends le risque',()=>{
         if(HUB.coins<c.price)return main();
         const r=Math.random(),T=visMiss(g,'top'),R=visMiss(g,'rr'),t=r<e.top?'top':r<e.top+e.rr?'rr':'',w=t==='top'&&T.length?rnd(T):t&&(R.length||T.length)?rnd(R.length?R:T):null,D=visDup(g,['c','u']),id=(w||D[0]||rnd([...visIds(g)].map(i=>K[i]).filter(x=>x.t==='c'))).id;
-        HUB.coins-=c.price;give(id);seal(1);acts();info('');talk('…');d.classList.add('open');beep([196,220,247,262],.12,.05);
+        HUB.coins-=c.price;give(id);if(!w)setEgg('vRenard');seal(1);acts();info('');talk('…');d.classList.add('open');beep([196,220,247,262],.12,.05);
         wait(900,()=>{const s=slot(K[id],cap(K[id],w?'nouvelle carte':`tu en as ${have(id)}`),{down:1,cls:'got'});put(s);wait(750,()=>{s.el.classList.add('flipped');talk(pickLine(w?L.ok:L.bad));beep(w?SND[K[id].t]:[220,185,147]);acts(bye)})});
       }),'gold',HUB.coins<c.price],no);
       if(HUB.coins<c.price)q('.vi-t').insertAdjacentHTML('beforeend',`<div>Il te manque ${coins(c.price-HUB.coins)}.</div>`);
@@ -6324,7 +6343,7 @@ function visOpen(){
         acts(['Tenir le pari',()=>sure(`Miser ${coins(c.stake)} ? Si tu perds, elles sont à lui.`,'Pari tenu',()=>{if(HUB.coins<c.stake)return main();HUB.coins-=c.stake;c.bet={i:0,end:''};c.end=Date.now()+7*864e5;saveHub();if(S)updCoins();renderHubTimer();beep([262,247,233]);talk(pickLine(L.go));main(1)}),'gold',HUB.coins<c.stake],no);return}
       if(!b.end){info(`${pips()}<div>Il te faut ${what}. Tu gagnes ${coins(c.pay)}.</div>`);acts(['Ouvrir ces boosters',goOpen,'gold'],['Plus tard',()=>close()]);return}
       const w=b.end==='w';talk(pickLine(w?L.ok:L.bad));info(`${pips()}<b class="big">${w?'+'+coins(c.pay):'Pari perdu'}</b>`);
-      acts([w?'Empocher':'Bien joué, Silas',()=>{if(w){HUB.coins+=c.pay;coinsRain(26);beep(SND.rr)}seal(w);acts(bye)},'gold']);
+      acts([w?'Empocher':'Bien joué, Silas',()=>{if(w){HUB.coins+=c.pay;coinsRain(26);beep(SND.rr);if(c.p<50)setEgg('vSerpent')}seal(w,1);acts(bye)},'gold']);
     },
     hibou(){
       const b=c.bet;put(packPic());
@@ -6336,7 +6355,7 @@ function visOpen(){
       if(c.back){
         const m=visDup(g,['r'])[0];put(m&&slot(m,cap(m,`tu en as ${have(m.id)}`)));
         info(m?`Elle t'avait fait un cadeau. Aujourd'hui, elle aimerait ce doublon. Tu peux refuser.`:`Elle aimerait un doublon ${tl('r')}. Tu n'en as pas à céder pour l'instant : elle attend.`);
-        acts(['Lui offrir',()=>sure(`Offrir ${nm(m.id)} ? Il t'en restera ${have(m.id)-1}.`,'De bon cœur',()=>{if(!take(m.id))return main();visState().due=0;HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (Dame Églantine)'});seal(1);talk(pickLine(L.ok2));put();info('<b class="big">Un booster reflet !</b><div>Il t\'attend sous la vitrine, dans tes lots.</div>');acts(bye);beep(SND.rr)}),'gold',!m],
+        acts(['Lui offrir',()=>sure(`Offrir ${nm(m.id)} ? Il t'en restera ${have(m.id)-1}.`,'De bon cœur',()=>{if(!take(m.id))return main();visState().due=0;setEgg('vBiche');HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (Dame Églantine)'});seal(1);talk(pickLine(L.ok2));put();info('<b class="big">Un booster reflet !</b><div>Il t\'attend sous la vitrine, dans tes lots.</div>');acts(bye);beep(SND.rr)}),'gold',!m],
           ['Pas cette fois',()=>{visState().due=0;no[1]()}]);return}
       const env=document.createElement('div');env.className='vi-env gift';env.innerHTML='<span class="jar-seal">É</span>';put(env);
       info(`Une carte ${tl('r')} qui te manque, sans rien demander. Pour l'instant.`);
@@ -6347,7 +6366,7 @@ function visOpen(){
     talk(pickLine(L.tip).replace('POS',viPos[c.tip]));info('<b>Choisis une carte.</b>');acts();when('');
     const N=[0,1,2].map(i=>{const id=i===c.good?c.win:i===c.midAt?c.mid:'';return slot(id?K[id]:null,`<b>${['Gauche','Milieu','Droite'][i]}</b>`,{down:1,cls:'opt',lab:'Retourner '+viPos[i],on:()=>flip(i)})});
     put(...N);
-    const flip=i=>{if(done)return;const id=i===c.good?c.win:i===c.midAt?c.mid:'';if(id)give(id);seal(i===c.good);
+    const flip=i=>{if(done)return;const id=i===c.good?c.win:i===c.midAt?c.mid:'';if(id)give(id);if(i===c.good&&c.tip!==c.good)setEgg('vCorbeau');seal(i===c.good,1);
       N.forEach(d=>d.classList.remove('opt'));N[i].classList.add('sel');info('');beep([262,294,330],.1,.05);
       wait(500,()=>{N[i].el.classList.add('flipped');if(id)N[i].querySelector('.vi-l').innerHTML=cap(K[id],'nouvelle carte');talk(pickLine(i===c.good?L.ok:id?L.mid:L.bad));beep(id?SND[K[id].t]:[220,185,147]);
         wait(900,()=>{N.forEach((d,j)=>{if(j!==i){d.el.classList.add('flipped');d.classList.add('off')}});acts(bye)})})};

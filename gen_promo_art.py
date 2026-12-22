@@ -5,7 +5,7 @@ from PIL import Image,ImageDraw,ImageFont,ImageFilter
 REPO=os.path.dirname(os.path.abspath(__file__));SRC=sys.argv[1]
 TH=json.load(open(REPO+'/themes.json',encoding='utf-8'))
 # cartes du croupier (succès communs, CROUPIER dans index.html)
-TH+=[{'id':'croupier_tour','name':'Tour de table','sub':'16 jeux visités'},{'id':'croupier_touche','name':'Touche-à-tout','sub':'14 jeux, une collection terminée dans chacun'},{'id':'croupier_biblio','name':'Bibliothèque infernale','sub':'10 000 cartes différentes'},{'id':'croupier_fidele','name':'Client fidèle','sub':'100 bonus du jour'},{'id':'croupier_fauteuil','name':'Le second fauteuil','sub':'Deux tasses, une place libre'}]
+TH+=[{'id':'croupier_tour','name':'Tour de table','sub':'16 jeux visités'},{'id':'croupier_touche','name':'Touche-à-tout','sub':'14 jeux, une collection terminée dans chacun'},{'id':'croupier_biblio','name':'Bibliothèque infernale','sub':'10 000 cartes différentes'},{'id':'croupier_fidele','name':'Client fidèle','sub':'100 bonus du jour'},{'id':'croupier_habitues','name':'La table des habitués','sub':'Les huit habitués, deux affaires chacun'},{'id':'croupier_fauteuil','name':'Le second fauteuil','sub':'Deux tasses, une place libre'}]
 F=lambda n,s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,s)
 GN={'ga':'Grand Archive','sve':'Shadowverse: Evolve','vg':'Cardfight!! Vanguard','bss':'Battle Spirits Saga','ws':'Weiss Schwarz','mlp':'My Little Pony TCG','kc':'MLP Kayou','rb':'Riftbound','lc':'Disney Lorcana','ff':'Final Fantasy TCG','swu':'Star Wars Unlimited','op':'One Piece Card Game','dg':'Digimon Card Game','fw':'Dragon Ball Fusion World','ua':'Union Arena','gd':'Gundam Card Game'}
 W,H=600,840
