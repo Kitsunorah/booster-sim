@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Récupère les listes de cartes MLP Kayou (cartes à collectionner) depuis data.mlpmerch.com -> kayou_cards.json.
-4 requêtes seulement (une page par série). À relancer quand une série est ajoutée ou corrigée sur le site.
+Une page par série. À relancer quand une série est ajoutée ou corrigée sur le site :
+  python3 fetch_kayou.py [CLÉ ...]   (sans clé : toutes les séries ; avec : seulement celles-là, les autres sont gardées)
 Pour ajouter une série : complète SERIES ci-dessous et la recette dans kc_recipes.json."""
-import re, json, html, collections, urllib.request, time
+import re, json, html, collections, os, sys, urllib.request, time
 BASE = "https://data.mlpmerch.com/kayou-cards/subset/"
 SERIES = {  # clé : (chemin de la page, édition, série, produit)
     "moon3": ("moon-edition/series-3", "Moon", "Série 3", "003B"),
@@ -17,8 +18,9 @@ SERIES = {  # clé : (chemin de la page, édition, série, produit)
     "rainbow1": ("rainbow-edition/series-1", "Rainbow", "Série 1", "001"),
     "star1": ("star-edition/series-1", "Star", "Série 1", "001"),
 }
-out = {}
-for key, (path, ed, ser, prod) in SERIES.items():
+out = json.load(open("kayou_cards.json", encoding="utf-8")) if sys.argv[1:] and os.path.exists("kayou_cards.json") else {}
+for key in sys.argv[1:] or SERIES:
+    path, ed, ser, prod = SERIES[key]
     req = urllib.request.Request(BASE + path + "/", headers={"User-Agent": "Mozilla/5.0 (usage personnel)"})
     s = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
     cards = []
