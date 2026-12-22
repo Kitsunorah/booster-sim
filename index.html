@@ -1511,7 +1511,7 @@ function buyMystery(){
   if(HUB.coins<MYSTERY_COST){say(`Un booster mystère, c'est ${MYSTERY_COST} 🪙. Reviens quand ta bourse sera plus lourde.`,'','triste');return}
   const pool=[];GAME_IDS.forEach(g=>Object.keys(GAMES[g].SETS).forEach(k=>{const s=GAMES[g].SETS[k];if(s.openable&&s.ids&&s.ids.length)pool.push([g,k])}));
   const [g,k]=rnd(pool),s=GAMES[g].SETS[k];
-  HUB.coins-=MYSTERY_COST;HUB.trial={g,k};saveHub();if(typeof updCoins==='function'&&S)updCoins();
+  HUB.coins-=MYSTERY_COST;crChange(MYSTERY_COST,true);HUB.trial={g,k};saveHub();if(typeof updCoins==='function'&&S)updCoins();
   beep([262,330,392,523,392,523,659]);
   say(`Ferme les yeux… tends la main… <b>${GAMES[g].icon} ${esc(s.name||s.n||k)}</b> ! ${setOpen(g,k)&&lockState().sets[g]&&lockState().sets[g][k]?'Un booster que tu connais déjà.':'Un avant-goût de ce qui est encore verrouillé, rien que pour toi.'}`,'','arrogant');
   setTimeout(()=>openPrize({g,k,n:1}),1500);
@@ -1585,20 +1585,20 @@ const CROUPIER=[
   {id:'croupier_touche',name:'Touche-à-tout',desc:'Terminer une collection exclusive dans 14 jeux',cr:1,keys:0},
   {id:'croupier_biblio',name:'Bibliothèque infernale',desc:'Posséder 10 000 cartes différentes, tous jeux confondus',cr:1,keys:0},
   {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0}];
-const EXCL_ALL=()=>THEMES.concat(SEASONAL,CROUPIER);
+const EXCL_ALL=()=>THEMES.concat(SEASONAL,crCards());
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
-function soulPromo(){                                       // carte promo au hasard d'un jeu débloqué qui en a
+function soulPromo(title){                                       // carte promo au hasard d'un jeu débloqué qui en a
   const gs=GAME_IDS.filter(g=>gameOpen(g)&&promoPool(g).length);if(!gs.length){HUB.coins+=500;saveHub();toast('Aucun jeu débloqué n\'a de promos : +500 🪙 à la place');return}
   const g=gs[Math.floor(Math.random()*gs.length)],pool=promoPool(g),top=pool.filter(c=>c.t==='top'),low=pool.filter(c=>c.t!=='top');
   const pr=(Math.random()<MISSION_PROMO_STAR&&top.length)||!low.length?top:low,c=pr[Math.floor(Math.random()*pr.length)];
   SAVES[g].col[c.id]=(SAVES[g].col[c.id]||0)+1;persist(g);HUB.lastPromo={g,id:c.id,at:Date.now()};saveHub();
-  showCardWin(c,null,`📜 Promo du contrat : ${GAMES[g].icon} ${GAMES[g].short}`,g);
+  showCardWin(c,null,`${title||'📜 Promo du contrat'} : ${GAMES[g].icon} ${GAMES[g].short}`,g);
 }
 function soulGift(t){const p=[];if(t.promo)p.push(`${t.promo} promo${t.promo>1?'s':''} au hasard`);if(t.coins)p.push(`${t.coins.toLocaleString('fr-FR')} 🪙`);if(t.keys)p.push(`${t.keys} 🗝️`);if(t.prize)p.push(`${t.prize} booster${t.prize>1?'s':''} reflet`);return p.join(' + ')}
 function soulClaim(){
   const t=soulNext();if(!t||HUB.soul<t.n)return;
   HUB.soulC[t.n]=Date.now();HUB.soulT=soulDone();HUB.soulToast=0;
-  if(t.promo)for(let i=0;i<t.promo;i++)setTimeout(soulPromo,700+i*1600);
+  if(t.promo)for(let i=0;i<t.promo;i++)setTimeout(()=>soulPromo(),700+i*1600);
   if(t.coins){HUB.coins+=t.coins}
   if(t.prize){const og=GAME_IDS.filter(gameOpen);if(og.length){const g=og.includes(HUB.lastG)?HUB.lastG:og[0];HUB.prizes.push({g,k:null,n:t.prize,reflet:true,label:`${t.prize} booster${t.prize>1?'s':''} reflet (contrat de l'âme)`})}}
   saveHub();if(t.keys)gainKeys(t.keys,'contrat de l\'âme');
@@ -2170,7 +2170,7 @@ function startOpen(n,opts={}){
   else if(S.econ){
     const cost=n===1?C.packCost:C.multiCost;
     if(S.coins<cost){toast(`Pas assez de pièces (${cost} 🪙 nécessaires) — bonus quotidien, doublons, succès…`);return}
-    S.coins-=cost;save();updStats();
+    S.coins-=cost;if(n!==1)crChange(cost);save();updStats();
   }else{
     const need=n===1?1:boxNeed();
     if(!consumeTimerCharge(need)){
@@ -2371,6 +2371,7 @@ function bunnyEnd(cur){
   else if(best===3||nv){t=bPick([`Pas mal. ${nm} fera bonne figure dans ton classeur.`,`${nm}${nv?` et ${nv} reflet${nv>1?'s':''}`:''}. Correct… mais tu peux faire mieux.`,'Honnête. Ni trop, ni trop peu. Le prochain sera le bon, j\'en suis sûr.']);m='arrogant'}
   else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='charmant'}
   else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
+  if(!cur.isGodPack&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
   setTimeout(()=>bunny(t,m),450);
 }
 function showBox(){
@@ -2636,7 +2637,7 @@ function refreshView(){
 $('btnPack').onclick=()=>startOpen(1);
 $('btnBox').onclick=()=>buyDisplay();
 function buyDisplay(){if(S.econ)return askBuy(()=>startOpen(C.multi));const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}
-  askBuy(()=>{if(S.coins<cost)return;S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})})}
+  askBuy(()=>{if(S.coins<cost)return;S.coins-=cost;crChange(cost);save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})})}
 /* confirmation avant d'acheter une display (Norah : achats par accident en enchaînant les ouvertures) */
 function askBuy(go){
   const k=sel.value,set=G.SETS[k],nm=set?(set.name||set.n||k):'',cost=S.econ?null:C.multiCost;
@@ -3577,8 +3578,7 @@ const TOURNEY={day:6,fee:300,rounds:4,exclude:['kc']};   // tournoi local : same
 const TOURN_GAMES=()=>GAME_IDS.filter(g=>!TOURNEY.exclude.includes(g));
 const COMING_SOON=[];   // affichés « Arrive bientôt »                 // tournoi local : samedi (0 = dimanche … 6 = samedi), inscription, nombre de rondes
 const RIVALS=['Gérard le collectionneur','Mélodie aux sleeves roses','Kevin du magasin','La reine des boosters','Un enfant de 9 ans très sûr de lui','Le type qui lit les règles à voix haute','Sophie « juste pour le fun »','Un vieux joueur en cape','Le champion du quartier','Une âme damnée, comme toi'];
-const DLINES={
-  hello:['Ah, mon âme préférée ! Déjà en manque ?','Entre, entre… Les cartes ne vont pas s\'ouvrir toutes seules.','Ton âme brille un peu moins aujourd\'hui. Un booster pour te remonter ?','Je t\'ai gardé quelques paquets bien au chaud. Gratuitement… ou presque.','Le parfum d\'un booster neuf… rien ne vaut ça, n\'est-ce pas ?'],
+const DLINES={                                           // l'accueil est dans CR_HELLO
   broke:['Plus une pièce ? Quel dommage. Reviens quand le sablier aura tourné.','Les poches vides, mais l\'âme pleine d\'envie. Je connais ça.'],
   sat:['C\'est samedi ! Le tournoi du quartier t\'attend. J\'ai misé sur toi… enfin, sur ton âme.']
 };
@@ -3626,7 +3626,7 @@ let hubTick=null;
 function showHub(page){hushBunny();
   closeLB&&closeLB();hubSetPage(typeof page==='string'?page:'home');if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
-  renderHub();if(HUB.amb){ambStart();chime()}
+  crNew=true;crHold=null;renderHub();if(HUB.amb){ambStart();chime()}
   clearInterval(hubTick);hubTick=setInterval(()=>{if(document.body.dataset.view==='hub')renderHubTimer();else clearInterval(hubTick)},1000);
   window.scrollTo(0,0);
 }
@@ -3791,11 +3791,125 @@ function petDemon(){                                      // clic sur le croupie
   if(HUB.pet===10&&setEgg('pet')){petHeat=9;clearTimeout(petT);checkHubAch();setTimeout(()=>petRest(9000),100);return}
   if(petSulk){petSay(['…','Hmpf.','Je ne t\'entends pas.','(Il fixe très fort une étagère.)'],'agace');$('demonImg').parentNode.classList.add('boude');return}
   if(cross){petHeat=2;petSay(['Tu as fini ? Bien. Je te pardonne. Une fois.','Hm. Nous dirons que rien ne s\'est passé.','On reprend de zéro. Doucement, cette fois.'],'triste');return}
-  petHeat++;
+  petHeat=Math.min(13,petHeat+[1,1,1,1,.75,.5][crLv()]);
   const st=PET_STEPS.find(s=>petHeat<=s.u),k=skinNow(),x=st.s&&(st.s[k?k.id:'']||st.s['']);
   if(st===PET_STEPS[PET_STEPS.length-1]){petSulk=now+PET_SULK;beep([196,165,131])}
-  petSay(x?st.l.concat(x):st.l,st.m);
+  petSay((x?st.l.concat(x):st.l).concat(petHeat<=4&&CR_PET[crLv()]||[]),st.m);
   if(petSulk)$('demonImg').parentNode.classList.add('boude');
+}
+/* ---------- humeur de fond du croupier (HUB.hb) ----------
+   Système volontairement INVISIBLE (choix de Norah) : ne rien en afficher, ni nom, ni jauge, ni compteur, ni entrée dans les succès ou les nouveautés.
+   Tout passe par ses répliques et ses gestes. Il ne fait que monter, d'un cran par jour au plus, à partir des compteurs déjà enregistrés.
+   HUB.hb = {l: cran, d: jour du dernier cran, said: dernier cran annoncé, v: jour du dernier geste, s: dernière visite, g: prochain cadeau, ct: prochaine confidence, c: confidences dites, m: monnaie déjà commentée} */
+const CR_AT=[0,60,160,320,600],CR_BACK=[0,0,0,.05,.07,.1],CR_DAY=864e5;
+const CR_CARD={id:'croupier_fauteuil',name:'Le second fauteuil',desc:'Offerte par le croupier, sans explication',cr:1,keys:0};   // n'apparaît nulle part tant qu'elle n'est pas obtenue
+const crCards=()=>HUB.excl[CR_CARD.id]?CROUPIER.concat(CR_CARD):CROUPIER;
+const crLv=()=>(HUB&&HUB.pact&&HUB.hb&&HUB.hb.l)||1;
+function crScore(){
+  const d=HUB.duelS||{};
+  return 4*Math.sqrt(+HUB.soul||0)+4*(HUB.dailyN||0)+5*Object.keys(HUB.hach||{}).length+3*(d.n||0)+2*(d.full||0)+Math.min(40,HUB.trades||0);
+}
+const CR_TURN={
+  2:['Ton visage me dit quelque chose. C\'est agaçant : d\'ordinaire, je les oublie exprès.','triste'],
+  3:['Approche. Plus près. Si je me trompe en te rendant la monnaie, un de ces jours… ne me corrige pas. Et n\'en parle à personne.','seducteur'],
+  4:['La porte du fond n\'est pas verrouillée. Pour tout le monde, elle l\'est. Je dis ça, je ne dis rien.','charmant'],
+  5:['J\'ai relu ton contrat, hier soir. Il y a une clause que je n\'ai plus très envie d\'appliquer. Ne me demande pas laquelle.','triste']};
+const CR_CARD_LINE='Il y a un fauteuil en face du mien. Il était libre depuis… longtemps. Tiens, prends ça. Et le bocal, sur l\'image : oui, c\'est bien elle. J\'y fais très attention.';
+const CR_PAST=[                                          // dites une seule fois, dans l'ordre ; les 8 premières au cran 4, la suite au cran 5
+  ['Cette boutique n\'a pas toujours été à moi. Il y avait quelqu\'un derrière ce comptoir, avant. Je t\'en ai déjà trop dit.','triste'],
+  ['Tu vois le cadre vide, au fond ? Non ? Tant mieux. Je vérifiais.','surpris'],
+  ['J\'ai joué de l\'autre côté de cette table, autrefois. Très bien, d\'ailleurs. Presque assez bien.','charmant'],
+  ['Mon gilet prune n\'a pas été cousu pour moi. J\'ai fini par avoir la bonne carrure. Ça prend du temps, mille ans.','charmant'],
+  ['On me demande souvent mon nom. Je réponds que je ne le donne pas. C\'est plus élégant que la vérité.','triste'],
+  ['La toute première carte que j\'ai tirée ? Une commune. Je l\'ai encore. C\'est la seule, ici, qui ne soit pas à vendre.','heureux'],
+  ['Certains soirs, quelqu\'un frappe trois coups à la vitrine. Je n\'ouvre pas. Je sais très bien ce qu\'il vient reprendre.','agace'],
+  ['Je n\'ai perdu qu\'une seule partie. Une seule. J\'avais misé quelque chose que je croyais sans valeur.','triste'],
+  ['Il y a un mot que je cherche. Un tout petit mot, celui par lequel on m\'appelait. Il est quelque part, imprimé sur une carte. Pourquoi crois-tu que je vende des boosters ?','triste'],
+  ['Chaque fois que tu déchires un emballage, je regarde. Toujours. Tu croyais que c\'était pour ton âme ?','charmant'],
+  ['Celui d\'avant m\'a laissé le comptoir, les clefs et le gilet. Il n\'est jamais revenu. J\'ai mis un siècle à comprendre qu\'il avait trouvé sa carte, lui.','charmant'],
+  ['Si un jour tu tombes sur une carte sans image, avec un nom que tu ne connais pas… ne la lis pas à voix haute. Apporte-la-moi. S\'il te plaît. Et oublie que j\'ai dit « s\'il te plaît ».','surpris']];
+const CR_PAST_4=8;
+const CR_GIFT={                                          // un petit quelque chose de temps en temps, sans raison donnée
+  prize:['Ce booster brillait tout seul dans la réserve. C\'est mauvais pour les autres. Débarrasse-m\'en, il est dans tes lots.','Une erreur de livraison. Un booster qui brille, à ton nom. Je ne fais jamais d\'erreur de livraison. Il est dans tes lots.'],
+  key:['J\'ai retrouvé cette clef dans ma poche. Elle n\'ouvre rien chez moi. Chez toi, peut-être.','Tiens, une clef. Ne me remercie pas, ça me donne des démangeaisons.'],
+  coins:['Tu avais laissé tomber ces pièces. Non ? Si. Je te dis que si.','La caisse ne tombait pas juste, ce matin. Il y avait des pièces en trop. Le problème est réglé : elles sont à toi.'],
+  promo:['J\'ai gardé une carte sous le comptoir. Un autre client la voulait. Je lui ai dit qu\'elle n\'existait pas.','Celle-ci n\'est pas en vitrine. Elle ne l\'a jamais été. Regarde.']};
+const CR_HELLO={
+  1:['Bonjour. Les boosters sont là, la caisse est là. Le reste ne se touche pas.','Une âme de plus. Essuie tes pieds, veux-tu ?',['Tu cherches quelque chose, ou tu regardes ? Regarder est gratuit. Pour l\'instant.','arrogant'],['Je ne retiens pas les visages. Les dettes, en revanche…','calcul'],'Entre. Ne t\'appuie pas sur la vitrine.'],
+  2:['Entre, entre… Les cartes ne vont pas s\'ouvrir toutes seules.','Ton âme brille un peu moins aujourd\'hui. Un booster pour te remonter ?','Le parfum d\'un booster neuf… rien ne vaut ça, n\'est-ce pas ?',['Encore toi. Je commence à reconnaître ton pas.','calcul'],'Comme d\'habitude ? Tu vois, je retiens. C\'est professionnel.'],
+  3:['Je t\'ai gardé quelques paquets bien au chaud. Gratuitement… ou presque.','Ah, te voilà. J\'avais justement fini de faire semblant d\'être occupé.',['Passe devant les autres. Quels autres ? Exactement.','arrogant'],'Le parfum d\'un booster neuf… rien ne vaut ça, n\'est-ce pas ?','Entre. J\'ai changé la lumière au-dessus de ta vitrine préférée. Pure coïncidence.'],
+  4:['La clochette de la porte ne sonne plus quand c\'est toi. Je l\'ai réglée. Elle faisait sursauter… les cartes.','Installe-toi. Tu connais la maison, maintenant. Presque toute.',['Si un client demande, tu travailles ici. Ne souris pas, c\'est pour les assurances.','calcul'],'Je t\'ai gardé quelques paquets bien au chaud. Ceux du dessous. Les bons.',['Ne regarde pas l\'étagère du haut. Tu as regardé. Bon. On n\'en parle pas.','surpris']],
+  5:[['Ah, mon âme préférée ! Je dis ça à tout le monde. Je ne l\'ai dit à personne d\'autre.','heureux'],'J\'avais fait du thé. Il en restait une tasse. Par hasard. Encore.',['Te voilà. Bien. La boutique était trop bien rangée.','heureux'],'Je garde ton contrat dans la poche intérieure. C\'est plus sûr. Pour le contrat, évidemment.',['Je ne t\'attendais pas. Je regardais la porte pour vérifier la peinture.','surpris']]};
+const CR_BROKE={
+  1:['Pas de pièces, pas de cartes. C\'est écrit sur la porte. En petit.','Reviens quand le sablier aura tourné. Ou quand tes poches feront du bruit.'],
+  4:['Plus une pièce ? Regarde sous le tapis de l\'entrée. Non, il n\'y a rien. Je voulais te voir chercher.','Les poches vides… Reste quand même. Tu ne prends pas beaucoup de place.']};
+const CR_AWAY={                                          // après quelques jours d'absence
+  2:n=>`${n} jours. Je ne les ai pas comptés. C'est la caisse qui compte.`,
+  3:n=>`${n} jours sans un booster ? J'ai failli vendre ton coin de vitrine. Failli.`,
+  4:n=>`${n} jours. Tes paquets ont pris la poussière. Je l'ai enlevée. Ils en ont repris.`,
+  5:n=>`${n} jours. J'ai épousseté le second fauteuil. Par hasard. Chaque soir.`};
+const CR_DAILY={
+  1:['Voilà ta ration du jour. Signe ici. Et là. Suivant.','arrogant'],
+  4:['Ta part du jour. J\'ai pris les pièces qui brillent. Les autres faisaient triste mine.','heureux'],
+  5:['Ta part du jour. Je l\'avais préparée hier. Ne le prends pas pour toi.','charmant']};
+const CR_PULL={                                          // glissées de temps en temps à la fin d'un booster
+  1:{hi:['Une belle carte. Félicitations. Le prochain client attend.'],lo:['Rien. C\'est le commerce.']},
+  2:{hi:['Encore une ? Je vais finir par retenir ton nom.'],lo:['Tu fais toujours cette tête-là quand il n\'y a rien. Toujours la même.']},
+  3:{hi:['Celle-là, je l\'avais mise sur le dessus. Je n\'ai rien dit.'],lo:['Mauvais paquet. Je dirai deux mots au fournisseur. Il ne dormira pas bien.']},
+  4:{hi:['Ha ! … Pardon. J\'ai fait du bruit ?','Montre. Plus près. Oui. Celle-là, elle devait être pour toi.'],lo:['Vide. J\'en ai ouvert des plus tristes, autrefois. Je te raconterai. Ou pas.']},
+  5:{hi:['Je l\'ai vue avant toi. Je n\'ai rien dit, pour ne pas gâcher.','Garde-la. Si quelqu\'un t\'en propose un bon prix, envoie-le-moi. Je m\'en occuperai.'],lo:['Rien, cette fois. Ce n\'est pas grave. Et si tu répètes que j\'ai dit ça, je nierai.','Donne-moi l\'emballage. Je vais le punir.']}};
+const CR_CHANGE=['Le compte est bon. Ne recompte pas.','Je rends mal la monnaie, avec l\'âge. Avance, tu bloques la file.','Quoi ? C\'est l\'arrondi. L\'arrondi infernal.'];
+const CR_DEAL={3:['Je t\'ai laissé la bonne chaise. Celle qui ne grince pas.'],4:['Je pourrais tricher, tu sais. Avec toi, je n\'en ai pas envie. C\'est très contrariant.'],5:['Si tu gagnes, je bouderai. Si tu perds, je bouderai aussi. Joue.','Une partie. Prends ton temps. Je n\'ai rien de prévu avant quelques siècles.']};
+const CR_PET={4:['Tu peux. Mais vite. Et si on entre, tu cherchais une poussière.'],5:['… Un peu plus à gauche. Je n\'ai rien dit.','Je pourrais te mordre. Je tiens à le rappeler. Continue.']};
+function crHabits(){                                     // ce qu'il a remarqué chez elle, d'après la sauvegarde
+  const L=[],h=new Date().getHours(),d=HUB.duelS||{},soul=+HUB.soul||0;
+  const p=GAME_IDS.map(g=>[g,+SAVES[g].packs||0]).sort((a,b)=>b[1]-a[1]);
+  if(p[0][1]>=20&&p[0][1]>=soul*.35)L.push(`Laisse-moi deviner : ${esc(GAMES[p[0][0]].short)}. C'est toujours ${esc(GAMES[p[0][0]].short)}.`);
+  if(p[0][1]>=20&&p.filter(x=>x[1]>=10).length>=6)L.push('Tu passes d\'un jeu à l\'autre comme on goûte des chocolats. Je note les parfums.');
+  if(h<5)L.push('À cette heure-ci, il n\'y a que toi, moi et la poussière. La poussière achète moins.');
+  else if(h<9)L.push('De si bon matin ? Même mes dettes ne sont pas encore levées.');
+  if((HUB.dry||0)>=8)L.push([`${HUB.dry} boosters sans une merveille. Je ne compte pas. Enfin, si.`,'calcul']);
+  if(!HUB.trades&&soul>=100)L.push(['Tes doublons s\'empilent, et tu ne m\'en as jamais proposé un seul. Je ne suis pas vexé.','triste']);
+  if(d.full>0)L.push(['Je n\'ai pas oublié tes cinq bonnes cartes. J\'ai fait vérifier le paquet. Deux fois.','agace']);
+  if(d.n>=5&&d.lost>d.n/2)L.push(['Tu vas toujours une carte trop loin. J\'aime beaucoup ça.','arrogant']);
+  if(d.n>=5&&d.cash>d.n/2)L.push(['Tu encaisses toujours avant la fin. Un jour, je te ferai rester jusqu\'à la dernière carte.','calcul']);
+  if((HUB.pet||0)>=30)L.push(['Garde tes mains là où je peux les voir. Je te connais.','triste']);
+  if(HUB.timer.charges>=10)L.push('Une réserve pleine, et tu passes me voir d\'abord ? Je ne fais aucun commentaire.');
+  if(HUB.coins>=5000)L.push(['Ta bourse s\'entend depuis la rue. Tu économises pour quoi, au juste ?','calcul']);
+  return L;
+}
+const crHello=()=>{const l=crLv(),H=l>1?crHabits():[],x=pickLine(H.length&&Math.random()<.4?H:CR_HELLO[l]);return Array.isArray(x)?x:[x,'charmant']};
+const crBroke=()=>pickLine(crLv()===1?CR_BROKE[1]:crLv()>3?CR_BROKE[4]:DLINES.broke);
+const crDaily=()=>CR_DAILY[crLv()]||['Voilà ta ration du jour. Reviens demain… tu reviendras, je le sais.','seducteur'];
+let crNew=false,crHold=null;                             // crNew : elle vient d'arriver à la boutique ; crHold : réplique rare gardée un moment, même si la page se redessine
+function crVisit(){                                      // une fois par arrivée : au plus un geste par jour
+  const now=Date.now(),td=todayStr(),c=CR_AT.filter(x=>crScore()>=x).length;
+  let b=HUB.hb;
+  if(!b)b=HUB.hb={l:Math.min(c,3),d:td,said:1,c:0};
+  else if(c>b.l&&b.d!==td){b.l++;b.d=td}
+  const away=b.s?Math.floor((now-b.s)/CR_DAY):0;b.s=now;saveHub();
+  const hold=(h,m)=>{crHold={h,m,t:now+45e3};saveHub()},later=(a,z)=>now+(a+Math.random()*(z-a))*CR_DAY;
+  if(b.v!==td){
+    if(b.said<b.l){b.said=b.l;b.v=td;if(b.l===4){b.g=later(1.5,3);b.ct=later(.6,1.5)}return hold(...CR_TURN[b.l])}
+    if(b.l>4&&!HUB.excl[CR_CARD.id]){b.v=td;HUB.excl[CR_CARD.id]=now;hold(CR_CARD_LINE,'charmant');setTimeout(()=>promoSoon(CR_CARD),2600);return}
+    if(b.l>3&&now>=(b.g||0)&&GAME_IDS.some(gameOpen)){b.v=td;b.g=b.l>4?later(3,6):later(4,8);return crGift(hold)}
+    if(b.l>3&&now>=(b.ct||0)&&b.c<(b.l>4?CR_PAST.length:CR_PAST_4)){b.v=td;b.ct=later(1.5,3.5);return hold(...CR_PAST[b.c++])}
+  }
+  if(away>=3&&CR_AWAY[b.l])hold(CR_AWAY[b.l](away),b.l>3?'triste':'calcul');
+}
+function crGift(hold){
+  const og=GAME_IDS.filter(gameOpen),r=Math.random(),k=r<.35?'prize':r<.6?'key':r<.85||!og.some(g=>promoPool(g).length)?'coins':'promo',g=og.includes(HUB.lastG)?HUB.lastG:og[0];
+  if(k==='prize')HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (sans étiquette)'});
+  else if(k==='key')setTimeout(()=>{gainKeys(1);renderHubTimer()},1400);
+  else if(k==='coins'){const n=150+10*Math.floor(Math.random()*36);HUB.coins+=n;setTimeout(()=>toast(`+${n} 🪙`),1400)}
+  else setTimeout(()=>soulPromo('🎩 Sous le comptoir'),2600);
+  hold(pickLine(CR_GIFT[k]),k==='promo'?'seducteur':'charmant');
+}
+function crChange(cost,quiet){                           // il se trompe en rendant la monnaie, toujours dans le même sens
+  const n=Math.round(cost*CR_BACK[crLv()]);if(!n)return;
+  HUB.coins+=n;const first=!HUB.hb.m;if(!quiet)HUB.hb.m=1;saveHub();
+  setTimeout(()=>toast(`Le croupier a mal compté ta monnaie (+${n} 🪙)`),700);
+  if(!quiet&&(first||Math.random()<.25))setTimeout(()=>bunny(pickLine(CR_CHANGE),'arrogant'),900);
 }
 /* ---------- partie du jour contre le croupier : plus haut ou plus bas ----------
    Un paquet de 52 cartes, l'as est la plus forte. Cinq cartes à deviner ; après chaque bonne réponse, on encaisse ou on continue.
@@ -3869,7 +3983,7 @@ function duelOpen(){
       <p class="du-rule">Du 2 au roi, puis l'as, le plus fort. Même valeur : on repioche. Une erreur et le pot est perdu.</p></div></div>`;
   document.body.appendChild(lb);
   const q=s=>lb.querySelector(s),fl=q('.du-fl'),box=q('.du-box'),wait=(ms,f)=>setTimeout(()=>{if(lb.isConnected)f()},ms);
-  const talk=k=>{const x=DU_LINES[k],p=x.l.length>1?x.l.filter(t=>t!==last):x.l;last=pickLine(p);
+  const talk=k=>{const x=DU_LINES[k],l=k==='deal'?x.l.concat(CR_DEAL[crLv()]||[]):x.l,p=l.length>1?l.filter(t=>t!==last):l;last=pickLine(p);
     const im=q('.demon img'),u=skinMoods()[x.m];if(im.getAttribute('src')!==u)im.src=u;q('.demon').className='demon m-'+x.m+(k==='sulk'?' boude':'');
     q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${last}`;if(x.m==='arrogant')laugh()};
   const back=()=>{fl.style.transition='none';fl.style.transform='';fl.className='du-fl';fl.innerHTML='<div class="du-bk"><img src="images/logo.webp" alt=""></div>';void fl.offsetWidth;fl.style.transition=''};
@@ -3934,7 +4048,7 @@ function duelOpen(){
 /* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
 const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
 const crProg=t=>{const a=crAch(t);return `${achFr(Math.min(a.n,a.p(HUB)))} / ${achFr(a.n)}`};
-const crRow=()=>`<div class="cr-grid">${CROUPIER.map(t=>{const ok=!!HUB.excl[t.id];return `<div class="ex${ok?' ok':''}" data-ex="${t.id}" title="${esc(t.desc)}"><img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" loading="lazy"><b>${ok?'🏅 ':'🔒 '}${esc(t.name)}</b>${ok?'Obtenue':crProg(t)}</div>`}).join('')}</div>`;
+const crRow=()=>`<div class="cr-grid">${crCards().map(t=>{const ok=!!HUB.excl[t.id];return `<div class="ex${ok?' ok':''}" data-ex="${t.id}" title="${esc(t.desc)}"><img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" loading="lazy"><b>${ok?'🏅 ':'🔒 '}${esc(t.name)}</b>${ok?'Obtenue':crProg(t)}</div>`}).join('')}</div>`;
 function achTile(a){
   const ok=!!HUB.hach[a.id];
   if(a.hide&&!ok)return `<div class="ha sec"><b>❓ ???</b><em>${achGift(a)}</em><span>Le croupier sait. Il ne dira rien.</span></div>`;
@@ -3948,7 +4062,7 @@ function hubAchCard(){
 }
 function hubAchHtml(){
   const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
-  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${CROUPIER.filter(t=>HUB.excl[t.id]).length} / ${CROUPIER.length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
+  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
     HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
@@ -3963,12 +4077,13 @@ function renderHub(){
       `<button class="blood" id="hubPact">✍️ Signer le pacte</button>`,'seducteur');
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
   }else if((()=>{const n=checkNews()||(HUB.news&&HUB.news[0]&&!HUB.newsSeen?HUB.news[0]:null);if(!n)return false;HUB.newsSeen=1;saveHub();say(`Psst… du nouveau est arrivé dans ma boutique !<br>${newsLines(n).join('<br>')}<br><span class="sub">Les nouveaux boosters se débloquent comme les autres : une clef ou des pièces.</span>`,'','heureux');return true})()){
+  }else if((()=>{if(crNew)crVisit();crNew=false;if(!crHold||Date.now()>crHold.t)return false;say(crHold.h,'',crHold.m);return true})()){
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
   else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
   else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat),'','charmant');
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
-  else if(HUB.coins<100&&!HUB.timer.charges)say(pickLine(DLINES.broke),'','triste');
-  else say(pickLine(DLINES.hello));
+  else if(HUB.coins<100&&!HUB.timer.charges)say(crBroke(),'','triste');
+  else{const x=crHello();say(x[0],'',x[1])}
   /* événements (accueil) ; échange, mystère et tournoi vont dans l'arrière-boutique */
   const box=[],back=[],miss=[];
   if(ev&&!HUB.gifts[td]&&GAME_IDS.some(gameOpen)){
@@ -4049,7 +4164,7 @@ function renderHub(){
       if(k&&sel.value!==k){sel.value=k;sel.dispatchEvent(new Event('change'))}
       setTimeout(()=>{const cost=C.multiCost;
         if(S.coins<cost){toast(`Le démon secoue la tête : il te manque ${cost-S.coins} 🪙`);return}
-        S.coins-=cost;save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})},80);
+        S.coins-=cost;crChange(cost);save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})},80);
     }));
   });
   $('hub').querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{
@@ -4149,7 +4264,7 @@ function hubSetPage(p){
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===p));
 }
 $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{const p=b.dataset.hp;if(p===hubPage)return;hubSetPage(p);
-  if(p==='back')say(document.querySelector('[data-tourn]')?'Le tournoi du samedi t\'attend, et mon sac à mystères aussi. Alors, petite âme, on joue ?':'Bienvenue derrière le comptoir. Ici, on joue aux cartes, on échange tes doublons, on pioche à l\'aveugle… et le samedi, on se bat.','','calcul');
+  if(p==='back')say(document.querySelector('[data-tourn]')?'Le tournoi du samedi t\'attend, et mon sac à mystères aussi. Alors, petite âme, on joue ?':crLv()>3?'Assieds-toi où tu veux. Non, pas là. Là, c\'est… non. Ailleurs. Alors, on joue ?':'Bienvenue derrière le comptoir. Ici, on joue aux cartes, on échange tes doublons, on pioche à l\'aveugle… et le samedi, on se bat.','','calcul');
   else renderHub();
   window.scrollTo({top:0,behavior:'smooth'})});
 /* ---------- notification : ce qu'il y a à réclamer ---------- */
@@ -4252,7 +4367,7 @@ function runTourney(g){
 $('hubDaily').onclick=()=>{
   if(HUB.lastDaily===todayStr())return;
   const c=GCFG(GAME_IDS[0]);HUB.lastDaily=todayStr();HUB.dailyN=(HUB.dailyN||0)+1;HUB.coins+=c.daily;saveHub();
-  toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);dailyKey();renderHub();say('Voilà ta ration du jour. Reviens demain… tu reviendras, je le sais.','','seducteur');
+  toast(`Le démon te glisse ${c.daily} 🪙`);beep([523,659,784]);dailyKey();renderHub();{const x=crDaily();say(x[0],'',x[1])};
 };
 $('demonImg').onclick=petDemon;
 $('btnHub').onclick=showHub;
