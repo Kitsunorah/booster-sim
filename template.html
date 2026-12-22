@@ -35,22 +35,18 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 .hidden{display:none!important}
 
 /* ----- pack ----- */
-#stage{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.pack{width:190px;height:290px;border-radius:12px;cursor:pointer;position:relative;background:linear-gradient(160deg,var(--pc1,#3b2a8f),var(--pc2,#a03dc9));box-shadow:0 18px 50px #0009,inset 0 0 0 2px #ffffff30;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:14px;transition:transform .2s;animation:float 3s ease-in-out infinite;overflow:hidden}
-.pack:hover{transform:scale(1.05) rotate(-1.5deg)}
+#stage{position:relative;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.pack{width:190px;height:290px;border-radius:12px;cursor:pointer;position:relative;background:linear-gradient(160deg,var(--pc1,#3b2a8f),var(--pc2,#a03dc9));box-shadow:0 18px 50px #0009,inset 0 0 0 2px #ffffff30;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding:14px;transition:transform .2s;overflow:hidden}
 .pack .art{position:absolute;left:10px;right:10px;top:22px;height:52%;border-radius:8px;background-size:200%;background-position:50% 22%;background-repeat:no-repeat;box-shadow:inset 0 0 0 2px #fff4,0 6px 18px #0007}
 .pack .txt{position:relative;background:linear-gradient(transparent,#000a 40%);margin:0 -14px -14px;padding:26px 12px 14px}
 .pack small{opacity:.9;letter-spacing:2px;font-size:10px;display:block}.pack strong{font-size:14px;margin:6px 0;text-shadow:0 2px 8px #000;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
 .pack::before,.pack::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#ffffff66 0 6px,transparent 6px 12px);z-index:2}
 .pack::before{top:0}.pack::after{bottom:0}
-.pack.tear{animation:tear .7s forwards}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes tear{30%{transform:scale(1.15) rotate(3deg)}60%{transform:scale(1.2) rotate(-3deg);filter:brightness(2)}100%{transform:scale(1.6);opacity:0;filter:brightness(4)}}
 .hint{color:#c3c8da;text-shadow:0 1px 3px #000,0 0 8px #000;font-size:14px;text-align:center;max-width:620px}
 .god-banner{font-weight:800;letter-spacing:2px;color:#111;background:linear-gradient(90deg,#ffd25a,#fff3b0,#ff9a3c,#ffd25a);padding:6px 18px;border-radius:99px;box-shadow:0 0 24px #ffd25aaa;animation:pop .7s}
 
 /* ----- cartes ----- */
-#cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;max-width:1150px}
+#cards{display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center;align-items:center;max-width:1150px}
 .card{--cw:var(--cw0);width:var(--cw);aspect-ratio:var(--ar);perspective:900px;cursor:pointer;position:relative;transition:transform .12s ease-out}
 .card.tilting{z-index:8;transition:transform .05s}
 .card .inner{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
@@ -341,8 +337,6 @@ header{padding-top:max(0px,env(safe-area-inset-top))}
 #dayBar.hidden{display:none!important}
 .boxprog{display:flex;gap:12px;align-items:center;justify-content:center;margin:0 auto 10px;max-width:420px;font-size:13px;color:var(--dim)}
 .boxprog .bar{flex:1;margin:0}
-.packin{animation:packin .45s ease-out both}
-@keyframes packin{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 .boxanim{display:flex;flex-direction:column;align-items:center;padding:24px 0 8px}
 .bx{position:relative;width:250px;height:190px;margin-top:70px}
 .bx-body{position:absolute;inset:34px 0 0;border-radius:6px 6px 12px 12px;background:linear-gradient(160deg,var(--rr),var(--bg2));box-shadow:0 18px 50px #0009,inset 0 0 0 2px #ffffff30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;gap:6px;color:#fff;text-shadow:0 2px 8px #000}
@@ -366,6 +360,51 @@ body[data-back=stars] .face.back{background:radial-gradient(circle at 20% 25%,#f
 body[data-back=waves] .face.back{background:repeating-radial-gradient(circle at 50% 120%,#1b6a8a 0 10px,#0f3f58 10px 20px)}
 body[data-back=check] .face.back{background:conic-gradient(#7a1f3a 25%,#2b0c16 0 50%,#7a1f3a 0 75%,#2b0c16 0) 0 0/28px 28px}
 body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76a 40%,#a77c14 60%,#ffe9a3)}
+
+/* ===================== le comptoir du croupier : le booster et les cartes sont posés sur son tapis =====================
+   Bord, lanterne et bougies découpés dans le décor de la boutique (gen_comptoir.py) ; le bord suit la tenue du jour comme le décor.
+   #stage ne doit pas créer de contexte d'empilement (ni z-index, ni transform) : pendant le suspense, la carte passe au-dessus de l'ombre #dim. */
+body[data-skin]{--bord:url(images/comptoir/bord-base.webp)}
+body[data-skin=noel]{--bord:url(images/comptoir/bord-noel.webp)}
+body[data-skin=nouvelan]{--bord:url(images/comptoir/bord-nouvelan.webp)}
+#s_open{overflow-x:clip}
+#table{position:relative;max-width:1150px;margin:80px auto 24px}
+#stage{padding:39px 17px 24px}
+.t-felt{position:absolute;inset:0 0 68px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom:0;border-radius:20px 20px 0 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,#7d1f39,#5a142b 55%,#38091a);
+ box-shadow:0 -4px 22px #0008,inset 0 0 0 2px #c99a4699,inset 0 14px 30px #0007,inset 0 0 60px #0006}
+body[data-theme=amoled] .t-felt{background:radial-gradient(ellipse at 50% 45%,#2a0a15,#12040a 70%)}
+.t-bord{height:68px;background:#2b1710 var(--bord,none) center/auto 100%;border-radius:0 0 10px 10px;box-shadow:0 22px 40px #000a}
+.t-prop{position:absolute;z-index:1;pointer-events:none}
+.t-prop img{display:block;width:100%;height:auto}
+.t-lan{right:34px;top:-84px;width:54px}.t-lan img{filter:drop-shadow(0 6px 5px #0009)}
+.t-can{left:40px;top:-34px;width:34px}.t-can.b{left:84px;top:-21px;width:28px}
+.t-can .fl{position:absolute;left:17%;bottom:102%;width:64%;transform-origin:50% 100%;animation:flIdle 2.6s ease-in-out infinite}
+.t-can.b .fl{animation-delay:-1.1s;animation-duration:3.1s}
+.t-can::before,.t-lan::before{content:"";position:absolute;z-index:-1;left:50%;top:-6px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(closest-side,#ffb84a66,#ff9a2e22 50%,transparent);animation:lum 3.4s ease-in-out infinite}
+.t-lan::before{top:60%}
+.t-lum{position:absolute;inset:0 0 68px;pointer-events:none;border-radius:20px 20px 0 0;background:radial-gradient(circle at calc(100% - 60px) 10px,#ffbe5c66,#ff9c3a22 170px,transparent 380px),radial-gradient(circle at 74px 10px,#ffbe5c44,transparent 240px);animation:lum 3.4s ease-in-out infinite}
+@keyframes lum{0%,100%{opacity:.9}35%{opacity:1}60%{opacity:.8}}
+@keyframes flIdle{0%,100%{transform:none}30%{transform:scale(.96,1.06) skewX(1.5deg)}65%{transform:scale(1.03,.95) skewX(-2deg)}}
+/* une belle carte approche : les flammes se couchent ; pendant le suspense, la pièce s'assombrit */
+@keyframes flWild{0%,100%{transform:skewX(-14deg) scale(1.05,.78)}22%{transform:skewX(11deg) scale(.9,1.12)}41%{transform:skewX(-20deg) scale(1.1,.6)}63%{transform:skewX(6deg) scale(.92,1.05)}82%{transform:skewX(17deg) scale(1.06,.68)}}
+@keyframes lumWild{0%,100%{opacity:.75}18%{opacity:.35}34%{opacity:.85}52%{opacity:.25}70%{opacity:.7}86%{opacity:.4}}
+#table.near .fl,body[data-room] #table .fl{animation:flWild .62s linear infinite}
+#table.near .t-can.b .fl,body[data-room] #table .t-can.b .fl{animation-duration:.51s}
+#table.near .t-lum,#table.near .t-prop::before,body[data-room] #table .t-lum,body[data-room] #table .t-prop::before{animation:lumWild .9s linear infinite}
+#dim{position:fixed;inset:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(circle at 50% 50%,#0a0408cc,#040103)}
+body[data-room=rr] #dim{opacity:.5}body[data-room=top] #dim{opacity:.86}body[data-view=hub] #dim{opacity:0}
+body[data-room=rr] #bunny{filter:brightness(.7)}body[data-room=top] #bunny{filter:brightness(.4)}
+#stage .card.charge-top,#stage .card.charge-rr{z-index:26}
+/* le booster posé à plat, puis déchiré */
+#stage .pack{transform:rotate(-2deg);touch-action:pan-y;-webkit-user-select:none;user-select:none;outline-offset:6px}
+#stage .pack img{-webkit-user-drag:none}
+#stage .pack:not(.img){box-shadow:0 8px 16px #000a,inset 0 0 0 2px #ffffff30}
+#stage .pack.img{width:172px}#stage .pack.img img{filter:drop-shadow(0 7px 9px #000b)}
+@media(hover:hover){#stage .pack:not(.tear):hover{transform:translateY(-7px) rotate(0) scale(1.04)}#stage .pack.img:not(.tear):hover img{filter:drop-shadow(0 18px 18px #000a)}}
+#stage .pack.rip{position:absolute;margin:0;z-index:2;pointer-events:none}
+@media(max-width:640px){#table{margin:58px -4px 20px}#stage{padding:30px 8px 18px}.t-felt{border-width:6px;border-radius:16px 16px 0 0}.t-felt,.t-lum{inset:0 0 46px}.t-bord{height:46px}.t-lan{width:40px;right:20px;top:-64px}.t-can{width:26px;left:20px;top:-27px}.t-can.b{width:21px;left:54px;top:-17px}}
+@media(prefers-reduced-motion:reduce){#table .fl,#table .t-lum,#table .t-prop::before{animation:none!important}}
 
 /* ===================== HUB : la boutique du démon lièvre ===================== */
 #hub{display:none}
@@ -649,7 +688,9 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <section id="s_open">
     <div class="panel hidden" id="dayBar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between"></div>
     <div class="panel chase hidden" id="chaseBar"></div>
-    <div id="stage"></div>
+    <div id="table"><div class="t-felt" aria-hidden="true"></div><div class="t-lum" id="tLum" aria-hidden="true"></div><div class="t-prop t-can" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-can b" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-lan" aria-hidden="true"><img src="images/comptoir/lanterne.webp" width="194" height="410" alt=""></div>
+      <div id="stage"></div><div class="t-bord" aria-hidden="true"></div></div>
+    <div id="dim" aria-hidden="true"></div>
     <div class="panel hidden" id="boxPanel"><h3 id="boxTitle">Bilan</h3><div class="hits" id="boxHits"></div><div class="opt-sub" id="boxTally" style="margin-top:10px"></div></div>
     <div class="panel"><h3>Dernières belles cartes</h3><div class="hits" id="log"><span class="stats">Rien pour l'instant…</span></div></div>
     <div class="panel" id="missionsPanel"></div>
@@ -1755,6 +1796,18 @@ function beep(freqs,dur=.12,vol=.08){
       const t=ac.currentTime+i*dur*.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*2);
       o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur*2)})}catch(e){}
 }
+/* bruits du comptoir (souffle filtré, aucun fichier) : carte qui se pose sur le feutre, booster qui glisse, sachet qui se déchire */
+let nzBuf=null;
+function noise(type,freq,dur,vol,at=0,q=.7){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(!nzBuf){nzBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nzBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;s.buffer=nzBuf;f.type=type;f.frequency.value=freq;f.Q.value=q;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.2);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random()*.5,dur+.05)}catch(e){}
+}
+const sndFelt=()=>noise('lowpass',620+Math.random()*260,.1,.2),sndSlide=d=>noise('bandpass',900,d,.13);
+const sndTear=d=>{noise('highpass',2600,d*.7,.09);for(let i=0;i<7;i++)noise('bandpass',2200+Math.random()*2600,.035,.16,i*d*.09+Math.random()*.02,1.5)};
 const SND={c:[330],u:[392],r:[440,554],rr:[523,659,784],top:[523,659,784,1047,1319]};
 const RISE={rr:[392,494,587],top:[262,330,392,523,659,784,1047]};
 $('btnMute').onclick=()=>{muted=!muted;$('btnMute').textContent=muted?'🔇':'🔊';if(muted)ambStop()};
@@ -2131,7 +2184,7 @@ function genPack0(k){
 }
 
 function resetStage(){
-  epoch++;revealNextFn=null;
+  epoch++;revealNextFn=null;laid=null;stage.onclick=null;stage.style.minHeight='';$('table').classList.remove('near');
   queue=[];qi=0;boxHits=[];boxAll=[];cur=null;$('boxPanel').classList.add('hidden');
   const k=sel.value,set=G.SETS[k];
   updBtns();renderDayBar();
@@ -2158,14 +2211,76 @@ function resetStage(){
     $('pendGo').onclick=()=>pendRestore();updStats();return;
   }
   G.mountPack(k);
-  $('pack').onclick=()=>startOpen(1);
+  readyPack(()=>startOpen(1));slideIn($('pack'));
   {const bd=document.createElement('button');bd.className='stage-buy';bd.textContent=labels().box;bd.onclick=e=>{e.stopPropagation();buyDisplay()};stage.appendChild(bd)}
   updStats();
 }
+/* ---------- le comptoir : booster glissé, déchiré, cartes distribuées ---------- */
+let laid=null,tornAt=0,layN=0;                              // laid : déchire le booster déjà payé qui attend sur le tapis
+const CALM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LAY_LINES=[['Tiens. Il a glissé tout seul, je n\'y suis pour rien.','arrogant'],['À toi l\'honneur. Déchire-le proprement, c\'est du beau feutre.','charmant'],['Je l\'ai choisi les yeux fermés. Enfin, presque.','seducteur'],['Celui-ci me chauffait la patte. Prends-le.','calcul'],['Encore un ? Je te le pose là. Doucement.','heureux']];
+function readyPack(open){                                    // clic, Entrée, ou geste de déchirure (glisser en travers du sachet)
+  const pk=$('pack');if(!pk)return;let x=null;
+  pk.tabIndex=0;pk.setAttribute('role','button');pk.setAttribute('aria-label','Ouvrir le booster');
+  pk.onclick=e=>{e.stopPropagation();open()};pk.ondragstart=()=>false;
+  pk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  pk.onpointerdown=e=>{x=e.clientX};pk.onpointerleave=pk.onpointerup=pk.onpointercancel=()=>{x=null};
+  pk.onpointermove=e=>{if(x!==null&&Math.abs(e.clientX-x)>40){x=null;open()}};
+}
+function slideIn(pk,ms=480){
+  if(!pk||!pk.animate||CALM())return;
+  pk.animate([{transform:'translateY(-170px) rotate(10deg) scale(.8)',opacity:0},{opacity:1,offset:.3}],{duration:ms,easing:'cubic-bezier(.16,.8,.3,1)'});
+}
+function tearPack(pk,done,ms=460){
+  if(pk.classList.contains('tear'))return;
+  pk.classList.add('tear');tornAt=Date.now();beep([200,150],.1,.04);sndTear(ms/1000);
+  if(!pk.animate||CALM()){setTimeout(done,150);return}
+  pk.getAnimations().forEach(a=>a.cancel());
+  const cut=Array.from({length:19},(_,i)=>`${i*100/18}% ${(11+(i%2?1.8:0)+Math.random()*1.2).toFixed(1)}%`),top=pk.cloneNode(true);
+  top.removeAttribute('id');top.classList.add('rip');Object.assign(top.style,{left:pk.offsetLeft+'px',top:pk.offsetTop+'px',width:pk.offsetWidth+'px',height:pk.offsetHeight+'px',clipPath:`polygon(-10% -10%,110% -10%,${cut.slice().reverse().join(',')})`});
+  pk.style.clipPath=`polygon(${cut.join(',')},110% 115%,-10% 115%)`;stage.appendChild(top);
+  const o={duration:ms,easing:'ease-in',fill:'forwards'},a={transform:'rotate(-2deg)',filter:'brightness(1)',opacity:1},b={transform:'rotate(1.5deg) scale(1.07)',filter:'brightness(1.25)',offset:.35};
+  pk.animate([a,b,{transform:'rotate(-1deg) scale(1.09)',filter:'brightness(1.9)',opacity:1,offset:.7},{transform:'translateY(16px) scale(.94)',filter:'brightness(2.6)',opacity:0}],o);
+  top.animate([a,b,{transform:'translate(90px,-120px) rotate(52deg) scale(1)',filter:'brightness(1.3)',opacity:0}],o);
+  setTimeout(done,ms);
+}
+function layPack(auto){                                      // auto : boosters d'une display, il se déchire sans attendre
+  const ep=epoch;
+  revealNextFn=null;$('table').classList.remove('near');stage.style.minHeight=stage.offsetHeight+'px';   // même hauteur que les cartes d'avant : la page ne saute pas
+  G.mountPack(queue[qi].k);
+  if(queue.length>1)stage.insertAdjacentHTML('afterbegin',boxProg());
+  const h=stage.querySelector('.hint');if(h)h.textContent=auto?'':COARSE?'Touche le booster, ou glisse le doigt en travers pour le déchirer':'Clique sur le booster pour le déchirer';
+  const go=laid=()=>{
+    if(laid!==go)return;laid=null;stage.onclick=null;revealNextFn=null;
+    const pk=$('pack'),end=()=>{if(ep===epoch)showPack()};
+    if(pk)tearPack(pk,end,auto?300:460);else end();
+  };
+  stage.onclick=e=>{if(laid&&stage.contains(e.target))laid()};   // le clic du bouton qui vient de disparaître ne compte pas
+  revealNextFn=go;readyPack(go);
+  const pk=$('pack');slideIn(pk,auto?260:480);sndSlide(auto?.24:.4);
+  if(pk){pk.focus({preventScroll:true});const b=pk.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight)pk.scrollIntoView({block:'center',behavior:CALM()?'auto':'smooth'})}
+  if(auto)setTimeout(go,280);
+  else if(layN++%5===0){const l=bPick(LAY_LINES);bunny(l[0],l[1])}
+}
+const boxProg=()=>`<div class="boxprog"><span>📦 Pack ${qi+1} / ${queue.length}</span><div class="bar"><i style="width:${qi/queue.length*100}%"></i></div></div>`;
+function dealCards(els,ep){                                  // face cachée, une par une depuis le sachet
+  if(CALM()||!els.length||!els[0].animate)return;
+  const s=stage.getBoundingClientRect(),ox=s.left+s.width/2,oy=s.top+s.height/2,step=Math.min(55,520/els.length);
+  const at=els.map(el=>el.getBoundingClientRect());
+  els.forEach((el,i)=>{
+    const r=at[i],dx=ox-r.left-r.width/2,dy=oy-r.top-r.height/2;
+    el._deal=el.animate([{transform:`translate(${dx}px,${dy}px) rotate(${(Math.random()*50-25).toFixed(0)}deg) scale(.72)`,opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:330,delay:i*step,easing:'cubic-bezier(.2,.75,.3,1)',fill:'backwards'});
+    setTimeout(()=>{if(ep===epoch)sndFelt()},i*step+230);
+  });
+}
+/* la pièce s'assombrit tant qu'une carte est en suspense */
+const roomN={top:0,rr:0};
+function room(ch,d){roomN[ch]+=d;const v=roomN.top?'top':roomN.rr?'rr':'';if(v)document.body.dataset.room=v;else delete document.body.dataset.room}
 function startOpen(n,opts={}){
   const k=sel.value,set=G.SETS[k];if(!set||!set.openable){toast('Ce set n\'est pas un booster.');return}
   if(!setOpen(G.id,k)){toast('🔒 Ce booster est verrouillé');return}
   const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;
+  if(laid){laid();return}                                   // un booster déjà payé attend sur le tapis : on l'ouvre, sans rien dépenser
   const count=opts.count||(n===1?1:C.multi);
   if(opts.paid){}
   else if(S.econ){
@@ -2190,7 +2305,7 @@ function startOpen(n,opts={}){
   $('boxPanel').classList.add('hidden');
   const ep=epoch,pk=$('pack');
   if(count>1)boxIntro(count,ep);                                  // box / display : animation d'ouverture
-  else if(pk){pk.classList.add('tear');beep([200,150],.1,.06);setTimeout(()=>{if(ep===epoch)showPack()},650)}else showPack();
+  else if(pk)tearPack(pk,()=>{if(ep===epoch)showPack()});else layPack(false);
 }
 
 function grantCard(c,variant){
@@ -2231,8 +2346,8 @@ function showPack(){
   const banner=cur.isGodPack?'<div class="god-banner">✨ GOD PACK ! ✨</div>'
     :(cur.event?`<div class="god-banner ${EVT[cur.event][0]}">${EVT[cur.event][1]}</div>`:'');
   const pityBanner=cur.pity?'<div class="god-banner ev-pity">🍀 COMPTEUR DE MALCHANCE : carte top garantie !</div>':'';
-  const prog=queue.length>1?`<div class="boxprog"><span>📦 Pack ${qi+1} / ${queue.length}</span><div class="bar"><i style="width:${qi/queue.length*100}%"></i></div></div>`:'';
-  stage.innerHTML=`${prog}${banner}${pityBanner}<div id="cards" class="${queue.length>1?'packin':''}"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
+  const prog=queue.length>1?boxProg():'';
+  stage.innerHTML=`${prog}${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
   if(RES){}
   else if(cur.isGodPack){flash();S.godPacks=(S.godPacks||0)+1}
   else if(cur.event){
@@ -2271,6 +2386,7 @@ function showPack(){
     if(info.newBase||info.newVariant)el.insertAdjacentHTML('beforeend',`<span class="newtag">${variant?'NEW ★':'NEW'}</span>`);
     bunnyFlip(cur,item,info);
     save();updStats();renderLog();
+    near();
     if(flipped===cur.items.length)finish();
   };
   const chargeOf=item=>{
@@ -2282,10 +2398,10 @@ function showPack(){
   };
   const flip=(el,item)=>{
     if(ep!==epoch||el.classList.contains('flipped')||el.dataset.busy)return;
-    const ch=chargeOf(item);
-    if(ch){
+    const ch=chargeOf(item);if(el._deal){el._deal.cancel();el._deal=null}
+    if(ch){room(ch,1);
       el.dataset.busy=1;el.classList.add('charge-'+ch);beep(RISE[ch],.1,.07);haptic('charge');
-      setTimeout(()=>doFlip(el,item),ch==='top'?1300:500);
+      setTimeout(()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)},ch==='top'?1300:500);
     }else doFlip(el,item);
   };
   cur.items.forEach(item=>{
@@ -2300,6 +2416,8 @@ function showPack(){
     wrap.appendChild(el);
   });
   const els=[...wrap.children];
+  cur.items.forEach(it=>{it.near=Math.random()<(chargeOf(it)?.75:.08)});   // les bougies se trompent parfois : elles ne vendent jamais la mèche à coup sûr
+  function near(){const i=els.findIndex(e=>!e.classList.contains('flipped')&&!e.dataset.busy);$('table').classList.toggle('near',i>=0&&cur.items[i].near)}
   const bAll=document.createElement('button');bAll.textContent='Tout révéler';
   bAll.onclick=()=>{els.forEach((el,i)=>setTimeout(()=>flip(el,cur.items[i]),i*110))};
   const bNext=document.createElement('button');bNext.textContent='Retourner la suivante';
@@ -2311,6 +2429,7 @@ function showPack(){
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
+  stage.style.minHeight='';dealCards(els.filter(e=>!e.classList.contains('flipped')),ep);near();
   if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
   if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).find(c=>c.t==='top');if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
@@ -2322,7 +2441,7 @@ function showPack(){
     if(!more&&S.pending){S.pending=null;save()}
     bunnyEnd(cur);
     const b=document.createElement('button');b.className='main';
-    if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;showPack()}}
+    if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;layPack(true)}}
     else{
       b.textContent='Ouvrir un autre booster'+(S.econ?` (${C.packCost} 🪙)`:'');b.onclick=()=>startOpen(1);
       if(queue.length>1){S.boxes++;save();showBox()}
@@ -2637,7 +2756,7 @@ function refreshView(){
 }
 $('btnPack').onclick=()=>startOpen(1);
 $('btnBox').onclick=()=>buyDisplay();
-function buyDisplay(){if(S.econ)return askBuy(()=>startOpen(C.multi));const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}
+function buyDisplay(){if(laid){toast('Un booster t\'attend déjà sur le tapis : ouvre-le d\'abord');return}if(S.econ)return askBuy(()=>startOpen(C.multi));const k=sel.value,set=G.SETS[k];if(!set||!set.openable||!setOpen(G.id,k))return startOpen(C.multi);const pk0=$('pack');if(pk0&&pk0.classList.contains('tear'))return;const cost=C.multiCost;if(S.coins<cost){toast(`Il te manque ${cost-S.coins} 🪙 pour l'acheter`);return}
   askBuy(()=>{if(S.coins<cost)return;S.coins-=cost;crChange(cost);save();updStats();toast(`Le démon te tend une display (−${cost} 🪙)`);startOpen(2,{paid:true})})}
 /* confirmation avant d'acheter une display (Norah : achats par accident en enchaînant les ouvertures) */
 function askBuy(go){
@@ -3192,7 +3311,7 @@ function haptic(t,variant){
   so.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
   so.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-    if(revealNextFn&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<700)revealNextFn();
+    if(revealNextFn&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<700&&st>tornAt)revealNextFn();
   },{passive:true});
 })();
 $('optHaptic').checked=hapticOn();
@@ -3311,7 +3430,7 @@ function boxIntro(count,ep){
   stage.innerHTML=`<div class="boxanim"><div class="bx"><div class="bx-packs"><i></i><i></i><i></i></div><div class="bx-lid"></div><div class="bx-body"><small>${esc(G.short)}</small><b>${esc(set.name||set.n)}</b><small>${count} PACKS</small></div></div><div class="hint">Ouverture du box…</div></div>`;
   beep([180,140],.12,.08);
   setTimeout(()=>{if(ep!==epoch)return;const bx=stage.querySelector('.bx');if(bx)bx.classList.add('open');beep([392,523,659],.09)},450);
-  setTimeout(()=>{if(ep===epoch)showPack()},1650);
+  setTimeout(()=>{if(ep===epoch)layPack(true)},1650);
 }
 function boxExtras(){
   const tally={};boxAll.forEach(x=>{tally[x.card.t]=(tally[x.card.t]||0)+1});
