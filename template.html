@@ -132,7 +132,8 @@ body:has(#sgn) .flash{z-index:120}
 .tag-top{color:var(--gold)}.tag-rr{color:var(--rr)}.tag-r{color:var(--r)}.tag-u{color:var(--u)}
 .favmark{position:absolute;right:3px;top:2px;z-index:6;color:var(--gold);font-size:15px;text-shadow:0 0 4px #000}
 /* face cachée : pas d'étoile, elle dirait quelle carte attend dessous ; elle arrive une fois la carte retournée */
-.card>.favmark{transition:opacity .2s .35s}.card:not(.flipped)>.favmark{opacity:0;transition:none}
+.card>.favmark{transition:opacity .2s .35s}.card:not(.flipped)>.favmark{opacity:0;visibility:hidden;transition:none}
+.card:not(.flipped) .front{visibility:hidden}   /* ni lue par un lecteur d'écran, ni trouvée par Ctrl+F */
 .cnt{position:absolute;left:3px;top:3px;background:#000c;border-radius:99px;font-size:10px;padding:0 6px;z-index:6;font-weight:700}
 .price{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#000e;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:11px;padding:1px 8px;z-index:7;white-space:nowrap;font-weight:700}
 .price.no{border-color:#555;color:#777}
@@ -3220,7 +3221,9 @@ function showPack(){
     if(item.seen){const n=el.querySelector('.inner');n.style.transition='none';setTimeout(()=>n.style.transition='',60)}   // elle revient de sa mise en scène déjà retournée
     el.classList.add('flipped');flipped++;
     const t=c.t;beep(SND[t]);haptic(t,variant);
-    if(t==='top'){if(!item.seen)flash();S.tops++}
+    if(t==='top'){if(!item.seen)flash();S.tops++;
+      wkTouch();HUB.wk.top++;                               // seulement une fois retournée : sinon la boutique et les missions dévoilent la carte
+      if(!cur.isGodPack&&(c.sg||!cur.bigSg)){HUB.lastBig={nm:c.nm,g:G.id,god:false,at:Date.now()};if(c.sg)cur.bigSg=1}saveHub()}
     if(c.sg&&item.seen)toast(`✍️ Carte signée ! ${c.nm} (${c.r})`);
     else if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
     if(t==='top'||t==='rr'||variant){
@@ -3291,7 +3294,7 @@ function showPack(){
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
   stage.style.minHeight='';dealCards(els.filter(e=>!e.classList.contains('flipped')),ep);near();
   if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
-  if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).filter(c=>c.t==='top').sort((a,b)=>(b.sg||0)-(a.sg||0))[0];if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
+  if(!RES&&cur.isGodPack){HUB.lastBig={nm:cur.items[cur.items.length-1].card.nm,g:G.id,god:true,at:Date.now()};saveHub()}   // le God Pack est annoncé dès l'ouverture ; les autres belles cartes : dans doFlip
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
   function finish(){
