@@ -99,6 +99,31 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 .plume{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,#ffe9a8cc 49%,#fff 50%,#ffe9a8cc 51%,transparent 58%) no-repeat;background-size:300% 100%;animation:plume 1.5s .35s both ease-in-out}
 @keyframes plume{0%{background-position:110% 0}100%{background-position:-10% 0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.plume{display:none}}
+/* ===== carte signée : une scène rien qu'à elle (signScene) ===== */
+#sgn{position:fixed;inset:0;z-index:110;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+ --sw:min(74vw,350px,calc((100vh - 220px)*.716));}
+#sgn::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2a1016f2,#0d0508fa 55%,#040103);animation:sgIn .5s both}
+@keyframes sgIn{from{opacity:0}}
+#sgn.bye.bye::before,#sgn.bye.bye .sg-t,#sgn.bye.bye .sg-h,#sgn.bye.bye .sg-d{opacity:0;animation:none;transition:opacity .4s}
+#sgn .sg-w{position:relative;z-index:1}
+#sgn .card{--cw:var(--sw);cursor:pointer;animation:none}
+#sgn .card .inner{transition-duration:.8s}
+#sgn .face{border-radius:14px}#sgn:not(.fin) .card .face.front{box-shadow:0 0 0 1px #d9ab5566,0 0 26px #ffb84a33}
+#sgn .badge{font-size:14px;padding:2px 10px;right:9px;bottom:9px}#sgn .vbadge{font-size:12px;left:9px;bottom:9px}
+#sgn .sg-c{position:absolute;inset:0;width:100%;height:100%;z-index:9;border-radius:inherit;background:#12070a}
+#sgn .sg-h{position:absolute;inset:-34%;z-index:-1;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,#ffcf6a99,#ff9c3a33 52%,transparent)}
+#sgn.fin .sg-h{opacity:1;animation:sgHalo 1.1s ease-out,lum 3.4s 1.1s ease-in-out infinite}
+@keyframes sgHalo{0%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1.35)}100%{opacity:.9;transform:none}}
+#sgn .sg-q{position:absolute;left:0;top:0;z-index:12;width:46%;pointer-events:none;opacity:0;transform-origin:.7% 98.9%;filter:drop-shadow(-10px 16px 9px #000a);will-change:transform}
+#sgn .sg-d{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#sgn .sg-t{position:relative;z-index:3;text-align:center;min-height:116px;padding:0 14px;opacity:0;transform:translateY(12px)}
+#sgn.fin .sg-t{opacity:1;transform:none;transition:opacity .7s .35s,transform .7s .35s}
+#sgn .sg-t small{display:block;letter-spacing:5px;text-transform:uppercase;font-size:12px;color:#d9ab55}
+#sgn .sg-t b{display:block;margin:5px 0 3px;font:italic 700 clamp(20px,3.4vw,30px)/1.2 Georgia,'Times New Roman',serif;color:#ffe9b0;text-shadow:0 0 22px #ffb84a99}
+#sgn .sg-t span{display:block;font-size:13px;color:#cdb58c}
+#sgn .sg-t i{display:block;margin-top:9px;font-size:13px;color:#a58f70}
+body:has(#sgn) .flash{z-index:120}
+@media(prefers-reduced-motion:reduce){#sgn::before,#sgn *{animation:none!important;transition:none!important}}
 @keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px) rotate(-1.5deg)}40%{transform:translate(3px,-2px) rotate(1.5deg)}60%{transform:translate(-2px,2px)}80%{transform:translate(2px,-1px) rotate(1deg)}}
 @keyframes auraT{from{box-shadow:0 0 0 0 #ffd25a00}to{box-shadow:0 0 60px 18px #ffd25acc}}
 @keyframes auraR{from{box-shadow:0 0 0 0 #b57cff00}to{box-shadow:0 0 36px 10px #b57cffcc}}
@@ -497,17 +522,26 @@ body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
 body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
 body[data-skin=velvet]{--decor:url(images/boutique-velvet-pc.webp)}
 @media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}}
+/* lumière selon l'heure (LUM) : --dpc et --dtel = décor repeint de la tenue, posés par lumSync ; sans data-lum, c'est la nuit d'origine */
+body[data-skin][data-lum]{--decor:var(--dpc)}
+@media(orientation:portrait){body[data-skin][data-lum]{--decor:var(--dtel)}}
 /* Velvet Room : tapis et halo du croupier en bleu, comme le décor */
 body[data-skin=velvet]{--feutre:radial-gradient(ellipse at 50% 45%,#23409f,#172a72 55%,#0b1440)}body[data-skin=velvet] .demon{background:radial-gradient(closest-side,#5070e880,#2f3f8a4d 55%,transparent)}
 body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--voile),var(--decor,none) center/cover no-repeat}
+body.lum-fond::before{transition:background-image 2s linear}@media(prefers-reduced-motion:reduce){body.lum-fond::before{transition:none}}
 /* voile : léger dans la boutique, plus dense et teinté par la couleur du jeu (ou du thème choisi) autour des cartes ; le thème AMOLED garde son noir pur */
 body{--voile:linear-gradient(180deg,color-mix(in srgb,var(--bg) 58%,transparent),color-mix(in srgb,var(--bg) 74%,transparent))}
 body[data-view=hub]{--voile:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b071080)}
+/* une lueur descend des fenêtres : la bulle et la vitrine les cachent presque sur PC, c'est la pièce qui dit l'heure */
+body[data-view=hub][data-lum]{--voile:radial-gradient(ellipse 75% 95% at 50% 8%,var(--lueur),transparent),linear-gradient(180deg,#0b071040,#0b07100d 30%,#0b071033)}
+body[data-lum=aube]{--lueur:#ffb3b83d}body[data-lum=jour]{--lueur:#cfe6f53d}body[data-lum=couchant]{--lueur:#ff8a3d47}
+body[data-lum] .hub-scene{background:linear-gradient(180deg,color-mix(in srgb,var(--h-sc) 20%,transparent),color-mix(in srgb,var(--h-deep) 45%,transparent))}
+body[data-view=hub][data-tard]{--voile:linear-gradient(180deg,#0603099e,#06030973 30%,#060309b3)}
 body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 #hub{min-height:100vh;color:#f3e9ee;padding:18px 14px 60px}
 .hub-wrap{max-width:1180px;margin:0 auto}
 .hub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:var(--h-or)}
+.hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:var(--h-or);text-shadow:0 1px 6px #000b}
 .hub-top .sp{flex:1}
 .hub-pill{background:color-mix(in srgb,var(--h-deep) 85%,transparent);border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
@@ -540,7 +574,7 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .door .art img{width:100%;height:100%;object-fit:cover}.door .art.contain img{object-fit:contain;padding:6px}
 .hach{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}.hach .ha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-content:start;font-size:13px;line-height:1.35;padding:9px 11px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff14;color:#d9c7d0}
 .hach .ha b{font-size:14px;color:#f3e9ee}.hach .ha em{font-style:normal;color:#ffd25a;text-align:right;font-size:12px}.hach .ha>span{grid-column:1/-1}.hach .ha .bar{grid-column:1/-1;height:6px;margin:4px 0 0}.hach .ha.ok{background:#3a8f5a33;border-color:#6fd39a55}.hach .ha.sec{border-style:dashed;opacity:.75}.hach .ha.sec.ok{opacity:1;border-color:#ffd25a88;background:#ffd25a1a}.hach .ha i.ln{grid-column:1/-1;font:italic 13px/1.4 Georgia,serif;color:#f3d9e3}
-.cr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:12px;margin-top:10px}.cr-grid .ex:not(.ok) img{filter:grayscale(.6) brightness(.4) blur(2px)}@media(max-width:640px){.cr-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cr-grid .ex{font-size:11px}.cr-grid .ex b{font-size:11px}}
+.cr-grid{display:grid;grid-template-columns:repeat(5,minmax(0,170px));gap:12px;margin-top:10px}.cr-grid .ex:not(.ok) img{filter:grayscale(.6) brightness(.4) blur(2px)}@media(max-width:640px){.cr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cr-grid .ex{font-size:11px}.cr-grid .ex b{font-size:11px}}
 .trade-offer{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff12;font-size:14px}.trade-offer>span{min-width:0;overflow-wrap:anywhere}.trade-offer>button{flex-shrink:0}
 #tradeLB img{max-height:62vh;max-width:86vw;border-radius:14px;box-shadow:0 0 50px #ffd25a55;animation:promoIn .7s ease-out}
 .lockpanel{max-width:460px;margin:20px auto;text-align:center;background:#00000055;border:1px solid #ffffff22;border-radius:16px;padding:18px}
@@ -1098,9 +1132,11 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
         <select id="themeSel"><option value="auto">Assorti au croupier</option><option value="serie">Selon le jeu</option><option value="amoled">Noir pur</option><option value="ocean">Océan</option><option value="foret">Forêt</option><option value="rose">Rose</option></select>
         <span class="stats">Dos des cartes :</span>
         <select id="backSel"><option value="auto">Selon le jeu</option><option value="stars">Étoiles</option><option value="waves">Vagues</option><option value="check">Damier</option><option value="gold">Doré</option></select></div>
+      <div id="optLum"></div>
+      <div class="opt-sub" style="margin-bottom:12px">Aube, plein jour, couchant, nuit : le décor suit l'horloge de cet appareil et la saison. Rien ne te localise.</div>
       <div class="row" style="justify-content:flex-start"><button id="btnPre1">⬇ Précharger les images de ce set</button><button id="btnPreAll">⬇ Précharger tout le jeu</button></div>
       <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
-      <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
+      <div class="opt-sub" style="margin-top:6px">Le thème, la lumière et les dos de cartes sont propres à cet appareil.</div>
     </div>
     <div class="panel"><h3>🔔 Réserve pleine</h3>
       <label class="sw"><input type="checkbox" id="optBell"><span><b>Clochette</b><br><span class="opt-sub">Deux coups de clochette quand la réserve de boosters offerts vient de se remplir. Elle se tait si le son général est coupé.</span></span></label>
@@ -1147,12 +1183,17 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 </main>
 <footer id="foot"></footer>
 <div class="flash" id="flash"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- encre d'or des cartes signées : écart entre l'image et son flou, donc les traits fins (la signature d'abord) -->
+<filter id="orEncre" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8" result="b"/><feColorMatrix in="b" values="-1 0 0 0 1  0 -1 0 0 1  0 0 -1 0 1  0 0 0 0 1" result="n"/>
+<feComposite in="SourceGraphic" in2="n" operator="arithmetic" k2=".5" k3=".5" result="d"/>
+<feColorMatrix in="d" values="0 0 0 0 1  0 0 0 0 .66  0 0 0 0 .25  -2.7 -2.7 -1.1 0 2.9" result="s"/><feColorMatrix in="d" values="0 0 0 0 1  0 0 0 0 .7  0 0 0 0 .3  6 -5 -1 0 -.45" result="r"/><feColorMatrix in="d" values="0 0 0 0 1  0 0 0 0 .84  0 0 0 0 .45  5 5 -4 0 -3.25" result="j"/>
+<feMerge><feMergeNode in="s"/><feMergeNode in="r"/><feMergeNode in="j"/></feMerge></filter></svg>
 <div class="toasts" id="toasts"></div>
 <div id="lb" class="hidden">
   <button class="nav" id="lbPrev">‹</button>
   <div class="lbc" id="lbBox">
     <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
-    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbGr" class="hidden"></button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbGr" class="hidden"></button><button id="lbSign" class="hidden">✍️ Revoir la signature</button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
   </div>
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
@@ -2005,13 +2046,14 @@ function seaGain(n){
     if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>showPromo(s,true),1200)}});
   saveHub();
 }
-/* cartes du croupier : récompense des quatre succès communs les plus durs (champ card de HUB_ACH).
+/* cartes du croupier : récompense des cinq succès communs les plus durs (champ card de HUB_ACH).
    Images : images/promo/<id>.webp, à refaire avec gen_promo_art.py DOSSIER <id> quand une illustration arrive. */
 const CROUPIER=[
   {id:'croupier_tour',name:'Tour de table',desc:'Ouvrir un booster dans chacun des 16 jeux',cr:1,keys:0},
   {id:'croupier_touche',name:'Touche-à-tout',desc:'Terminer une collection exclusive dans 14 jeux',cr:1,keys:0},
   {id:'croupier_biblio',name:'Bibliothèque infernale',desc:'Posséder 10 000 cartes différentes, tous jeux confondus',cr:1,keys:0},
-  {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0}];
+  {id:'croupier_fidele',name:'Client fidèle',desc:'Récupérer 100 bonus du jour',cr:1,keys:0},
+  {id:'croupier_habitues',name:'La table des habitués',desc:'Faire deux fois affaire avec chacun des huit habitués',cr:1,keys:0}];
 const EXCL_ALL=()=>THEMES.concat(SEASONAL,crCards());
 function soulGain(n){HUB.soul=(+HUB.soul||0)+n;saveHub();const t=soulNext();if(t&&HUB.soul>=t.n&&!HUB.soulToast){HUB.soulToast=1;toast('📜 Un palier du contrat de l\'âme est atteint : va voir le démon');}}
 function soulPromo(title){                                       // carte promo au hasard d'un jeu débloqué qui en a
@@ -2829,6 +2871,7 @@ function showLB(){
   renderLBVariants(id);
   const fv=$('lbFav');fv.classList.toggle('hidden',!isOwnedBase(id));fv.textContent=S.fav[id]?'★ Favori (retirer)':'☆ Ajouter aux favoris';
   {const b=$('lbVit'),on=vitItems().some(x=>x.key===G.id+'|'+id);b.classList.toggle('hidden',!on&&!isOwnedBase(id));b.textContent=on?'🕯️ En vitrine (retirer)':'🕯️ Mettre en vitrine'}
+  $('lbSign').classList.toggle('hidden',!c.sg||!isOwnedBase(id));
   {const b=$('lbGr'),own=grQty(G.id,id,lbActiveVar)>0,e=own&&grOf(G.id,id,lbActiveVar),fee=grFee(c);b.classList.toggle('hidden',!own);b.textContent=e?`🔍 Note ${grFr(e.n)} / 10 · voir la coque`:`🔍 Faire expertiser · ${fee?fee+' 🪙':'offert'}`;
     if(e)$('lbCap').insertAdjacentHTML('beforeend',`<br><span class="grl">🏅 ${grFr(e.n)} / 10 · ${GR_NM(e.n)}</span>`)}
   const ch=$('lbChase'),isTarget=!!chaseGet(id);
@@ -2855,6 +2898,7 @@ $('lbSell').onclick=()=>{const c=lbList[lbI],t=lbSellTarget(c);if(!t)return;
   const val=sellValue(c,t.v);if(t.v)S.ownedVariants[c.id][t.v]--;else S.col[c.id]--;
   S.coins+=val;S.sold=(S.sold||0)+1;save();toast(`Doublon vendu : +${val} 🪙`);beep([523,659]);missionAdd('sell',1);updStats();checkAch();showLB();refreshView()};
 $('lbChase').onclick=()=>{const c=lbList[lbI];if(chaseGet(c.id))clearChase(c.id);else setChase(c);showLB()};
+$('lbSign').onclick=()=>signScene(lbList[lbI],lbActiveVar,$('lbWrap'));
 addTilt($('lbWrap'),false);
 document.addEventListener('keydown',e=>{
   if(!$('lb').classList.contains('hidden')){
@@ -3096,10 +3140,12 @@ function showPack(){
     if(ep!==epoch)return;
     const {card:c,variant}=item;
     el.classList.remove('charge-top','charge-rr','charge-sign');delete el.dataset.busy;
+    if(item.seen){const n=el.querySelector('.inner');n.style.transition='none';setTimeout(()=>n.style.transition='',60)}   // elle revient de sa mise en scène déjà retournée
     el.classList.add('flipped');flipped++;
     const t=c.t;beep(SND[t]);haptic(t,variant);
-    if(t==='top'){flash();S.tops++}
-    if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
+    if(t==='top'){if(!item.seen)flash();S.tops++}
+    if(c.sg&&item.seen)toast(`✍️ Carte signée ! ${c.nm} (${c.r})`);
+    else if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
     if(t==='top'||t==='rr'||variant){
       if(t==='top'||t==='rr')S.rrs++;
       S.log.unshift([c.code,c.nm,c.r,sel.value,variant||'']);
@@ -3137,7 +3183,8 @@ function showPack(){
     lazeFlip();const ch=chargeOf(item);if(el._deal){el._deal.cancel();el._deal=null}
     if(ch){room(ch,1);
       el.dataset.busy=1;el.classList.add('charge-'+ch);if(item.card.sg)el.classList.add('charge-sign');beep(RISE[item.card.sg?'sign':ch],item.card.sg?.16:.1,.07);haptic('charge');
-      setTimeout(()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)},item.card.sg?2500:ch==='top'?1300:500);
+      const reveal=()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)};
+      setTimeout(()=>{if(item.card.sg&&ep===epoch)signScene(item.card,item.variant,el,ok=>{item.seen=ok;reveal()});else reveal()},item.card.sg?2500:ch==='top'?1300:500);
     }else doFlip(el,item);
   };
   cur.items.forEach(item=>{
@@ -3149,7 +3196,7 @@ function showPack(){
         openLB(fl,fl.indexOf(item.card),flVars,false);
       }else flip(el,item);
     };
-    wrap.appendChild(el);
+    wrap.appendChild(el);if(item.card.sg)el.querySelectorAll('.front img').forEach(i=>i.loading='eager');   // prête pour sa mise en scène
   });
   const els=[...wrap.children];
   cur.items.forEach(it=>{it.near=Math.random()<(chargeOf(it)?.75:.08)});   // les bougies se trompent parfois : elles ne vendent jamais la mèche à coup sûr
@@ -3189,6 +3236,104 @@ function showPack(){
     checkAch();
     hubPackDone(cur);
   }
+}
+/* ---------- mise en scène d'une carte signée ----------
+   La carte quitte le tapis, se retourne toute noire, et la plume dorée y passe : sous la pointe, les vrais traits de la carte
+   (sa signature surtout) apparaissent à l'encre d'or (filtre #orEncre), puis les couleurs reviennent.
+   L'image vient d'un autre site : on peut la dessiner, jamais lire ses pixels ; il n'y a donc aucune position de signature en mémoire.
+   end(true) quand la scène a été vue, end(false) si l'image manque : la carte se retourne alors comme les autres belles cartes. */
+const NIB=[.007,.989],SG_LINES=[.13,.26,.39,.52,.64];     // pointe dans images/plume-or.webp ; hauteurs des lignes écrites
+{const p=new Image();p.src='images/plume-or.webp'}
+function signScene(c,variant,from,end=()=>{}){
+  if($('sgn')){end(false);return}
+  const url=G.imgs(c)[0],im=new Image();im.referrerPolicy='no-referrer';let go=0;
+  const start=ok=>{if(go)return;go=1;if(ok)signPlay(c,variant,from,im,end);else end(false)};
+  setTimeout(()=>start(false),2500);im.onerror=()=>start(false);im.onload=()=>start(true);if(url)im.src=url;else start(false);
+}
+function signPlay(c,variant,from,im,end){
+  const calm=CALM(),W=500,H=698,o=document.createElement('div'),back=document.activeElement;
+  o.id='sgn';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Carte signée : '+c.nm);
+  o.innerHTML=`<div class="sg-w"><div class="sg-h"></div><img class="sg-q" src="images/plume-or.webp" alt=""></div><canvas class="sg-d"></canvas>
+    <div class="sg-t"><small>Carte signée</small><b>${esc(c.nm)}</b><span>${esc(c.code)} · ${esc(c.r)}${variant?' · ★ '+esc(VLABEL[variant]||variant):''}</span><i>${COARSE?'Touche l\'écran':'Clique'} pour la reprendre</i></div>`;
+  const w=o.querySelector('.sg-w'),q=o.querySelector('.sg-q'),dc=o.querySelector('.sg-d'),el=cardEl(c,variant),cv=document.createElement('canvas');
+  el.querySelectorAll('.favmark').forEach(x=>x.remove());el.querySelectorAll('.front img').forEach(i=>i.loading='eager');w.insertBefore(el,q);document.body.appendChild(o);o.focus({preventScroll:true});
+  let phase='in',alive=true,raf=0;const T=[],at=(ms,f)=>T.push(setTimeout(()=>{if(alive)f()},ms));
+  const flight=()=>{const a=from&&from.isConnected?from.getBoundingClientRect():null,b=w.getBoundingClientRect();return a&&a.width&&b.width?`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`:'scale(.4)'};
+  function close(){
+    if(phase==='out')return;phase='out';o.classList.add('bye');o.style.pointerEvents='none';T.forEach(clearTimeout);
+    const fin=()=>{if(!alive)return;alive=false;if(from)from.style.visibility='';cancelAnimationFrame(raf);document.removeEventListener('keydown',key,true);o.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true});end(true)};
+    if(calm){fin();return}
+    sndSlide(.3);w.animate([{transform:'none'},{transform:flight()}],{duration:480,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});setTimeout(fin,500);
+  }
+  let ready=0;                                             // un clic trop rapide ne fait rien : on ne rate pas la scène par accident
+  const act=()=>{const n=performance.now();if(n<ready)return;if(phase==='write')bloom();else if(phase==='fin')close()};
+  const key=e=>{if(!['Enter',' ','Escape','Tab','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!/^(Tab|Arrow)/.test(e.key))act()};
+  document.addEventListener('keydown',key,true);o.onclick=e=>{e.stopPropagation();act()};
+  if(calm){el.classList.add('flipped');o.classList.add('fin');phase='fin';ready=performance.now()+500;beep(SND.sign,.13);return}
+
+  /* calques : or (la carte gravée), masque (où la plume est passée), braise (l'encre encore chaude) */
+  const mk=()=>{const k=document.createElement('canvas');k.width=W;k.height=H;return k},x=cv.getContext('2d'),or_=mk(),ma=mk(),br=mk(),tmp=mk();
+  const ox=or_.getContext('2d'),mx=ma.getContext('2d'),bx=br.getContext('2d'),tx=tmp.getContext('2d');
+  cv.width=W;cv.height=H;cv.className='sg-c';el.querySelector('.front').appendChild(cv);
+  if('filter' in ox)ox.filter='url(#orEncre)';             // navigateur sans filtre de canevas : la plume découvre directement les couleurs
+  ox.drawImage(im,0,0,W,H);ox.filter='none';
+  {const g=ox.createLinearGradient(0,H*.6,0,H*.76);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');ox.globalCompositeOperation='destination-in';ox.fillStyle=g;ox.fillRect(0,0,W,H)}   // le texte de règles ne s'encre pas
+  const dab=(k,X,Y,r,a,c='255,240,200')=>{const g=k.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(.5,`rgba(${c},${a*.7})`);g.addColorStop(1,`rgba(${c},0)`);k.fillStyle=g;k.fillRect(X-r,Y-r,2*r,2*r)};
+  const masked=(src,m)=>{tx.globalCompositeOperation='copy';tx.drawImage(src,0,0);tx.globalCompositeOperation='destination-in';tx.drawImage(m,0,0);return tmp};
+
+  /* l'écriture : des lignes de boucles, comme une main pressée, puis un long paraphe */
+  const LT=560,GAP=110,N=SG_LINES.length,TOT=N*(LT+GAP);
+  const wob=SG_LINES.map(()=>[3.5+Math.random()*2,26+Math.random()*14,Math.random()*6]);
+  const pen=t=>{const i=Math.min(N-1,Math.floor(t/(LT+GAP))),u=(t-i*(LT+GAP))/LT,[n,r,ph]=wob[i],last=i===N-1;
+    if(u<=1){const e=last?1-Math.pow(1-u,2):u,a=ph+e*n*6.283;return{down:1,x:W*(.09+.82*e)+(last?0:Math.cos(a)*r),y:H*SG_LINES[i]+(last?Math.sin(e*5)*16-e*22:Math.sin(a)*r*1.25)}}
+    const p=pen(i*(LT+GAP)+LT),z=i<N-1?pen((i+1)*(LT+GAP)):p,v=(u-1)*LT/GAP,k=v*v*(3-2*v);return{down:0,x:p.x+(z.x-p.x)*k,y:p.y+(z.y-p.y)*k-Math.sin(v*3.14)*30}};
+
+  /* poussière d'or, sur tout l'écran */
+  const D=[],dx=dc.getContext('2d');dc.width=innerWidth;dc.height=innerHeight;
+  const dust=(X,Y,n,v)=>{for(let i=0;i<n&&D.length<260;i++){const a=Math.random()*6.283,s=v*(.2+Math.random());D.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-v*.25,l:1,d:.5+Math.random()*1.1,r:.7+Math.random()*1.7})}};
+  const drawDust=dt=>{dx.clearRect(0,0,dc.width,dc.height);dx.globalCompositeOperation='lighter';
+    for(let i=D.length;i--;){const p=D[i];p.l-=dt/p.d;if(p.l<=0){D.splice(i,1);continue}p.vy+=70*dt;p.vx*=1-1.4*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      dx.globalAlpha=p.l*(.6+.4*Math.sin(p.l*30));dx.fillStyle=p.l>.6?'#fff3c8':'#ffc45a';dx.beginPath();dx.arc(p.x,p.y,p.r,0,6.283);dx.fill()}dx.globalAlpha=1};
+
+  let t=0,last=0,line=-1,lp=null,bt=-1,bp=null,pop=false;
+  const quill=(p,a)=>{const s=w.clientWidth/W,qw=q.clientWidth,qh=q.clientHeight;q.style.opacity=a;q.style.transform=`translate(${p.x*s-qw*NIB[0]}px,${p.y*s-qh*NIB[1]}px) rotate(${(p.x/W-.5)*16+Math.sin(p.y/19)*5-4}deg)`};
+  function bloom(){
+    if(phase!=='write')return;phase='bloom';bt=0;bp=lp||pen(t);pop=true;ready=performance.now()+1300;
+    beep(SND.sign,.13);bell();haptic('top');flash();o.classList.add('fin');
+    const s=cv.getBoundingClientRect();for(let i=0;i<7;i++)dust(s.left+s.width*Math.random(),s.top+s.height*(.1+Math.random()*.55),16,190);
+    q.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'70px -190px'}],{duration:650,easing:'ease-in',fill:'forwards'});
+    w.animate([{scale:1},{scale:1.07,offset:.3},{scale:1}],{duration:800,easing:'ease-out'});
+  }
+  function frame(now){
+    if(!alive)return;raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(phase==='write'){
+      const t0=t;t=Math.min(TOT,t+dt*1000);
+      for(let k=t0;k<=t;k+=6){const p=pen(k);lp=p;if(p.down){dab(mx,p.x,p.y,88,.13);dab(bx,p.x,p.y,34,.3)}}
+      const i=Math.floor(t/(LT+GAP));if(i!==line&&i<N){line=i;const fin=i===N-1;for(let k=0;k<(fin?1:4);k++)noise('bandpass',3000+Math.random()*1800,fin?.5:.13,fin?.07:.05,k*LT/4200,1.1);if(i%2===0)haptic('c')}
+      if(lp.down){const s=cv.getBoundingClientRect();if(Math.random()<.75)dust(s.left+lp.x*s.width/W,s.top+lp.y*s.height/H,1,46)}
+      quill(lp,Math.min(1,t/160));
+      if(t>=TOT-GAP)bloom();
+    }
+    bx.globalCompositeOperation='destination-out';bx.fillStyle=`rgba(0,0,0,${Math.min(1,dt*3.4)})`;bx.fillRect(0,0,W,H);bx.globalCompositeOperation='source-over';
+    x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#12070a';x.fillRect(0,0,W,H);
+    if(pop){mx.fillStyle=`rgba(255,240,200,${Math.min(1,dt*5)})`;mx.fillRect(0,0,W,H)}
+    x.drawImage(masked(or_,ma),0,0);x.globalCompositeOperation='lighter';x.drawImage(masked(or_,br),0,0);
+    if(phase==='write'&&lp&&lp.down){dab(x,lp.x,lp.y,30,.5,'255,150,30');dab(x,lp.x,lp.y,9,1)}
+    x.globalCompositeOperation='source-over';
+    if(bt>=0){                                             // les couleurs partent de la fin du paraphe et gagnent toute la carte
+      bt+=dt;const k=Math.min(1,bt/1.15),R=1+(1-Math.pow(1-k,2))*W*1.75;
+      tx.globalCompositeOperation='copy';tx.drawImage(im,0,0,W,H);tx.globalCompositeOperation='destination-in';
+      const g=tx.createRadialGradient(bp.x,bp.y,R*.55,bp.x,bp.y,R);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');tx.fillStyle=g;tx.fillRect(0,0,W,H);x.drawImage(tmp,0,0);
+      x.globalCompositeOperation='lighter';x.globalAlpha=Math.max(0,1-k)*.9;x.drawImage(or_,0,0);x.globalAlpha=1;
+      if(k>=1){phase='fin';cv.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>cv.remove();bt=-1;pop=false;x.globalCompositeOperation='source-over';x.drawImage(im,0,0,W,H);cancelAnimationFrame(raf);tail();return}
+    }
+    drawDust(dt);
+  }
+  const tail=()=>{let l=performance.now();const f=n=>{if(!alive)return;drawDust(Math.min(.05,(n-l)/1000));l=n;if(D.length)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+
+  w.animate([{transform:flight()},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,.8,.25,1)'});sndSlide(.45);if(from)from.style.visibility='hidden';   // la carte n'est plus sur le tapis
+  at(680,()=>{el.classList.add('flipped');sndPage()});
+  at(1450,()=>{phase='write';ready=performance.now()+500;raf=requestAnimationFrame(frame)});
 }
 /* ---------- Commentaires du lièvre en direct : grand croupier sur PC (au choix), petite tête pixel animée ailleurs ---------- */
 const BUNNY_PC=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
@@ -4746,6 +4891,7 @@ function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth
 /* humeurs et tenues du démon croupier (images/demon-*.webp, préparées par gen_mascotte.py).
    Tenue de saison : from/to = MM-JJ inclus, chaque année ; sans choix dans la garde-robe, la première qui couvre la date du jour est portée, sinon la tenue habituelle.
    Tenue à gagner : th = collections à thème (THEMES) à terminer, l = réplique quand il l'enfile, won = réplique quand elle est gagnée.
+   nolum = tenue sans décors de jour (voir LUM et gen_lumiere.py) : la boutique y reste de nuit.
    HUB.skin = choix de la garde-robe (absent : au fil des saisons, 'base' : tenue habituelle, sinon id d'une tenue gagnée) ; HUB.skinS = tenues gagnées déjà vues.
    moods = moodSet(préfixe), les 8 expressions de la tenue ; « charmant » est la pose de repos et remplace toute humeur absente. */
 const moodSet=b=>Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]));
@@ -4760,8 +4906,44 @@ const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to
 const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
 const skinNew=()=>SKINS.find(s=>skinWon(s)&&!(HUB.skinS||{})[s.id]);   // gagnée, pas encore vue dans la garde-robe
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
-const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor();musSync()}};   // décor assorti (CSS body[data-skin=…])
+const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor();musSync()}lumSync()};   // décor assorti (CSS body[data-skin=…])
+/* ---- lumière de la boutique : elle suit l'horloge de l'appareil ----
+   Seulement la date et l'heure : aucune localisation, aucune demande au réseau. Lever et coucher du soleil calculés pour le milieu de la France (LUM_LAT, LUM_MIDI), donc plus tôt l'hiver, plus tard l'été.
+   Décors : images/lumiere/<tenue>-<phase>-<pc|tel>.webp (gen_lumiere.py) ; la nuit = décor d'origine ; après minuit (data-tard), la pièce s'assombrit un peu.
+   Une tenue sans ces images (nolum dans SKINS) reste de nuit. Réglage de l'appareil : LUM_KEY (auto, ou une phase fixe). */
+const LUM_KEY='booster_sim_lumiere',LUM_LAT=47,LUM_MIDI=12.84;   // LUM_MIDI : midi au soleil, à l'heure d'hiver
+const LUM_NAMES={auto:'Suit l\'heure réelle',aube:'Toujours l\'aube',jour:'Toujours le jour',couchant:'Toujours le couchant',nuit:'Toujours la nuit'};
+const lumPref=()=>{const v=lsGet(LUM_KEY);return Object.hasOwn(LUM_NAMES,v||'')?v:'auto'};
+function lumSun(d){                                      // [lever, coucher] en heures de l'horloge
+  const y=d.getFullYear(),r=Math.PI/180,n=(Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,1))/864e5+1;
+  const dec=-23.44*Math.cos(2*Math.PI*(n+10)/365)*r,half=Math.acos(-Math.tan(LUM_LAT*r)*Math.tan(dec))/r/15+.1;
+  const off=[0,6].map(m=>new Date(y,m,1).getTimezoneOffset()),noon=LUM_MIDI+(d.getTimezoneOffset()<Math.max(...off)?1:0);
+  return [noon-half,noon+half];
+}
+function lumPhase(d=new Date()){
+  const h=d.getHours()+d.getMinutes()/60,[up,down]=lumSun(d);
+  return h<up-.6?'tard':h<up+.9?'aube':h<down-1?'jour':h<down+.5?'couchant':'nuit';
+}
+let lumWant='';                                          // décor demandé en dernier : une image arrivée trop tard est ignorée
+function lumSync(){
+  const b=document.body,p=lumPref(),ph=p==='auto'?lumPhase():p,s=skinNow(),day=!(ph==='nuit'||ph==='tard'||s&&s.nolum),key=day?(s?s.id:'base')+'-'+ph:'';
+  b.toggleAttribute('data-tard',ph==='tard');
+  if(key===lumWant)return;
+  const first=!lumWant&&!b.dataset.lumOk;lumWant=key;b.dataset.lumOk=1;
+  const off=()=>{delete b.dataset.lum;b.style.removeProperty('--dpc');b.style.removeProperty('--dtel')};
+  if(!key){off();return}
+  const u=f=>`images/lumiere/${key}-${f}.webp`;
+  const on=()=>{if(lumWant!==key)return;b.style.setProperty('--dpc',`url(${u('pc')})`);b.style.setProperty('--dtel',`url(${u('tel')})`);b.dataset.lum=ph};
+  const i=new Image();i.onload=on;i.onerror=()=>{if(lumWant===key){off();lumWant='?'}};   // hors ligne et jamais vue : la nuit, nouvel essai à la minute suivante
+  if(first)on();                                         // au démarrage : tout de suite, sans passer par la nuit
+  i.src=u(matchMedia('(orientation:portrait)').matches?'tel':'pc');
+}
+const lumCtl=()=>`<div class="row" style="justify-content:flex-start;margin:8px 0"><span class="stats">Lumière de la boutique :</span><select data-lumsel aria-label="Lumière de la boutique">${Object.entries(LUM_NAMES).map(([k,l])=>`<option value="${k}"${k===lumPref()?' selected':''}>${l}</option>`).join('')}</select></div>`;
+document.addEventListener('change',e=>{if(!e.target.matches('[data-lumsel]'))return;lsSet(LUM_KEY,e.target.value);document.querySelectorAll('[data-lumsel]').forEach(x=>x.value=e.target.value);lumSync()});
+$('optLum').innerHTML=lumCtl();
+setInterval(lumSync,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lumSync()});
 setDecor();
+setTimeout(()=>document.body.classList.add('lum-fond'),3000);   // fondu entre deux lumières, jamais au démarrage
 const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp'],bss:['images/games/bss.webp']};
 const skinLoad=()=>Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
 skinLoad();
@@ -4832,7 +5014,7 @@ function doTrade(g,t){
 /* Un succès est atteint quand p(HUB) >= n. rw = {coins,keys,prize (boosters reflet),card (id de CROUPIER)}.
    Les identifiants (id) sont enregistrés dans HUB.hach : ne pas les renommer, sinon la récompense serait donnée deux fois.
    hide:1 = succès caché, affiché « ??? » tant qu'il n'est pas trouvé. */
-const HACH_CATS=[['voyage','🧭 Voyager entre les jeux'],['coll','📚 Collectionner partout'],['luck','🎲 Chance et malchance'],['shop','🤝 Avec le croupier'],['tourn','🏆 Les samedis de tournoi'],['hidden','❓ Succès cachés']];
+const HACH_CATS=[['voyage','🧭 Voyager entre les jeux'],['coll','📚 Collectionner partout'],['luck','🎲 Chance et malchance'],['shop','🤝 Avec le croupier'],['visit','🔔 Les habitués au comptoir'],['tourn','🏆 Les samedis de tournoi'],['hidden','❓ Succès cachés']];
 const hubPlayed=()=>GAME_IDS.filter(g=>(SAVES[g].packs||0)>0).length;
 const hubUnlocked=()=>GAME_IDS.filter(g=>lockState().games[g]).length;
 const hubExclGames=()=>{const s=new Set();THEMES.forEach(t=>{if(HUB.excl[t.id])themeGames(t).forEach(g=>s.add(g))});return s.size};   // une collection commune (MLP) compte pour ses deux jeux
@@ -4846,6 +5028,10 @@ const hubKinds=()=>ALL_VARIANTS.filter(v=>GAME_IDS.some(g=>(SAVES[g].variantKind
 const hubTopGames=()=>GAME_IDS.filter(g=>(SAVES[g].tops||0)>0).length;
 const tournWon=r=>!!r&&(r.rank?r.rank===1:r.w>=4);         // anciens tournois : pas de classement, 4 victoires = 1re place
 const hubTournGames=h=>{const s=new Set();Object.values(h.tourn||{}).forEach(d=>Object.keys(d).forEach(g=>{if(tournWon(d[g]))s.add(g)}));return s.size};
+/* visites des habitués : une affaire compte dès qu'elle est jouée, même perdue (ok + ko) ; un refus ne compte pas */
+const visDeals=(h,id)=>{const v=h.vis||{};return ((v.ok||{})[id]||0)+((v.ko||{})[id]||0)};
+const visSum=(h,max)=>Object.keys(HABITUES).reduce((s,id)=>s+Math.min(max,visDeals(h,id)),0);
+const visOk=(h,id)=>((h.vis||{}).ok||{})[id]||0;
 const egg=k=>h=>(h.eggs&&h.eggs[k])?1:0;
 const HUB_ACH=[
   {id:'games2',cat:'voyage',nm:'Curiosité',ds:'Débloquer 2 jeux',n:2,p:hubUnlocked,rw:{coins:150}},
@@ -4877,6 +5063,20 @@ const HUB_ACH=[
   {id:'rich',cat:'shop',nm:'Trésorier',ds:'Avoir 3 000 pièces en même temps',n:3000,p:h=>h.coins,rw:{coins:100}},
   {id:'rich2',cat:'shop',nm:'Coffre-fort',ds:'Avoir 10 000 pièces en même temps',n:10000,p:h=>h.coins,rw:{coins:300}},
   {id:'keys5',cat:'shop',nm:'Trousseau',ds:'Avoir 5 clefs en même temps',n:5,p:h=>h.keys,rw:{coins:100}},
+  {id:'vis1',cat:'visit',nm:'Ding, la clochette',ds:'Faire une première affaire avec un habitué',n:1,p:h=>visSum(h,1/0),rw:{coins:50}},
+  {id:'vis10',cat:'visit',nm:'Bonne adresse I',ds:'Faire 10 affaires avec les habitués',n:10,p:h=>visSum(h,1/0),rw:{coins:200,keys:1}},
+  {id:'vis30',cat:'visit',nm:'Bonne adresse II',ds:'Faire 30 affaires avec les habitués',n:30,p:h=>visSum(h,1/0),rw:{coins:600,keys:2}},
+  {id:'visMeet',cat:'visit',nm:'Les présentations sont faites',ds:'Recevoir la visite de chacun des huit habitués',n:8,p:h=>Object.keys(HABITUES).filter(id=>((h.vis||{}).n||{})[id]).length,rw:{coins:300,keys:1}},
+  {id:'visAll',cat:'visit',nm:'La table des habitués',ds:'Faire deux fois affaire avec chacun des huit habitués',n:16,p:h=>visSum(h,2),rw:{coins:1500,card:'croupier_habitues'},mood:'heureux',
+    line:'Huit chaises, huit tasses, et pas une seule dispute. Je ne sais pas comment tu fais. Moi, il m\'a fallu un siècle et un extincteur.'},
+  {id:'visSouris',cat:'visit',hide:1,nm:'Trois pochettes',ds:'Conclure 3 échanges avec Pépin',n:3,p:h=>visOk(h,'souris'),rw:{coins:150},mood:'charmant',line:'Pépin a dit « bonjour » sans s\'excuser. À moi, il lui a fallu onze ans.'},
+  {id:'visRenard',cat:'visit',hide:1,nm:'Parole de Goupil',ds:'Acheter à Florimond une enveloppe qui ne valait rien',n:1,p:egg('vRenard'),rw:{coins:150},mood:'arrogant',line:'Je t\'avais dit de compter tes doigts. Tiens, j\'ai retrouvé ça dans sa poche. Il ne s\'en est pas encore aperçu.'},
+  {id:'visChatte',cat:'visit',hide:1,nm:'Digne des perles',ds:'Céder à Madame Onyx une carte de rareté maximale',n:1,p:egg('vChatte'),rw:{coins:150},mood:'surpris',line:'Elle a dit « merci ». Je l\'ai entendu. Il y a des témoins, et j\'ai noté l\'heure.'},
+  {id:'visBlaireau',cat:'visit',hide:1,nm:'La tournée des copains',ds:'Donner 3 lots de doublons à Barnabé',n:3,p:h=>visOk(h,'blaireau'),rw:{coins:150},mood:'heureux',line:'Toute sa tablée joue avec tes cartes, maintenant. Ils perdent tous. Ils sont ravis.'},
+  {id:'visSerpent',cat:'visit',hide:1,nm:'Erreur de calcul',ds:'Gagner contre Silas un pari à moins d\'une chance sur deux',n:1,p:egg('vSerpent'),rw:{coins:150},mood:'seducteur',line:'Silas a refait son calcul quatre fois. Puis il a cillé. Je garde ce souvenir pour les soirs difficiles.'},
+  {id:'visCorbeau',cat:'visit',hide:1,nm:'Croa menteur',ds:'Trouver la bonne carte de Jasper malgré un faux conseil',n:1,p:egg('vCorbeau'),rw:{coins:150},mood:'calcul',line:'Il t\'a menti, et tu ne l\'as pas cru. Tu progresses. Vérifie quand même tes poches.'},
+  {id:'visHibou',cat:'visit',hide:1,nm:'Note de bas de page',ds:'Terminer 3 études pour Anselme',n:3,p:h=>visOk(h,'hibou'),rw:{coins:150},mood:'triste',line:'Tu es citée page six cent douze, en bas, en petit. J\'ai lu les six cent onze autres pour vérifier. Ne me remercie pas.'},
+  {id:'visBiche',cat:'visit',hide:1,nm:'Quittes. Presque.',ds:'Rendre une faveur à Dame Églantine',n:1,p:egg('vBiche'),rw:{coins:150},mood:'calcul',line:'Tu lui as rendu sa faveur ? Bien. Très bien. Je dormirai mieux. Elle aussi, et c\'est ce qui m\'inquiète.'},
   {id:'tourn1',cat:'tourn',nm:'Premier tournoi',ds:'Participer à un tournoi local',n:1,p:h=>Object.values(h.tourn||{}).some(d=>Object.keys(d).length)?1:0,rw:{coins:50}},
   {id:'king1',cat:'tourn',nm:'Roi du samedi I',ds:'Gagner un tournoi',n:1,p:hubTournGames,rw:{coins:300,keys:1}},
   {id:'king5',cat:'tourn',nm:'Roi du samedi II',ds:'Gagner un tournoi avec 5 jeux différents',n:5,p:hubTournGames,rw:{coins:2000,keys:3}},
@@ -5739,7 +5939,7 @@ function achTile(a){
 }
 function hubAchHtml(){
   const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
-  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
+  return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des cinq plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
     HACH_CATS.map(([c,l])=>{const L=HUB_ACH.filter(a=>a.cat===c);return `<div class="hub-card"><h3>${l} — ${L.filter(a=>HUB.hach[a.id]).length} / ${L.length}</h3><div class="hach">${L.map(achTile).join('')}</div></div>`}).join('');
 }
 function renderHub(){
@@ -5864,7 +6064,7 @@ function hubSkinHtml(){
     return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ces ${ths.length} collections de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">Voir les collections</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
   }).join('');
   const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
-  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}<div class="sk-grid">${
+  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}${lumCtl()}<div class="sk-grid">${
     tile('auto','Au fil des saisons',(au?au.moods:MOODS).charmant,au?au.id:'',`<div class="sub">Il suit le calendrier : tenue habituelle, et tenues de fête à leurs dates.</div>${wear('auto','Suivre les saisons')}`,{on:sel==='auto',sel:'✓ Choisie'})
     }${tile('base','Tenue habituelle',MOODS.charmant,'','<div class="sub">Le gilet prune, toute l\'année, même pendant les fêtes.</div>'+wear('base'),{on:sel==='base'})}${won}${sea}</div></div>`;
 }
@@ -6260,7 +6460,7 @@ function tournCards(){                                   // arrière-boutique : 
   out.push(`<div class="hub-card pal"><h3>🏅 Palmarès du samedi</h3>${A.length?`<div class="pal-sum"><div><b>${A.length}</b>tournoi${A.length>1?'s':''}</div><div><b>🏆 ${c(1)}</b>victoire${c(1)>1?'s':''}</div><div><b>🥈 ${c(2)}</b>argent</div><div><b>🥉 ${c(3)}</b>bronze</div></div>
       <div class="pal-l">${A.slice(0,6).map(row).join('')}</div>${A.length>6?`<details><summary>Voir les ${A.length-6} plus anciens</summary><div class="pal-l">${A.slice(6).map(row).join('')}</div></details>`:''}`:'<div class="sub">Aucun tournoi joué pour l\'instant. Tes places, tes médailles et tes coupes s\'afficheront ici.</div>'}
     <h3 style="margin-top:18px">Les habitués</h3><div class="sub">Ils se dévoilent quand tu les affrontes, ou quand ils passent à la boutique. Retiens leurs manies, elles servent.</div>
-    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id],vn=(HUB.vis&&HUB.vis.n||{})[id]||0,vt=vn?`<span class="sub">Passages à la boutique : ${vn}</span>`:'';if(!h&&vn)return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Pas encore affronté au tournoi</span>${vt}</div></div>`;if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
+    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id],vn=(HUB.vis&&HUB.vis.n||{})[id]||0,vt=vn?`<span class="sub">Passages à la boutique : ${vn} · affaires : ${visDeals(HUB,id)}</span>`:'';if(!h&&vn)return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Pas encore affronté au tournoi</span>${vt}</div></div>`;if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
       const s=Object.entries(h.s||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${TV_ST[k].nm} ×${n}`).join(' · ');
       return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Toi ${h.w} – ${h.l} ${esc(H.nm.split(' ')[H.nm.startsWith('Madame')||H.nm.startsWith('Dame')?1:0])}</span>${s?`<span class="sub">Déjà vu : ${s}</span>`:''}${vt}</div></div>`}).join('')}</div></div>`);
   return out;
@@ -6268,7 +6468,7 @@ function tournCards(){                                   // arrière-boutique : 
 /* ---------- les habitués passent à la boutique ----------
    Un seul visiteur à la fois. Il arrive quand le joueur ouvre la boutique (donc jamais manqué), reste VISITS.stay heures, puis le suivant attend VISITS.gap heures.
    Refuser ou l'ignorer ne coûte rien. Ne partent que des doublons des boosters débloqués : jamais le dernier exemplaire, un favori, une carte en vitrine, un reflet ou une promo.
-   HUB.vis = {cur: visite en cours, next: prochaine arrivée au plus tôt, last: derniers venus, n: {id: visites}, ok: {id: affaires conclues}, due: 1 si une faveur est à rendre}.
+   HUB.vis = {cur: visite en cours, next: prochaine arrivée au plus tôt, last: derniers venus, n: {id: visites}, ok: {id: affaires conclues}, ko: {id: paris et jeux perdus}, due: 1 si une faveur est à rendre}.
    cur = {id, g: jeu, end: départ, said: annoncé par le croupier, …demande}. bet = pari ou commande de boosters en cours {n, i: ouverts, end: 'w' | 'l'} : le visiteur ne part plus une fois le résultat connu.
    Tout est enregistré AVANT l'animation : recharger la page ne rejoue rien. */
 const VISITS={min:8,stay:60,gap:[18,50],pay:3,cap:.85,bulk:8,env:{price:.8,top:.1,rr:.4},bet:100,edge:1.05,read:25};   // min : boosters ouverts avant la 1re visite ; pay : fois le prix de vente ; cap : part du prix d'achat à ne pas dépasser ; read : pièces par booster ouvert pour Anselme
@@ -6404,7 +6604,7 @@ function visOpen(){
   const cap=(x,t)=>`<b>${esc(x.nm)}</b>${rar(x)}${t?` · ${t}`:''}`;
   const take=id=>{if(have(id)<2)return false;sv.col[id]--;return true};
   const give=id=>{asGame(g,()=>{const x=K[id];grantCard(x,null);if(chaseGet(id))chaseHit(x,'visite')});if(S&&G.id===g)renderChaseBar()};
-  const seal=ok=>{const V=visState();if(ok)V.ok[c.id]=(V.ok[c.id]||0)+1;done=true;visGone();persist(g);if(S)updCoins();renderHubTimer();when('');q('.vi-cr').style.visibility='hidden'};   // la visite est finie et enregistrée
+  const seal=(ok,played)=>{const V=visState(),r=ok?V.ok:played?V.ko=V.ko||{}:null;if(r)r[c.id]=(r[c.id]||0)+1;done=true;visGone();persist(g);if(S)updCoins();renderHubTimer();when('');q('.vi-cr').style.visibility='hidden'};   // la visite est finie et enregistrée
   const bye=['Au revoir',()=>close(),'gold'];
   const no=['Non merci',()=>{seal(0);talk(pickLine(L.no));put();info('Aucune conséquence : un autre habitué passera un de ces jours.');acts(bye);beep([330,262])}];
   const sure=(t,y,f)=>{info(`<b>${t}</b>`);acts([y,f,'gold'],['Attends…',()=>main()])};   // toujours une confirmation avant de céder quoi que ce soit
@@ -6426,7 +6626,7 @@ function visOpen(){
       if(!D.some(x=>x.id===pick))pick=D.length?D[0].id:'';
       put(...D.map(x=>slot(x,cap(x,`×${have(x.id)}`)+`<em>${coins(visPrice(g,x))}</em>`,{cls:'opt'+(x.id===pick?' sel':''),lab:'Choisir '+x.nm,on:()=>{pick=x.id;lb.querySelectorAll('.vi-c.opt').forEach((d,i)=>d.classList.toggle('sel',D[i].id===pick));btn()}})));
       const btn=()=>{info(D.length?`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}, et paie trois fois le prix de la boutique. Tu gardes toujours un exemplaire.`:`Elle veut un doublon ${tl(c.t==='top'?['top']:['rr','top'])}. Tu n'en as pas à céder pour l'instant : elle attend.`);
-        acts([pick?`Vendre pour ${coins(visPrice(g,K[pick]))}`:'Vendre',()=>sure(`Céder ${nm(pick)} pour ${coins(visPrice(g,K[pick]))} ? Il t'en restera ${have(pick)-1}.`,'Vendre',()=>{const p=visPrice(g,K[pick]);if(!take(pick))return main();HUB.coins+=p;seal(1);talk(pickLine(L.ok));put();info(`<b class="big">+${coins(p)}</b>`);acts(bye);coinsRain(22);beep(SND.rr)}),'gold',!pick],no)};btn();
+        acts([pick?`Vendre pour ${coins(visPrice(g,K[pick]))}`:'Vendre',()=>sure(`Céder ${nm(pick)} pour ${coins(visPrice(g,K[pick]))} ? Il t'en restera ${have(pick)-1}.`,'Vendre',()=>{const p=visPrice(g,K[pick]);if(!take(pick))return main();HUB.coins+=p;if(K[pick].t==='top')setEgg('vChatte');seal(1);talk(pickLine(L.ok));put();info(`<b class="big">+${coins(p)}</b>`);acts(bye);coinsRain(22);beep(SND.rr)}),'gold',!pick],no)};btn();
     },
     renard(){
       const e=VISITS.env,pc=x=>Math.round(x*100)+' %';
@@ -6435,7 +6635,7 @@ function visOpen(){
       acts([`Acheter ${coins(c.price)}`,()=>sure(`Risquer ${coins(c.price)} ? Une fois sur deux, l'enveloppe ne vaut rien.`,'Je prends le risque',()=>{
         if(HUB.coins<c.price)return main();
         const r=Math.random(),T=visMiss(g,'top'),R=visMiss(g,'rr'),t=r<e.top?'top':r<e.top+e.rr?'rr':'',w=t==='top'&&T.length?rnd(T):t&&(R.length||T.length)?rnd(R.length?R:T):null,D=visDup(g,['c','u']),id=(w||D[0]||rnd([...visIds(g)].map(i=>K[i]).filter(x=>x.t==='c'))).id;
-        HUB.coins-=c.price;give(id);seal(1);acts();info('');talk('…');d.classList.add('open');beep([196,220,247,262],.12,.05);
+        HUB.coins-=c.price;give(id);if(!w)setEgg('vRenard');seal(1);acts();info('');talk('…');d.classList.add('open');beep([196,220,247,262],.12,.05);
         wait(900,()=>{const s=slot(K[id],cap(K[id],w?'nouvelle carte':`tu en as ${have(id)}`),{down:1,cls:'got'});put(s);wait(750,()=>{s.el.classList.add('flipped');talk(pickLine(w?L.ok:L.bad));beep(w?SND[K[id].t]:[220,185,147]);acts(bye)})});
       }),'gold',HUB.coins<c.price],no);
       if(HUB.coins<c.price)q('.vi-t').insertAdjacentHTML('beforeend',`<div>Il te manque ${coins(c.price-HUB.coins)}.</div>`);
@@ -6468,7 +6668,7 @@ function visOpen(){
         acts(['Tenir le pari',()=>sure(`Miser ${coins(c.stake)} ? Si tu perds, elles sont à lui.`,'Pari tenu',()=>{if(HUB.coins<c.stake)return main();HUB.coins-=c.stake;c.bet={i:0,end:''};c.end=Date.now()+7*864e5;saveHub();if(S)updCoins();renderHubTimer();beep([262,247,233]);talk(pickLine(L.go));main(1)}),'gold',HUB.coins<c.stake],no);return}
       if(!b.end){info(`${pips()}<div>Il te faut ${what}. Tu gagnes ${coins(c.pay)}.</div>`);acts(['Ouvrir ces boosters',goOpen,'gold'],['Plus tard',()=>close()]);return}
       const w=b.end==='w';talk(pickLine(w?L.ok:L.bad));info(`${pips()}<b class="big">${w?'+'+coins(c.pay):'Pari perdu'}</b>`);
-      acts([w?'Empocher':'Bien joué, Silas',()=>{if(w){HUB.coins+=c.pay;coinsRain(26);beep(SND.rr)}seal(w);acts(bye)},'gold']);
+      acts([w?'Empocher':'Bien joué, Silas',()=>{if(w){HUB.coins+=c.pay;coinsRain(26);beep(SND.rr);if(c.p<50)setEgg('vSerpent')}seal(w,1);acts(bye)},'gold']);
     },
     hibou(){
       const b=c.bet;put(packPic());
@@ -6480,7 +6680,7 @@ function visOpen(){
       if(c.back){
         const m=visDup(g,['r'])[0];put(m&&slot(m,cap(m,`tu en as ${have(m.id)}`)));
         info(m?`Elle t'avait fait un cadeau. Aujourd'hui, elle aimerait ce doublon. Tu peux refuser.`:`Elle aimerait un doublon ${tl('r')}. Tu n'en as pas à céder pour l'instant : elle attend.`);
-        acts(['Lui offrir',()=>sure(`Offrir ${nm(m.id)} ? Il t'en restera ${have(m.id)-1}.`,'De bon cœur',()=>{if(!take(m.id))return main();visState().due=0;HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (Dame Églantine)'});seal(1);talk(pickLine(L.ok2));put();info('<b class="big">Un booster reflet !</b><div>Il t\'attend sous la vitrine, dans tes lots.</div>');acts(bye);beep(SND.rr)}),'gold',!m],
+        acts(['Lui offrir',()=>sure(`Offrir ${nm(m.id)} ? Il t'en restera ${have(m.id)-1}.`,'De bon cœur',()=>{if(!take(m.id))return main();visState().due=0;setEgg('vBiche');HUB.prizes.push({g,k:null,n:1,reflet:true,label:'Booster reflet (Dame Églantine)'});seal(1);talk(pickLine(L.ok2));put();info('<b class="big">Un booster reflet !</b><div>Il t\'attend sous la vitrine, dans tes lots.</div>');acts(bye);beep(SND.rr)}),'gold',!m],
           ['Pas cette fois',()=>{visState().due=0;no[1]()}]);return}
       const env=document.createElement('div');env.className='vi-env gift';env.innerHTML='<span class="jar-seal">É</span>';put(env);
       info(`Une carte ${tl('r')} qui te manque, sans rien demander. Pour l'instant.`);
@@ -6491,7 +6691,7 @@ function visOpen(){
     talk(pickLine(L.tip).replace('POS',viPos[c.tip]));info('<b>Choisis une carte.</b>');acts();when('');
     const N=[0,1,2].map(i=>{const id=i===c.good?c.win:i===c.midAt?c.mid:'';return slot(id?K[id]:null,`<b>${['Gauche','Milieu','Droite'][i]}</b>`,{down:1,cls:'opt',lab:'Retourner '+viPos[i],on:()=>flip(i)})});
     put(...N);
-    const flip=i=>{if(done)return;const id=i===c.good?c.win:i===c.midAt?c.mid:'';if(id)give(id);seal(i===c.good);
+    const flip=i=>{if(done)return;const id=i===c.good?c.win:i===c.midAt?c.mid:'';if(id)give(id);if(i===c.good&&c.tip!==c.good)setEgg('vCorbeau');seal(i===c.good,1);
       N.forEach(d=>d.classList.remove('opt'));N[i].classList.add('sel');info('');beep([262,294,330],.1,.05);
       wait(500,()=>{N[i].el.classList.add('flipped');if(id)N[i].querySelector('.vi-l').innerHTML=cap(K[id],'nouvelle carte');talk(pickLine(i===c.good?L.ok:id?L.mid:L.bad));beep(id?SND[K[id].t]:[220,185,147]);
         wait(900,()=>{N.forEach((d,j)=>{if(j!==i){d.el.classList.add('flipped');d.classList.add('off')}});acts(bye)})})};
