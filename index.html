@@ -522,17 +522,26 @@ body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
 body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
 body[data-skin=velvet]{--decor:url(images/boutique-velvet-pc.webp)}
 @media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}}
+/* lumière selon l'heure (LUM) : --dpc et --dtel = décor repeint de la tenue, posés par lumSync ; sans data-lum, c'est la nuit d'origine */
+body[data-skin][data-lum]{--decor:var(--dpc)}
+@media(orientation:portrait){body[data-skin][data-lum]{--decor:var(--dtel)}}
 /* Velvet Room : tapis et halo du croupier en bleu, comme le décor */
 body[data-skin=velvet]{--feutre:radial-gradient(ellipse at 50% 45%,#23409f,#172a72 55%,#0b1440)}body[data-skin=velvet] .demon{background:radial-gradient(closest-side,#5070e880,#2f3f8a4d 55%,transparent)}
 body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--voile),var(--decor,none) center/cover no-repeat}
+body.lum-fond::before{transition:background-image 2s linear}@media(prefers-reduced-motion:reduce){body.lum-fond::before{transition:none}}
 /* voile : léger dans la boutique, plus dense et teinté par la couleur du jeu (ou du thème choisi) autour des cartes ; le thème AMOLED garde son noir pur */
 body{--voile:linear-gradient(180deg,color-mix(in srgb,var(--bg) 58%,transparent),color-mix(in srgb,var(--bg) 74%,transparent))}
 body[data-view=hub]{--voile:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b071080)}
+/* une lueur descend des fenêtres : la bulle et la vitrine les cachent presque sur PC, c'est la pièce qui dit l'heure */
+body[data-view=hub][data-lum]{--voile:radial-gradient(ellipse 75% 95% at 50% 8%,var(--lueur),transparent),linear-gradient(180deg,#0b071040,#0b07100d 30%,#0b071033)}
+body[data-lum=aube]{--lueur:#ffb3b83d}body[data-lum=jour]{--lueur:#cfe6f53d}body[data-lum=couchant]{--lueur:#ff8a3d47}
+body[data-lum] .hub-scene{background:linear-gradient(180deg,color-mix(in srgb,var(--h-sc) 20%,transparent),color-mix(in srgb,var(--h-deep) 45%,transparent))}
+body[data-view=hub][data-tard]{--voile:linear-gradient(180deg,#0603099e,#06030973 30%,#060309b3)}
 body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 #hub{min-height:100vh;color:#f3e9ee;padding:18px 14px 60px}
 .hub-wrap{max-width:1180px;margin:0 auto}
 .hub-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:var(--h-or)}
+.hub-top h1{font:700 26px/1.1 Georgia,'Times New Roman',serif;margin:0;letter-spacing:.5px;color:var(--h-or);text-shadow:0 1px 6px #000b}
 .hub-top .sp{flex:1}
 .hub-pill{background:color-mix(in srgb,var(--h-deep) 85%,transparent);border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
@@ -1076,9 +1085,11 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
         <select id="themeSel"><option value="auto">Assorti au croupier</option><option value="serie">Selon le jeu</option><option value="amoled">Noir pur</option><option value="ocean">Océan</option><option value="foret">Forêt</option><option value="rose">Rose</option></select>
         <span class="stats">Dos des cartes :</span>
         <select id="backSel"><option value="auto">Selon le jeu</option><option value="stars">Étoiles</option><option value="waves">Vagues</option><option value="check">Damier</option><option value="gold">Doré</option></select></div>
+      <div id="optLum"></div>
+      <div class="opt-sub" style="margin-bottom:12px">Aube, plein jour, couchant, nuit : le décor suit l'horloge de cet appareil et la saison. Rien ne te localise.</div>
       <div class="row" style="justify-content:flex-start"><button id="btnPre1">⬇ Précharger les images de ce set</button><button id="btnPreAll">⬇ Précharger tout le jeu</button></div>
       <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
-      <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
+      <div class="opt-sub" style="margin-top:6px">Le thème, la lumière et les dos de cartes sont propres à cet appareil.</div>
     </div>
     <div class="panel"><h3>🔔 Réserve pleine</h3>
       <label class="sw"><input type="checkbox" id="optBell"><span><b>Clochette</b><br><span class="opt-sub">Deux coups de clochette quand la réserve de boosters offerts vient de se remplir. Elle se tait si le son général est coupé.</span></span></label>
@@ -4829,6 +4840,7 @@ function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth
 /* humeurs et tenues du démon croupier (images/demon-*.webp, préparées par gen_mascotte.py).
    Tenue de saison : from/to = MM-JJ inclus, chaque année ; sans choix dans la garde-robe, la première qui couvre la date du jour est portée, sinon la tenue habituelle.
    Tenue à gagner : th = collections à thème (THEMES) à terminer, l = réplique quand il l'enfile, won = réplique quand elle est gagnée.
+   nolum = tenue sans décors de jour (voir LUM et gen_lumiere.py) : la boutique y reste de nuit.
    HUB.skin = choix de la garde-robe (absent : au fil des saisons, 'base' : tenue habituelle, sinon id d'une tenue gagnée) ; HUB.skinS = tenues gagnées déjà vues.
    moods = moodSet(préfixe), les 8 expressions de la tenue ; « charmant » est la pose de repos et remplace toute humeur absente. */
 const moodSet=b=>Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]));
@@ -4843,8 +4855,44 @@ const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to
 const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
 const skinNew=()=>SKINS.find(s=>skinWon(s)&&!(HUB.skinS||{})[s.id]);   // gagnée, pas encore vue dans la garde-robe
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
-const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor();musSync()}};   // décor assorti (CSS body[data-skin=…])
+const setDecor=()=>{const s=skinNow(),id=s?s.id:'';if(document.body.dataset.skin!==id){document.body.dataset.skin=id;barColor();musSync()}lumSync()};   // décor assorti (CSS body[data-skin=…])
+/* ---- lumière de la boutique : elle suit l'horloge de l'appareil ----
+   Seulement la date et l'heure : aucune localisation, aucune demande au réseau. Lever et coucher du soleil calculés pour le milieu de la France (LUM_LAT, LUM_MIDI), donc plus tôt l'hiver, plus tard l'été.
+   Décors : images/lumiere/<tenue>-<phase>-<pc|tel>.webp (gen_lumiere.py) ; la nuit = décor d'origine ; après minuit (data-tard), la pièce s'assombrit un peu.
+   Une tenue sans ces images (nolum dans SKINS) reste de nuit. Réglage de l'appareil : LUM_KEY (auto, ou une phase fixe). */
+const LUM_KEY='booster_sim_lumiere',LUM_LAT=47,LUM_MIDI=12.84;   // LUM_MIDI : midi au soleil, à l'heure d'hiver
+const LUM_NAMES={auto:'Suit l\'heure réelle',aube:'Toujours l\'aube',jour:'Toujours le jour',couchant:'Toujours le couchant',nuit:'Toujours la nuit'};
+const lumPref=()=>{const v=lsGet(LUM_KEY);return Object.hasOwn(LUM_NAMES,v||'')?v:'auto'};
+function lumSun(d){                                      // [lever, coucher] en heures de l'horloge
+  const y=d.getFullYear(),r=Math.PI/180,n=(Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,1))/864e5+1;
+  const dec=-23.44*Math.cos(2*Math.PI*(n+10)/365)*r,half=Math.acos(-Math.tan(LUM_LAT*r)*Math.tan(dec))/r/15+.1;
+  const off=[0,6].map(m=>new Date(y,m,1).getTimezoneOffset()),noon=LUM_MIDI+(d.getTimezoneOffset()<Math.max(...off)?1:0);
+  return [noon-half,noon+half];
+}
+function lumPhase(d=new Date()){
+  const h=d.getHours()+d.getMinutes()/60,[up,down]=lumSun(d);
+  return h<up-.6?'tard':h<up+.9?'aube':h<down-1?'jour':h<down+.5?'couchant':'nuit';
+}
+let lumWant='';                                          // décor demandé en dernier : une image arrivée trop tard est ignorée
+function lumSync(){
+  const b=document.body,p=lumPref(),ph=p==='auto'?lumPhase():p,s=skinNow(),day=!(ph==='nuit'||ph==='tard'||s&&s.nolum),key=day?(s?s.id:'base')+'-'+ph:'';
+  b.toggleAttribute('data-tard',ph==='tard');
+  if(key===lumWant)return;
+  const first=!lumWant&&!b.dataset.lumOk;lumWant=key;b.dataset.lumOk=1;
+  const off=()=>{delete b.dataset.lum;b.style.removeProperty('--dpc');b.style.removeProperty('--dtel')};
+  if(!key){off();return}
+  const u=f=>`images/lumiere/${key}-${f}.webp`;
+  const on=()=>{if(lumWant!==key)return;b.style.setProperty('--dpc',`url(${u('pc')})`);b.style.setProperty('--dtel',`url(${u('tel')})`);b.dataset.lum=ph};
+  const i=new Image();i.onload=on;i.onerror=()=>{if(lumWant===key){off();lumWant='?'}};   // hors ligne et jamais vue : la nuit, nouvel essai à la minute suivante
+  if(first)on();                                         // au démarrage : tout de suite, sans passer par la nuit
+  i.src=u(matchMedia('(orientation:portrait)').matches?'tel':'pc');
+}
+const lumCtl=()=>`<div class="row" style="justify-content:flex-start;margin:8px 0"><span class="stats">Lumière de la boutique :</span><select data-lumsel aria-label="Lumière de la boutique">${Object.entries(LUM_NAMES).map(([k,l])=>`<option value="${k}"${k===lumPref()?' selected':''}>${l}</option>`).join('')}</select></div>`;
+document.addEventListener('change',e=>{if(!e.target.matches('[data-lumsel]'))return;lsSet(LUM_KEY,e.target.value);document.querySelectorAll('[data-lumsel]').forEach(x=>x.value=e.target.value);lumSync()});
+$('optLum').innerHTML=lumCtl();
+setInterval(lumSync,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)lumSync()});
 setDecor();
+setTimeout(()=>document.body.classList.add('lum-fond'),3000);   // fondu entre deux lumières, jamais au démarrage
 const GAME_ART={ws:['images/games/ws.webp',1],mlp:['images/games/mlp.webp'],kc:['images/games/kc.webp',1],rb:['images/games/rb.webp'],lc:['images/games/lc.webp'],ff:['images/games/ff.webp'],swu:['images/games/swu.webp'],op:['images/games/op.webp'],dg:['images/games/dg.webp'],ga:['images/games/ga.webp'],fw:['images/games/fw.webp'],ua:['images/games/ua.webp'],gd:['images/games/gd.webp'],sve:['images/games/sve.webp'],vg:['images/games/vg.webp'],bss:['images/games/bss.webp']};
 const skinLoad=()=>Object.values(skinMoods()).forEach(u=>{const i=new Image();i.src=u});
 skinLoad();
@@ -5739,7 +5787,7 @@ function hubSkinHtml(){
     return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ces ${ths.length} collections de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">Voir les collections</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
   }).join('');
   const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
-  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}<div class="sk-grid">${
+  return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}${lumCtl()}<div class="sk-grid">${
     tile('auto','Au fil des saisons',(au?au.moods:MOODS).charmant,au?au.id:'',`<div class="sub">Il suit le calendrier : tenue habituelle, et tenues de fête à leurs dates.</div>${wear('auto','Suivre les saisons')}`,{on:sel==='auto',sel:'✓ Choisie'})
     }${tile('base','Tenue habituelle',MOODS.charmant,'','<div class="sub">Le gilet prune, toute l\'année, même pendant les fêtes.</div>'+wear('base'),{on:sel==='base'})}${won}${sea}</div></div>`;
 }
