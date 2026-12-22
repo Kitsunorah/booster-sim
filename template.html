@@ -555,15 +555,15 @@ body.hdr-min header #gswWrap,body.hdr-min header .brk{display:none}
 #notif .x{margin-left:auto;background:none;border:0;color:#fff3d6aa;font-size:16px;min-height:0;cursor:pointer}
 body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .hub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;order:0}
-#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene,#hub[data-page=ach] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+#hub[data-page=back] .hub-scene,#hub[data-page=soul] .hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 #hubColl .hub-card{margin-top:14px}#hubColl .hub-card:first-child{margin-top:0}
 @media(max-width:640px){#notif{padding:5px 10px;gap:6px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#notif>span:nth-child(2){display:none}#notif .it{white-space:nowrap;font-size:12px;padding:4px 9px}#notif .x{margin-left:4px}
   .coll-sum div{flex-basis:28%;padding:6px}.coll-sum b{font-size:16px}#hub[data-page=back] .demon{max-width:160px}.hub-nav button{padding:7px 12px;font-size:14px}}
 .hub-nav button{border-radius:99px;padding:8px 16px;background:#140a14d9;border:1px solid #ffffff2a;color:#f3e9ee;font-weight:600}
 .hub-nav button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent}
 .hub-nav button .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:#c8264f;color:#fff;font-size:12px}
-#hub[data-page=coll] .hub-scene,#hub[data-page=coll] #hubBanner,#hub[data-page=miss] .hub-scene,#hub[data-page=miss] #hubBanner,#hub[data-page=cal] .hub-scene,#hub[data-page=cal] #hubBanner{display:none}
-#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub[data-page=soul] #hubBanner{display:none}#hub:not([data-page=ach]) #hubAch{display:none}#hub[data-page=ach] #hubBanner{display:none}#hubAch{margin-top:14px}#hubAch .hub-card{margin-bottom:14px}#demonImg{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#hub[data-page=coll] .hub-scene,#hub[data-page=miss] .hub-scene,#hub[data-page=ach] .hub-scene,#hub[data-page=cal] .hub-scene,#hub:not([data-page=cal]) #hubBanner{display:none}
+#hub:not([data-page=miss]) #hubMiss{display:none}#hub:not([data-page=soul]) #hubSoul{display:none}#hub:not([data-page=ach]) #hubAch{display:none}#hubAch .hub-card{margin-bottom:14px}#demonImg{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #hubSoul{margin-top:14px}.soul-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .soul-gauge{position:relative;height:16px;border-radius:99px;background:#0008;border:1px solid #8a1c3c;margin:14px 0 6px}.soul-gauge i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#7a0f2c,#c8264f,#ffd25a)}
 .soul-gauge .sm{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#ffffff55}.soul-gauge .sm.ok{background:#ffd25a}.soul-gauge .sm.rdy{background:#fff;box-shadow:0 0 8px #fff}
@@ -696,6 +696,39 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .vt.near .fl{animation:flWild .62s linear infinite}.vt.near .vt-lum{animation:lumWild .9s linear infinite}
 .vt .t-bord{height:46px;margin:0 -9px;border-radius:0 0 10px 10px;box-shadow:0 14px 26px #0009}
 .vt-none{position:relative;z-index:6;padding:20px 12px 34px;text-align:center;color:#ecd2c0;font:16px/1.5 Georgia,serif}.vt-none button{margin-top:12px}
+/* ===================== jauges verticales de l'accueil : contrat de l'âme, et événement saisonnier quand il y en a un (renderJars) ===================== */
+.hub-scene{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto}
+#hubJars{display:flex;gap:12px;align-self:stretch;min-height:330px}
+#hubJars:empty,#hub:not([data-page=home]) #hubJars{display:none}
+.jar{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:74px}
+#hub .jar-b{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;min-height:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:14px}
+#hub .jar-b:focus-visible{outline:3px solid #ffd25a;outline-offset:3px}
+.jar-top{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:72px;margin-bottom:-9px}
+.jar-top img{height:72px;width:auto;border-radius:5px;border:1px solid #d9b25a;box-shadow:0 4px 12px #000b;filter:brightness(.55);transition:filter .3s,transform .2s}
+.jar.ok .jar-top img{filter:none;box-shadow:0 0 18px #ffd25a99}
+.jar-seal{width:56px;height:56px;border-radius:47% 53% 51% 49%/52% 48% 53% 47%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 30%,#ec5470,#a8163a 48%,#5c0a20);box-shadow:0 4px 10px #000a,inset 0 0 0 5px #7a0f2c66,inset 0 2px 3px #ffffff55;font:700 21px/1 Georgia,serif;color:#ffe3c2;text-shadow:0 1px 2px #3a0010;transition:transform .2s}
+.jar-seal small{font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.3px}
+.jar-b:hover .jar-top img,.jar-b:hover .jar-seal{transform:translateY(-3px) rotate(-3deg)}
+.jar-tube{position:relative;flex:1;width:38px;min-height:120px;border-radius:9px 9px 20px 20px;overflow:hidden;background:linear-gradient(90deg,#ffffff26,#0b0308b3 24%,#0b0308cc 70%,#ffffff1f);border:2px solid #c99a46;border-top-width:5px;box-shadow:0 8px 20px #000a,inset 0 0 14px #000c}
+.jar-tube::after{content:"";position:absolute;z-index:3;left:6px;top:8px;bottom:14px;width:5px;border-radius:9px;background:linear-gradient(180deg,#ffffff80,#ffffff1f 60%,#ffffff47)}
+.jar-tube .gr{position:absolute;z-index:2;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#ffe9c44d calc(10% - 1px) 10%);-webkit-mask-image:linear-gradient(270deg,#000 9px,transparent 9px);mask-image:linear-gradient(270deg,#000 9px,transparent 9px)}
+.jar-liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff5a78,#c8264f 26px,#6d0b26);box-shadow:0 0 16px #ff3d6e88;transition:height 1.5s cubic-bezier(.25,.8,.3,1)}
+.jar-liq::before{content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:8px;border-radius:50%;background:#ff9aad;opacity:.85;animation:jarSl 3.6s ease-in-out infinite}
+.jar.sea .jar-liq{background:linear-gradient(180deg,#ffe08a,#e0453a 30px,#8a1626 65%,#1f5a3c);box-shadow:0 0 16px #ffd25a77}.jar.sea .jar-liq::before{background:#fff3c4}
+.jar.ok .jar-liq{background:linear-gradient(180deg,#fff0b0,#ffd25a 30px,#b87a14)}
+.jar-liq b{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffffff80;opacity:0;animation:jarBub 4.2s ease-in infinite}.jar-liq b:nth-child(1){left:42%}.jar-liq b:nth-child(2){left:62%;width:4px;height:4px;animation-delay:-1.5s;animation-duration:5.4s}.jar-liq b:nth-child(3){left:30%;width:3px;height:3px;animation-delay:-3s}
+@keyframes jarSl{50%{transform:rotate(3deg) scaleY(.7)}}@keyframes jarBub{12%{opacity:.8}85%{opacity:.6}100%{bottom:96%;opacity:0}}
+.jar-n{margin-top:8px;font:700 14px/1.25 system-ui,sans-serif;color:#fff3d6;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}.jar-n small{display:block;font-weight:400;font-size:12px;color:#e6cfd6}
+#hub .jar .blood{min-height:34px;padding:5px 8px;font-size:13px;white-space:nowrap}
+.jar.rdy .jar-tube{border-color:#ffd25a;animation:jarRdy 1.8s ease-in-out infinite}@keyframes jarRdy{50%{box-shadow:0 0 26px #ffd25acc,inset 0 0 14px #000c}}
+.jar-tip{position:absolute;z-index:20;right:calc(100% + 10px);top:50%;width:250px;transform:translateY(-50%);padding:12px 14px;border-radius:12px;background:#1b0d18f7;border:1px solid #c99a46;box-shadow:0 12px 34px #000c;color:#e6d3dc;font-size:13px;line-height:1.45;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+.jar-tip h4{margin:0 0 4px;font:700 16px/1.2 Georgia,serif;color:#ffd9a0}.jar-tip b{color:#fff3d6}
+.jar-b:focus-visible~.jar-tip{opacity:1;visibility:visible}@media(hover:hover){.jar-b:hover~.jar-tip{opacity:1;visibility:visible}}
+.hub-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.hub-sub button{border-radius:99px;padding:7px 15px;background:#140a14d9;border:1px solid #ffffff2a;color:#f3e9ee;font-size:14px}.hub-sub button.on{border-color:#ffd25a;color:#ffd25a}
+#hub:not([data-page=miss]):not([data-page=ach]) #hubSub,#hubEvents:empty{display:none}
+@media(max-width:900px) and (min-width:641px){.hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:12px}}
+@media(max-width:640px){.hub-scene{grid-template-columns:minmax(0,1fr) auto;gap:14px 8px;padding:12px}.scene-r{grid-column:1/-1;grid-row:2}#hub:not([data-page=home]) .hub-scene{grid-template-columns:minmax(0,1fr)}#hubJars{gap:4px;min-height:0}.jar{width:68px}.jar-tip{display:none}.jar-top{height:62px}.jar-top img{height:62px}}
+@media(prefers-reduced-motion:reduce){.jar-liq,.jar-liq::before,.jar-liq b,.jar.rdy .jar-tube{animation:none;transition:none}}
 /* gros plan d'une carte de la vitrine */
 #promoLB.vz .pcard{pointer-events:auto;width:min(400px,76vw,calc(66vh*.716))}#promoLB.vz .pcard.ld{width:min(620px,88vw,calc(62vh*1.378))}
 #promoLB.vz{background:radial-gradient(circle at 50% 42%,#4a1c12f2,#0b0406f7 65%)}
@@ -739,16 +772,18 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Ambiance sonore de la boutique">🎵</button>
   </div>
-  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button></nav>
+  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div>
     <div class="scene-r"><div class="bubble" id="hubBubble"></div><div id="hubVit"></div></div>
+    <div id="hubJars"></div>
   </div>
   <div class="doors" id="hubDoors"></div>
   <div class="hub-row" id="hubEvents"></div>
   <div id="hubColl"></div>
   <div class="hub-row" id="hubBack"></div>
+  <div class="hub-sub" id="hubSub"></div>
   <div id="hubMiss"></div>
   <div id="hubCal"></div>
   <div id="hubSoul"></div>
@@ -1605,7 +1640,7 @@ function promoDedup(){   // promos en double (même image) fusionnées : les exe
       if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g===g&&e.id===o)e.id=n})});
     if(ch)persist(g)});
 }
-function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
+function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=(HUB.prizes||[]).filter(p=>!/perdus au rechargement/.test(p.label||''));HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
 /* ---------- contrat de l'âme : jauge commune à tous les jeux (boosters ouverts), paliers + cadeaux du démon ---------- */
 const SOUL_TIERS=[
  {n:5,coins:100,line:"Cinq petits boosters. Tu as signé si vite que je n'ai même pas eu le temps de lire les petites lignes à ta place."},
@@ -4645,7 +4680,35 @@ function vitOpen(){                                       // choisir et ranger ;
   el('input').oninput=e=>{q=e.target.value;max=90;grid()};
   strip();grid();el('.vl-box').focus({preventScroll:true});
 }
-/* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
+/* ---------- jauges verticales de l'accueil ----------
+   Contrat de l'âme : du palier précédent au prochain, le tube se vide quand on réclame. Événement saisonnier : une jauge par événement en cours (SEASONAL).
+   Le HTML n'est réécrit que s'il change, et le niveau repart de l'ancien : le liquide monte quand on revient d'une ouverture. */
+const JAR_LV={};let jarHtml='';
+function jar(id,cls,go,top,num,sub,tip,label,btn=''){
+  return `<div class="jar ${cls}" data-jar="${id}"><button class="jar-b" data-hgo="${go}" aria-label="${esc(label)}"><span class="jar-top">${top}</span><span class="jar-tube"><span class="jar-liq"><b></b><b></b><b></b></span><span class="gr"></span></span><span class="jar-n">${num}<small>${sub}</small></span></button>${btn}<div class="jar-tip" aria-hidden="true">${tip}</div></div>`;
+}
+function renderJars(){
+  const fr=n=>n.toLocaleString('fr-FR'),out=[],lv={};
+  if(HUB.pact){
+    const t=soulNext(),prev=soulPrev(t),ready=!!t&&HUB.soul>=t.n,T=soulDone(),N=SOUL_TIERS.length,left=t?t.n-HUB.soul:0;
+    lv.soul=t?Math.max(0,Math.min(100,(HUB.soul-prev)/(t.n-prev)*100)):100;
+    out.push(jar('soul',ready?'rdy':t?'':'ok','soul',`<span class="jar-seal">${T}<small>sur ${N}</small></span>`,t&&t.n<1000?`${HUB.soul} / ${t.n}`:fr(HUB.soul),t&&t.n>=1000?`sur ${fr(t.n)}`:'Contrat',
+      `<h4>📜 Contrat de l'âme</h4>${!t?'Contrat entièrement rempli.':ready?`Palier ${T+1} atteint. Ton cadeau : <b>${soulGift(t)}</b>.`:`Encore <b>${fr(left)} booster${left>1?'s':''}</b> avant le palier ${T+1}.<br>Cadeau : <b>${soulGift(t)}</b>.`}<br>Clique pour lire le contrat en entier.`,
+      `Contrat de l'âme : ${fr(HUB.soul)} boosters ouverts, ${T} paliers réclamés sur ${N}. Voir le contrat en entier`,
+      ready?'<button class="blood" id="soulClaim">Réclamer</button>':''));
+    seaActive().forEach(s=>{
+      const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],dl=Math.max(0,Math.ceil((new Date(s.to+'T23:59:59')-Date.now())/864e5));
+      lv[s.id]=ok?100:n/s.n*100;
+      out.push(jar(s.id,'sea'+(ok?' ok':''),'cal',`<img src="images/promo/${s.id}.webp" alt="">`,ok?'Obtenue':`${n} / ${s.n}`,ok?'✨':`${dl} jour${dl>1?'s':''}`,
+        `<h4>🎄 ${esc(s.name)}</h4>${ok?'Carte exclusive obtenue !':`Ouvre <b>${s.n} boosters</b> dans n'importe quel jeu pour recevoir cette carte exclusive. Encore <b>${dl} jour${dl>1?'s':''}</b>.`}<br>Clique pour voir l'événement.`,
+        `Événement ${s.name} : ${ok?'carte obtenue':`${n} boosters sur ${s.n}, encore ${dl} jours`}. Voir l'événement`));
+    });
+  }
+  const box=$('hubJars'),h=out.join('');
+  if(h!==jarHtml){jarHtml=h;box.innerHTML=h;box.querySelectorAll('[data-jar]').forEach(j=>j.querySelector('.jar-liq').style.height=(JAR_LV[j.dataset.jar]||0)+'%');void box.offsetHeight}
+  box.querySelectorAll('[data-jar]').forEach(j=>{const k=j.dataset.jar;j.querySelector('.jar-liq').style.height=lv[k]+'%';JAR_LV[k]=lv[k]});
+}
+/* ---------- affichage des succès : à côté des missions, dans le même onglet ---------- */
 const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
 const crProg=t=>{const a=crAch(t);return `${achFr(Math.min(a.n,a.p(HUB)))} / ${achFr(a.n)}`};
 const crRow=()=>`<div class="cr-grid">${crCards().map(t=>{const ok=!!HUB.excl[t.id];return `<div class="ex${ok?' ok':''}" data-ex="${t.id}" title="${esc(t.desc)}"><img src="images/promo/${t.id}.webp" alt="${esc(t.name)}" loading="lazy"><b>${ok?'🏅 ':'🔒 '}${esc(t.name)}</b>${ok?'Obtenue':crProg(t)}</div>`}).join('')}</div>`;
@@ -4655,11 +4718,6 @@ function achTile(a){
   const v=ok?a.n:Math.min(a.n,a.p(HUB));
   return `<div class="ha${ok?' ok':''}${a.hide?' sec':''}"><b>${ok?'🏆':'🔒'} ${esc(a.nm)}</b><em>${achGift(a)}</em><span>${esc(a.ds)}${!ok&&a.n>1?` · <b style="font-size:13px">${achFr(v)} / ${achFr(a.n)}</b>`:''}</span>${ok&&a.line?`<i class="ln">« ${esc(a.line)} »</i>`:''}${!ok&&a.n>1?`<div class="bar"><i style="width:${v/a.n*100}%"></i></div>`:''}</div>`;
 }
-function hubAchCard(){
-  const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
-  const near=HUB_ACH.filter(a=>!HUB.hach[a.id]&&!a.hide).map(a=>[a,Math.min(1,a.p(HUB)/a.n)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3);
-  return `<div class="hub-card"><h3>🏆 Succès de la boutique — ${n} / ${HUB_ACH.length}</h3><div class="sub">Communs à tous les jeux. Les quatre plus durs cachent une carte exclusive du croupier.</div>${near.length?`<div class="hach">${near.map(x=>achTile(x[0])).join('')}</div>`:''}<div style="margin-top:10px"><button data-hgo="ach">🔍 Voir tous les succès</button></div></div>`;
-}
 function hubAchHtml(){
   const n=HUB_ACH.filter(a=>HUB.hach[a.id]).length;
   return `<div class="hub-card"><h3>🎩 Cartes du croupier — ${crCards().filter(t=>HUB.excl[t.id]).length} / ${crCards().length}</h3><div class="sub">Une carte exclusive pour chacun des quatre plus grands succès. Succès obtenus : <b>${n} / ${HUB_ACH.length}</b>.</div>${crRow()}</div>`+
@@ -4668,7 +4726,6 @@ function hubAchHtml(){
 function renderHub(){
   duelPay();
   if(!$('promoLB'))checkThemes();
-  if(HUB.pact&&!HUB.comp1220&&Date.now()<Date.UTC(2027,0,31)){const og=GAME_IDS.filter(g=>lockState().games[g]);if(og.length){const g=og.includes(HUB.lastG)?HUB.lastG:og[0],n=GCFG(g).multi||20;HUB.comp1220=1;HUB.prizes.push({g,k:null,n,label:`Display offerte par le démon (${n} boosters, pour ceux perdus au rechargement)`});saveHub()}}
   renderHubTimer();
   const ev=todayEvent(),td=todayStr(),sat=new Date().getDay()===TOURNEY.day;
   /* bulle */
@@ -4709,21 +4766,15 @@ function renderHub(){
   {wkTouch();const xs=HUB.wk.ids.map(i=>WK_POOL.find(y=>y.id===i)).filter(Boolean),dn=7-((new Date().getDay()+6)%7);
     miss.push(`<div class="hub-card"><h3>🗓️ Missions de la semaine · boutique</h3><div class="sub">Chacune rapporte ${WK_REWARD.coins} 🪙 et 1 🗝️. Les trois : ${WK_ALL.prize} boosters reflet en plus. Nouvelles missions dans ${dn} jour${dn>1?'s':''}.</div>
       ${xs.map(x=>{const p=wkProg(x),ok=p>=x.n,cl=HUB.wk.claimed[x.id];return `<div class="trade-offer"><span>${cl?'✅ ':''}${esc(x.txt)}<br><span class="sub">${p} / ${x.n}</span></span>${cl?'<span class="sub">Réclamée</span>':`<button class="gold" data-wk="${x.id}" ${ok?'':'disabled'}>Réclamer</button>`}</div>`}).join('')}</div>`);}
-  {const t=soulNext(),prev=soulPrev(t),pct=t?Math.min(100,(HUB.soul-prev)/(t.n-prev)*100):100,ready=t&&HUB.soul>=t.n;
-    const total=Math.min(100,Math.round(HUB.soul/SOUL_TIERS[SOUL_TIERS.length-1].n*100));
-    box.push(`<div class="hub-card soul${ready?' event':''}"><h3>📜 Contrat de l'âme — ${total} % cédé</h3><div class="sub">Chaque booster ouvert, dans n'importe quel jeu, grignote un peu ton âme. À chaque palier, le démon te fait un cadeau… et une confidence.</div>
-      <div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div>
-      <div class="sub">${t?`${HUB.soul.toLocaleString('fr-FR')} / ${t.n.toLocaleString('fr-FR')} boosters · prochain cadeau : <b>${soulGift(t)}</b>`:`${HUB.soul.toLocaleString('fr-FR')} boosters · contrat entièrement rempli`} · palier ${soulDone()} / ${SOUL_TIERS.length}</div>
-      <div class="acts" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${ready?`<button class="blood" id="soulClaim">📜 Réclamer mon cadeau</button>`:''}<button data-hgo="soul">🔍 Voir le contrat en entier</button></div></div>`);}
   {const recent=(HUB.news||[]).filter(n=>Date.now()-n.at<14*864e5);
     if(recent.length)box.push(`<div class="hub-card event"><h3>📰 Nouveautés de la boutique</h3>${recent.map(n=>`<div class="sub" style="margin-top:6px"><b>${new Date(n.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b><br>${newsLines(n).join('<br>')}</div>`).join('')}</div>`);}
-  box.push(hubAchCard());
   if(HUB.prizes.length){
     box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize"><span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
-  back.unshift(duelCard());
+  back.unshift(duelCard());renderJars();
+  $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');$('hubColl').innerHTML=hubCollHtml();$('hubMiss').innerHTML=miss.join('')+gameMissionsHtml();$('hubCal').innerHTML=hubCalHtml();$('hubSoul').innerHTML=hubSoulHtml();$('hubAch').innerHTML=hubAchHtml();
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
@@ -4861,7 +4912,7 @@ function hubCollHtml(){
 let hubPage='home';
 function hubSetPage(p){
   hubPage=p;$('hub').dataset.page=p;
-  $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===p));
+  $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===(p==='ach'?'miss':p)));
 }
 $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>{const p=b.dataset.hp;if(p===hubPage)return;hubSetPage(p);
   if(p==='back')say(document.querySelector('[data-tourn]')?'Le tournoi du samedi t\'attend, et mon sac à mystères aussi. Alors, petite âme, on joue ?':crLv()>3?'Assieds-toi où tu veux. Non, pas là. Là, c\'est… non. Ailleurs. Alors, on joue ?':'Bienvenue derrière le comptoir. Ici, on joue aux cartes, on échange tes doublons, on pioche à l\'aveugle… et le samedi, on se bat.','','calcul');
@@ -4875,14 +4926,14 @@ function claimables(){
   const ev=todayEvent();if(ev&&!HUB.gifts[td]&&GAME_IDS.some(gameOpen))L.push({k:'gift',p:'home',txt:'🎉 Cadeau du jour',sel:'[data-gift]'});
   if(duReady()||$('duelLB'))L.push({k:'duel',p:'back',txt:'🃏 Partie du jour',sel:'#duelGo'});
   if(HUB.prizes.length)L.push({k:'prize'+HUB.prizes.length,p:'home',txt:`🎒 ${HUB.prizes.length} lot${HUB.prizes.length>1?'s':''} à ouvrir`,sel:'[data-prize]'});
-  const t=soulNext();if(t&&HUB.soul>=t.n)L.push({k:'soul'+t.n,p:'soul',txt:'📜 Palier du contrat',sel:'[data-soulclaim]'});
+  const t=soulNext();if(t&&HUB.soul>=t.n)L.push({k:'soul'+t.n,p:'home',txt:'📜 Palier du contrat',sel:'#soulClaim'});
   if(HUB.wk&&HUB.wk.id===weekKey()){const n=HUB.wk.ids.filter(i=>{const x=WK_POOL.find(y=>y.id===i);return x&&!HUB.wk.claimed[i]&&wkProg(x)>=x.n}).length;if(n)L.push({k:'wk'+n,p:'miss',txt:`🗓️ ${n} mission${n>1?'s':''} à réclamer`,sel:'[data-wk]:not([disabled])'})}
   if(new Date().getDay()===TOURNEY.day&&!Object.keys(HUB.tourn[td]||{}).length&&TOURN_GAMES().some(gameOpen))L.push({k:'tourn',p:'back',txt:'🏆 Tournoi du samedi',sel:'[data-tourn]'});
   return L;
 }
 function hubGo(p,sel){
   if(document.body.dataset.view!=='hub')showHub(p);else{hubSetPage(p);renderHub()}
-  setTimeout(()=>{const el=sel&&$('hub').querySelector(sel);if(!el)return;const card=el.closest('.hub-card')||el;card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.remove('hub-flash');void card.offsetWidth;card.classList.add('hub-flash')},120);
+  setTimeout(()=>{const el=sel&&$('hub').querySelector(sel);if(!el)return;const card=el.closest('.hub-card,.jar')||el;card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.remove('hub-flash');void card.offsetWidth;card.classList.add('hub-flash')},120);
 }
 function renderNotif(){
   const n=$('notif');if(!n||typeof HUB==='undefined'||!HUB)return;
