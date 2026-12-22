@@ -426,6 +426,7 @@ body[data-theme=amoled] .t-felt{background:radial-gradient(ellipse at 50% 45%,#2
 /* une belle carte approche : les flammes se couchent ; pendant le suspense, la pièce s'assombrit */
 @keyframes flWild{0%,100%{transform:skewX(-14deg) scale(1.05,.78)}22%{transform:skewX(11deg) scale(.9,1.12)}41%{transform:skewX(-20deg) scale(1.1,.6)}63%{transform:skewX(6deg) scale(.92,1.05)}82%{transform:skewX(17deg) scale(1.06,.68)}}
 @keyframes lumWild{0%,100%{opacity:.75}18%{opacity:.35}34%{opacity:.85}52%{opacity:.25}70%{opacity:.7}86%{opacity:.4}}
+.cptr.out .fl,.cptr.out .t-lum,.cptr.out .t-prop::before{animation:none!important;opacity:0!important;transition:opacity .5s}
 .cptr.near .fl,body[data-room] .cptr .fl{animation:flWild .62s linear infinite}
 .cptr.near .t-can.b .fl,body[data-room] .cptr .t-can.b .fl{animation-duration:.51s}
 .cptr.near .t-lum,.cptr.near .t-prop::before,body[data-room] .cptr .t-lum,body[data-room] .cptr .t-prop::before{animation:lumWild .9s linear infinite}
@@ -2969,7 +2970,7 @@ function showPack(){
   };
   const flip=(el,item)=>{
     if(ep!==epoch||el.classList.contains('flipped')||el.dataset.busy)return;
-    const ch=chargeOf(item);if(el._deal){el._deal.cancel();el._deal=null}
+    lazeFlip();const ch=chargeOf(item);if(el._deal){el._deal.cancel();el._deal=null}
     if(ch){room(ch,1);
       el.dataset.busy=1;el.classList.add('charge-'+ch);beep(RISE[ch],.1,.07);haptic('charge');
       setTimeout(()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)},ch==='top'?1300:500);
@@ -3066,6 +3067,41 @@ function bunnyEnd(cur){
   if(!cur.isGodPack&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
   setTimeout(()=>bunny(t,m),450);
 }
+/* ---------- il s'impatiente quand des cartes restent face cachée ----------
+   Volontairement secret : ne rien en afficher ni en décrire ailleurs. Aucune pénalité, rien d'enregistré, rien qui renseigne sur les cartes.
+   Le temps ne compte que si on regarde le tapis (page d'ouverture, rien par-dessus, appli au premier plan). Retourner une carte remet tout à zéro ;
+   une autre action retarde seulement la réplique. at = secondes, m = humeur, l = répliques, t = répliques en plus s'il est attaché (crLv) */
+const LAZE=[
+ {at:22,m:'charmant',l:['Prends ton temps. Les cartes ne vont pas s\'envoler. J\'ai vérifié.','Tu les laisses reposer ? Comme le thé. Pourquoi pas.','Face cachée, elles sont encore toutes parfaites. Je comprends.'],t:['On est bien, là. Personne ne presse personne. Enfin… presque personne.']},
+ {at:45,m:'triste',l:['C\'est la petite face brillante qu\'il faut regarder, tu sais. L\'autre côté.','Je dis ça comme ça : d\'habitude, on les retourne.','Tu attends qu\'elles se retournent toutes seules ? J\'ai essayé. Mille ans.']},
+ {at:70,m:'calcul',l:['Je pourrais facturer la place sur le tapis. À la minute. Je calcule.','Une carte, un doigt, un petit geste du poignet. Tu veux un schéma ?','Je compte les moulures du plafond. Il y en a cent douze. Je recommence.'],t:['Tu rêves à quoi ? Non, ne dis rien. Si, dis. Mais retourne une carte en même temps.']},
+ {at:100,m:'agace',l:['Bon. Tu papillonnes, là. Je te vois papillonner.','RETOURNE. UNE. CARTE.','Mon thé est froid. MON THÉ EST FROID.','Même les âmes du sous-sol se décident plus vite. Et elles n\'ont plus de mains.']},
+ {at:135,m:'agace',l:['Très bien. J\'économise les bougies. Réveille-moi quand tu auras choisi.','Puisque personne ne regarde ces cartes, inutile de les éclairer. Bonne nuit.']}];
+const LAZE_BACK=[['Tiens, te revoilà. Tes cartes ont demandé où tu étais. J\'ai menti.','calcul'],['La promenade était bonne ? Le tapis n\'a pas bougé. Moi non plus.','triste'],['Tu butines ailleurs pendant que je garde tes cartes. Je note.','arrogant']];
+const LAZE_OK=[['Ah ! Elle bouge. J\'allais appeler quelqu\'un.','surpris'],['Enfin. J\'avais oublié à quoi ressemblait le recto.','arrogant'],['Voilà. Ce n\'était pas si terrible, si ?','heureux']];
+const LAZE_LIT=[['Oh. Tu es encore là. Attends, je rallume. Voilà. Je ne dormais pas.','surpris'],['Hm ? Quoi ? Une carte ? Lumière, lumière !','surpris']];
+let laze={p:null,s:0,n:0,away:0,back:0},lazeAct=0;          // p : booster en cours, s : secondes d'attente, n : paliers passés, away : secondes passées sur une autre page
+['pointerdown','keydown','wheel','touchmove'].forEach(e=>addEventListener(e,()=>{lazeAct=Date.now()},{passive:true,capture:true}));
+function lazeReset(p=cur){laze={p,s:0,n:0,away:0,back:p&&p===laze.p?laze.back:0};$('table').classList.remove('out')}
+function lazeFlip(){                                        // une carte se retourne : tout est pardonné
+  const n=laze.n;lazeReset();
+  if(n>=3){const l=bPick(n===LAZE.length?LAZE_LIT:LAZE_OK);bunny(l[0],l[1])}
+}
+function lazeSay(l,m){lazeAct=Date.now();bunny(l,m)}
+setInterval(()=>{
+  if(cur!==laze.p)lazeReset();
+  if(!cur||document.hidden||!document.hasFocus()||!stage.querySelector('#cards>.card:not(.flipped)')||stage.querySelector('#cards>[data-busy]'))return;
+  if(curTab!=='open'||document.body.dataset.view==='hub'){laze.away++;return}
+  const top=document.elementFromPoint(innerWidth/2,innerHeight/2);
+  if(top&&top!==document.body&&top!==document.documentElement&&!top.closest('main,header,#bunny'))return;   // une fenêtre par-dessus
+  if(!BUNNY_ON())return;
+  const quiet=Date.now()-lazeAct>=3500&&!voxNow;
+  if(laze.away>=12&&!laze.back&&laze.n<LAZE.length){if(Date.now()-lazeAct>=900){laze.back=1;laze.away=0;const l=bPick(LAZE_BACK);lazeSay(l[0],l[1])}return}
+  laze.away=0;laze.s++;
+  const st=LAZE[laze.n];if(!st||laze.s<st.at||!quiet)return;
+  laze.n++;lazeSay(bPick(st.l.concat(crLv()>3&&st.t||[])),st.m);
+  if(laze.n===LAZE.length)$('table').classList.add('out');  // il souffle les bougies
+},1000);
 function showBox(){
   setTimeout(boxExtras,0);
   $('boxPanel').classList.remove('hidden');$('boxTitle').textContent=G.boxTitle(queue.length);
