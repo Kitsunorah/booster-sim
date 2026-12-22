@@ -3101,7 +3101,7 @@ function tearPack(pk,done,ms=460){
   setTimeout(done,ms);
 }
 function layPack(auto){                                      // auto : boosters d'une display, il se déchire sans attendre
-  const ep=epoch;
+  const ep=epoch;clearTimeout(bunnyNext);                    // booster suivant : l'avis en attente sur le précédent n'a plus lieu d'être
   revealNextFn=null;$('table').classList.remove('near');stage.style.minHeight=stage.offsetHeight+'px';   // même hauteur que les cartes d'avant : la page ne saute pas
   const from=dispSync();G.mountPack(queue[qi].k);
   const h=stage.querySelector('.hint');if(h)h.textContent=auto?'':COARSE?'Touche le booster, ou glisse le doigt en travers pour le déchirer':'Clique sur le booster pour le déchirer';
@@ -3415,29 +3415,32 @@ function signPlay(c,variant,from,im,end){
 const BUNNY_PC=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
 const BUNNY_BIG=()=>BUNNY_PC.matches&&lsGet('booster_sim_bunny_big')!=='0';
 const BUNNY_ON=()=>lsGet('booster_sim_bunny')!=='0';
-let bunnyT=0;
+let bunnyT=0,bunnyNext=0;                               // bunnyNext : son avis sur le booster, en attente
 function bunny(txt,mood,max){                            // max : secondes de voix, pour les répliques longues, qui restent aussi plus longtemps à l'écran
-  if(!BUNNY_ON())return;
+  if(!BUNNY_ON())return 0;
+  clearTimeout(bunnyNext);                               // une réplique plus récente remplace l'avis en attente
   let el=document.getElementById('bunny');
   const big=BUNNY_BIG();
   if(el&&el._big!==big){el.remove();el=null}
-  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{el.classList.remove('on');voxStop()};void el.offsetWidth}
+  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{clearTimeout(bunnyNext);el.classList.remove('on');voxStop()};void el.offsetWidth}
   if(big){const l=skinMoods(),u=l[mood]||l.charmant,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
   el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'charmant');
   const ms=speak(el.querySelector('.bb'),mood,max);
   clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*(max?85:55),ms+1800));
+  return Math.max(3200,txt.length*45,ms+1200);           // le temps de l'entendre et de la lire, un peu avant que la bulle ne parte
 }
-function hushBunny(){eyeStop();voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
+function hushBunny(){eyeStop();clearTimeout(bunnyNext);voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
 function bunnyFlip(cur,item,info){
   cur._b=cur._b||{n:0,v:[],said:0};const B=cur._b;
   if(info.newBase||info.newVariant)B.n++;
   if(item.variant)B.v.push(item.variant);
   if(B.said>=1||cur.isGodPack)return;
+  const tell=(l,m)=>{B.said++;B.until=Date.now()+bunny(bPick(l),m)};   // until : bunnyEnd attend la fin de cette réaction
   const c=item.card,nm='<b>'+esc(c.nm)+'</b>';
-  if(c.sg){B.said++;bunny(bPick([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`]),'surpris')}
-  else if(c.t==='top'){B.said++;bunny(bPick([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`]),'surpris')}
-  else if(item.variant&&TOP_VARIANTS.includes(item.variant)){B.said++;bunny(bPick([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`]),'surpris')}
+  if(c.sg)tell([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`],'surpris');
+  else if(c.t==='top')tell([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`],'surpris');
+  else if(item.variant&&TOP_VARIANTS.includes(item.variant))tell([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`],'surpris');
 }
 function bunnyEnd(cur){
   const B=cur._b||{n:0,v:[]},its=cur.items,best=its.reduce((m,i)=>Math.max(m,TIERS.indexOf(i.card.t)),0),bestC=its.find(i=>TIERS.indexOf(i.card.t)===best).card,nm='<b>'+esc(bestC.nm)+'</b>';
@@ -3453,7 +3456,7 @@ function bunnyEnd(cur){
   else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='charmant'}
   else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
   if(!cur.isGodPack&&!sgC&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
-  setTimeout(()=>bunny(t,m),450);
+  clearTimeout(bunnyNext);bunnyNext=setTimeout(()=>bunny(t,m),Math.max(450,(B.until||0)-Date.now()));   // la carte la plus rare est souvent la dernière : on ne lui coupe pas la parole
 }
 /* ---------- il s'impatiente quand des cartes restent face cachée ----------
    Volontairement secret : ne rien en afficher ni en décrire ailleurs. Aucune pénalité, rien d'enregistré, rien qui renseigne sur les cartes.
