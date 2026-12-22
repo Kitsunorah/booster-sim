@@ -1132,7 +1132,7 @@ const CFG_GAME = {
     multi: 10,                                  // une display = 10 packs (12 displays par carton)
     packCost: 150, multiCost: 1350,             // mode économie
     slots: {c:3, u:2, r:1, cl:1, rnd:1},        // 3 C, 2 U, 1 R, 1 Climax (CC/CR), 1 rareté aléatoire (estimation, varie selon le titre)
-    exSize: 8,                                  // cartes d'un Premium Booster EX (valeur supposée) ; un set peut donner son vrai nombre (DATA.ws[<set>].z)
+    exSize: 8,                                  // cartes d'un Premium Booster EX si le set ne dit pas son vrai nombre (DATA.ws[<set>].z, relevé sur les fiches officielles)
     pityAfter: 30,                              // compteur de malchance (option) : carte « top » garantie après N boosters
     buy:  {c:6, u:12, r:35, rr:140, top:700},
     sell: {c:2, u:5,  r:14, rr:56,  top:280, sign:900},  // relevé le 2026-12-20 (Norah) : médiane ~46 🪙 par booster, comme les autres jeux ; sign = doublon signé
@@ -1304,7 +1304,7 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
   const remote=c=>{const im=c.raw[3];return !im?'':(im.startsWith('http')?im:IMG_BASE+im)};
   const PCOL={Y:['#f2c230','#b9770e'],G:['#3fbf6a','#1b6b3a'],R:['#e5484d','#7f1727'],B:['#4a8dff','#23358f']};
   const cfg=GCFG('ws');
-  const packSize=k=>SETS[k].x?SETS[k].z||cfg.exSize:(cfg.slots.c+cfg.slots.u+cfg.slots.r+cfg.slots.cl+cfg.slots.rnd);
+  const packSize=k=>SETS[k].z?SETS[k].z:SETS[k].x?cfg.exSize:(cfg.slots.c+cfg.slots.u+cfg.slots.r+cfg.slots.cl+cfg.slots.rnd);
   GAMES.ws={
     id:'ws',icon:'🎴',short:'Weiss Schwarz',h1:'WS Booster Sim',title:'Booster Sim — Weiss Schwarz',
     storageKey:'ws_sim_v2',legacy:['wsSim'],setStoreKey:'wsSimSet',
@@ -1344,6 +1344,8 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
         return items;
       }
       const p=pools(k),used=new Set(),all=set.ids.map(i=>CARD[i]);
+      const sl={...cfg.slots};                                // 9 cartes : une commune de plus ; 6 cartes (Extra) : ni Climax ni 3e commune (répartition supposée)
+      if(set.z){let d=set.z-(sl.c+sl.u+sl.r+sl.cl+sl.rnd);if(d<0&&sl.cl){sl.cl--;d++}sl.c=Math.max(0,sl.c+d)}
       const pushFrom=(arr,bonus=false)=>{
         if(!arr||!arr.length)return false;
         let c,tries=0;do{c=rnd(arr);tries++}while(used.has(c.id)&&tries<12);
@@ -1352,14 +1354,14 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
       const draw=(tier,bonus=false)=>{let t=TIERS.indexOf(tier);while(t>0&&!p[TIERS[t]].length)t--;pushFrom(p[TIERS[t]],bonus)};
       const byR=r=>all.filter(c=>c.r===r);
       const rarOr=(r,tier)=>{const a=byR(r);if(a.length)pushFrom(a);else draw(tier)};
-      for(let i=0;i<cfg.slots.c;i++)rarOr('C','c');
-      for(let i=0;i<cfg.slots.u;i++)rarOr('U','u');
-      for(let i=0;i<cfg.slots.r;i++)rarOr('R','r');
-      for(let i=0;i<cfg.slots.cl;i++){                        // slot Climax : CC ou CR, pondéré par le nombre de cartes (la chance favorise CR)
+      for(let i=0;i<sl.c;i++)rarOr('C','c');
+      for(let i=0;i<sl.u;i++)rarOr('U','u');
+      for(let i=0;i<sl.r;i++)rarOr('R','r');
+      for(let i=0;i<sl.cl;i++){                        // slot Climax : CC ou CR, pondéré par le nombre de cartes (la chance favorise CR)
         const cc=byR('CC'),cr=byR('CR'),w=[cc.length,cr.length*luckM()],t=w[0]+w[1];
         if(!t)draw('c');else pushFrom(Math.random()*t<w[0]?cc:cr);
       }
-      for(let i=0;i<cfg.slots.rnd;i++){                       // slot « rareté aléatoire » : une carte du set, la chance favorise RR et plus
+      for(let i=0;i<sl.rnd;i++){                       // slot « rareté aléatoire » : une carte du set, la chance favorise RR et plus
         const w=TIERS.map(t=>p[t].length*(TIERS.indexOf(t)>=3?luckM():1)),t=w.reduce((a,b)=>a+b,0);
         if(!t){draw('c');continue}
         let x=Math.random()*t,q=0;for(;q<w.length-1;q++){if(x<w[q])break;x-=w[q]}
