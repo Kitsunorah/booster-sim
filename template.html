@@ -670,6 +670,60 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   #duelLB .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
 @media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
 @media(max-height:720px) and (min-width:641px){#duelLB{padding:4px}#duelLB .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}#duelLB .bubble{min-height:88px}#duelLB .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+/* ===================== la vitrine de la boutique : les cartes choisies par le joueur, tous jeux confondus (HUB.vit) =====================
+   Aucun contexte d'empilement sur .vt-in ni .vt-row : la carte survolée (z-index 8) passe au-dessus de la pénombre .vt-lum et prend la lumière. */
+.scene-r{display:flex;flex-direction:column;gap:36px;min-width:0}.scene-r .bubble{min-height:74px}
+#hubVit:empty,#hub:not([data-page=home]) #hubVit{display:none}#hub:not([data-page=home]) .scene-r .bubble{min-height:0}
+.vt{position:relative;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom:0;border-radius:16px 16px 10px 10px;background:#1c0b12;box-shadow:0 18px 40px #000a,0 0 60px #ff9a2e1f}
+.vt-top{position:relative;display:flex;align-items:center;gap:8px;padding:7px 96px 9px;min-height:54px;background:linear-gradient(180deg,#5b2d1b,#3b1c11);box-shadow:inset 0 -2px 0 #c99a4699,0 6px 12px #0009;border-radius:6px 6px 0 0}
+.vt-top h3{margin:0;flex:1;min-width:0;font:700 18px/1.2 Georgia,serif;color:#ffd9a0;text-shadow:0 2px 3px #000}.vt-top h3 small{font:13px system-ui,sans-serif;color:#e0bfa0;white-space:nowrap}
+#hub .vt-top button{min-height:38px;padding:6px 13px;font-size:14px;background:#1b0d18cc;border-color:#c99a4688;color:#ffe9c4}#hub .vt-top button:hover{border-color:#ffd25a}
+.vt .t-can{left:14px;top:-20px;width:30px;z-index:9}.vt .t-can.b{left:52px;top:-4px;width:24px}.vt .t-can.c{left:auto;right:14px}.vt .t-can.d{left:auto;right:52px;top:-4px;width:24px}
+.vt .t-can.c .fl{animation-delay:-.7s;animation-duration:2.9s}.vt .t-can.d .fl{animation-delay:-1.9s;animation-duration:3.3s}
+.vt-in{position:relative;padding:16px 18px 0;background:radial-gradient(ellipse at 12% 0,#8a3a2499,transparent 60%),radial-gradient(ellipse at 88% 0,#8a3a2499,transparent 60%),linear-gradient(180deg,#4a1426,#260a15)}
+.vt-row{--cw:106px;position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:0 6px 15px;margin-bottom:15px}
+.vt-row::after{content:"";position:absolute;left:-18px;right:-18px;bottom:0;height:12px;background:linear-gradient(180deg,#9a5a34,#5b2d1b 35%,#2f150c);box-shadow:0 7px 10px #0009,inset 0 1px 0 #ffd9a055}
+.vt-row.big{--cw:138px}.vt-row:has(+.vt-lum){margin-bottom:0}
+.vt .card{flex:0 1 var(--cw);width:var(--cw);min-width:0}.vt .card.land{flex-basis:calc(var(--cw)*1.25);width:calc(var(--cw)*1.25)}
+.vt .card .inner{transition:none}.vt .favmark,.vt .badge,.vt .vbadge{display:none}
+.vt .card.flipped[data-t]{animation:none}.vt .card.flipped[data-t] .face.front{box-shadow:0 5px 10px #000b}
+.vt .card.flipped[data-t=top] .face.front{box-shadow:0 5px 10px #000b,0 0 14px 1px #ffd25a77}
+.vt .card.flipped.tilting .face.front{box-shadow:0 12px 24px #000c,0 0 26px 4px #ffb84aaa}
+.vt .card:focus-visible{outline:3px solid #ffd25a;outline-offset:3px;border-radius:7px}
+.vt-lum{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 6% 0,#ffb84a3d,transparent 300px),radial-gradient(circle at 94% 0,#ffb84a3d,transparent 300px),radial-gradient(ellipse 75% 120% at 50% -10%,transparent 50%,#12040a5c);animation:lum 3.4s ease-in-out infinite}
+.vt-lum::before{content:"";position:absolute;inset:0;background:#0b0308;opacity:0;animation:vtLit 1.8s ease-out}@keyframes vtLit{0%{opacity:.93}25%{opacity:.7}32%{opacity:.82}100%{opacity:0}}
+.vt-lum::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 12%,#ffffff12 13% 21%,transparent 22% 26%,#ffffff0b 27% 30%,transparent 31% 70%,#ffffff0d 71% 80%,transparent 81%)}
+.vt.near .fl{animation:flWild .62s linear infinite}.vt.near .vt-lum{animation:lumWild .9s linear infinite}
+.vt .t-bord{height:46px;margin:0 -9px;border-radius:0 0 10px 10px;box-shadow:0 14px 26px #0009}
+.vt-none{position:relative;z-index:6;padding:20px 12px 34px;text-align:center;color:#ecd2c0;font:16px/1.5 Georgia,serif}.vt-none button{margin-top:12px}
+/* gros plan d'une carte de la vitrine */
+#promoLB.vz .pcard{pointer-events:auto;width:min(400px,76vw,calc(66vh*.716))}#promoLB.vz .pcard.ld{width:min(620px,88vw,calc(62vh*1.378))}
+#promoLB.vz{background:radial-gradient(circle at 50% 42%,#4a1c12f2,#0b0406f7 65%)}
+#promoLB .vz-nav{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}#promoLB .vz-nav button{min-height:42px;min-width:46px}
+/* choix et rangement */
+#vitLB{position:fixed;inset:0;z-index:125;background:#05060bdd;display:flex;align-items:center;justify-content:center;padding:14px}
+.vl-box{position:relative;width:min(1000px,100%);max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:#1b0d18;border:1px solid #ffd25a66;border-radius:16px;color:#f3e9ee;box-shadow:0 20px 60px #000c;overflow:hidden;outline:none}
+.vl-hd{padding:14px 16px 12px;background:linear-gradient(180deg,#3b1c11,#2a0f1a);border-bottom:1px solid #c99a4666}
+.vl-hd h3{margin:0 0 2px;font:700 19px Georgia,serif;color:#ffd9a0}.vl-box .sub{color:#c9b3bf;font-size:13px}
+.vl-t{display:flex;gap:10px;align-items:flex-start}.vl-t>div{flex:1;min-width:0}
+.vl-box button{min-height:38px;background:#00000055;border:1px solid #ffffff2a;color:#f3e9ee}.vl-box button.gold{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border:0;font-weight:700}
+.vl-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin:10px 0 8px}
+.vl-strip .vl-s{position:relative;aspect-ratio:.72;min-height:0;padding:0;border-radius:6px;border:1px dashed #ffffff2e;background:#0004;overflow:hidden;font-size:10px;line-height:1.15}
+.vl-strip .vl-s.on{border:1px solid #ffffff40;cursor:grab}.vl-strip .vl-s.sel{border-color:#ffd25a;box-shadow:0 0 0 2px #ffd25a}.vl-strip .vl-s.over{box-shadow:0 0 0 2px #7fe3ff}
+.vl-box .vl-s img,.vl-c img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.vl-ed{display:flex;gap:7px;flex-wrap:wrap;align-items:center;min-height:38px;font-size:13px}.vl-ed b{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl-flt{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0}.vl-flt button{border-radius:99px;padding:4px 11px;min-height:34px;font-size:13px}.vl-flt button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent;font-weight:700}
+.vl-flt input{flex:1 1 170px;min-width:0;padding:7px 11px;border-radius:99px;border:1px solid #ffffff33;background:#0006;color:inherit;font:inherit}
+.vl-list{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:12px 16px 16px}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.vl-c{position:relative;padding:6px!important;border-radius:10px;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.25;text-align:center}
+.vl-c .im{display:block;width:100%;aspect-ratio:.72}.vl-c .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vl-c:hover{border-color:#ffd25a88}.vl-c.in{border-color:#ffd25a;background:#ffd25a22}.vl-c.in::after{content:"🕯️";position:absolute;top:2px;right:4px;font-size:19px;filter:drop-shadow(0 0 5px #000)}
+@media(max-width:900px){.vt-top{padding-inline:86px 12px}.vt .t-can.c,.vt .t-can.d{display:none}}
+@media(max-width:640px){.scene-r{gap:38px}.scene-r .bubble{min-height:0}.vt{border-width:6px;border-bottom:0;margin:0 -8px}.vt-top{padding:6px 8px 7px 66px;gap:6px;min-height:50px}.vt-top h3{font-size:16px}.vt-top h3 small{display:block}#hub .vt-top button{padding:5px 10px}
+ .vt .t-can{left:9px;width:25px;top:-16px}.vt .t-can.b{left:38px;width:20px;top:-3px}.vt-in{padding:12px 8px 0}.vt-row{--cw:78px;gap:8px;padding:0 0 12px;margin-bottom:11px}.vt-row.big{--cw:96px}.vt-row::after{left:-8px;right:-8px;height:9px}.vt .t-bord{height:32px;margin:0 -6px}
+ #vitLB{padding:0}.vl-box{height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.vl-hd{padding:10px 12px}.vl-hd .sub{display:none}.vl-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,46vh);margin-inline:auto}.vl-flt{padding:8px 12px 0;flex-wrap:nowrap;overflow-x:auto;flex:none}.vl-flt button{white-space:nowrap;flex:none}.vl-flt.q input{flex:1}.vl-list{padding:10px 12px 20px}.vl-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}}
+@media(prefers-reduced-motion:reduce){.vt .fl,.vt .t-can::before,.vt-lum,.vt-lum::before,.vt.near .fl,.vt.near .vt-lum{animation:none}}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -689,7 +743,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div>
-    <div class="bubble" id="hubBubble"></div>
+    <div class="scene-r"><div class="bubble" id="hubBubble"></div><div id="hubVit"></div></div>
   </div>
   <div class="doors" id="hubDoors"></div>
   <div class="hub-row" id="hubEvents"></div>
@@ -756,7 +810,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   </section>
 
   <section id="s_vit" class="hidden">
-    <div class="panel"><h3 id="vitTitle">Vitrine</h3>
+    <div class="panel"><h3 id="vitTitle">Favoris</h3>
       <div class="opt-sub" id="vitInfo" style="margin-bottom:12px"></div>
       <div class="grid vitrine" id="vitGrid"></div></div>
   </section>
@@ -864,7 +918,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button class="nav" id="lbPrev">‹</button>
   <div class="lbc" id="lbBox">
     <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
-    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
   </div>
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
@@ -1547,7 +1601,8 @@ function loadHub(){
 }
 function promoDedup(){   // promos en double (même image) fusionnées : les exemplaires déjà gagnés passent sur la carte gardée
   GAME_IDS.forEach(g=>{const d=DATA.games&&DATA.games[g]&&DATA.games[g].sets&&DATA.games[g].sets.PR&&DATA.games[g].sets.PR.dup,sv=SAVES[g];if(!d||!sv)return;let ch=0;
-    Object.entries(d).forEach(([o,n])=>{if(sv.col[o]){sv.col[n]=(sv.col[n]||0)+sv.col[o];delete sv.col[o];ch=1}if(sv.fav&&sv.fav[o]){sv.fav[n]=1;delete sv.fav[o];ch=1}});
+    Object.entries(d).forEach(([o,n])=>{if(sv.col[o]){sv.col[n]=(sv.col[n]||0)+sv.col[o];delete sv.col[o];ch=1}if(sv.fav&&sv.fav[o]){sv.fav[n]=1;delete sv.fav[o];ch=1}
+      if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g===g&&e.id===o)e.id=n})});
     if(ch)persist(g)});
 }
 function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=HUB.prizes||[];HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
@@ -2140,6 +2195,7 @@ function showLB(){
   $('lbCap').innerHTML=`<b>${esc(c.nm)}</b><br>${esc(c.code)} · <span class="tag-${t}">${G.rarLabel(c)}</span>${n?` · base x${n}`:''}${vList?`<br>★ ${esc(vList)}`:''}${curState} · ${lbI+1}/${lbList.length}${G.capExtra(c)}`;
   renderLBVariants(id);
   const fv=$('lbFav');fv.classList.toggle('hidden',!isOwnedBase(id));fv.textContent=S.fav[id]?'★ Favori (retirer)':'☆ Ajouter aux favoris';
+  {const b=$('lbVit'),on=vitItems().some(x=>x.key===G.id+'|'+id);b.classList.toggle('hidden',!on&&!isOwnedBase(id));b.textContent=on?'🕯️ En vitrine (retirer)':'🕯️ Mettre en vitrine'}
   const ch=$('lbChase'),isTarget=!!chaseGet(id);
   ch.classList.toggle('hidden',isOwnedBase(id)&&!isTarget||!G.SETS[sel.value]);
   ch.textContent=isTarget?'🎯 Cible actuelle (annuler)':'🎯 Chasser cette carte';
@@ -2151,6 +2207,8 @@ const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;showLB()};
 $('lbPrev').onclick=e=>{e.stopPropagation();lbStep(-1)};$('lbNext').onclick=e=>{e.stopPropagation();lbStep(1)};
 $('lbX').onclick=closeLB;$('lb').onclick=e=>{if(!e.target.closest('.lbc')&&!e.target.closest('.nav'))closeLB()};
 $('lbFav').onclick=()=>{const id=lbList[lbI].id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();showLB();checkAch();refreshView()};
+$('lbVit').onclick=()=>{const id=lbList[lbI].id,ok=vitToggle({g:G.id,id,v:lbActiveVar});
+  toast(!ok?`Ta vitrine est pleine (${VIT_MAX} cartes) : fais de la place depuis la boutique`:vitItems().some(x=>x.key===G.id+'|'+id)?'🕯️ Exposée dans la vitrine de la boutique':'Retirée de la vitrine');if(ok)beep([523,659]);showLB()};
 /* revente d'un seul doublon depuis la grande carte (garde toujours 1 exemplaire) */
 function lbSellTarget(c){
   const v=lbActiveVar,vars=S.ownedVariants[c.id]||{};
@@ -2886,7 +2944,7 @@ function applyImport(o){
     if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
     const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
     ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
-    if(o.hub&&typeof o.hub.coins==='number'){Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
+    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
     saveHub();
   }else{
     if(!o||typeof o.col!=='object')throw 0;
@@ -2965,7 +3023,7 @@ $('btnReset').onclick=()=>{
 /* =====================================================================
    NAVIGATION ET CHANGEMENT DE SÉRIE
    ===================================================================== */
-const TABS=[['open','Ouverture'],['coll','Collection'],['binder','Classeur'],['vit','Vitrine'],['shop','Boutique'],['stats','Stats'],['ach','Succès'],['opt','Options']];
+const TABS=[['open','Ouverture'],['coll','Collection'],['binder','Classeur'],['vit','Favoris'],['shop','Boutique'],['stats','Stats'],['ach','Succès'],['opt','Options']];
 let curTab='open';
 TABS.forEach(([id,label])=>{const b=document.createElement('button');b.id='tab_'+id;b.textContent=label;b.onclick=()=>tab(id);$('nav').appendChild(b)});
 function tab(w){hushBunny();
@@ -3291,14 +3349,14 @@ function renderStats(){
   body.innerHTML=h;
 }
 
-/* ---------- vitrine ---------- */
+/* ---------- favoris du jeu (la vitrine, commune à tous les jeux, est dans la boutique : renderVitHub) ---------- */
 function renderVit(){
   const favs=Object.keys(S.fav).filter(i=>S.fav[i]&&G.CARD[i]&&isOwnedBase(i)).map(i=>G.CARD[i]).sort((a,b)=>byTierDesc(a,b)||G.cmp(a,b));
-  $('vitTitle').textContent=`Vitrine ${G.icon} — ${favs.length} carte${favs.length>1?'s':''}`;
-  $('vitInfo').textContent=favs.length?'Survole une carte pour l\'incliner et faire bouger son reflet ; clique pour la voir en grand.':'Ta vitrine est vide : ouvre une carte en grand (clic dans la collection ou le classeur) et appuie sur « ☆ Ajouter aux favoris ».';
+  $('vitTitle').textContent=`Favoris ${G.icon} — ${favs.length} carte${favs.length>1?'s':''}`;
+  $('vitInfo').textContent=favs.length?'Clique sur une carte pour la voir en grand, puis « 🕯️ Mettre en vitrine » pour l\'exposer dans la boutique.':'Aucun favori pour l\'instant : ouvre une carte en grand (clic dans la collection ou le classeur) et appuie sur « ☆ Ajouter aux favoris ».';
   const g=$('vitGrid');g.innerHTML='';
   const vars=favs.map(c=>bestVariantOf(c.id)||'');
-  let vs=$('vitShare');if(!vs){vs=document.createElement('button');vs.id='vitShare';vs.textContent='📸 Partager ma vitrine';vs.style.margin='0 0 12px';$('vitInfo').after(vs)}
+  let vs=$('vitShare');if(!vs){vs=document.createElement('button');vs.id='vitShare';vs.textContent='📸 Partager mes favoris';vs.style.margin='0 0 12px';$('vitInfo').after(vs)}
   vs.style.display=favs.length?'':'none';vs.onclick=()=>pullCard(favs.map((c,i)=>({card:c,variant:vars[i]||null})));
   favs.forEach((c,i)=>{
     const el=cardEl(c,vars[i]||null);el.classList.add('flipped');
@@ -3669,8 +3727,8 @@ function boxExtras(){
 
 /* ---------- carte de pull : image PNG des meilleures cartes ---------- */
 const VCOL=Object.fromEntries(VARIANTS.map(v=>[v[0],v[2]]));
-function imgForCanvas(c){
-  const urls=G.imgs(c).slice();
+function imgForCanvas(c,from){
+  const urls=(from||G.imgs(c)).slice();
   return new Promise(res=>{
     const next=()=>{
       const u=urls.shift();if(!u){res(null);return}
@@ -3695,13 +3753,13 @@ async function pullCard(vit){
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,v('--bg2'));g.addColorStop(1,v('--bg'));x.fillStyle=g;x.fillRect(0,0,W,H);
   const set=G.SETS[sel.value];
   x.fillStyle=v('--gold');x.font='bold 44px system-ui,sans-serif';x.textAlign='left';
-  x.fillText(`${G.icon} ${G.short}`,48,78);
+  x.fillText(vit&&vit.shop?'🕯️ La Boutique du Lièvre':`${G.icon} ${G.short}`,48,78);
   x.fillStyle=v('--txt');x.font='28px system-ui,sans-serif';
   const nPacks=queue.length;
-  x.fillText((vit?`Ma vitrine — ${vit.length} carte${vit.length>1?'s':''} favorite${vit.length>1?'s':''}`:`${set?(set.name||set.n):''} — ${nPacks>1?nPacks+' boosters':'1 booster'}`).slice(0,70),48,122);
+  x.fillText((vit?`${vit.shop?'Ma vitrine':'Mes favoris'} — ${vit.length} carte${vit.length>1?'s':''}`:`${set?(set.name||set.n):''} — ${nPacks>1?nPacks+' boosters':'1 booster'}`).slice(0,70),48,122);
   x.fillStyle=v('--dim');x.font='20px system-ui,sans-serif';
   x.fillText(new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+(vit?'':' · '+boxAll.length+' cartes retournées'),48,156);
-  const imgs=await Promise.all(list.map(it=>imgForCanvas(it.card)));
+  const imgs=await Promise.all(list.map(it=>imgForCanvas(it.card,it.urls)));
   const cw=170,ch=238,gap=22;
   const tierCol={c:'#6b7194',u:v('--u'),r:v('--r'),rr:v('--rr'),top:v('--gold')};
   list.forEach((it,i)=>{
@@ -3724,10 +3782,10 @@ async function pullCard(vit){
   x.textAlign='right';x.fillStyle=v('--dim');x.font='16px system-ui,sans-serif';x.fillText('Booster Sim · usage personnel',W-40,H-28);
   cv.toBlob(b=>{
     if(!b){toast('Impossible de créer l\'image sur cet appareil.');return}
-    const name=`${vit?'vitrine':'pull'}-${G.id}-${Date.now()}.png`,note=imgs.some(Boolean)?'':' (sans illustrations : le site des cartes n\'autorise pas leur copie ici)';
+    const name=`${vit?vit.shop?'vitrine':'favoris-'+G.id:'pull-'+G.id}-${Date.now()}.png`,note=imgs.some(Boolean)?'':' (sans illustrations : le site des cartes n\'autorise pas leur copie ici)';
     const file=typeof File==='function'?new File([b],name,{type:'image/png'}):null;
     const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('📸 Image enregistrée'+note+'.')};
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:vit?'Ma vitrine Booster Sim':'Mon tirage Booster Sim'}).then(()=>toast('📸 Image partagée'+note+'.')).catch(e=>{if(e&&e.name!=='AbortError')dl()});
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:vit?vit.shop?'Ma vitrine Booster Sim':'Mes favoris Booster Sim':'Mon tirage Booster Sim'}).then(()=>toast('📸 Image partagée'+note+'.')).catch(e=>{if(e&&e.name!=='AbortError')dl()});
     else dl();
   },'image/png');
 }
@@ -4424,6 +4482,169 @@ function duelOpen(){
   if(P&&!P.end)start('resume');
   else{duelDeal();start(!P?'first':P.end==='full'?'afterFull':Math.random()<.5?'deal':P.end==='lost'?'afterLost':'afterCash')}
 }
+/* ---------- la vitrine de la boutique ----------
+   HUB.vit = cartes exposées, dans l'ordre : {g, id, v} (jeu, carte, reflet montré) ou {x} (carte exclusive). Tant que rien n'a été rangé à la main,
+   HUB.vit n'existe pas et la vitrine montre les favoris des jeux. Une carte qui n'est plus possédée n'est pas affichée. */
+const VIT_MAX=12,VIT_MQ=matchMedia('(max-width:900px)');
+const asGame=(g,f)=>{const o=[G,S,C];G=GAMES[g];S=SAVES[g];C=G.cfg;try{return f()}finally{[G,S,C]=o}};
+const vitKey=e=>e.x?'x|'+e.x:e.g+'|'+e.id;
+const vitVars=(g,id)=>{const sv=SAVES[g],o=(sv.ownedVariants||{})[id]||{};return [...(sv.col[id]>0?['']:[]),...ALL_VARIANTS.filter(v=>o[v]>0)]};   // du plus simple au plus rare
+function vitGet(e){                                       // ce qu'il faut pour afficher une entrée, ou null si elle n'est plus possédée
+  if(!e)return null;
+  if(e.x){const th=HUB.excl[e.x]&&EXCL_ALL().find(t=>t.id===e.x);return th?{key:vitKey(e),raw:{x:e.x},nm:th.name,where:'🏅 Carte exclusive',th,vs:['']}:null}
+  const G0=GAMES[e.g],c=G0&&G0.CARD[e.id];if(!c)return null;
+  const vs=vitVars(e.g,e.id);if(!vs.length)return null;
+  const v=vs.includes(e.v)?e.v:vs[vs.length-1];
+  return {key:vitKey(e),raw:{g:e.g,id:e.id,v},nm:c.nm,where:`${G0.icon} ${G0.short}`,g:e.g,c,v,vs};
+}
+function vitAuto(){                                       // les favoris, les plus belles d'abord, un jeu après l'autre
+  const by=GAME_IDS.map(g=>{const f=SAVES[g].fav||{},K=GAMES[g].CARD;return Object.keys(f).filter(id=>f[id]&&K[id]&&vitVars(g,id).length).map(id=>K[id]).sort(byTierDesc).map(c=>({g,id:c.id}))}),out=[];
+  for(let i=0;out.length<VIT_MAX&&by.some(l=>l[i]);i++)by.forEach(l=>{if(l[i]&&out.length<VIT_MAX)out.push(l[i])});
+  return out;
+}
+const vitItems=()=>(Array.isArray(HUB.vit)?HUB.vit:vitAuto()).map(vitGet).filter(Boolean).slice(0,VIT_MAX);
+function vitStore(items){HUB.vit=items.map(i=>i.raw);saveHub();renderVitHub()}
+function vitToggle(raw){                                  // expose ou retire ; renvoie false si la vitrine est pleine
+  const L=vitItems(),i=L.findIndex(x=>x.key===vitKey(raw));
+  if(i>=0)L.splice(i,1);else{if(L.length>=VIT_MAX)return false;const it=vitGet(raw);if(!it)return false;L.push(it)}
+  vitStore(L);return true;
+}
+function vitThumb(it){
+  const im=document.createElement('img');im.alt=it.nm;im.loading='lazy';im.referrerPolicy='no-referrer';im.draggable=false;
+  if(it.th)im.src=`images/promo/${it.th.id}.webp`;else asGame(it.g,()=>loadImg(im,it.c,()=>im.replaceWith(it.nm)));
+  return im;
+}
+function vitEl(it){
+  let el;
+  if(it.th){
+    el=document.createElement('div');el.className='card';el.dataset.t='top';el.dataset.foil='gold';el.style.setProperty('--ar','.716');
+    el.innerHTML=`<div class="inner"><div class="face front"><img alt="" src="images/promo/${it.th.id}.webp"></div></div>`;addTilt(el,true);
+  }else{el=asGame(it.g,()=>cardEl(it.c,it.v||null));el.style.setProperty('--ar',it.g==='mlp'||it.g==='kc'?'780/1075':'63/88');
+    el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>el.classList.toggle('land',m.naturalWidth>m.naturalHeight)))}
+  el.classList.add('flipped');return el;
+}
+const vitCap=it=>it.th?'Carte exclusive':asGame(it.g,()=>G.rarLabel(it.c))+(it.v?` · ${esc(VLABEL[it.v]||it.v)}`:'');
+let vitSig='';
+function renderVitHub(){
+  const box=$('hubVit');if(!box)return;
+  if(!HUB.pact){box.innerHTML='';vitSig='';return}
+  const L=vitItems(),n=L.length,cols=VIT_MQ.matches?4:6,sig=JSON.stringify([cols,L.map(i=>i.raw)]);
+  if(sig===vitSig&&box.firstChild)return;vitSig=sig;      // rien n'a changé : on ne rallume pas les bougies
+  const can=k=>`<div class="t-prop t-can ${k}" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div>`;
+  box.innerHTML=`<div class="vt">${['','b','c','d'].map(can).join('')}<div class="vt-top"><h3>Ta vitrine${n?` <small>${n} / ${VIT_MAX}</small>`:''}</h3>${n?'<button id="vtShare" aria-label="Partager ma vitrine" title="Partager ma vitrine">📸</button><button id="vtEdit">✋ Arranger</button>':''}</div><div class="vt-in">${n?'':'<div class="vt-none">Une vitrine vide, et toutes ces bougies pour rien.<br><button class="gold" id="vtEdit">🕯️ Choisir mes cartes</button></div>'}<div class="vt-lum" aria-hidden="true"></div></div><div class="t-bord" aria-hidden="true"></div></div>`;
+  const vt=box.firstChild,lum=vt.querySelector('.vt-lum'),rows=Math.ceil(n/cols);
+  for(let r=0,i=0;r<rows;r++){                            // étagères équilibrées : 7 cartes = 4 + 3
+    const row=document.createElement('div'),m=Math.ceil((n-i)/(rows-r));row.className='vt-row'+(rows===1&&n<=(cols===4?3:5)?' big':'');
+    for(const end=i+m;i<end;i++){
+      const it=L[i],k=i,el=vitEl(it);let t=0;
+      el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',`${it.nm}, voir en grand`);el.title=it.nm;
+      el.onclick=()=>vitZoom(k);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vitZoom(k)}};
+      el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>{if(el.isConnected&&!$('promoLB')&&!$('vitLB'))vitTalk(it)},2200)}});
+      el.addEventListener('pointerleave',()=>clearTimeout(t));
+      row.appendChild(el);
+    }
+    lum.before(row);
+  }
+  $('vtEdit').onclick=vitOpen;
+  const s=$('vtShare');if(s)s.onclick=()=>pullCard(Object.assign(vitItems().map(i=>i.th?{card:{nm:i.nm,r:'Exclusive',t:'top'},variant:null,urls:[`images/promo/${i.th.id}.webp`]}:{card:i.c,variant:i.v||null,urls:asGame(i.g,()=>G.imgs(i.c))}),{shop:1}));
+}
+VIT_MQ.addEventListener('change',()=>renderVitHub());
+/* ce qu'il en dit : une carte au plus toutes les 5 minutes, jamais par-dessus une réplique importante ; N = nom de la carte */
+const VIT_SAY={
+  top:[['N, à la lumière des bougies… Même les ombres se poussent pour la voir.','seducteur'],['Trois passants se sont arrêtés devant N ce matin. J\'ai facturé le regard.','calcul'],['J\'ai astiqué la vitre deux fois, côté N. La poussière a du goût, elle aussi.','charmant'],['N au centre du monde. Enfin, au centre de ma boutique. C\'est pareil.','arrogant']],
+  rr:[['N prend bien la flamme. Tu as l\'œil.','heureux'],['Je l\'aurais mise un peu plus à gauche. Non. Laisse. C\'est parfait.','charmant'],['On m\'a demandé le prix de N. J\'ai répondu qu\'elle n\'était pas à vendre. Ça m\'a coûté.','agace']],
+  any:[['N ? Pas la plus rare. Mais tu l\'as choisie, et ça, ça ne s\'achète pas.','charmant'],['N a l\'air fière, là-dedans. On dirait moi.','arrogant'],['Il y a une histoire derrière N, n\'est-ce pas ? Il y en a toujours une.','seducteur']],
+  v:[['Le reflet de N danse avec la flamme. Je n\'ai rien touché, je te le jure.','surpris'],['Penche-toi un peu. Là. N vient de changer de couleur.','heureux']],
+  x:[['Ah, N. Imprimée chez moi, à un seul exemplaire. Tu lui as trouvé la bonne place.','heureux'],['N, dans ma propre vitrine… Je suis touché. Ne le répète pas.','surpris']],
+  add:[['Voilà. J\'allume une bougie de plus. C\'est la maison qui offre.','charmant'],['Belle composition. Je sors le chiffon et je ne laisse plus personne s\'appuyer dessus.','heureux'],['Recule d\'un pas. Encore un. Tu vois ? On dirait un musée, en moins honnête.','arrogant']],
+  move:[['Un peu plus à droite, oui. Tout est dans le détail.','charmant'],['Tu as raison, c\'est mieux ainsi. J\'allais le dire.','arrogant']],
+  full:[['Douze cartes. Plus une place de libre. C\'est une vitrine, maintenant, plus une étagère.','heureux']],
+  empty:[['Tu as tout repris ? Bon. Les bougies éclaireront la poussière.','triste']]
+};
+const vitTold=new Map();let vitLast='';
+function vitSpeak(pool,nm){
+  if(!BUNNY_ON()||document.body.dataset.view!=='hub'||hubPage!=='home'||petSulk||(crHold&&Date.now()<crHold.t))return false;
+  const l=pickLine(pool.length>1?pool.filter(x=>x[0]!==vitLast):pool);vitLast=l[0];
+  say(l[0].replace(/\bN\b/g,()=>`<b>${esc(nm)}</b>`),'',l[1]);return true;
+}
+function vitTalk(it){
+  if(Date.now()-(vitTold.get(it.key)||0)<3e5)return;
+  const p=it.th?VIT_SAY.x:it.v&&Math.random()<.5?VIT_SAY.v:VIT_SAY[it.c.t]||VIT_SAY.any;
+  if(!vitSpeak(p,it.nm))return;
+  vitTold.set(it.key,Date.now());
+  const vt=$('hubVit').firstChild;if(vt&&(it.th||it.c.t==='top')){vt.classList.add('near');setTimeout(()=>vt.classList.remove('near'),1100)}   // les bougies frémissent
+}
+function vitZoom(i){                                      // gros plan : la carte s'incline, flèches pour passer à la suivante
+  const L=vitItems();if(!L.length)return;
+  const old=$('promoLB');if(old)old.remove();
+  const from=document.activeElement,o=document.createElement('div');let at=Date.now();o.id='promoLB';o.className='vz';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Carte de la vitrine');
+  o.innerHTML=`<div class="pcard"></div><div class="vz-cap"></div><div class="vz-nav">${L.length>1?'<button data-d="-1" aria-label="Carte précédente">‹</button>':''}<button class="main" data-x>Fermer</button>${L.length>1?'<button data-d="1" aria-label="Carte suivante">›</button>':''}</div>`;
+  const draw=()=>{const it=L[i],el=vitEl(it),p=o.querySelector('.pcard');at=Date.now();el.onclick=e=>e.stopPropagation();
+    p.replaceChildren(el);const fit=()=>p.classList.toggle('ld',el.classList.contains('land'));fit();el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>setTimeout(fit)));
+    o.querySelector('.vz-cap').innerHTML=`<div style="font:700 20px Georgia,serif">${esc(it.nm)}</div><div style="opacity:.8;font-size:14px;margin-top:3px">${esc(it.where)}${it.th?'':' · '+vitCap(it)}</div>`};
+  const step=d=>{i=(i+d+L.length)%L.length;draw()};
+  const close=()=>{document.removeEventListener('keydown',key,true);o.remove();if(from&&from.isConnected)from.focus({preventScroll:true});if(Date.now()-at>1500)vitTalk(L[i])};
+  const key=e=>{if(!o.isConnected){document.removeEventListener('keydown',key,true);return}
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);
+    else if(e.key==='Tab'){const f=[...o.querySelectorAll('button')],k=f.indexOf(document.activeElement);f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}else return;
+    e.preventDefault();e.stopPropagation()};
+  o.querySelectorAll('[data-d]').forEach(b=>b.onclick=e=>{e.stopPropagation();step(+b.dataset.d)});
+  o.onclick=close;document.addEventListener('keydown',key,true);
+  document.body.appendChild(o);draw();o.querySelector('[data-x]').focus({preventScroll:true});beep([392,523]);
+}
+function vitOpen(){                                       // choisir et ranger ; chaque geste est enregistré tout de suite
+  if($('vitLB'))return;
+  const all=[],before=vitItems().map(i=>i.key),lb=document.createElement('div');let sel='',drag='',flt='',q='',max=90;
+  EXCL_ALL().forEach(t=>{const it=vitGet({x:t.id});if(it)all.push({it,f:0,r:3.5,k:'x'})});
+  GAME_IDS.forEach(g=>{const sv=SAVES[g],K=GAMES[g].CARD;new Set([...Object.keys(sv.col),...Object.keys(sv.ownedVariants||{})]).forEach(id=>{if(!K[id])return;const it=vitGet({g,id});if(it)all.push({it,f:sv.fav[id]?1:0,r:TIERS.indexOf(K[id].t)+(it.v?.5:0),k:g})})});
+  all.sort((a,b)=>b.f-a.f||b.r-a.r);
+  const F=[['fav','★ Favoris',x=>x.f],['','Toutes',()=>true],['x','🏅 Exclusives',x=>x.k==='x'],...GAME_IDS.map(g=>[g,`${GAMES[g].icon} ${esc(GAMES[g].short)}`,x=>x.k===g])].filter(f=>!f[0]||all.some(f[2]));
+  flt=F[0][0];lb.id='vitLB';
+  lb.innerHTML=`<div class="vl-box" role="dialog" aria-modal="true" aria-label="Arranger ma vitrine" tabindex="-1"><div class="vl-hd"><div class="vl-t"><div><h3>🕯️ Arranger ma vitrine</h3><div class="sub">Clique sur une carte ci-dessous pour l'exposer ou la reprendre. En haut, choisis-en une pour la déplacer, ou fais-la glisser.</div></div><button class="gold vl-ok">Terminé</button></div><div class="vl-strip"></div><div class="vl-ed" aria-live="polite"></div></div>
+    <div class="vl-flt g">${F.map(f=>`<button data-f="${f[0]}">${f[1]}</button>`).join('')}</div><div class="vl-flt q"><input type="search" placeholder="Chercher une carte…" aria-label="Chercher une carte"></div><div class="vl-list"><div class="vl-grid"></div></div></div>`;
+  document.body.appendChild(lb);
+  const el=s=>lb.querySelector(s),key=x=>x.it.key;
+  const move=(k,to)=>{const L=vitItems(),i=L.findIndex(x=>x.key===k);if(i<0)return;const [it]=L.splice(i,1);L.splice(Math.max(0,Math.min(L.length,to)),0,it);vitStore(L);strip()};
+  const strip=()=>{
+    const L=vitItems(),box=el('.vl-strip'),ed=el('.vl-ed'),i=L.findIndex(x=>x.key===sel),it=L[i];box.innerHTML='';if(!it)sel='';
+    for(let n=0;n<VIT_MAX;n++){
+      const x=L[n],b=document.createElement('button');b.className='vl-s'+(x?' on':'')+(x&&x.key===sel?' sel':'');
+      if(x){
+        b.appendChild(vitThumb(x));b.title=x.nm;b.setAttribute('aria-pressed',x.key===sel);b.setAttribute('aria-label',`Place ${n+1} : ${x.nm}`);b.draggable=true;
+        b.onclick=()=>{sel=sel===x.key?'':x.key;strip()};
+        b.ondragstart=e=>{drag=x.key;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',x.nm)};b.ondragend=()=>{drag=''};
+      }else{b.disabled=true;b.setAttribute('aria-label',`Place ${n+1} : libre`)}
+      b.ondragover=e=>{if(drag){e.preventDefault();b.classList.add('over')}};b.ondragleave=()=>b.classList.remove('over');b.ondrop=e=>{e.preventDefault();if(drag)move(drag,n)};
+      box.appendChild(b);
+    }
+    ed.innerHTML=it?`<b>${esc(it.nm)}</b><button data-m="-1" aria-label="Déplacer à gauche" ${i?'':'disabled'}>◀</button><button data-m="1" aria-label="Déplacer à droite" ${i<L.length-1?'':'disabled'}>▶</button>${it.vs.length>1?`<button data-v>✨ ${esc(it.v?VLABEL[it.v]||it.v:'Standard')}</button>`:''}<button data-r>✕ Retirer</button>`
+      :`<span class="sub" style="display:inline">${L.length} / ${VIT_MAX} cartes exposées</span>${Array.isArray(HUB.vit)&&F[0][0]==='fav'?'<button data-a>★ Remettre mes favoris</button>':''}`;
+    ed.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{move(sel,i+ +b.dataset.m);const n=el(`[data-m="${b.dataset.m}"]`);if(n&&!n.disabled)n.focus()});
+    const v=ed.querySelector('[data-v]'),r=ed.querySelector('[data-r]'),a=ed.querySelector('[data-a]');
+    if(v)v.onclick=()=>{L[i]=vitGet({...it.raw,v:it.vs[(it.vs.indexOf(it.v)+1)%it.vs.length]});vitStore(L);strip();el('[data-v]').focus()};
+    if(r)r.onclick=()=>{vitToggle(it.raw);sel='';strip();mark();el('.vl-box').focus()};
+    if(a)a.onclick=()=>{delete HUB.vit;saveHub();renderVitHub();strip();mark()};
+  };
+  const mark=()=>{const on=new Set(vitItems().map(x=>x.key));lb.querySelectorAll('.vl-c').forEach(b=>{const y=on.has(b.dataset.k);b.classList.toggle('in',y);b.setAttribute('aria-pressed',y)})};
+  const grid=()=>{
+    const f=F.find(x=>x[0]===flt)[2],s=q.trim().toLowerCase(),L=all.filter(x=>f(x)&&(!s||(x.it.nm+' '+(x.it.c?x.it.c.code||'':'')).toLowerCase().includes(s))),g=el('.vl-grid');g.innerHTML='';
+    lb.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===flt));
+    L.slice(0,max).forEach(x=>{const b=document.createElement('button'),im=document.createElement('span'),nm=document.createElement('span');b.className='vl-c';b.dataset.k=key(x);im.className='im';nm.className='nm';nm.textContent=(x.k==='x'?'🏅':GAMES[x.k].icon)+' '+x.it.nm;
+      im.appendChild(vitThumb(x.it));b.append(im,nm);
+      b.onclick=()=>{if(!vitToggle(x.it.raw)){toast(`Ta vitrine est pleine (${VIT_MAX} cartes) : retire d'abord une carte`);return}beep([523,659]);sel='';strip();mark()};g.appendChild(b)});
+    if(L.length>max){const b=document.createElement('button');b.textContent=`Voir la suite (${(L.length-max).toLocaleString('fr-FR')})`;b.onclick=()=>{max+=90;grid()};g.appendChild(b)}
+    if(!L.length)g.innerHTML=`<div class="sub" style="grid-column:1/-1">${all.length?'Aucune carte ne correspond.':'Tu n\'as pas encore de carte à exposer : ouvre d\'abord un booster.'}</div>`;
+    mark();
+  };
+  const close=()=>{document.removeEventListener('keydown',esc0,true);lb.remove();const L=vitItems(),now=L.map(i=>i.key),b=$('vtEdit');if(b)b.focus({preventScroll:true});
+    if(now.join()!==before.join())vitSpeak(!now.length?VIT_SAY.empty:now.length===VIT_MAX&&before.length<VIT_MAX?VIT_SAY.full:now.some(k=>!before.includes(k))?VIT_SAY.add:VIT_SAY.move,'')};
+  const esc0=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled),input')],a=document.activeElement;if(e.shiftKey&&(a===f[0]||!f.includes(a))){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}};
+  document.addEventListener('keydown',esc0,true);lb.onclick=e=>{if(e.target===lb)close()};el('.vl-ok').onclick=close;
+  lb.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;max=90;grid();el('.vl-list').scrollTop=0});
+  el('input').oninput=e=>{q=e.target.value;max=90;grid()};
+  strip();grid();el('.vl-box').focus({preventScroll:true});
+}
 /* ---------- affichage des succès : résumé sur l'accueil, liste complète sur sa page ---------- */
 const crAch=t=>HUB_ACH.find(a=>a.rw.card===t.id);
 const crProg=t=>{const a=crAch(t);return `${achFr(Math.min(a.n,a.p(HUB)))} / ${achFr(a.n)}`};
@@ -4561,7 +4782,7 @@ function renderHub(){
   $('hub').querySelectorAll('[data-fav]').forEach(im=>im.onclick=()=>{const [g,...r]=im.dataset.fav.split('|'),c=GAMES[g]&&GAMES[g].CARD[r.join('|')];if(c)showCardWin(c,null,`${GAMES[g].icon} ${GAMES[g].short}`,g)});
   $('hub').querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>{const [g,t]=b.dataset.mgo.split('|');if(gameOpen(g))enterGame(g,()=>tab(t))});
   $('hub').querySelectorAll('[data-hgo]').forEach(b=>b.onclick=()=>{hubSetPage(b.dataset.hgo);renderHub();window.scrollTo({top:0,behavior:'smooth'})});
-  renderNotif();
+  renderVitHub();renderNotif();
 }
 /* ---------- page « Missions » : missions du jour et défis de la semaine de chaque jeu, avec raccourci vers la bonne page ---------- */
 const MISSION_GO={packs:['open','Ouvrir'],variant:['open','Ouvrir'],rr:['open','Ouvrir'],new:['open','Ouvrir'],sell:['shop','Boutique'],buy:['shop','Boutique'],fuse:['shop','Atelier']};
@@ -4634,7 +4855,7 @@ function hubCollHtml(){
     <div class="coll-sum"><div><b>${pcT(O,T)} %</b><span>de toutes les cartes</span></div><div><b>${fr(HUB.soul||0)}</b><span>boosters ouverts</span></div><div><b>${got} / ${ex.length}</b><span>exclusivités</span></div><div><b>${openN} / ${GAME_IDS.length}</b><span>jeux débloqués</span></div><div><b>${fr(nFav)}</b><span>favoris</span></div></div>
     <div class="cg-grid">${tiles}</div></div>
   <div class="hub-card"><h3>🏅 Exclusivités du démon — ${got} / ${ex.length}</h3><div class="sub">Cartes promo inventées par le démon : réunis une équipe complète, finis un événement ou décroche un grand succès de la boutique pour la recevoir. Clique sur une carte grisée pour voir ce qu'il faut réunir.</div>${exHtml}</div>
-  <div class="hub-card"><h3>★ Favoris de tous les jeux${nFav?` — ${fr(nFav)}`:''}</h3>${favs.length?`<div class="fav-row">${favs.map(([g,c])=>{let u='';try{u=(GAMES[g].imgs(c)||[])[0]||''}catch(e){}return `<img src="${esc(u)}" alt="${esc(c.nm)}" title="${GAMES[g].icon} ${esc(c.nm)}" loading="lazy" data-fav="${g}|${esc(c.id)}">`}).join('')}</div>${nFav>favs.length?`<div class="sub" style="margin-top:6px">… et ${nFav-favs.length} autres dans la Vitrine de chaque jeu.</div>`:''}`:'<div class="sub">Aucun favori pour l\'instant : dans un jeu, ouvre une carte en grand et appuie sur « ☆ Ajouter aux favoris ».</div>'}</div>`;
+  <div class="hub-card"><h3>★ Favoris de tous les jeux${nFav?` — ${fr(nFav)}`:''}</h3>${favs.length?`<div class="fav-row">${favs.map(([g,c])=>{let u='';try{u=(GAMES[g].imgs(c)||[])[0]||''}catch(e){}return `<img src="${esc(u)}" alt="${esc(c.nm)}" title="${GAMES[g].icon} ${esc(c.nm)}" loading="lazy" data-fav="${g}|${esc(c.id)}">`}).join('')}</div>${nFav>favs.length?`<div class="sub" style="margin-top:6px">… et ${nFav-favs.length} autres dans l'onglet Favoris de chaque jeu.</div>`:''}`:'<div class="sub">Aucun favori pour l\'instant : dans un jeu, ouvre une carte en grand et appuie sur « ☆ Ajouter aux favoris ».</div>'}</div>`;
 }
 /* ---------- pages du hub ---------- */
 let hubPage='home';
