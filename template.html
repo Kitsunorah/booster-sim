@@ -271,18 +271,19 @@ footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0
 .vk.no{opacity:.4;filter:grayscale(1)}
 #lbVariants{max-width:520px}
 
-/* icônes de Norah (images/icones.webp, 5 colonnes, 8 lignes) à la place des émojis : voir ICO_CHAR */
-.bic{display:inline-block;width:1.5em;height:1.5em;margin:-.3em 0;vertical-align:-.1em;background:url(images/icones.webp) no-repeat;background-size:500% 800%;font-style:normal;flex:none;filter:drop-shadow(0 1px 1px #0009)}
-.hub-nav .bic,.gsw .bic,.hub-card h3 .bic,.hub-pill .bic,#btnHub .bic{width:1.9em;height:1.9em;margin:-.5em 0;vertical-align:-.1em}
-#gsw button.lk .lb::after,.vl-c.in::after{content:"";width:1.5em;height:1.5em;background:url(images/icones.webp) 0 71.43%/500% 800% no-repeat}
+/* icônes de Norah (images/icones.webp, 5 colonnes, 14 lignes) à la place des émojis : voir ICO_CHAR */
+.bic{display:inline-block;width:1.5em;height:1.5em;margin:-.3em 0;vertical-align:-.1em;background:url(images/icones.webp) no-repeat;background-size:500% 1400%;font-style:normal;flex:none;filter:drop-shadow(0 1px 1px #0009)}
+.hub-nav .bic,.gsw .bic,.hub-card h3 .bic,.hub-pill .bic,#btnHub .bic,#btnMute .bic,#hubAmb .bic{width:1.9em;height:1.9em;margin:-.5em 0;vertical-align:-.1em}
+#gsw button.lk .lb::after,.vl-c.in::after{content:"";width:1.5em;height:1.5em;background:url(images/icones.webp) 0 38.46%/500% 1400% no-repeat}
 #gsw button.lk .lb::after{display:inline-block;margin:-.3em 0 -.3em .3em;vertical-align:-.1em}
-.vl-c.in::after{background-color:#140a14e6;background-position:50% 85.72%;border-radius:50%;box-shadow:0 0 0 3px #140a14e6}
+.vl-c.in::after{background-color:#140a14e6;background-position:50% 46.15%;border-radius:50%;box-shadow:0 0 0 3px #140a14e6}
 /* ===== éléments propres à la version 2 jeux ===== */
 .gsw{display:flex;gap:4px;background:#0006;border:1px solid var(--line);border-radius:99px;padding:3px}
 .gsw button{border:0;background:transparent;border-radius:99px;padding:5px 12px;font-size:15px;display:flex;gap:6px;align-items:center;opacity:.55}
 .gsw button .lb{font-size:12px;font-weight:600}
 .gsw button.on{opacity:1;background:var(--panel);box-shadow:0 0 0 1px var(--gold),0 0 14px #ffd25a55}
 @media(max-width:760px){.gsw button .lb{display:none}}
+@media(max-width:760px){body:not(.hdr-min) header .gsw-wrap{min-width:calc(100% - 130px)}}   /* sinon écrasée par les pièces quand la liste des sets est cachée (Options, Stats) */
 /* sélecteur de jeux : défile horizontalement au lieu d'élargir la page (16 jeux) */
 .gsw{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gsw::-webkit-scrollbar{display:none}
@@ -1111,14 +1112,16 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;',
 /* ===== icônes de Norah =====
    Le code continue d'écrire des émojis ; ceux de ICO_CHAR sont remplacés à l'affichage par une case de images/icones.webp (gen_icones.py).
    Un émoji absent de ICO_CHAR reste un émoji. Pas d'icône possible dans <option>, les infobulles et les boîtes confirm(). */
-const ICO_NAMES='boutique collection missions calendrier de piece booster clef gilet ws mlp kc rb lc ff swu op dg ga fw ua gd sve vg bss cadenas ouvert coupe medaille cadeau lots display vitrine cloche fait afaire etoile'.split(' ');   // ordre des cases
+const ICO_NAMES='boutique collection missions calendrier de piece booster clef gilet ws mlp kc rb lc ff swu op dg ga fw ua gd sve vg bss cadenas ouvert coupe medaille cadeau lots display vitrine cloche fait afaire etoile sapin chapeau echange journal globe plus plume loupe photo note son sonbas muet trefle confettis or argent bronze drapeau question sablier boussole poignee change main registre dossier portepapier palette curseurs telephone'.split(' ');   // ordre des cases
 const ICO_CHAR={'🏠':'boutique','📚':'collection','🎯':'missions','📅':'calendrier','🗓':'calendrier','🎲':'de','🪙':'piece','💰':'piece','🗝':'clef','👔':'gilet',
   '🎴':'ws','🦄':'mlp','🌈':'kc','⚔':'rb','✨':'lc','💎':'ff','🌌':'swu','🏴\u200d☠':'op','🦖':'dg','📜':'ga','🐉':'fw','🌀':'ua','🤖':'gd','🃏':'sve','⚜':'vg','🔥':'bss',
-  '🔒':'cadenas','🔓':'ouvert','🏆':'coupe','🏅':'medaille','🎁':'cadeau','🎒':'lots','📦':'display','🕯':'vitrine','🔔':'cloche','✅':'fait','⬜':'afaire','⭐':'etoile','🌟':'etoile'};
+  '🔒':'cadenas','🔓':'ouvert','🏆':'coupe','🏅':'medaille','🎁':'cadeau','🎒':'lots','📦':'display','🕯':'vitrine','🔔':'cloche','✅':'fait','⬜':'afaire','⭐':'etoile','🌟':'etoile',
+  '🎄':'sapin','🎩':'chapeau','🔁':'echange','📰':'journal','🌍':'globe','➕':'plus','✍':'plume','🔍':'loupe','📸':'photo','🎵':'note','🔊':'son','🔈':'sonbas','🔇':'muet','🍀':'trefle','🎉':'confettis',
+  '🥇':'or','🥈':'argent','🥉':'bronze','🏁':'drapeau','❓':'question','⏳':'sablier','🧭':'boussole','🤝':'poignee','💱':'change','✋':'main','💾':'registre','📂':'dossier','📋':'portepapier','🎨':'palette','🎚':'curseurs','📱':'telephone'};
 const ICO_LABEL={piece:'pièces',clef:'clefs',cadenas:'verrouillé',fait:'fait',afaire:'à faire'};             // lus par les lecteurs d'écran ; les autres icônes sont décoratives
 const ICO_RX=new RegExp('('+Object.keys(ICO_CHAR).join('|')+')\uFE0F?','u');
 const icoPos=n=>{const i=ICO_NAMES.indexOf(n);return [i%5,Math.floor(i/5)]};
-const icoHtml=n=>{const [c,l]=icoPos(n);return `<i class="bic" ${ICO_LABEL[n]?`role="img" aria-label="${ICO_LABEL[n]}"`:'aria-hidden="true"'} style="background-position:${c*25}% ${l/7*100}%"></i>`};
+const icoHtml=n=>{const [c,l]=icoPos(n);return `<i class="bic" ${ICO_LABEL[n]?`role="img" aria-label="${ICO_LABEL[n]}"`:'aria-hidden="true"'} style="background-position:${c*25}% ${l/13*100}%"></i>`};
 function icoText(t){                                       // un nœud texte : ses émojis deviennent des icônes
   if(!ICO_RX.test(t.data)||!t.parentNode||t.parentNode.closest('option,script,style,textarea,title'))return;
   const f=document.createElement('template');
