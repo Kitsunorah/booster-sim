@@ -239,3 +239,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Gains choisis par Claude, réglables dans DUEL : 30 / 70 / 140 / 250 / 400 pièces, plus 1 clef pour les cinq cartes ; 15 pièces en cas d'erreur. Simulation (joueur qui suit toujours la probabilité et va au bout) : environ 100 pièces par partie en moyenne, sans-faute 23 % du temps.
   L'état est enregistré avant chaque animation : recharger la page ne permet pas de rejouer une carte. Service worker v73.
 - 2026-12-22 : nouvelles répliques du croupier (bloc HUB.hb dans index.html et template.html). Ce bloc est volontairement invisible dans l'appli : ne rien en afficher ni en décrire ici. Service worker v74.
+- 2026-12-22 : retouche des réactions du croupier (petDemon). Comportement volontairement secret : ne rien en décrire ici. Service worker v75.
