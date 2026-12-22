@@ -2233,6 +2233,19 @@ function voxStop(){                                      // tout le texte s'affi
   if(v.out){const g=v.out.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.018);setTimeout(()=>v.out.disconnect(),160)}
 }
 function voxHush(){voxStop();voxLast=null}
+/* sa bulle est-elle vraiment sous les yeux du joueur ? 1 : oui ; 0 : hors de l'écran ou recouverte ; -1 : absente de cette page */
+function voxSeen(el){
+  const r=el.getBoundingClientRect(),b=el.closest('#bunny');
+  if(document.hidden||!el.isConnected||!r.width||!r.height||b&&!b.classList.contains('on'))return -1;
+  const x0=Math.max(0,r.left),x1=Math.min(innerWidth,r.right),y0=Math.max(0,r.top),y1=Math.min(innerHeight,r.bottom);
+  if(x1-x0<8||y1-y0<8)return 0;
+  return [.5,.2,.8].some(k=>{
+    const h=document.elementFromPoint(x0+(x1-x0)*k,y0+(y1-y0)*.5);if(!h)return false;
+    if(el.contains(h))return true;if(!b)return false;
+    let top=h;while(top.parentNode&&top.parentNode!==document.body&&top!==document.body&&top!==document.documentElement)top=top.parentNode;   // en jeu, la bulle laisse passer la souris : on compare les plans
+    return (+getComputedStyle(top).zIndex||0)<=(+getComputedStyle(b).zIndex||0);
+  })?1:0;
+}
 function voxBind(v){                                     // relie la partition aux textes affichés
   v.pics.forEach(p=>p.an.cancel());v.nodes=[];v.pics=[];let n=0;
   const w=document.createTreeWalker(v.el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:x=>x.nodeType===1&&x.matches('.who,.acts')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -2271,17 +2284,21 @@ function speak(el,mood){
   v.txt=txt;v.sc=voxScore(txt,mood,voxTone(),ha);voxNow=v;
   if(write)voxHide(v);
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}
-  v.w=setTimeout(()=>{                                   // un instant plus tard : si une autre réplique arrive aussitôt, seule la dernière est dite
+  let tries=10,chk=0;
+  const start=()=>{                                      // un instant plus tard : si une autre réplique arrive aussitôt, seule la dernière est dite
+    const seen=voxSeen(el);                              // pas de voix sans le croupier à l'écran ; petite attente si la page défile encore vers lui
+    if(seen<1){if(seen<0||!tries--)voxHush();else v.w=setTimeout(start,100);return}
     if(ha)voxHa=Date.now();
     try{v.out=voxPlay(v.sc)}catch(e){}
     const t0=performance.now(),step=()=>{
       if(voxNow!==v)return;
-      if(!el.isConnected||document.hidden){voxStop();return}
+      if(++chk%6===0&&voxSeen(el)<1){voxHush();return}
       v.s=(performance.now()-t0)/1000-.02;
       if(v.s>v.sc.T){v.out=null;voxStop();return}
       if(v.range)voxShow(v);v.raf=requestAnimationFrame(step)};
     step();
-  },50);
+  };
+  v.w=setTimeout(start,50);
   return v.sc.T*1000;
 }
 document.addEventListener('pointerdown',e=>{             // clic sur la bulle, même là où elle laisse passer la souris
@@ -2289,7 +2306,7 @@ document.addEventListener('pointerdown',e=>{             // clic sur la bulle, m
   const r=voxNow.el.getBoundingClientRect();
   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)voxStop();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)voxStop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)voxHush()});
 /* réglages, dans les Options */
 const VOX_TRY=[['Bienvenue dans ma boutique, petite âme. Que puis-je pour toi ?','charmant'],['Oh ! Voilà une bien belle carte !','surpris'],['Mes prix sont honnêtes. Enfin, presque.','arrogant'],['Approche. Celle-ci, je la gardais pour toi…','seducteur']];
 let voxTryN=0,voxTryOut=null;
@@ -4500,7 +4517,7 @@ function renderHubTimer(){
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
 let sayMood;                                             // humeur de la réplique affichée
-function say(html,acts='',mood){sayMood=mood;setMood(mood);if(mood==='arrogant'||mood==='calcul')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`;speak($('hubBubble'),mood)}
+function say(html,acts='',mood){sayMood=mood;setMood(mood);if((mood==='arrogant'||mood==='calcul')&&voxSeen($('hubBubble'))>0)laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`;speak($('hubBubble'),mood)}
 /* ---------- échange de doublons avec le démon ---------- */
 const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
 const RAR_ABBR={'Common':'C','Uncommon':'U','Rare':'R','Super Rare':'SR','Legendary':'L','Epic':'E','Enchanted':'Ench','Iconic':'Ico','Promo ★':'PR★','Promo':'PR','Alt Rune':'Rune alt','Token':'Tok','Alt Art':'AA','Special Alt':'SA','Overnumber':'ON','Signature':'Sig','Ultimate':'Ult'};
@@ -5363,7 +5380,7 @@ function hubCollHtml(){
 }
 /* ---------- pages du hub ---------- */
 let hubPage='home';
-function hubSetPage(p){
+function hubSetPage(p){voxStop();
   hubPage=p;$('hub').dataset.page=p;
   if(p==='skin'&&skinNew()){HUB.skinS=HUB.skinS||{};SKINS.filter(skinWon).forEach(s=>HUB.skinS[s.id]=1);saveHub()}
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===(p==='ach'?'miss':p)));
