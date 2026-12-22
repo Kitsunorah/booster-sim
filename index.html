@@ -271,6 +271,9 @@ footer{color:#b4bace;text-shadow:0 1px 3px #000,0 0 8px #000;font-size:12px;text
 .vk.no{opacity:.4;filter:grayscale(1)}
 #lbVariants{max-width:520px}
 
+/* icônes de Norah (images/icones.webp, 5 colonnes) à la place des émojis : voir ICO_CHAR */
+.bic{display:inline-block;width:1.5em;height:1.5em;margin:-.3em 0;vertical-align:-.1em;background:url(images/icones.webp) no-repeat;background-size:500% 500%;font-style:normal;flex:none;filter:drop-shadow(0 1px 1px #0009)}
+.hub-nav .bic,.gsw .bic,.hub-card h3 .bic,.hub-pill .bic,#btnHub .bic{width:1.9em;height:1.9em;margin:-.5em 0;vertical-align:-.1em}
 /* ===== éléments propres à la version 2 jeux ===== */
 .gsw{display:flex;gap:4px;background:#0006;border:1px solid var(--line);border-radius:99px;padding:3px}
 .gsw button{border:0;background:transparent;border-radius:99px;padding:5px 12px;font-size:15px;display:flex;gap:6px;align-items:center;opacity:.55}
@@ -784,7 +787,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <h1>La Boutique du Lièvre</h1>
     <span class="sp"></span>
     <span class="hub-pill">🪙 <b id="hubCoins">0</b> pièces</span>
-    <span class="hub-pill" id="hubTimer">🎴 boosters offerts</span>
+    <span class="hub-pill" id="hubTimer">boosters offerts</span>
     <span class="hub-pill" title="Les clefs débloquent jeux et boosters">🗝️ <b id="hubKeys">0</b> clef(s)</span>
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Ambiance sonore de la boutique">🎵</button>
@@ -1090,6 +1093,29 @@ let dayBoost=1;                                   // bonus du « set du jour » 
 const luckM=()=>{const v=typeof S!=='undefined'&&S&&S.luck;return (v>0?v:1)*dayBoost};   // réglage « chance des belles cartes » (Options)
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+/* ===== icônes de Norah =====
+   Le code continue d'écrire des émojis ; ceux de ICO_CHAR sont remplacés à l'affichage par une case de images/icones.webp (gen_icones.py).
+   Un émoji absent de ICO_CHAR reste un émoji. Pas d'icône possible dans <option>, les infobulles et les boîtes confirm(). */
+const ICO_NAMES='boutique collection missions calendrier de piece booster clef gilet ws mlp kc rb lc ff swu op dg ga fw ua gd sve vg bss'.split(' ');   // ordre des cases
+const ICO_CHAR={'🏠':'boutique','📚':'collection','🎯':'missions','📅':'calendrier','🗓':'calendrier','🎲':'de','🪙':'piece','💰':'piece','🗝':'clef','👔':'gilet',
+  '🎴':'ws','🦄':'mlp','🌈':'kc','⚔':'rb','✨':'lc','💎':'ff','🌌':'swu','🏴\u200d☠':'op','🦖':'dg','📜':'ga','🐉':'fw','🌀':'ua','🤖':'gd','🃏':'sve','⚜':'vg','🔥':'bss'};
+const ICO_LABEL={piece:'pièces',clef:'clefs'};             // lus par les lecteurs d'écran ; les autres icônes sont décoratives
+const ICO_RX=new RegExp('('+Object.keys(ICO_CHAR).join('|')+')\uFE0F?','u');
+const icoPos=n=>{const i=ICO_NAMES.indexOf(n);return [i%5,Math.floor(i/5)]};
+const icoHtml=n=>{const [c,l]=icoPos(n);return `<i class="bic" ${ICO_LABEL[n]?`role="img" aria-label="${ICO_LABEL[n]}"`:'aria-hidden="true"'} style="background-position:${c*25}% ${l*25}%"></i>`};
+function icoText(t){                                       // un nœud texte : ses émojis deviennent des icônes
+  if(!ICO_RX.test(t.data)||!t.parentNode||t.parentNode.closest('option,script,style,textarea,title'))return;
+  const f=document.createElement('template');
+  t.data.split(ICO_RX).forEach((s,i)=>{if(i%2)f.innerHTML+=icoHtml(ICO_CHAR[s]);else if(s)f.content.append(s)});
+  t.replaceWith(f.content);
+}
+function icons(el){
+  if(el.nodeType===3)return icoText(el);
+  if(el.nodeType!==1||!ICO_RX.test(el.textContent))return;
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(icoText);
+}
+icons(document.body);
+new MutationObserver(ms=>ms.forEach(m=>m.type==='characterData'?icoText(m.target):m.addedNodes.forEach(icons))).observe(document.body,{childList:true,characterData:true,subtree:true});
 const TIERS=['c','u','r','rr','top'];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const randInt=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
@@ -2412,7 +2438,7 @@ function layPack(auto){                                      // auto : boosters 
   if(auto)setTimeout(go,280);
   else if(layN++%5===0){const l=bPick(LAY_LINES);bunny(l[0],l[1])}
 }
-const boxProg=()=>`<div class="boxprog"><span>📦 Pack ${qi+1} / ${queue.length}</span><div class="bar"><i style="width:${qi/queue.length*100}%"></i></div></div>`;
+const boxProg=()=>`<div class="boxprog"><span>${icoHtml('booster')} Pack ${qi+1} / ${queue.length}</span><div class="bar"><i style="width:${qi/queue.length*100}%"></i></div></div>`;
 function dealCards(els,ep){                                  // face cachée, une par une depuis le sachet
   if(CALM()||!els.length||!els[0].animate)return;
   const s=stage.getBoundingClientRect(),ox=s.left+s.width/2,oy=s.top+s.height/2,step=Math.min(55,520/els.length);
@@ -3806,7 +3832,13 @@ async function pullCard(vit){
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,v('--bg2'));g.addColorStop(1,v('--bg'));x.fillStyle=g;x.fillRect(0,0,W,H);
   const set=G.SETS[sel.value];
   x.fillStyle=v('--gold');x.font='bold 44px system-ui,sans-serif';x.textAlign='left';
-  x.fillText(vit&&vit.shop?'🕯️ La Boutique du Lièvre':`${G.icon} ${G.short}`,48,78);
+  if(vit&&vit.shop)x.fillText('🕯️ La Boutique du Lièvre',48,78);
+  else{
+    const ic=new Image();ic.src='images/icones.webp';await ic.decode().catch(()=>{});
+    const n=ICO_CHAR[G.icon.replace(/\uFE0F$/,'')],p=n&&ic.naturalWidth&&icoPos(n);
+    if(p)x.drawImage(ic,p[0]*160,p[1]*160,160,160,44,26,68,68);
+    x.fillText(p?G.short:`${G.icon} ${G.short}`,p?122:48,78);
+  }
   x.fillStyle=v('--txt');x.font='28px system-ui,sans-serif';
   const nPacks=queue.length;
   x.fillText((vit?`${vit.shop?'Ma vitrine':'Mes favoris'} — ${vit.length} carte${vit.length>1?'s':''}`:`${set?(set.name||set.n):''} — ${nPacks>1?nPacks+' boosters':'1 booster'}`).slice(0,70),48,122);
@@ -4108,7 +4140,7 @@ function enterGame(id,after){
 function renderHubTimer(){
   const t=hubSyncTimer();
   $('hubCoins').textContent=HUB.coins.toLocaleString('fr-FR');$('hubKeys').textContent=HUB.keys;
-  $('hubTimer').innerHTML=`🎴 <b>${HUB.timer.charges}/${t.max}</b> boosters offerts${t.left?` · prochain dans ${fmtMs(t.left)}`:' · stock plein'}`;
+  $('hubTimer').innerHTML=`${icoHtml('booster')} <b>${HUB.timer.charges}/${t.max}</b> boosters offerts${t.left?` · prochain dans ${fmtMs(t.left)}`:' · stock plein'}`;
   const d=$('hubDaily'),done=HUB.lastDaily===todayStr();
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
@@ -4242,7 +4274,7 @@ const PET_STEPS=[
  {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
 let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0,petHtml='',petPrev=null;   // petPrev : ce qu'il disait avant qu'on le touche
 function petRest(ms){                                     // une fois calmé, il reprend sa réplique et son expression d'avant, sauf s'il a parlé d'autre chose entre-temps
-  const b=$('hubBubble');petHtml=b.innerHTML;clearTimeout(petT);
+  const b=$('hubBubble');icons(b);petHtml=b.innerHTML;clearTimeout(petT);
   petT=setTimeout(()=>{if(b.innerHTML===petHtml&&petPrev){b.innerHTML=petPrev.h;setMood(sayMood=petPrev.m)}},ms);
 }
 function petSay(l,m){
@@ -4789,7 +4821,7 @@ function renderHub(){
   checkHubAch();
   {const og=GAME_IDS.filter(gameOpen);if(og.length){const tg=og.includes(HUB.tradeG)?HUB.tradeG:og[0];
     back.unshift(`<div class="hub-card"><h3>🔁 Échange avec le démon</h3><div class="sub">Donne-lui tes doublons (il garde toujours au moins 1 exemplaire de chaque carte, et tes favoris), il te rend une carte <b>manquante</b> de rareté supérieure, prise dans tes boosters débloqués.</div>
-      <div style="margin:8px 0"><select id="tradeG">${og.map(g=>`<option value="${g}" ${g===tg?'selected':''}>${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select></div>
+      <div style="margin:8px 0"><select id="tradeG">${og.map(g=>`<option value="${g}" ${g===tg?'selected':''}>${esc(GAMES[g].short)}</option>`).join('')}</select></div>
       ${TRADES.map((t,i)=>{const d=dupesOf(tg,t.from).n,m=missingOf(tg,t.to).length;return `<div class="trade-offer"><span>${t.n} doublons ${esc(tierLbl(tg,t.from))} → 1 ${esc(tierLbl(tg,t.to))} manquante<br><span class="sub">tu en as ${d} · ${m} à découvrir</span></span><button class="gold" data-trade="${i}" ${d<t.n||!m?'disabled':''}>Échanger</button></div>`}).join('')}</div>`);}}
   {back.splice(1,0,`<div class="hub-card"><h3>🎲 Booster mystère</h3><div class="sub">Le démon plonge la main dans son sac sans fond : un booster au hasard parmi <b>tous</b> les jeux et tous les sets, même ceux que tu n'as pas encore débloqués. Le set reste verrouillé ensuite, mais les cartes sont à toi.</div><div class="acts" style="margin-top:10px"><button class="gold" id="hubMystery" ${HUB.coins<MYSTERY_COST?'disabled':''}>🎲 Tenter ma chance · ${MYSTERY_COST} 🪙</button></div></div>`);}
   {wkTouch();const xs=HUB.wk.ids.map(i=>WK_POOL.find(y=>y.id===i)).filter(Boolean),dn=7-((new Date().getDay()+6)%7);
@@ -4939,7 +4971,7 @@ function hubCalHtml(){
   const sea=SEASONAL.map(x=>`<div class="cal-ev${seaActive().includes(x)?' on':''}"><span class="d">🎄</span><span><b>${esc(x.name)}</b><br><span class="sub">${new Date(x.from+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} → ${new Date(x.to+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${x.n} boosters pour la carte exclusive${HUB.excl[x.id]?' · obtenue ✨':''}</span></span></div>`).join('');
   return `<div class="hub-row cal-top"><div class="hub-card"><h3>🏆 Tournoi local</h3><div class="sub">Chaque samedi, un seul tournoi tous jeux confondus.</div><div class="big">${sat===0?'Aujourd\'hui !':sat===1?'Demain':'Dans '+sat+' jours'}</div><button data-hgo="back">Voir l'arrière-boutique →</button></div>
     <div class="hub-card"><h3>🎄 Événements saisonniers</h3>${sea||'<div class="sub">Aucun pour l\'instant.</div>'}</div>
-    <div class="hub-card"><h3>➕ Ajouter une date</h3><div class="sub">Anniversaire, sortie d'extension… Ce jour-là, le démon t'offrira aussi un booster reflet.</div><div class="cal-add"><input type="date" id="calDate"><input id="calName" placeholder="Nom de l'événement" maxlength="60"><select id="calGame"><option value="">Tous les jeux</option>${GAME_IDS.map(g=>`<option value="${g}">${GAMES[g].icon} ${esc(GAMES[g].short)}</option>`).join('')}</select><button class="gold" id="calAdd">Ajouter</button></div></div></div>
+    <div class="hub-card"><h3>➕ Ajouter une date</h3><div class="sub">Anniversaire, sortie d'extension… Ce jour-là, le démon t'offrira aussi un booster reflet.</div><div class="cal-add"><input type="date" id="calDate"><input id="calName" placeholder="Nom de l'événement" maxlength="60"><select id="calGame"><option value="">Tous les jeux</option>${GAME_IDS.map(g=>`<option value="${g}">${esc(GAMES[g].short)}</option>`).join('')}</select><button class="gold" id="calAdd">Ajouter</button></div></div></div>
   <div class="hub-card" style="margin-top:14px"><h3>📅 Calendrier des événements — 12 prochains mois</h3><div class="sub">Chaque jour d'événement, le démon offre un booster avec un reflet garanti à ta première visite.</div>
     <div class="cal-cols">${groups.map(gr=>`<div class="cal-grp"><div class="cal-m">${gr.k}</div>${gr.l.map(e=>`<div class="cal-ev${e.dn===0?' on':''}"><span class="d">${e.day}<small>${e.wd}</small></span><span>${e.g?GAMES[e.g].icon+' ':'🌍 '}${esc(e.name)}${e.mine?' <span class="sub">(ta date)</span>':''}<br><span class="sub">${e.dn===0?'Aujourd\'hui':e.dn===1?'Demain':'Dans '+e.dn+' jours'}${e.g&&!gameOpen(e.g)?' · jeu verrouillé':''}</span></span>${e.mine?`<button class="x" data-caldel="${esc(e.md+'|'+e.name)}" title="Retirer">✕</button>`:''}</div>`).join('')}</div>`).join('')}</div></div>`;
 }
