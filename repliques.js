@@ -124,7 +124,7 @@ minutes:{
  "20:02":["s:20 h 02. Un palindrome. Les horloges aussi ont leurs cartes brillantes."],
  "22:22":["h:22 h 22 ! Un carré ! Même moi, je n'en distribue pas aussi souvent."],
  "23:23":["d:23 h 23. On dit que quelqu'un pense à toi. Je confirme. Je pensais à ton ardoise."]},
-/* ---------- saisons et fêtes : du / au = MM-JJ inclus ; si = condition calculée par le moteur (paques, ven13, bissextile, hiver, ete : changements d'heure) ---------- */
+/* ---------- saisons et fêtes : du / au = MM-JJ inclus ; si = condition calculée par le moteur (paques, ven13, bissextile, hiver, ete : changements d'heure ; lune : les 15 jours du Nouvel An asiatique, lune1 : le premier, lune15 : le dernier) ---------- */
 saisons:[
  {du:"12-01",au:"12-23",l:[
   "h*:La plus ancienne image datée d'un sapin de Noël se trouve en Alsace, sculptée dans la pierre, en 1576. Il a perdu moins d'aiguilles que le mien.",
@@ -247,6 +247,26 @@ saisons:[
  {du:"11-01",au:"11-02",l:[
   "c:Les chrysanthèmes sont de sortie. J'ai fait un tour chez d'anciens clients. Ils sont devenus très calmes.",
   "t:On me rapporte des bonbons qui restent d'hier. Uniquement ceux à la réglisse. L'enfer, c'est bien les autres."]},
+ /* Nouvel An asiatique ; src : en.wikipedia.org Chinese_New_Year, Chinese_zodiac, Japanese_New_Year */
+ {si:"lune1",l:[
+  "h:Bonne année ! Oui, encore. Deux Nouvel An en deux mois, je ne vois vraiment pas qui s'en plaindrait.",
+  "k*:Aujourd'hui, on range les balais : balayer le premier jour, ce serait mettre la chance dehors. Cette poussière est donc parfaitement volontaire.",
+  "s:Nouvelle lune : dehors, le ciel est vide. Celle de ma fenêtre, je l'ai fait peindre. On n'est jamais trop prudent."]},
+ {si:"lune15",l:[
+  "h*:Quinzième jour : la fête des Lanternes ! On en porte partout, et on mange des boulettes de riz sucrées. J'ai les lanternes. Les boulettes ont eu un accident. Délicieux, l'accident.",
+  "t:Dernier soir des lanternes. Demain, je les décroche. J'ai dit demain. Peut-être après-demain."]},
+ {si:"lune",l:[
+  "h*:La légende parle du Nian, un monstre que le rouge et le vacarme faisaient fuir. Regarde ma veste. Aucun monstre ici. À part la direction.",
+  "k*:Dans les enveloppes rouges, on aime le chiffre huit, qui porte fortune, et on évite le quatre. Ma comptabilité est devenue très compliquée.",
+  "g*:Une enveloppe rouge ne se donne jamais vide. Je précise, parce que quelqu'un m'en a rendu une.",
+  "a*:Le Lapin est quatrième du zodiaque. Quatrième ! Sur douze ! Un cousin éloigné. Je préfère ne pas en parler, mais j'en parle quand même.",
+  "g*:Au Vietnam, le Chat remplace le Lapin dans le zodiaque. Le Chat. Je ne fais aucun commentaire. Je note juste les noms.",
+  "k*:Dans la légende de la grande course, le Rat a gagné en voyageant sur le Bœuf, puis en sautant juste avant l'arrivée. J'ai essayé de l'embaucher.",
+  "s*:Le Lapin a fini la grande course sur un tronc d'arbre qui flottait par là. Dans la famille, on appelle ça une stratégie.",
+  "c*:Le Japon fête le Nouvel An le premier janvier depuis 1873, mais il a gardé les douze animaux. On les retrouve sur ses cartes de vœux. Des cartes. Ce peuple a tout compris.",
+  "c*:Au Japon, les enfants reçoivent leurs étrennes dans de petites enveloppes décorées. On déchire, on espère, on compte. Cela me rappelle quelque chose.",
+  "d:On dit que le rouge attire la chance. Je me suis donc habillé en conséquence, et te voilà.",
+  "h:J'ai mangé un kumquat de l'arbre porte-bonheur. Puis un autre. L'arbre porte encore bonheur, mais surtout à moi."]},
  {si:"ven13",l:[
   "a:Vendredi 13. On évite les échelles, les chats noirs et les miroirs. Moi, on ne m'évite pas. C'est vexant.",
   "h:Treize à table, sel renversé, miroir fêlé : j'ai préparé la boutique comme un jour de fête.",
@@ -256,6 +276,11 @@ saisons:[
  {si:"ete",l:["g:On nous a volé une heure cette nuit. Et ce n'est même pas moi. Je suis outré, et un peu jaloux.","t:Changement d'heure. La pendule du fond refuse. Elle dit qu'elle a connu mieux."]}],
 /* événement « Yuletide Soul Exchange » (id de SEASONAL), tant que la carte n'est pas obtenue */
 evenements:{
+ /* Nouvel An asiatique 2027, année de la Chèvre ; src : en.wikipedia.org Chinese_zodiac */
+ lunaire2027:["h:Quatre-vingt-huit boosters avant la fête des Lanternes, et la carte de la Chèvre est à toi. Deux fois le chiffre huit. On ne plaisante pas avec la chance.",
+  "k*:Le même mot chinois désigne la chèvre, le mouton et le bélier. Alors, année de la Chèvre ou du Mouton ? Je lui ai posé la question. Elle a mangé le formulaire.",
+  "s*:Dans la légende, la Chèvre, le Singe et le Coq ont traversé la rivière sur un radeau, tous ensemble. Huitième, neuvième, dixième. L'esprit d'équipe existe. Je suis bouleversé.",
+  "t:La chèvre dorée a posé pour la carte. Trois heures de patience, et ma cravate en guise de déjeuner."],
  xmas2026:["h:Cent boosters avant le premier janvier, et cette carte de Noël est à toi. Je ne pousse pas à la consommation. Je la regarde passer, avec tendresse.",
   "k:Le tube de l'événement se remplit, à droite. Je l'écoute la nuit. Il fait un petit bruit de grelots.",
   "a:Tu as vu l'illustration de la carte de fin d'année ? Oui, c'est moi. Oui, la lumière était bonne. Oui, je signe des autographes."]},
@@ -324,6 +349,7 @@ tenues:{
  base:["a:Ce gilet prune ? Je l'ai depuis toujours. Il me va mieux chaque siècle.","c:On m'a conseillé le beige, une fois. Une seule fois.","d:Tu regardes ma cravate ou mon prix ? Les deux sont noués avec soin."],
  noel:["h:Ce costume gratte terriblement. Mais regarde cette fourrure. REGARDE-la. On souffre pour moins que ça.","t:Ne m'appelle pas « lutin ». Je suis grand. Avec les oreilles, je suis même très grand.","k:Je porte du rouge pour que l'on ne voie pas les taches. De sauce. Des taches de sauce."],
  nouvelan:["a:Tenue de gala. Si je scintille, c'est voulu. Si tu clignes des yeux, c'est voulu aussi.","d:Je me suis habillé pour minuit. Toi, tu es parfaite à n'importe quelle heure. Pour acheter, je veux dire.","h:Des étoiles sur le gilet, du champagne au frais. Enfin, au tiède. L'enfer a ses limites."],
+ lunaire:["a:Du rouge, de l'or, du jade. On me dit que c'est beaucoup. On me le dit de très loin, ébloui.","k:Ces boutons sont des nœuds. De vrais nœuds. Chaque matin, j'habille le croupier et je révise la marine.","d:Le pompon balance quand je me penche vers toi. C'est étudié. Continue de regarder les cartes, si tu peux."],
  velvet:["c:Depuis que je porte ce bleu, je tutoie des inconnus dans leurs rêves. C'est très bon pour le commerce.","k:Le monsieur au long nez paie en tarots. J'ai demandé de la monnaie. Il m'a rendu le Fou.","a:« Intendant de la Velvet Room ». Sur une carte de visite, ça pose. Sur ma feuille de paie, c'est bénévole.","s:J'ai fusionné deux doublons, pour voir. Il en est sorti un troisième, et il m'a demandé une augmentation.","t:La limousine, l'ascenseur, la prison… Ils changent tout le temps de décor, dans ce métier. Ici, au moins, le comptoir ne bouge pas."],
  lapin:["s:Quelle heure est-il ? Non, ne me dis rien. Cette montre et moi ne sommes d'accord sur rien.","k:On a pris le thé avec les visiteurs. Six heures plus tard, c'était toujours l'heure du thé. J'ai fini par facturer la tasse.","a:Le rouge, les boutons en cœur, la montre… Tout le monde me demande de courir. Un croupier ne court pas. Il fait attendre.","c:Il y a un sourire qui flotte en haut de l'étagère. Je ne sais pas à qui il est. Il ne prend pas de place, je le garde.","h:J'ai repeint les roses moi-même. Regarde bien : j'en ai oublié la moitié. C'est un style."],
  pilier:["c:Des glycines plein la boutique. Ça éloigne les démons, paraît-il. J'éternue, mais je reste.","a:On m'a demandé quel était mon souffle. Le souffle du croupier. Première forme : le tapis se vide.","k:Un sabre sur l'étagère, un démon au comptoir. Statistiquement, l'un de nous deux finira par servir.","g:Un pétale est encore tombé dans le tiroir-caisse. C'est le quarantième. Je les compte comme des pourboires.","d:Ce haori vole très bien dans le vent. Il n'y a pas de vent ici. Je me suis entraîné devant la glace."],
