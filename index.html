@@ -416,6 +416,7 @@ header{padding-top:max(0px,env(safe-area-inset-top))}
 body:not([data-theme]){--bg:#12080d;--bg2:#43142a;--panel:#211018;--line:#4b2733;--dim:#bd9fa9;--hdr:#1a0b13d9;--m1:#c2244c;--m2:#7a0f2c;--mb:#dc6583}
 body:not([data-theme])[data-skin=noel]{--bg:#110907;--bg2:#4a1717;--panel:#240f11;--line:#543329;--dim:#c4a59c;--hdr:#1d0b0dd9;--m1:#c02a33;--m2:#7a1119;--mb:#e07a62;--bar:linear-gradient(90deg,#c62c35,#2f7a4c 60%,var(--gold));--tb:#14301f;--tl:#3d7a55;--tt:#d3efd9}
 body:not([data-theme])[data-skin=nouvelan]{--bg:#0f0810;--bg2:#40183a;--panel:#1f101d;--line:#584230;--dim:#c0a9ae;--hdr:#180b17d9;--m1:#8c5a18;--m2:#5f3a0d;--mb:#dcab52;--bar:linear-gradient(90deg,#7a4a12,#c8901a 60%,#ffe9a8);--tb:#33210f;--tl:#7d5c2c;--tt:#ffe9b8}
+body:not([data-theme])[data-skin=lunaire]{--bg:#120706;--bg2:#5a1a10;--panel:#26100d;--line:#5f3a24;--dim:#d0ab98;--hdr:#1d0b09d9;--m1:#d0402a;--m2:#861c12;--mb:#f0a060;--bar:linear-gradient(90deg,#c8321f,#e8963a 55%,#ffe08a);--tb:#0f3029;--tl:#3a8a72;--tt:#c8f0e0}
 body:not([data-theme])[data-skin=velvet]{--bg:#070b1d;--bg2:#1a2b78;--panel:#101738;--line:#2d3b78;--dim:#a5b0d8;--hdr:#0a102dd9;--m1:#3858d4;--m2:#22378f;--mb:#839dff}
 body:not([data-theme])[data-skin=lapin]{--bg:#07110f;--bg2:#14493f;--panel:#0e1f1c;--line:#2c564d;--dim:#a5c3b9;--hdr:#091714d9;--m1:#c23a32;--m2:#7f1c1d;--mb:#e8c15a;--bar:linear-gradient(90deg,#b5302b,#2a8f80 60%,var(--gold))}
 body:not([data-theme])[data-skin=pilier]{--bg:#0d0816;--bg2:#3d2170;--panel:#1a1129;--line:#48356e;--dim:#baa9d6;--hdr:#120b1ed9;--m1:#7a48c4;--m2:#4a2788;--mb:#c39cf0}
@@ -440,6 +441,7 @@ body[data-back=gold] .face.back{background:linear-gradient(135deg,#8a6a12,#ffd76
 body[data-skin]{--bord:url(images/comptoir/bord-base.webp)}
 body[data-skin=noel]{--bord:url(images/comptoir/bord-noel.webp)}
 body[data-skin=nouvelan]{--bord:url(images/comptoir/bord-nouvelan.webp)}
+body[data-skin=lunaire]{--bord:url(images/comptoir/bord-lunaire.webp)}
 body[data-skin=velvet]{--bord:url(images/comptoir/bord-velvet.webp)}
 body[data-skin=lapin]{--bord:url(images/comptoir/bord-lapin.webp)}
 body[data-skin=pilier]{--bord:url(images/comptoir/bord-pilier.webp)}
@@ -523,6 +525,7 @@ body[data-room=rr] #bunny{filter:brightness(.7)}body[data-room=top] #bunny{filte
 body{--h-card:#1b0d18;--h-deep:#140a14;--h-dim:#c9b3bf;--h-or:#ffd9a0;--h-sc:#2a0f22;--h-door:#2b1430;--h-vit:#4a1426;--h-vit2:#260a15}
 body[data-skin=noel]{--h-card:#1f0c0f;--h-deep:#160a0a;--h-sc:#331013;--h-door:#38141a}
 body[data-skin=nouvelan]{--h-card:#1b0d1c;--h-deep:#130a15;--h-sc:#2a1028;--h-door:#2c1636}
+body[data-skin=lunaire]{--h-card:#220e0b;--h-deep:#170908;--h-dim:#dcbcaa;--h-sc:#3d150e;--h-door:#471910;--h-vit:#14493d;--h-vit2:#08241d}
 body[data-skin=velvet]{--h-card:#0e1534;--h-deep:#0a0f28;--h-dim:#b3bde0;--h-sc:#131f55;--h-door:#1a2766;--h-vit:#1b2c78;--h-vit2:#0c1440}
 body[data-skin=lapin]{--h-card:#0d1c19;--h-deep:#091412;--h-dim:#b4cec5;--h-sc:#123a33;--h-door:#174a40;--h-vit:#5a1a1f;--h-vit2:#2b0c10}
 body[data-skin=pilier]{--h-card:#170f26;--h-deep:#100a1b;--h-dim:#c4b5de;--h-sc:#2b1a52;--h-door:#352065;--h-vit:#3c2472;--h-vit2:#1a0f38}
@@ -535,17 +538,20 @@ body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,b
 body[data-skin]{--decor:url(images/boutique-pc.webp)}
 body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
 body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
+body[data-skin=lunaire]{--decor:url(images/boutique-lunaire-pc.webp)}
 body[data-skin=velvet]{--decor:url(images/boutique-velvet-pc.webp)}
 body[data-skin=lapin]{--decor:url(images/boutique-lapin-pc.webp)}
 body[data-skin=pilier]{--decor:url(images/boutique-pilier-pc.webp)}
 body[data-skin=gala]{--decor:url(images/boutique-gala-pc.webp)}
 body[data-skin=exorciste]{--decor:url(images/boutique-exorciste-pc.webp)}
-@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}body[data-skin=lapin]{--decor:url(images/boutique-lapin-tel.webp)}body[data-skin=pilier]{--decor:url(images/boutique-pilier-tel.webp)}body[data-skin=gala]{--decor:url(images/boutique-gala-tel.webp)}body[data-skin=exorciste]{--decor:url(images/boutique-exorciste-tel.webp)}}
+@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=lunaire]{--decor:url(images/boutique-lunaire-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}body[data-skin=lapin]{--decor:url(images/boutique-lapin-tel.webp)}body[data-skin=pilier]{--decor:url(images/boutique-pilier-tel.webp)}body[data-skin=gala]{--decor:url(images/boutique-gala-tel.webp)}body[data-skin=exorciste]{--decor:url(images/boutique-exorciste-tel.webp)}}
 /* lumière selon l'heure (LUM) : --dpc et --dtel = décor repeint de la tenue, posés par lumSync ; sans data-lum, c'est la nuit d'origine */
 body[data-skin][data-lum]{--decor:var(--dpc)}
 @media(orientation:portrait){body[data-skin][data-lum]{--decor:var(--dtel)}}
 /* Velvet Room : tapis et halo du croupier en bleu, comme le décor */
 body[data-skin=velvet]{--feutre:radial-gradient(ellipse at 50% 45%,#23409f,#172a72 55%,#0b1440)}body[data-skin=velvet] .demon{background:radial-gradient(closest-side,#5070e880,#2f3f8a4d 55%,transparent)}
+/* Nouvel An asiatique : tapis de jade, halo de lanterne */
+body[data-skin=lunaire]{--feutre:radial-gradient(ellipse at 50% 45%,#1f6b58,#12463a 55%,#08251e)}body[data-skin=lunaire] .demon{background:radial-gradient(closest-side,#ff9a4a80,#a02c1c4d 55%,transparent)}
 /* tenues à gagner : tapis et halo du croupier aux couleurs du décor */
 body[data-skin=lapin]{--feutre:radial-gradient(ellipse at 50% 45%,#1f6a5c,#114339 55%,#08241e)}body[data-skin=lapin] .demon{background:radial-gradient(closest-side,#d2574a80,#8a2a2a4d 55%,transparent)}
 body[data-skin=pilier]{--feutre:radial-gradient(ellipse at 50% 45%,#4a3a86,#2c2159 55%,#150f30)}body[data-skin=pilier] .demon{background:radial-gradient(closest-side,#a57be880,#5a38944d 55%,transparent)}
@@ -572,6 +578,7 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .hub-pill{background:color-mix(in srgb,var(--h-deep) 85%,transparent);border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
 .ev-banner{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:16px;border:2px solid #d9b25a;background:radial-gradient(circle at 12% 20%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff1a 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff18 0 1.5px,transparent 2.5px),linear-gradient(100deg,#5a0f1f,#7a1b2b 45%,#173a2a);box-shadow:0 6px 24px #0008,inset 0 0 30px #0006}
+.ev-banner.lune{background:radial-gradient(circle at 12% 20%,#ffd25a33 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffd25a26 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffb3c426 0 2px,transparent 3px),linear-gradient(100deg,#7a1710,#a82a1a 45%,#12463a)}
 .ev-banner img{width:74px;border-radius:6px;box-shadow:0 2px 10px #000a;cursor:pointer;flex:none}
 .ev-banner .ev-body{flex:1;min-width:0}.ev-banner h2{margin:0 0 2px;font:700 19px Georgia,serif;color:#ffe7a3;text-shadow:0 2px 4px #000}
 .ev-banner .ev-sub{font-size:13px;opacity:.9}.ev-gauge{position:relative;margin-top:8px;height:20px;border-radius:10px;background:#0008;border:1px solid #d9b25a88;overflow:hidden}
@@ -916,7 +923,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .jar-tube .gr{position:absolute;z-index:2;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(10% - 1px),#ffe9c44d calc(10% - 1px) 10%);-webkit-mask-image:linear-gradient(270deg,#000 9px,transparent 9px);mask-image:linear-gradient(270deg,#000 9px,transparent 9px)}
 .jar-liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff5a78,#c8264f 26px,#6d0b26);box-shadow:0 0 16px #ff3d6e88;transition:height 1.5s cubic-bezier(.25,.8,.3,1)}
 .jar-liq::before{content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:8px;border-radius:50%;background:#ff9aad;opacity:.85;animation:jarSl 3.6s ease-in-out infinite}
-.jar.sea .jar-liq{background:linear-gradient(180deg,#ffe08a,#e0453a 30px,#8a1626 65%,#1f5a3c);box-shadow:0 0 16px #ffd25a77}.jar.sea .jar-liq::before{background:#fff3c4}
+.jar.sea .jar-liq{background:linear-gradient(180deg,#ffe08a,#e0453a 30px,#8a1626 65%,#1f5a3c);box-shadow:0 0 16px #ffd25a77}.jar.sea .jar-liq::before{background:#fff3c4}.jar.sea.lune .jar-liq{background:linear-gradient(180deg,#ffe08a,#f0742e 30px,#b3241a 65%,#7a1710)}
 .jar.ok .jar-liq{background:linear-gradient(180deg,#fff0b0,#ffd25a 30px,#b87a14)}
 .jar-liq b{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffffff80;opacity:0;animation:jarBub 4.2s ease-in infinite}.jar-liq b:nth-child(1){left:42%}.jar-liq b:nth-child(2){left:62%;width:4px;height:4px;animation-delay:-1.5s;animation-duration:5.4s}.jar-liq b:nth-child(3){left:30%;width:3px;height:3px;animation-delay:-3s}
 @keyframes jarSl{50%{transform:rotate(3deg) scaleY(.7)}}@keyframes jarBub{12%{opacity:.8}85%{opacity:.6}100%{bottom:96%;opacity:0}}
@@ -2125,7 +2132,10 @@ function newsLines(n){
   return L;
 }
 /* ---------- Événements saisonniers : carte exclusive après N boosters ouverts pendant la période ---------- */
-const SEASONAL=[{id:'xmas2026',name:'Yuletide Soul Exchange',desc:'Événement de fin d\'année 2026 : 100 boosters ouverts entre le 20 décembre et le 1er janvier',from:'2026-12-20',to:'2027-01-01',n:100,keys:0}];
+/* from/to = AAAA-MM-JJ inclus, n = boosters à ouvrir, ic = icône, fete = titre de la bannière, cadeau = titre de la carte gagnée, merci = phrase une fois obtenue, cls = couleurs (CSS .ev-banner et .jar).
+   Nouvel An asiatique : une carte par an, à l'animal de l'année. Pour l'année suivante, ajouter une ligne lunaire<an> aux dates de LUNES, sa carte images/promo/lunaire<an>.webp et ses répliques (CAUSE.evenements). */
+const SEASONAL=[{id:'xmas2026',name:'Yuletide Soul Exchange',desc:'Événement de fin d\'année 2026 : 100 boosters ouverts entre le 20 décembre et le 1er janvier',from:'2026-12-20',to:'2027-01-01',n:100,keys:0,ic:'🎄',fete:'Événement de fin d\'année',cadeau:'Cadeau de fin d\'année !',merci:'Le démon te souhaite de joyeuses fêtes, petite âme.'},
+ {id:'lunaire2027',name:'Lunar Soul Fortune',desc:'Nouvel An asiatique 2027, année de la Chèvre : 88 boosters ouverts entre le 6 et le 20 février',from:'2027-02-06',to:'2027-02-20',n:88,keys:0,ic:'🏮',cls:'lune',fete:'Nouvel An asiatique, année de la Chèvre',cadeau:'Cadeau du Nouvel An asiatique !',merci:'Le démon te souhaite une année pleine de chance, petite âme.'}];
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const seaActive=()=>{const t=ymd();return SEASONAL.filter(s=>t>=s.from&&t<=s.to)};
 function seaGain(n){
@@ -2223,7 +2233,7 @@ function checkThemes(onlyG){
 function showPromo(th,isNew){
   let o=$('promoLB');if(o)o.remove();
   o=document.createElement('div');o.id='promoLB';
-  o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.cr?'🎩 Carte du croupier ! 🎩':th.from?'🎄 Cadeau de fin d\'année ! 🎄':'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
+  o.innerHTML=`${isNew?`<div style="font:700 22px Georgia,serif;color:#ffd25a">${th.cr?'🎩 Carte du croupier ! 🎩':th.from?`${th.ic} ${esc(th.cadeau)} ${th.ic}`:'✨ Collection complète ! ✨'}</div>`:''}<img src="images/promo/${th.id}.webp" alt="Carte promo ${esc(th.name)}"><div style="font:700 20px Georgia,serif">${esc(th.name)}</div><div style="opacity:.8;font-size:14px">${esc(th.desc)}${isNew&&th.keys?` · +${th.keys} 🗝️`:''}</div><button class="main">Fermer</button>`;
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(document.body.dataset.view==='hub')renderHub()}};
   document.body.appendChild(o);if(isNew)beep([523,659,784,1047,1319]);
 }
@@ -4984,14 +4994,21 @@ const todayEvent=()=>{const l=allEvents().filter(e=>e.md===todayMD()&&(!e.g||GAM
 function daysUntil(md){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let [m,d]=md.split('-').map(Number),t=new Date(n.getFullYear(),m-1,d);if(t<t0)t=new Date(n.getFullYear()+1,m-1,d);return Math.round((t-t0)/864e5)}
 /* humeurs et tenues du démon croupier (images/demon-*.webp, préparées par gen_mascotte.py).
    Tenue de saison : from/to = MM-JJ inclus, chaque année ; sans choix dans la garde-robe, la première qui couvre la date du jour est portée, sinon la tenue habituelle.
+   lune = tenue du Nouvel An asiatique : ses dates changent chaque année (LUNES).
    Tenue à gagner : th = collections à thème (THEMES) à terminer, l = réplique quand il l'enfile, won = réplique quand elle est gagnée.
    nolum = tenue sans décors de jour (voir LUM et gen_lumiere.py) : la boutique y reste de nuit.
    HUB.skin = choix de la garde-robe (absent : au fil des saisons, 'base' : tenue habituelle, sinon id d'une tenue gagnée) ; HUB.skinS = tenues gagnées déjà vues.
    moods = moodSet(préfixe), les 8 expressions de la tenue ; « charmant » est la pose de repos et remplace toute humeur absente. */
 const moodSet=b=>Object.fromEntries(['charmant','heureux','surpris','calcul','arrogant','triste','agace','seducteur'].map(m=>[m,`images/${b}-${m}.webp`]));
 const MOODS=moodSet('demon');
+/* Nouvel An asiatique : premier jour (calendrier chinois, heure de Pékin) ; la fête dure 15 jours, jusqu'à la fête des Lanternes. Calculé d'après les nouvelles lunes jusqu'en 2050. */
+const LUNES='2027-02-06 2028-01-26 2029-02-13 2030-02-03 2031-01-23 2032-02-11 2033-01-31 2034-02-19 2035-02-08 2036-01-28 2037-02-15 2038-02-04 2039-01-24 2040-02-12 2041-02-01 2042-01-22 2043-02-10 2044-01-30 2045-02-17 2046-02-06 2047-01-26 2048-02-14 2049-02-02 2050-01-23'.split(' ')
+  .map(a=>{const [y,m,j]=a.split('-').map(Number),d=new Date(Date.UTC(y,m-1,j+14));return [a,d.toISOString().slice(0,10)]});
+const luneNext=()=>LUNES.find(l=>ymd()<=l[1]);             // fête en cours, sinon la prochaine
+const luneOn=()=>{const l=luneNext();return !!l&&ymd()>=l[0]};
 const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:moodSet('demon-noel')},
  {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')},
+ {id:'lunaire',name:'Tenue du Nouvel An asiatique',lune:1,moods:moodSet('demon-lunaire')},
  {id:'velvet',name:'Intendant de la Velvet Room',th:['p5_thieves','ws_seees','ws_it_team'],moods:moodSet('demon-velvet'),
   l:'Bienvenue dans la Velvet Room. Un lieu entre le rêve et la réalité, entre l\'esprit et la matière… et juste à côté de la caisse.',
   won:'Les Voleurs Fantômes, le SEES, l\'Équipe d\'investigation : tu les as tous réunis. Un monsieur au très long nez m\'a fait livrer un uniforme bleu. Il attend dans ma garde-robe.'},
@@ -5008,7 +5025,7 @@ const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:mood
   l:'Personne ne soupçonne l\'exorciste. C\'est tout l\'intérêt de l\'uniforme.',
   won:'Toute la classe de Gojo est chez toi ! L\'école m\'a envoyé un uniforme, sans vérifier ce que j\'étais. Leur sécurité m\'inquiète. Il est dans ma garde-robe.'}];
 const skinWon=s=>!!s.th&&s.th.every(id=>HUB.excl[id]);
-const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to))};
+const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.lune?luneOn():s.from&&(s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to))};
 const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
 const skinNew=()=>SKINS.find(s=>skinWon(s)&&!(HUB.skinS||{})[s.id]);   // gagnée, pas encore vue dans la garde-robe
 const skinMoods=()=>{const s=skinNow();return s?s.moods:MOODS};
@@ -5237,7 +5254,7 @@ const PET_STEPS=[
  {u:4,m:'seducteur',l:['Continue, petite âme. Je pourrais y prendre goût.','Tu sais que je facture ce genre de choses, d\'habitude ?','Je ne ronronne pas. C\'est le plancher qui grince.']},
  {u:6,m:'surpris',l:['Encore ? Tu… tu n\'as pas des boosters à ouvrir ?','Hé ! Attention à la cravate !','Mes moustaches ! On ne touche pas aux moustaches !']},
  {u:9,m:'triste',l:['Bon. C\'était charmant. C\'était.','Je suis un démon millénaire, pas une peluche.','Tu comptes acheter quelque chose, ou seulement me décoiffer ?','On touche avec les yeux, petite âme.'],
-  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.',velvet:'Ce bleu ne se froisse pas. C\'est dans le contrat. Celui que tu as signé sans lire.',lapin:'Attention à la montre ! Elle retarde déjà bien assez toute seule.',pilier:'Doucement avec les glycines. Je suis le seul démon qu\'elles tolèrent, et encore.',gala:'Ces broderies ont pris quatre lunes. Une par princesse.',exorciste:'Ne touche pas aux lunettes. Sans elles, je redeviens suspect.'}},
+  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.',lunaire:'Le jade porte chance à celui qui le porte. Pas à celui qui tire sur le pompon.',velvet:'Ce bleu ne se froisse pas. C\'est dans le contrat. Celui que tu as signé sans lire.',lapin:'Attention à la montre ! Elle retarde déjà bien assez toute seule.',pilier:'Doucement avec les glycines. Je suis le seul démon qu\'elles tolèrent, et encore.',gala:'Ces broderies ont pris quatre lunes. Une par princesse.',exorciste:'Ne touche pas aux lunettes. Sans elles, je redeviens suspect.'}},
  {u:12,m:'agace',l:['Ça suffit.','Mes oreilles ! PAS les oreilles !','Encore un doigt et j\'augmente le prix des displays.','Tu veux vraiment fâcher celui qui garde ton âme ?','Non. Non. Et non.']},
  {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
 let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0,petHtml='',petPrev=null;   // petPrev : ce qu'il disait avant qu'on le touche
@@ -5420,6 +5437,9 @@ const czId=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>
 let czSaid=(lsGet(CZ_KEY)||'').split(' ').filter(Boolean),czNew=false,czKeep=null,czN=0,czAct=0,czMin='';
 function czDay(k,d){                                       // jours calculés de CAUSE.saisons
   const y=d.getFullYear(),m=d.getMonth(),j=d.getDate(),last=j+7>31&&d.getDay()===0;
+  if(k==='lune1')return LUNES.some(l=>l[0]===ymd());            // jour de l'An asiatique
+  if(k==='lune15')return LUNES.some(l=>l[1]===ymd());           // fête des Lanternes
+  if(k==='lune')return luneOn();
   if(k==='ven13')return j===13&&d.getDay()===5;
   if(k==='bissextile')return m===1&&j===29;
   if(k==='ete')return m===2&&last;
@@ -5432,7 +5452,7 @@ function czDay(k,d){                                       // jours calculés de
 const czLic=(g,ks)=>CAUSE.licences.filter(l=>l.g[g]&&ks.some(k=>l.g[g].test(k))).flatMap(l=>l.l);
 const czGame=g=>CAUSE.jeux[g==='kc'?'mlp':g]||[];
 function czPools(g){                                       // [poids, répliques] ; g : jeu à l'écran, vide à la boutique
-  const d=new Date(),h=d.getHours(),md=todayMD(),P=[],S=CAUSE.saisons.filter(s=>s.si?czDay(s.si,d):md>=s.du&&md<=s.au),day=s=>s.si||s.du===s.au;
+  const d=new Date(),h=d.getHours(),md=todayMD(),P=[],S=CAUSE.saisons.filter(s=>s.si?czDay(s.si,d):md>=s.du&&md<=s.au),day=s=>s.si?s.si!=='lune':s.du===s.au;
   P.push([g?.8:2,CAUSE.heures.filter(x=>x.h?h>=x.h[0]&&h<x.h[1]:x.j.includes(d.getDay())).flatMap(x=>x.l)]);
   P.push([g?1.5:5,S.filter(day).flatMap(s=>s.l)],[g?.8:2,S.filter(s=>!day(s)).flatMap(s=>s.l).concat(seaActive().filter(s=>!HUB.excl[s.id]).flatMap(s=>CAUSE.evenements[s.id]||[]))]);
   P.push([g?.6:1.5,CAUSE.general]);
@@ -6257,8 +6277,8 @@ function renderJars(){
     seaActive().forEach(s=>{
       const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],dl=Math.max(0,Math.ceil((new Date(s.to+'T23:59:59')-Date.now())/864e5));
       lv[s.id]=ok?100:n/s.n*100;
-      out.push(jar(s.id,'sea'+(ok?' ok':''),'cal',`<img src="images/promo/${s.id}.webp" alt="">`,ok?'Obtenue':`${n} / ${s.n}`,ok?'✨':`${dl} jour${dl>1?'s':''}`,
-        `<h4>🎄 ${esc(s.name)}</h4>${ok?'Carte exclusive obtenue !':`Ouvre <b>${s.n} boosters</b> dans n'importe quel jeu pour recevoir cette carte exclusive. Encore <b>${dl} jour${dl>1?'s':''}</b>.`}<br>Clique pour voir l'événement.`,
+      out.push(jar(s.id,'sea'+(s.cls?' '+s.cls:'')+(ok?' ok':''),'cal',`<img src="images/promo/${s.id}.webp" alt="">`,ok?'Obtenue':`${n} / ${s.n}`,ok?'✨':`${dl} jour${dl>1?'s':''}`,
+        `<h4>${s.ic} ${esc(s.name)}</h4>${ok?'Carte exclusive obtenue !':`Ouvre <b>${s.n} boosters</b> dans n'importe quel jeu pour recevoir cette carte exclusive. Encore <b>${dl} jour${dl>1?'s':''}</b>.`}<br>Clique pour voir l'événement.`,
         `Événement ${s.name} : ${ok?'carte obtenue':`${n} boosters sur ${s.n}, encore ${dl} jours`}. Voir l'événement`));
     });
   }
@@ -6326,7 +6346,7 @@ function renderHub(){
     box.push(`<div class="hub-card event"><h3>🎒 Tes lots à ouvrir</h3>${HUB.prizes.map((p,i)=>`<div class="prize">${p.k&&p.n>1&&GAMES[p.g]&&GAMES[p.g].SETS[p.k]?dispHtml(p.g,p.k,p.n,{cls:'mini',few:6}):''}<span>${GAMES[p.g]?GAMES[p.g].icon:''} ${esc(p.label)}</span><button class="gold" data-prize="${i}">Ouvrir</button></div>`).join('')}</div>`);
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
-    return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
+    return `<div class="ev-banner${s.cls?' '+s.cls:''}${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>${s.ic} ${esc(s.fete)} · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! '+esc(s.merci):`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
   back.unshift(duelCard(),gradeCard());renderJars();renderVis();
   $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');
@@ -6404,7 +6424,8 @@ function hubSkinHtml(){
     const ths=s.th.map(id=>THEMES.find(t=>t.id===id)),g=ths[0].g,n=ths.filter(t=>HUB.excl[t.id]).length;
     return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ${ths.length>1?`ces ${ths.length} collections`:'cette collection'} de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">${ths.length>1?'Voir les collections':'Voir la collection'}</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
   }).join('');
-  const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
+  const when=s=>{if(!s.lune)return [s.from,s.to];const l=luneNext();return l?l.map(x=>x.slice(5)):null};
+  const sea=SKINS.filter(s=>(s.from||s.lune)&&when(s)).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(when(s)[0])} au ${skinDay(when(s)[1])}${s.lune?' '+luneNext()[0].slice(0,4):''}, avec « Au fil des saisons ».${s.lune?' La date suit la lune et change chaque année.':''}</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
   return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}${lumCtl()}<div class="sk-grid">${
     tile('auto','Au fil des saisons',(au?au.moods:MOODS).charmant,au?au.id:'',`<div class="sub">Il suit le calendrier : tenue habituelle, et tenues de fête à leurs dates.</div>${wear('auto','Suivre les saisons')}`,{on:sel==='auto',sel:'✓ Choisie'})
     }${tile('base','Tenue habituelle',MOODS.charmant,'','<div class="sub">Le gilet prune, toute l\'année, même pendant les fêtes.</div>'+wear('base'),{on:sel==='base'})}${won}${sea}</div></div>`;
@@ -6464,7 +6485,7 @@ function hubCalHtml(){
   const now=new Date(),groups=[];
   up.forEach(e=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+e.dn),key=MO[d.getMonth()]+' '+d.getFullYear();let gr=groups[groups.length-1];if(!gr||gr.k!==key)groups.push(gr={k:key,l:[]});gr.l.push({...e,day:d.getDate(),wd:d.toLocaleDateString('fr-FR',{weekday:'short'})})});
   const sat=(TOURNEY.day-now.getDay()+7)%7;
-  const sea=SEASONAL.map(x=>`<div class="cal-ev${seaActive().includes(x)?' on':''}"><span class="d">🎄</span><span><b>${esc(x.name)}</b><br><span class="sub">${new Date(x.from+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} → ${new Date(x.to+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${x.n} boosters pour la carte exclusive${HUB.excl[x.id]?' · obtenue ✨':''}</span></span></div>`).join('');
+  const sea=SEASONAL.map(x=>`<div class="cal-ev${seaActive().includes(x)?' on':''}"><span class="d">${x.ic}</span><span><b>${esc(x.name)}</b><br><span class="sub">${new Date(x.from+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} → ${new Date(x.to+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${x.n} boosters pour la carte exclusive${HUB.excl[x.id]?' · obtenue ✨':''}</span></span></div>`).join('');
   return `<div class="hub-row cal-top"><div class="hub-card"><h3>🏆 Tournoi local</h3><div class="sub">Chaque samedi, un seul tournoi tous jeux confondus.</div><div class="big">${sat===0?'Aujourd\'hui !':sat===1?'Demain':'Dans '+sat+' jours'}</div><button data-hgo="back">Voir l'arrière-boutique →</button></div>
     <div class="hub-card"><h3>🎄 Événements saisonniers</h3>${sea||'<div class="sub">Aucun pour l\'instant.</div>'}</div>
     <div class="hub-card"><h3>➕ Ajouter une date</h3><div class="sub">Anniversaire, sortie d'extension… Ce jour-là, le démon t'offrira aussi un booster reflet.</div><div class="cal-add"><input type="date" id="calDate"><input id="calName" placeholder="Nom de l'événement" maxlength="60"><select id="calGame"><option value="">Tous les jeux</option>${GAME_IDS.map(g=>`<option value="${g}">${esc(GAMES[g].short)}</option>`).join('')}</select><button class="gold" id="calAdd">Ajouter</button></div></div></div>
