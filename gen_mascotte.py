@@ -23,6 +23,7 @@ CROPS = {"charmant": (70, 92, 300, 431), "heureux": (322, 92, 552, 431), "surpri
 POCKETS = {"agace": [(660, 652), (764, 650), (649, 658)]}   # bouts de fond enfermés entre les bras et la tête
 # manches coupées sans trait en bas du buste : (x0, x1, y) à garder pleines
 SLEEVES = {"charmant": (88, 280, 405), "heureux": (339, 540, 405), "arrogant": (92, 286, 775), "triste": (342, 538, 775)}
+SLEEVES_ON = True                      # tenue aux manches colorées : le trait n'est plus nécessaire (voir busts), sinon un coin de fond clair resterait en bas
 
 
 def cut(sheet, name):
@@ -33,17 +34,19 @@ def cut(sheet, name):
     up = cv2.resize(im, (w, h), interpolation=cv2.INTER_LANCZOS4)
     dist = np.abs(up.astype(np.int16) - bg).max(-1).astype(np.float32)
     free = (cv2.GaussianBlur(dist, (0, 0), 1.0) < 15).astype(np.uint8)
-    if name in SLEEVES:
+    if SLEEVES_ON and name in SLEEVES:
         a, b, y = SLEEVES[name]
         free[(y - y0) * K:, (a - x0) * K:(b - x0) * K] = 0
     _, lab = cv2.connectedComponents(free, connectivity=4)
     keep = set(lab[:, [0, -1]].ravel()) | set(lab[0]) | {lab[(y - y0) * K, (x - x0) * K] for x, y in POCKETS.get(name, [])}
+    if not SLEEVES_ON:
+        keep |= set(lab[-1])                                          # fond enfermé entre le bras et le buste, ouvert vers le bas
     keep.discard(0)
     out = np.isin(lab, list(keep)).astype(np.uint8)
     # bord : transparence déduite du mélange trait sombre / fond clair, puis fond retiré de la couleur
     k3 = np.ones((3, 3), np.uint8)
     band = cv2.dilate(out, k3, iterations=5)
-    if name in SLEEVES:
+    if SLEEVES_ON and name in SLEEVES:
         band[(y - y0) * K:, (a - x0) * K:(b - x0) * K] = 0
     soft = np.clip((bg.mean() - up.mean(-1) - 4) / (bg.mean() - 90), 0, 1)
     alpha = np.where(out > 0, 0, np.where(band > 0, soft, 1)).astype(np.float32)
@@ -120,12 +123,15 @@ def icons(path):
 
 
 def busts(sheet, prefix, ref=None):
+    global SLEEVES_ON
     s = cv2.imread(sheet)
     if ref and s.shape != (r := cv2.imread(ref)).shape:              # planche d'une autre taille : chaque buste est recalé sur l'original
         v = np.full_like(r, np.median(s[:20].reshape(-1, 3), 0).astype(np.uint8))
         for x0, y0, x1, y1 in CROPS.values():
             v[y0:y1, x0:x1] = realign(s, r, (x0, y0, x1, y1))
         s = v
+    SLEEVES_ON = np.median(s[350:400, 95:112].min(-1)) > 130                    # manche gauche de « charmant » : blanche (chemise) ou colorée
+    print("manches", "blanches" if SLEEVES_ON else "colorées")
     for n in CROPS:
         frame(cut(s, n)).resize((648, 864), Image.LANCZOS).save(f"{IMG}/{prefix}-{n}.webp", quality=86, method=6)
 
