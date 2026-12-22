@@ -567,8 +567,6 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .door.soon{opacity:.55;filter:grayscale(.6)}.prize.soon{opacity:.55}.soon-tag{display:inline-block;padding:6px 12px;border-radius:99px;border:1px dashed #ffffff55;font-size:13px;letter-spacing:.3px}
 .door .acts{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
 .door[data-g=ws]{--dc:#5aa9ff44}.door[data-g=mlp]{--dc:#c58bff44}.door[data-g=kc]{--dc:#ffb86b44}
-.tlog{margin-top:8px;font-size:14px;line-height:1.7}
-.tlog .w{color:#7dffb0}.tlog .l{color:#ff7b95}
 .prize{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #ffffff14}
 .prize:first-of-type{border-top:0}
 #btnHub{font-size:18px}
@@ -685,13 +683,13 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 /* ===== partie du jour contre le croupier (plus haut ou plus bas) ===== */
-#duelLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
-#duelLB .du-box{position:relative;width:min(860px,100%);outline:none}
-#duelLB .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
-#duelLB .demon{max-width:none;margin:0 0 -22px}
-#duelLB .bubble{min-height:104px;box-sizing:border-box}
-#duelLB .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
-#duelLB .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
+#duelLB,#tournLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
+:is(#duelLB,#tournLB) .du-box{position:relative;width:min(860px,100%);outline:none}
+:is(#duelLB,#tournLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
+:is(#duelLB,#tournLB) .demon{max-width:none;margin:0 0 -22px}
+:is(#duelLB,#tournLB) .bubble{min-height:104px;box-sizing:border-box}
+:is(#duelLB,#tournLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
+:is(#duelLB,#tournLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
 .du-play{display:flex;justify-content:center;gap:34px}
 .du-spot{width:min(158px,33vw,23vh);min-width:96px;aspect-ratio:5/7;position:relative;border-radius:10px;perspective:900px}
 .du-spot::before{content:"";position:absolute;inset:-6px;border:1px dashed #e8bd6a55;border-radius:14px}
@@ -725,10 +723,60 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .du-rule{margin:11px 0 0;text-align:center;font-size:13px;line-height:1.4;color:#f0d3db}
 .du-coin{position:absolute;top:-30px;z-index:4;font-size:24px;pointer-events:none;animation:duCoin 1.9s ease-in forwards}
 @keyframes duCoin{to{transform:translateY(720px) rotate(540deg);opacity:.2}}
-@media(max-width:640px){#duelLB{padding:6px}#duelLB .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}#duelLB .demon{margin-bottom:-12px}#duelLB .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
-  #duelLB .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
+@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
+  :is(#duelLB,#tournLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
 @media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
-@media(max-height:720px) and (min-width:641px){#duelLB{padding:4px}#duelLB .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}#duelLB .bubble{min-height:88px}#duelLB .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB) .bubble{min-height:88px}:is(#duelLB,#tournLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+/* ===== soirée du tournoi (samedi) : même table que la partie du jour ===== */
+#tournLB .du-top{grid-template-columns:min(190px,21vh) minmax(0,1fr)}#tournLB .bubble{min-height:88px}#tournLB .du-table{padding:14px 18px 12px}
+.tv-h{display:flex;justify-content:space-between;gap:12px;font:700 17px/1.3 Georgia,serif;color:#ffe9b8}.tv-h span:last-child{color:#ffd25a;text-align:right}
+.tv-board{display:flex;flex-wrap:wrap;justify-content:center;gap:15px 8px;margin:18px 0 6px}
+.tv-g{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:8px 5px 5px;border-radius:12px;background:#0000003d;border:1px solid #ffffff1c}
+.tv-g.me{border-color:#ffd25a;box-shadow:0 0 14px #ffd25a44}
+.tv-g>small{position:absolute;top:-9px;left:0;right:0;text-align:center;font:700 11px/16px system-ui,sans-serif;color:#f6dfe5;white-space:nowrap}.tv-g>small span{padding:0 5px;border-radius:99px;background:#3a0a1a}.tv-g.me>small span{background:#ffd25a;color:#2a1406}
+.tv-t{display:block;position:relative;width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px #c9a04a;background:#241019}
+.tv-t img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}.tv-t svg{display:block;width:100%;height:100%}
+.tv-t.me{box-shadow:0 0 0 2.5px #ffd25a,0 0 12px #ffd25a}.tv-t.foe{box-shadow:0 0 0 2.5px #ff7b95}
+.tv-board.fin{gap:15px 4px}.tv-board.fin .tv-g{padding:8px 3px 3px}
+.tv-news{min-height:20px;text-align:center;font-size:13px;line-height:20px;color:#f0d3db}
+.tv-m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:8px}
+.tv-p{width:min(150px,21vh);text-align:center}
+.tv-pic{position:relative;aspect-ratio:264/372;border-radius:12px;overflow:hidden;background:#241019;box-shadow:0 0 0 2px #c9a04a,0 0 0 6px #2f150c,0 0 0 7px #c9a04a88,0 12px 24px #0009;transition:filter .4s,box-shadow .4s}
+.tv-pic img,.tv-pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.tv-p b{display:block;margin-top:13px;font:700 15px/1.25 Georgia,serif;color:#fff3d6}.tv-p.foe .tv-pic{animation:promoIn .55s ease-out}
+.tv-p.win .tv-pic{box-shadow:0 0 0 3px #ffd25a,0 0 34px #ffd25acc}.tv-p.lose .tv-pic{filter:grayscale(.75) brightness(.6)}
+.tv-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:min(210px,29vh);text-align:center;min-width:0}
+.tv-q{position:relative;background:#fff6ea;color:#2a1420;border-radius:14px;padding:9px 13px;font:15px/1.4 Georgia,serif;box-shadow:0 6px 16px #0007;animation:promoIn .4s ease-out}
+.tv-q::after{content:"";position:absolute;right:-10px;top:50%;margin-top:-9px;border:9px solid transparent;border-left-color:#fff6ea;border-right:0}
+.tv-st{display:flex;align-items:center;gap:10px;font:700 14px/1 Georgia,serif;color:#f0d3db}
+.tv-st i{font-style:normal;min-width:84px;padding:9px 8px;border-radius:9px;background:linear-gradient(160deg,#fffaf0,#f1e3cb);color:#7a0f2c;box-shadow:0 4px 10px #0007}
+.tv-st i.bk{color:#f1e3cb;background:repeating-linear-gradient(45deg,#6d1531 0 6px,#5a0f27 6px 12px)}.tv-st i.on{animation:tvTurn .45s ease-out}
+@keyframes tvTurn{from{transform:rotateY(90deg)}to{transform:none}}
+.tv-v{font-size:14px;line-height:1.35;color:#ffe9b8;min-height:19px}
+.tv-s{display:flex;gap:12px}.tv-s i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 Georgia,serif;font-style:normal;background:#0005;border:1px dashed #e8bd6a88;color:#e8bd6a}
+.tv-s i.sus{animation:duSus .42s ease-in-out infinite;border-color:#ffd25a}.tv-s i.w{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border:0}.tv-s i.l{background:#1a0008;color:#ff9aad;border:1px solid #ff5a72}
+.tv-act{align-items:stretch!important}.tv-act button small{display:block;font:600 12px/1.3 system-ui,sans-serif;opacity:.9}.tv-act .res{flex-basis:100%}#tournLB .du-acts{min-height:78px;margin:8px 0 2px}
+.tv-skip{display:block;margin:0 auto;background:none;border:0;color:#f0d3db;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:32px;cursor:pointer}
+.tv-pod{display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;align-items:end;gap:14px;margin-top:4px;min-height:min(280px,36vh)}
+.tv-pod>div{text-align:center;opacity:0}.tv-pod>div.on{opacity:1;animation:tvUp .6s cubic-bezier(.2,1.3,.4,1)}@keyframes tvUp{from{opacity:0;transform:translateY(60px)}}
+.tv-pod .tv-pic{width:min(112px,15vh);margin:0 auto 10px}.tv-pod b{display:block;font:700 14px/1.2 Georgia,serif;color:#fff3d6;min-height:17px}
+.tv-pod .step{border-radius:10px 10px 0 0;background:linear-gradient(180deg,#ffd76a,#a8741a);color:#2a1406;font-size:26px;padding-top:5px;height:78px}.tv-pod .p2 .step{height:54px;background:linear-gradient(180deg,#e9edf5,#8f98a8)}.tv-pod .p3 .step{height:38px;background:linear-gradient(180deg,#e8b184,#8a5230)}
+.tv-pod .me .tv-pic{box-shadow:0 0 0 3px #ffd25a,0 0 34px #ffd25acc}
+.tv-lots{text-align:center;font-size:15px;line-height:1.5;color:#fff3d6}.tv-lots b{color:#ffd25a}
+/* palmarès et habitués, dans l'arrière-boutique */
+.pal{grid-column:1/-1}.pal-sum{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.pal-sum div{flex:1 1 110px;background:#00000040;border:1px solid #ffffff18;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--h-dim)}.pal-sum b{display:block;font:700 22px/1.3 Georgia,serif;color:#ffd25a}
+.pal-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 22px}.pal-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #ffffff14;font-size:14px}.pal-r>span:first-child{flex:1;min-width:0}.pal-r .tv-t{width:30px;height:30px}
+.pal details{margin-top:4px}.pal summary{cursor:pointer;font-size:13px;color:var(--h-or);padding:8px 0}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px;margin-top:10px}
+.hb{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px;border-radius:14px;background:#00000040;border:1px solid #ffffff1c;font-size:13px;line-height:1.4;color:var(--h-dim)}
+.hb img{width:84px;border-radius:8px;box-shadow:0 0 0 1px #c9a04a;align-self:start}.hb.no img{filter:brightness(.13) sepia(1)}
+.hb b{display:block;font:700 15px/1.25 Georgia,serif;color:var(--h-or)}.hb em{display:block;margin:2px 0 5px}.hb span{display:block;color:#f3e9ee}
+@media(max-width:640px){#tournLB{align-items:flex-start}#tournLB .du-top{grid-template-columns:92px minmax(0,1fr)}#tournLB .bubble{min-height:104px}#tournLB .du-table{padding:12px 8px 10px}
+  .tv-h{font-size:14px}.tv-board{gap:14px 6px}.tv-t{width:29px;height:29px}.tv-g{gap:2px;padding:7px 4px 4px}.tv-m{gap:8px}.tv-p{width:92px}.tv-p b{font-size:13px;min-height:33px}.tv-mid{min-height:178px}
+  .tv-q{font-size:13px;padding:8px 9px}.tv-st{flex-direction:column;gap:5px}.tv-st i{padding:7px 6px}.tv-v{font-size:13px}.tv-s{gap:8px}.tv-act button{flex:1 1 0;padding:7px 4px!important;min-width:96px}.tv-act button small{font-size:11px}
+  .tv-news{min-height:40px}.tv-pod{gap:8px}.tv-pod .tv-pic{width:84px}.tv-pod b{min-height:34px}.hb-grid{grid-template-columns:1fr}.pal-l{grid-template-columns:1fr}}
+@media(max-height:820px) and (min-width:641px){.tv-pod .tv-pic{width:11vh}.tv-pod .step{height:58px}.tv-pod .p2 .step{height:46px}.tv-pod .p3 .step{height:36px}.tv-board{margin:15px 0 4px}#tournLB .bubble{min-height:80px}.tv-pod{min-height:0}#tournLB .du-acts{gap:6px}}
+@media(prefers-reduced-motion:reduce){#tournLB *{animation:none!important;transition:none!important}}
 /* ===================== la vitrine de la boutique : les cartes choisies par le joueur, tous jeux confondus (HUB.vit) =====================
    Aucun contexte d'empilement sur .vt-in ni .vt-row : la carte survolée (z-index 8) passe au-dessus de la pénombre .vt-lum et prend la lumière. */
 .scene-r{display:flex;flex-direction:column;gap:36px;min-width:0}.scene-r .bubble{min-height:74px}
@@ -4562,10 +4610,9 @@ const EVENT_DAYS=[
   {md:'10-16',name:'Anniversaire de Hyperia City (2026)',g:'lc',k:['14']},
   {md:'11-18',name:'Anniversaire de Mickey Mouse (1928)',g:'lc'}
 ];
-const TOURNEY={day:6,fee:300,rounds:4,exclude:['kc']};   // tournoi local : samedi, 1 seul par semaine (tous jeux confondus), jeux exclus
+const TOURNEY={day:6,fee:300,exclude:['kc'],edge:.08,fav:.55};   // tournoi local : samedi (0 = dimanche … 6 = samedi), 1 seul par semaine (tous jeux confondus), inscription, jeux exclus, poids du choix d'une ronde, fréquence du choix favori d'un habitué
 const TOURN_GAMES=()=>GAME_IDS.filter(g=>!TOURNEY.exclude.includes(g));
-const COMING_SOON=[];   // affichés « Arrive bientôt »                 // tournoi local : samedi (0 = dimanche … 6 = samedi), inscription, nombre de rondes
-const RIVALS=['Gérard le collectionneur','Mélodie aux sleeves roses','Kevin du magasin','La reine des boosters','Un enfant de 9 ans très sûr de lui','Le type qui lit les règles à voix haute','Sophie « juste pour le fun »','Un vieux joueur en cape','Le champion du quartier','Une âme damnée, comme toi'];
+const COMING_SOON=[];   // affichés « Arrive bientôt »
 const DLINES={                                           // l'accueil est dans CR_HELLO
   broke:['Plus une pièce ? Quel dommage. Reviens quand le sablier aura tourné.','Les poches vides, mais l\'âme pleine d\'envie. Je connais ça.'],
   sat:['C\'est samedi ! Le tournoi du quartier t\'attend. J\'ai misé sur toi… enfin, sur ton âme.']
@@ -5289,7 +5336,7 @@ function renderHub(){
   }else if(skinNew()){say(skinNew().won,'<button class="gold" data-hgo="skin">👔 Ouvrir la garde-robe</button>','surpris')
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
   else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
-  else if(sat&&!Object.keys(HUB.tourn[td]||{}).length)say(pickLine(DLINES.sat),'','charmant');
+  else if(sat&&tvReady())say(pickLine(DLINES.sat),'','charmant');
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
   else if(HUB.coins<100&&!HUB.timer.charges)say(crBroke(),'','triste');
   else{const x=crHello();say(x[0],'',x[1])}
@@ -5299,16 +5346,7 @@ function renderHub(){
     const og=GAME_IDS.filter(gameOpen),gs=ev.g&&gameOpen(ev.g)?[ev.g]:og;
     box.push(`<div class="hub-card event"><h3>🎁 ${esc(ev.name)}</h3><div class="sub">Cadeau du jour : un booster avec un reflet garanti${gs.length===1?` (${esc(GAMES[gs[0]].short)})`:', dans le jeu de ton choix'}.</div><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${gs.map(g=>`<button class="gold" data-gift="${g}">${GAMES[g].icon} Ouvrir mon cadeau</button>`).join('')}</div></div>`);
   }
-  if(sat){
-    const done=HUB.tourn[td]||{},played=Object.keys(done).length>0;
-    back.push(`<div class="hub-card tourn"><h3>🏆 Tournoi local du samedi</h3><div class="sub">Un seul tournoi par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙. Entre 4 et 16 joueurs se présentent, le classement se joue au hasard. Lots : au moins 1 booster du set du jour + 1 carte promo (Weiss Schwarz : une carte à reflet garantie à la place) ; une display + une promo de prestige pour la 1re place d'un tournoi plein.</div>
-      ${TOURN_GAMES().filter(gameOpen).map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${r.rank?r.rank+(r.rank===1?'re':'e')+' sur '+r.n:r.w+'–'+r.l}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}
-      ${COMING_SOON.map(c=>`<div class="prize soon"><span>${c.icon} ${esc(c.short)}</span><span class="sub">Arrive bientôt</span></div>`).join('')}
-      <div class="tlog" id="tlog"></div></div>`);
-  }else{
-    const d=new Date(),n=(TOURNEY.day-d.getDay()+7)%7||7;
-    back.push(`<div class="hub-card"><h3>🏆 Tournoi local</h3><div class="sub">Le prochain a lieu samedi (dans ${n} jour${n>1?'s':''}). Prépare ta collection : les cartes rares comptent.</div></div>`);
-  }
+  back.push(...tournCards());
   checkHubAch();
   {const og=GAME_IDS.filter(gameOpen);if(og.length){const tg=og.includes(HUB.tradeG)?HUB.tradeG:og[0];
     back.unshift(`<div class="hub-card"><h3>🔁 Échange avec le démon</h3><div class="sub">Donne-lui tes doublons (il garde toujours au moins 1 exemplaire de chaque carte, et tes favoris), il te rend une carte <b>manquante</b> de rareté supérieure, prise dans tes boosters débloqués.</div>
@@ -5350,7 +5388,7 @@ function renderHub(){
   $('hub').querySelectorAll('[data-ugk]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugk,'key')){say('Une porte de plus s\'ouvre… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugk),1400)}});
   $('hub').querySelectorAll('[data-ugc]').forEach(b=>b.onclick=()=>{if(unlockGame(b.dataset.ugc,'coins')){say('Ah, le doux tintement des pièces… Choisis ton premier booster là-bas, c\'est offert.','','arrogant');setTimeout(()=>enterGame(b.dataset.ugc),1400)}});
   const sc=$('soulClaim');if(sc)sc.onclick=soulClaim;$('hub').querySelectorAll('[data-soulclaim]').forEach(b=>b.onclick=soulClaim);
-  const dg=$('duelGo');if(dg)dg.onclick=duelOpen;
+  const dg=$('duelGo');if(dg)dg.onclick=duelOpen;const tv=$('tournGo');if(tv)tv.onclick=()=>tournOpen('resume');
   const hm=$('hubMystery');if(hm)hm.onclick=buyMystery;
   $('hub').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>wkClaim(b.dataset.wk));
   $('hub').querySelectorAll('.coll-row[data-enter]').forEach(r=>{if(r.dataset.enter)r.onclick=()=>enterGame(r.dataset.enter)});
@@ -5519,7 +5557,7 @@ function claimables(){
   const nk=skinNew();if(nk)L.push({k:'skin'+nk.id,p:'skin',txt:'👔 Nouvelle tenue',sel:`[data-sk=${nk.id}]`});
   const t=soulNext();if(t&&HUB.soul>=t.n)L.push({k:'soul'+t.n,p:'home',txt:'📜 Palier du contrat',sel:'#soulClaim'});
   if(HUB.wk&&HUB.wk.id===weekKey()){const n=HUB.wk.ids.filter(i=>{const x=WK_POOL.find(y=>y.id===i);return x&&!HUB.wk.claimed[i]&&wkProg(x)>=x.n}).length;if(n)L.push({k:'wk'+n,p:'miss',txt:`🗓️ ${n} mission${n>1?'s':''} à réclamer`,sel:'[data-wk]:not([disabled])'})}
-  if(new Date().getDay()===TOURNEY.day&&!Object.keys(HUB.tourn[td]||{}).length&&TOURN_GAMES().some(gameOpen))L.push({k:'tourn',p:'back',txt:'🏆 Tournoi du samedi',sel:'[data-tourn]'});
+  if(tvReady()||$('tournLB'))L.push({k:'tourn',p:'back',txt:'🏆 Tournoi du samedi',sel:'#tournGo,[data-tourn]'});
   return L;
 }
 function hubGo(p,sel){
@@ -5573,38 +5611,232 @@ function openPrize(p){
     setTimeout(()=>startOpen(p.n>1?2:1,{paid:true,count:p.n,reflet:!!p.reflet}),80);
   });
 }
-function runTourney(g){
-  const td=todayStr();HUB.tourn[td]=HUB.tourn[td]||{};
-  if(Object.keys(HUB.tourn[td]).length||!TOURN_GAMES().includes(g)||!gameOpen(g))return;
+/* ---------- tournoi du samedi : une soirée, ronde après ronde ----------
+   Tableau à places : tout le monde joue à chaque ronde. Les gagnants d'un groupe se disputent la moitié haute de ses places, les perdants la moitié basse,
+   jusqu'à ce que chacun ait la sienne. Groupe impair : un joueur est exempté et monte (jamais toi, ta chance de monter en tient compte).
+   Sans avantage, chaque place finale est donc aussi probable qu'une autre. Le choix d'une ronde bat, subit ou neutralise celui d'en face : ± TOURNEY.edge.
+   HUB.soir = soirée en cours {d: jour, g: jeu, k: booster du jour, n: joueurs, grp: [[première place, [joueurs]]], r: rondes jouées, w: victoires,
+   foe, fs: adversaire et son choix, end, rank, lots, promo}, effacée une fois le podium vu. Tout est enregistré AVANT l'animation : recharger la page ne rejoue rien.
+   HUB.tourn[jour][jeu] = palmarès {w, l, rank, n, pod: [les trois premiers]} ; HUB.hab[id] = face-à-face {w, l, last, s: {choix vus}}. */
+const TV_ST={p:{nm:'Prudence',b:'b',v:'déjoue le bluff',btn:'Prudent'},a:{nm:'Audace',b:'p',v:'bouscule la prudence',btn:'Audacieux'},b:{nm:'Bluff',b:'a',v:'piège l\'audace',btn:'Bluff'}};
+/* st = choix favori (TOURNEY.fav), que desc laisse deviner. first : première rencontre ; hi : retrouvailles ; up : t'a battue la dernière fois ; dn : tu l'as battu */
+const HABITUES={
+  renard:{nm:'Florimond Goupil',st:'b',desc:'Sourit avant de piocher, sourit après. On ne sait jamais ce qu\'il a en main.',
+    first:'Florimond Goupil, enchanté. Je te préviens, je ne mens jamais.',hi:['J\'ai une main magnifique. Ou pas.','Tu as l\'air en forme. Quel dommage.'],up:'Encore toi ? La dernière fois m\'avait beaucoup plu.',dn:'La dernière fois, je t\'ai laissée gagner. Évidemment.',
+    win:['Tu m\'as cru ? C\'est adorable.','Tout était dans le sourire.'],lose:['Hm. Tu regardais mes mains, pas mes yeux. Bien.','Je n\'avais rien. Et tu le savais.']},
+  hibou:{nm:'Anselme Grand-Duc',st:'p',desc:'Arrive le premier, s\'endort entre deux tours, et ne se précipite jamais.',
+    first:'Anselme Grand-Duc. Réveille-moi quand ce sera mon tour.',hi:['Hou… Ah. C\'est toi. Commençons doucement.','J\'ai tout mon temps. J\'ai toute la nuit, même.'],up:'Je crois me souvenir que j\'avais gagné. En dormant.',dn:'Tu m\'avais eu. J\'y ai réfléchi depuis. Longuement.',
+    win:['La patience, jeune âme. La patience.','C\'est fini ? J\'ai gagné ? Bien. Bonne nuit.'],lose:['Bien joué. Je note, et je me rendors.','Hou. Voilà qui est contrariant.']},
+  souris:{nm:'Pépin Quatremiettes',st:'p',desc:'Tremble pour chaque carte et vérifie trois fois ses pochettes avant de jouer.',
+    first:'B-bonsoir. Pépin. Tu ne vas pas jouer trop fort, dis ?',hi:['Oh non, c\'est toi. Enfin, oh oui. Enfin… bonsoir.','J\'ai recompté mon deck six fois. Il manque peut-être une carte.'],up:'Pardon pour la dernière fois. Vraiment. Pardon.',dn:'Je me suis entraîné, depuis. Devant un miroir. Le miroir a gagné.',
+    win:['J\'ai… gagné ? Moi ? Pardon !','Je suis désolé ! Tu veux la reprendre, ta manche ?'],lose:['Ouf. C\'est fini. Bravo à toi.','Je le savais. Mon écharpe le savait aussi.']},
+  chatte:{nm:'Madame Onyx',st:'a',desc:'Ne s\'abaisse pas à attendre. Elle attaque, et elle regarde ailleurs.',
+    first:'Madame Onyx. Tu peux t\'asseoir. Pas trop près des perles.',hi:['Fais vite, on m\'attend. Personne d\'important, mais on m\'attend.','Encore cette table. Enfin, toi, au moins, tu as du goût.'],up:'Tu reviens perdre ? C\'est d\'une fidélité touchante.',dn:'Je n\'ai aucun souvenir de notre dernière partie. Aucun.',
+    win:['Naturellement.','Ne pleure pas sur le tapis, il est en velours.'],lose:['Cette manche ne comptait pas. Aucune ne comptait.','Je t\'ai laissée t\'amuser. Ne t\'habitue pas.']},
+  blaireau:{nm:'Barnabé Terrier',st:'a',desc:'Rit fort, joue plus fort encore, et paie sa tournée quel que soit le résultat.',
+    first:'Barnabé ! Barnabé Terrier ! Serre-moi la patte, on va bien rire !',hi:['Ha ! Ma table préférée ! Allez, on fonce !','J\'ai mis mes plus grosses cartes. Toutes. Il n\'y a que ça.'],up:'Sans rancune pour l\'autre fois ? La revanche est pour moi, la tournée aussi !',dn:'Tu m\'avais bien eu, l\'autre fois ! J\'en ris encore !',
+    win:['Ha ha ! Quelle partie ! On remet ça ?','Ça passe ! Je ne sais pas comment, mais ça passe !'],lose:['Magnifique ! Écrasé ! Je te paie un verre !','Ha ! J\'ai foncé droit dans le mur. Le beau mur !']},
+  serpent:{nm:'Silas d\'Albâtre',st:'p',desc:'Ne cligne pas des yeux. Compte tes cartes, les siennes, et tes respirations.',
+    first:'Silas d\'Albâtre. Joue. Je regarde.',hi:['Tu respires plus vite que la dernière fois.','Il fait froid, ici. J\'aime bien.'],up:'La même erreur que la dernière fois, je présume.',dn:'J\'ai rejoué notre partie cent fois. Je la gagne cent fois.',
+    win:['Prévisible.','Il suffisait d\'attendre.'],lose:['Intéressant.','Je n\'avais pas prévu cela. Je le prévoirai.']},
+  corbeau:{nm:'Jasper Plumauvent',st:'b',desc:'Annonce ses coups à voix haute. Un sur deux est vrai, dit-il. C\'est déjà faux.',
+    first:'Jasper Plumauvent, chapeau bas ! Tu as perdu quelque chose ? Non ? Pas encore.',hi:['Croa ! Devine laquelle de mes cartes est fausse. Je plaisante. Ou bien ?','Joli deck. J\'en prendrais bien une ou deux.'],up:'J\'ai gardé un souvenir de ta défaite. Il brille.',dn:'La dernière fois, j\'avais le soleil dans l\'œil. Oui, à minuit.',
+    win:['Croa croa ! Et le chapeau n\'a même pas bougé !','Volée ! La manche, je veux dire.'],lose:['Croa… D\'accord, celle-là était fausse.','Bien vu. Rends-moi ma plume.']},
+  biche:{nm:'Dame Églantine',st:'a',desc:'Voix douce, gestes doux. On se méfie toujours trop tard.',
+    first:'Je suis Églantine. J\'espère que tu passeras une jolie soirée. Malgré tout.',hi:['Quel plaisir de te revoir. Je vais essayer d\'être gentille.','Tu as froid ? Prends ma cape. Je n\'en ai pas pour longtemps.'],up:'J\'ai eu un peu de peine pour toi, l\'autre fois. Un peu.',dn:'Tu avais si bien joué, l\'autre fois. Je n\'ai pas oublié. Du tout.',
+    win:['Oh, pardon. Je t\'ai fait mal ?','C\'était une très jolie partie. Pour moi.'],lose:['Bravo. Vraiment. Je suis ravie. Vraiment.','Tu es plus coriace que tu n\'en as l\'air. Moi aussi, d\'habitude.']}};
+const TV_SOUL={nm:'Âme de passage',hi:['…','La silhouette hoche la tête et bat ses cartes en silence.','Un murmure, un souffle froid. La partie commence.'],win:['La silhouette s\'incline, presque désolée.','Un petit rire, très loin.'],lose:['La silhouette pâlit un peu plus.','Elle te salue, puis se dissipe à moitié.']};
+const TV_LINES={
+  first:['calcul',['Trois façons de jouer. La prudence déjoue le bluff, l\'audace bouscule la prudence, le bluff piège l\'audace. Mes habitués ont chacun leurs manies : observe-les.']],
+  open:['charmant',['Les tables sont dressées, les bougies aussi. Première ronde, petite âme.','Bienvenue à ma soirée du samedi. On ne court pas, on ne mord pas. On triche discrètement.','Asseyez-vous, asseyez-vous ! Non, pas sur le chat.']],
+  resume:['calcul',['Tu avais quitté la table en pleine soirée. Tout le monde t\'attend. Poliment. Presque.']],
+  high:['seducteur',['Tu joues encore pour la coupe. Je dis ça sans pression. Avec un peu de pression.','La table du haut. On y voit mieux les visages, et les sueurs froides.']],
+  mid:['calcul',['Nouvelle ronde, nouvelle tête en face. Regarde-la bien.','On change de table. Emporte ton verre, laisse tes regrets.','Les cartes sont battues. Pas encore toi.']],
+  low:['arrogant',['Le fond de la salle. L\'ambiance y est meilleure, paraît-il.','Moins de lumière, moins de témoins. Profites-en.']],
+  fin:['surpris',['Silence dans la boutique ! La finale. Même les bougies regardent.','La finale. Toi. Ici. J\'aurais dû miser davantage.']],
+  sus:['calcul',['Une manche partout. Je n\'aime pas ça. J\'adore ça.','Tout se joue maintenant. Que personne ne souffle mes bougies.','Dernière manche… J\'ai arrêté de respirer. C\'est facile, pour moi.']],
+  win:['heureux',['Gagné ! Tu montes, petite âme.','Et voilà ! J\'ai toujours cru en toi. Depuis dix secondes.','Belle ronde. Tu vises la coupe, maintenant ?']],
+  bold:['surpris',['Tu avais le mauvais jeu en main, et ça passe quand même ?!','Contre toute attente ! La mienne, surtout.']],
+  lose:['triste',['Perdu. Lève le menton : il reste des places à prendre.','Aïe. La table du dessous t\'attend, elle est très confortable.','Ça arrive aux meilleures âmes. Et à toi aussi.']],
+  endW:['heureux',['Gagné ! C\'était ta dernière ronde. Viens, on accroche les médailles.','Et une victoire pour finir ! Le podium se prépare.']],
+  endL:['triste',['Perdu, et c\'était la dernière. Approche, je fais les comptes.','La soirée s\'arrête là pour toi. Voyons ce que ça donne au classement.']],
+  r1:['heureux',['PREMIÈRE ! La coupe est à toi. Je l\'ai astiquée moi-même. Enfin, j\'ai regardé quelqu\'un le faire.','La coupe reste chez nous ! Une révérence, s\'il te plaît. Le public adore.']],
+  r3:['arrogant',['Sur le podium ! Tiens-toi droite, on te regarde.','Une médaille ! Elle ira très bien avec ton air surpris.']],
+  mids:['charmant',['Ni première, ni dernière. L\'élégance du milieu. Tes lots t\'attendent.','Une soirée honorable. Personne ne repart les mains vides de chez moi.']],
+  last:['agace',['Dernière. Il en faut une. Tiens, tes lots, et pas un mot à la concurrence.']],
+  bye:['charmant',['La salle est rangée, les chaises aussi. À samedi prochain, petite âme.']]};
+const TV_MASK='<path fill="#0d0810" d="M0 0h100v141H0z"/><path fill="#2c1f35" d="M50 26c-20 0-29 17-29 38 0 13-8 18-14 26-5 8-7 28-7 51h100c0-23-2-43-7-51-6-8-14-13-14-26 0-21-9-38-29-38z"/><path fill="#120a18" d="M50 37c-13 0-19 12-19 27s8 26 19 26 19-11 19-26-6-27-19-27z"/><g fill="#b9a4d8"><ellipse cx="42" cy="62" rx="3.4" ry="2.3"/><ellipse cx="58" cy="62" rx="3.4" ry="2.3"/></g>';
+const TV_FLAME='<path fill="#2a1030" d="M0 0h100v141H0z"/><circle cx="50" cy="66" r="44" fill="#ffb84a" opacity=".16"/><circle cx="50" cy="68" r="33" fill="#ffb84a" opacity=".2"/><path fill="#f08a2c" d="M52 22c3 17 25 25 25 49 0 17-12 28-27 28S23 88 23 71c0-12 7-19 12-27 1 6 3 9 7 11-1-12 3-24 10-33z"/><path fill="#ffd25a" d="M51 45c2 10 14 15 14 29 0 11-7 18-15 18s-15-7-15-17c0-8 5-12 8-17 1 3 2 5 4 6 0-7 1-13 4-19z"/><path fill="#fff6d8" d="M50 66c4 5 8 8 8 14 0 5-3 9-8 9s-8-4-8-9c0-6 5-8 8-14z"/>';
+const tvName=id=>id==='me'?'Toi':HABITUES[id]?HABITUES[id].nm:TV_SOUL.nm;
+const tvPic=(id,sq)=>HABITUES[id]?`<img src="images/habitues/${id}.webp" alt="" draggable="false">`:`<svg viewBox="${sq?'0 14 100 100':'0 0 100 141'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${id==='me'?TV_FLAME:TV_MASK}</svg>`;
+const tvTok=(id,c='')=>`<span class="tv-t${id==='me'?' me':''}${c}" data-p="${id}" role="img" aria-label="${esc(tvName(id))}" title="${esc(tvName(id))}">${tvPic(id,1)}</span>`;
+const tvOrd=r=>r===1?'1re':r+'e',tvMed=r=>['','🥇 ','🥈 ','🥉 '][r]||'';
+const tvMine=T=>T.grp.find(x=>x[1].includes('me'));
+const tvStyle=id=>{const f=HABITUES[id]&&HABITUES[id].st;return f&&Math.random()<TOURNEY.fav?f:bPick(Object.keys(TV_ST).filter(s=>s!==f))};
+function tvNew(g){
+  const N=4+Math.floor(Math.random()*13),H=shuffle(Object.keys(HABITUES)).slice(0,N-1),L=['me',...H];
+  for(let i=1;L.length<N;i++)L.push('s'+i);
+  return {d:todayStr(),g,k:gameDaySet(g),n:N,grp:[[1,shuffle(L)]],r:0,w:0};
+}
+function tvPair(T){const m=tvMine(T);T.foe=bPick(m[1].filter(x=>x!=='me'));T.fs=tvStyle(T.foe)}   // qui est en face, et ce qu'il va jouer
+function tvPlay(T,st){                                   // joue la ronde à toutes les tables ; st absent : soirée passée, ni avantage ni désavantage
+  const adv=!st||st===T.fs?0:TV_ST[st].b===T.fs?1:-1,out=[],res=[];let win;
+  T.grp.forEach(([lo,ids])=>{
+    if(ids.length<2){out.push([lo,ids]);return}
+    const me=ids.includes('me'),up=[],dn=[],rest=shuffle(ids.filter(x=>x!=='me'&&!(me&&x===T.foe)));
+    if(me){win=Math.random()<Math.ceil(ids.length/2)/ids.length+adv*TOURNEY.edge;(win?up:dn).push('me');(win?dn:up).push(T.foe)}
+    while(rest.length>1){const a=rest.pop(),b=rest.pop();up.push(a);dn.push(b);res.push([a,b])}
+    up.push(...rest);out.push([lo,up],[lo+up.length,dn]);
+  });
+  const foe=T.foe,fs=T.fs;T.grp=out;T.r++;if(win)T.w++;delete T.foe;delete T.fs;
+  return {win,adv,foe,fs,st,res};
+}
+function tvEnd(T){                                       // ma place est connue : les dernières tables finissent, puis les lots
+  while(T.grp.some(x=>x[1].length>1))T.grp=T.grp.flatMap(([lo,ids])=>{if(ids.length<2)return [[lo,ids]];const s=shuffle([...ids]),h=Math.ceil(s.length/2);return [[lo,s.slice(0,h)],[lo+h,s.slice(h)]]});
+  T.rank=tvMine(T)[0];T.end=1;
+}
+function tvRound(T,st){                                  // une ronde jouée et enregistrée, face-à-face compris
+  const o=tvPlay(T,st);
+  if(HABITUES[o.foe]){const a=HUB.hab=HUB.hab||{},h=a[o.foe]=a[o.foe]||{w:0,l:0,s:{}};h[o.win?'w':'l']++;h.last=o.win?'w':'l';if(st)h.s[o.fs]=(h.s[o.fs]||0)+1}
+  if(tvMine(T)[1].length<2){tvEnd(T);tvPrizes(T)}
+  HUB.soir=T;saveHub();return o;                         // HUB.soir=T : un autre onglet a pu remplacer l'objet
+}
+function tvPrizes(T){                                    // plus il y a de monde, plus les lots sont gros
+  const g=T.g,N=T.n,rank=T.rank,k=T.k,setName=k?(GAMES[g].SETS[k].name||k):'',lots=[],multi=Math.max(2,GCFG(g).multi|0);
+  const score=N>1?(N-rank)/(N-1):1,size=(N-4)/12;                     // 1 = premier, 0 = dernier ; 0 = 4 joueurs, 1 = 16 joueurs
+  let nb=Math.max(1,Math.round(1+(multi-1)*Math.pow(score,2.5)*(0.25+0.75*size)));
+  if(rank===1&&N===16)nb=multi;
+  const isDisplay=nb>=multi;
+  HUB.prizes.push({g,k,n:nb,label:isDisplay?`Display ${setName} (${nb} boosters, tournoi, 1re place sur ${N})`:`${nb} booster${nb>1?'s':''} ${setName} (tournoi, ${tvOrd(rank)} sur ${N})`});
+  lots.push(isDisplay?`une display ${setName}`:`${nb} booster${nb>1?'s':''} ${setName}`);
+  const pool=promoPool(g);
+  if(pool.length){
+    const top=pool.filter(c=>c.t==='top'),pr=rank===1||(rank<=Math.ceil(N/8)&&Math.random()<.5)?(top.length?top:pool):(pool.filter(c=>c.t!=='top').length?pool.filter(c=>c.t!=='top'):pool);
+    const promo=pr[Math.floor(Math.random()*pr.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);
+    lots.push(`la carte promo «\u00a0${promo.nm}\u00a0»`);HUB.lastPromo={g,id:promo.id,at:Date.now()};T.promo=promo.id;
+  }else{HUB.prizes.push({g,k,n:1,reflet:true,label:`Booster reflet garanti ${setName} (tournoi, à la place d'une promo)`});lots.push('un booster avec une carte à reflet garantie')}   // WS : pas de promos IRL, un reflet garanti à la place
+  T.lots=lots;
+  (HUB.tourn[T.d]=HUB.tourn[T.d]||{})[g]={w:T.w,l:T.r-T.w,rank,n:N,pod:[1,2,3].map(p=>T.grp.find(x=>x[0]===p)[1][0])};
+}
+const tvOn=()=>!!(HUB.soir&&GAMES[HUB.soir.g]);          // soirée commencée, ou podium pas encore vu : à reprendre, même un autre jour
+const tvReady=()=>tvOn()||new Date().getDay()===TOURNEY.day&&!Object.keys(HUB.tourn[todayStr()]||{}).length&&TOURN_GAMES().some(gameOpen);
+function runTourney(g){                                  // inscription
+  if($('tournLB'))return;
+  if(tvOn())return tournOpen('resume');
+  if(!tvReady()||!TOURN_GAMES().includes(g)||!gameOpen(g))return;
   if(HUB.coins<TOURNEY.fee){toast(`Il te manque ${TOURNEY.fee-HUB.coins} 🪙 pour l'inscription`);return}
-  HUB.coins-=TOURNEY.fee;
-  /* nombre de joueurs au hasard (4 à 16), puis classement au hasard ; plus il y a de monde, plus les lots sont gros */
-  const N=4+Math.floor(Math.random()*13),rank=1+Math.floor(Math.random()*N),R=Math.ceil(Math.log2(N));
-  const w=Math.max(0,Math.min(R,R-Math.ceil(Math.log2(rank))+(rank===1?0:0))),l=R-w;
-  const res=shuffle([...Array(w).fill(1),...Array(l).fill(0)]),foes=shuffle([...RIVALS]).slice(0,R);
-  HUB.tourn[td][g]={w,l,rank,n:N};saveHub();
-  $('hub').querySelectorAll('[data-tourn]').forEach(b=>b.disabled=true);
-  const log=$('tlog');log.innerHTML=`<div>${GAMES[g].icon} <b>${esc(GAMES[g].short)}</b> — <b>${N} joueurs</b> inscrits ce samedi, ${R} rondes</div>`;
-  res.forEach((win,i)=>setTimeout(()=>{log.insertAdjacentHTML('beforeend',`<div>Ronde ${i+1} contre ${esc(foes[i])} : <span class="${win?'w':'l'}">${win?'victoire':'défaite'}</span></div>`);beep(win?[523,784]:[220,165])},700*(i+1)));
-  setTimeout(()=>{
-    const k=gameDaySet(g),setName=k?(GAMES[g].SETS[k].name||k):'',lots=[],multi=Math.max(2,GCFG(g).multi|0);
-    const score=N>1?(N-rank)/(N-1):1,size=(N-4)/12;                   // 1 = premier, 0 = dernier ; 0 = 4 joueurs, 1 = 16 joueurs
-    let nb=Math.max(1,Math.round(1+(multi-1)*Math.pow(score,2.5)*(0.25+0.75*size)));
-    if(rank===1&&N===16)nb=multi;
-    const isDisplay=nb>=multi;
-    HUB.prizes.push({g,k,n:nb,label:isDisplay?`Display ${setName} (${nb} boosters, 1re place sur ${N})`:`${nb} booster${nb>1?'s':''} ${setName} (tournoi, ${rank===1?"1re":rank+"e"} sur ${N})`});
-    lots.push(isDisplay?`une display ${esc(setName)}`:`${nb} booster${nb>1?'s':''} ${esc(setName)}`);
-    const pool=promoPool(g);
-    if(pool.length){
-      const top=pool.filter(c=>c.t==='top'),pr=rank===1||(rank<=Math.ceil(N/8)&&Math.random()<.5)?(top.length?top:pool):(pool.filter(c=>c.t!=='top').length?pool.filter(c=>c.t!=='top'):pool);
-      const promo=pr[Math.floor(Math.random()*pr.length)];SAVES[g].col[promo.id]=(SAVES[g].col[promo.id]||0)+1;persist(g);
-      lots.push(`la carte promo « ${esc(promo.nm)} »`);HUB.lastPromo={g,id:promo.id,at:Date.now()};setTimeout(()=>showCardWin(promo,null,`Promo obtenue : ${promo.nm}`,g),2600);
-    }else{HUB.prizes.push({g,k,n:1,reflet:true,label:`Booster reflet garanti ${setName} (à la place d'une promo)`});lots.push('un booster avec une carte à reflet garantie')}   // WS : pas de promos IRL, un reflet garanti à la place
-    saveHub();
-    log.insertAdjacentHTML('beforeend',`<div style="margin-top:6px"><b>${rank===1?'🥇 1re':rank===2?'🥈 2e':rank===3?'🥉 3e':rank+'e'} place sur ${N}</b> (${w}–${l}) : tu gagnes ${lots.join(' et ')} !</div>`);
-    say(rank===1?'Première place ! Ton âme vaut décidément de l\'or. Tes lots t\'attendent.':rank<=Math.ceil(N/3)?'Belle place. Viens chercher tes lots, ils sentent encore le plastique neuf.':'Le classement a été cruel… mais personne ne repart les mains vides de chez moi.','',rank===1?'heureux':rank<=Math.ceil(N/3)?'arrogant':'agace');
-    setTimeout(renderHub,2400);
-  },700*(R+1));
+  HUB.coins-=TOURNEY.fee;HUB.soir=tvNew(g);tvPair(HUB.soir);saveHub();if(S)updCoins();
+  tournOpen(HUB.hab?'open':'first');
+}
+function tournOpen(hello){
+  if($('tournLB')||!tvOn())return;
+  hushBunny();Object.keys(HABITUES).forEach(id=>{new Image().src=`images/habitues/${id}.webp`});
+  const T=HUB.soir,G0=GAMES[T.g],R=Math.ceil(Math.log2(T.n)),lb=document.createElement('div'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;let gen=0,foe='',last='';
+  lb.id='tournLB';
+  lb.innerHTML=`<div class="du-box" role="dialog" aria-modal="true" aria-label="Tournoi du samedi" tabindex="-1"><button class="du-x" aria-label="Quitter la soirée" title="Quitter (la soirée t'attendra)">✕</button>
+    <div class="du-top"><div class="demon"><img alt="Le croupier" width="648" height="864" draggable="false"></div><div class="bubble" aria-live="polite"></div></div>
+    <div class="du-table"><div class="tv-h"><span></span><span></span></div><div class="tv-board"></div><div class="tv-news"></div><div class="tv-main" aria-live="polite"></div>
+      <div class="du-acts tv-act"></div><button class="tv-skip">Passer au résultat</button></div></div>`;
+  document.body.appendChild(lb);
+  const q=s=>lb.querySelector(s),box=q('.du-box'),wait=(ms,f)=>{const n=gen;setTimeout(()=>{if(lb.isConnected&&n===gen)f()},ms)};
+  const talk=k=>{const x=TV_LINES[k],l=x[1].length>1?x[1].filter(t=>t!==last):x[1];last=pickLine(l);
+    const im=q('.demon img'),u=skinMoods()[x[0]];if(im.getAttribute('src')!==u)im.src=u;q('.demon').className='demon m-'+x[0];
+    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${last}`;if(x[0]==='arrogant')laugh();speak(q('.bubble'),x[0])};
+  const acts=h=>{q('.tv-act').innerHTML=h;if(!lb.contains(document.activeElement))box.focus({preventScroll:true})};
+  const head=()=>{const m=tvMine(T);q('.tv-h').innerHTML=`<span>${G0.icon} ${esc(G0.short)} · ${T.n} joueurs</span><span>${T.end?`${tvMed(T.rank)}${tvOrd(T.rank)} sur ${T.n}`:`Ronde ${T.r+1} sur ${R} · places ${m[0]} à ${m[0]+m[1].length-1}`}</span>`};
+  const board=()=>{                                      // les jetons glissent vers leur nouveau groupe
+    const b=q('.tv-board'),old={};b.querySelectorAll('[data-p]').forEach(e=>{const r=e.getBoundingClientRect();old[e.dataset.p]=[r.left,r.top]});
+    b.classList.toggle('fin',!!T.end&&T.grp.every(x=>x[1].length<2));
+    b.innerHTML=[...T.grp].sort((a,c)=>a[0]-c[0]).map(([lo,ids])=>`<div class="tv-g${ids.includes('me')?' me':''}"><small><span>${ids.length>1?lo+'–'+(lo+ids.length-1):tvOrd(lo)}</span></small>${ids.map(i=>tvTok(i,i===T.foe?' foe':'')).join('')}</div>`).join('');
+    if(!reduced)b.querySelectorAll('[data-p]').forEach(e=>{const o=old[e.dataset.p];if(!o)return;const r=e.getBoundingClientRect();
+      if(o[0]!==r.left||o[1]!==r.top)e.animate([{transform:`translate(${o[0]-r.left}px,${o[1]-r.top}px)`},{transform:'none'}],{duration:850,easing:'cubic-bezier(.3,.1,.2,1)'})})};
+  const quote=t=>{q('.tv-mid').innerHTML=`<div class="tv-q">${t}</div>`};
+  function round(k){                                     // présentation : qui est en face, et les trois choix
+    if(!T.foe){tvPair(T);saveHub()}
+    foe=T.foe;head();board();q('.tv-news').textContent='';
+    const m=tvMine(T),H=HABITUES[foe],h=(HUB.hab||{})[foe],fin=m[0]===1&&m[1].length===2;
+    q('.tv-main').innerHTML=`<div class="tv-m"><div class="tv-p"><div class="tv-pic">${tvPic('me')}</div><b>Toi</b></div><div class="tv-mid"></div><div class="tv-p foe"><div class="tv-pic">${tvPic(foe)}</div><b>${esc(tvName(foe))}</b></div></div>`;
+    quote(!H?pickLine(TV_SOUL.hi):!h?H.first:Math.random()<.5?pickLine(H.hi):h.last==='l'?H.up:H.dn);
+    acts(Object.entries(TV_ST).map(([s,x])=>`<button data-st="${s}">${x.btn}<small>${x.v}</small></button>`).join(''));
+    lb.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>play(b.dataset.st));
+    talk(k||(fin?'fin':m[0]===1?'high':m[0]>T.n/2?'low':'mid'));beep(fin?[262,330,392,523]:[330,392]);
+  }
+  function play(st){
+    if(!T.foe||T.end)return;
+    const o=tvRound(T,st),long=Math.random()<.6,sc=o.win?(long?bPick(['wlw','lww']):'ww'):(long?bPick(['lwl','wll']):'ll');
+    acts('');
+    q('.tv-mid').innerHTML=`<div class="tv-st"><i>${TV_ST[st].nm}</i>contre<i class="bk">?</i></div><div class="tv-v"></div><div class="tv-s"><i>1</i><i>2</i><i>3</i></div>`;
+    const pip=[...lb.querySelectorAll('.tv-s i')];beep([392,330],.08,.05);
+    wait(1000,()=>{const c=q('.tv-st .bk');c.className='on';c.textContent=TV_ST[o.fs].nm;beep([440],.08,.06);
+      q('.tv-v').textContent=o.adv>0?`Ton choix ${TV_ST[st].v} : léger avantage pour toi !`:o.adv<0?`Aïe, son choix ${TV_ST[o.fs].v} : léger avantage en face.`:'Même idée des deux côtés : personne n\'a l\'avantage.'});
+    let t=2700;
+    [...sc].forEach((c,i)=>{const lastOne=i===2,d=lastOne?2300:1150;
+      wait(t,()=>{pip[i].classList.add('sus');if(lastOne)talk('sus');for(let j=0;j<Math.floor(d/260);j++)wait(j*260,()=>beep([190+j*16+i*30],.05,.05))});
+      t+=d;wait(t,()=>{pip[i].className=c;pip[i].textContent=c==='w'?'✓':'✗';beep(c==='w'?[523,659]:[247,196])});t+=350});
+    wait(t+350,()=>result(o));
+  }
+  function result(o){
+    const ps=lb.querySelectorAll('.tv-p');ps[0].classList.add(o.win?'win':'lose');ps[1].classList.add(o.win?'lose':'win');
+    quote(pickLine((HABITUES[o.foe]||TV_SOUL)[o.win?'lose':'win']));
+    beep(o.win?SND.rr:[220,185,147]);talk(T.end?o.win?'endW':'endL':o.win?o.adv<0?'bold':'win':'lose');if(T.end)q('.tv-skip').style.visibility='hidden';
+    const seen=o.res.filter(x=>HABITUES[x[0]]||HABITUES[x[1]]).sort((a,b)=>!!HABITUES[b[0]]+!!HABITUES[b[1]]-!!HABITUES[a[0]]-!!HABITUES[a[1]]).slice(0,2);
+    wait(900,()=>{
+      board();
+      q('.tv-news').textContent=seen.length?'Aux autres tables : '+seen.map(([a,b])=>HABITUES[a]?`${tvName(a)} bat ${HABITUES[b]?tvName(b):'une âme de passage'}`:`${tvName(b)} s'incline devant une âme de passage`).join(', ')+'.':'';
+      acts(`<div class="res">${o.win?'Ronde gagnée !':'Ronde perdue'}</div><button class="gold tv-next">${T.end?'🏆 Voir le podium':'Ronde suivante'}</button>`);
+      q('.tv-next').onclick=()=>T.end?podium():round();
+    });
+  }
+  function podium(){
+    gen++;voxStop();head();board();q('.tv-news').textContent='';q('.tv-skip').style.display='none';acts('');
+    const who=p=>T.grp.find(x=>x[0]===p)[1][0];
+    q('.tv-main').innerHTML=`<div class="tv-pod">${[2,1,3].map(p=>`<div class="p${p}${who(p)==='me'?' me':''}"><div class="tv-pic">${tvPic(who(p))}</div><b>${esc(tvName(who(p)))}</b><div class="step">${p===1?'🏆':tvMed(p)}</div></div>`).join('')}</div>`;
+    const go=reduced?100:950;
+    [3,2,1].forEach((p,i)=>wait(500+go*i+(p===1?go*.6:0),()=>{q('.tv-pod .p'+p).classList.add('on');beep(p===1?SND.top:[330+i*70,415+i*70])}));
+    wait(900+go*3,()=>{
+      T.seen=1;HUB.soir=null;saveHub();
+      talk(T.rank===1?'r1':T.rank<=3?'r3':T.rank===T.n?'last':'mids');
+      acts(`<div class="res">${T.rank===1?'🏆 Tu remportes le tournoi !':`${tvMed(T.rank)}Tu finis ${tvOrd(T.rank)} sur ${T.n}`}</div><div class="tv-lots">Tu gagnes <b>${T.lots.map(esc).join('</b> et <b>')}</b>.</div><button class="gold tv-quit">Quitter la soirée</button>`);
+      q('.tv-quit').onclick=close;
+      if(T.rank<=3&&!reduced)for(let i=0;i<(T.rank===1?34:16);i++){const s=document.createElement('span');s.className='du-coin';s.textContent=i%3?'🎉':T.rank===1?'🏆':tvMed(T.rank).trim();s.style.left=Math.random()*96+'%';s.style.animationDelay=Math.random()*1.4+'s';s.onanimationend=()=>s.remove();q('.du-table').appendChild(s)}
+      const c=T.promo&&G0.CARD[T.promo];if(c)wait(3400,()=>showCardWin(c,null,`Promo obtenue : ${c.nm}`,T.g));
+    });
+  }
+  function skip(){gen++;while(!T.end){if(!T.foe)tvPair(T);tvRound(T)}podium()}
+  function close(){
+    const done=T.seen;gen++;document.removeEventListener('keydown',key,true);lb.remove();voxStop();
+    if(document.body.dataset.view==='hub'){renderHub();if(done)say(TV_LINES.bye[1][0],'','charmant');const b=$('tournGo');if(b)b.focus({preventScroll:true})}
+  }
+  function key(e){
+    if($('promoLB')){if(e.key==='Escape'){$('promoLB').remove();e.preventDefault();e.stopPropagation()}return}
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent),i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    else return;
+    e.preventDefault();e.stopPropagation();
+  }
+  q('.du-x').onclick=close;q('.tv-skip').onclick=skip;document.addEventListener('keydown',key,true);
+  if(T.end)podium();else round(hello);
+}
+const tvRes=r=>r.rank?`${tvMed(r.rank)}${tvOrd(r.rank)} sur ${r.n}`:`${r.w}–${r.l}`;   // anciens tournois : pas de classement
+function tournCards(){                                   // arrière-boutique : le tournoi du jour, puis le palmarès et les habitués
+  const td=todayStr(),sat=new Date().getDay()===TOURNEY.day,done=HUB.tourn[td]||{},played=Object.keys(done).length>0,out=[];
+  if(tvOn()){const T=HUB.soir;out.push(`<div class="hub-card tourn event"><h3>🏆 Tournoi du samedi</h3><div class="sub">Ta soirée ${esc(GAMES[T.g].short)} n'est pas finie : ${T.end?'le podium t\'attend.':`ronde ${T.r+1}, tout le monde est encore assis.`}</div><div class="acts" style="margin-top:10px"><button class="gold" id="tournGo">${T.end?'🏆 Voir le podium':'Reprendre ma place'}</button></div></div>`)}
+  else if(sat){
+    out.push(`<div class="hub-card tourn"><h3>🏆 Tournoi du samedi</h3><div class="sub">Une seule soirée par semaine : choisis ton jeu. Inscription ${TOURNEY.fee} 🪙. Entre 4 et 16 joueurs, 2 à 4 rondes. À chaque ronde, ton choix pèse un peu, la chance fait le reste. Lots : au moins 1 booster du set du jour + 1 carte promo (Weiss Schwarz : une carte à reflet garantie à la place) ; une display + une promo de prestige pour la 1re place d'un tournoi plein.</div>
+      ${TOURN_GAMES().filter(gameOpen).map(g=>{const r=done[g];return `<div class="prize"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}${r?` — ${tvRes(r)}`:''}</span>${r?'<span class="sub">Terminé</span>':played?'<span class="sub">Samedi prochain</span>':`<button class="blood" data-tourn="${g}">S'inscrire</button>`}</div>`}).join('')}</div>`);
+  }else{const n=(TOURNEY.day-new Date().getDay()+7)%7;
+    out.push(`<div class="hub-card"><h3>🏆 Tournoi du samedi</h3><div class="sub">La prochaine soirée a lieu samedi (dans ${n} jour${n>1?'s':''}). Mes habitués astiquent déjà leurs pochettes.</div></div>`)}
+  const day=d=>new Date(...d.split('-').map((x,i)=>i===1?x-1:+x)),A=Object.entries(HUB.tourn).flatMap(([d,o])=>Object.entries(o).filter(([g])=>GAMES[g]).map(([g,r])=>({d:day(d),g,r}))).sort((a,b)=>b.d-a.d);
+  const c=p=>A.filter(x=>p===1?tournWon(x.r):x.r.rank===p).length;
+  const row=x=>`<div class="pal-r"><span>${GAMES[x.g].icon} ${esc(GAMES[x.g].short)}<br><span class="sub">${x.d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span></span><b>${tvRes(x.r)}</b>${x.r.pod?`<span title="Vainqueur : ${esc(tvName(x.r.pod[0]))}">${tvTok(x.r.pod[0])}</span>`:''}</div>`;
+  const hab=HUB.hab||{};
+  out.push(`<div class="hub-card pal"><h3>🏅 Palmarès du samedi</h3>${A.length?`<div class="pal-sum"><div><b>${A.length}</b>tournoi${A.length>1?'s':''}</div><div><b>🏆 ${c(1)}</b>victoire${c(1)>1?'s':''}</div><div><b>🥈 ${c(2)}</b>argent</div><div><b>🥉 ${c(3)}</b>bronze</div></div>
+      <div class="pal-l">${A.slice(0,6).map(row).join('')}</div>${A.length>6?`<details><summary>Voir les ${A.length-6} plus anciens</summary><div class="pal-l">${A.slice(6).map(row).join('')}</div></details>`:''}`:'<div class="sub">Aucun tournoi joué pour l\'instant. Tes places, tes médailles et tes coupes s\'afficheront ici.</div>'}
+    <h3 style="margin-top:18px">Les habitués</h3><div class="sub">Ils se dévoilent quand tu les affrontes. Retiens leurs manies, elles servent.</div>
+    <div class="hb-grid">${Object.entries(HABITUES).map(([id,H])=>{const h=hab[id];if(!h)return `<div class="hb no"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>???</b><em>Pas encore affronté</em></div></div>`;
+      const s=Object.entries(h.s||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${TV_ST[k].nm} ×${n}`).join(' · ');
+      return `<div class="hb"><img src="images/habitues/${id}.webp" alt="" loading="lazy"><div><b>${esc(H.nm)}</b><em>${H.desc}</em><span>Toi ${h.w} – ${h.l} ${esc(H.nm.split(' ')[H.nm.startsWith('Madame')||H.nm.startsWith('Dame')?1:0])}</span>${s?`<span class="sub">Déjà vu : ${s}</span>`:''}</div></div>`}).join('')}</div></div>`);
+  return out;
 }
 $('hubDaily').onclick=()=>{
   if(HUB.lastDaily===todayStr())return;
