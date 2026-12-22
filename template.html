@@ -621,7 +621,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .sk-tag{position:absolute;z-index:1;top:10px;left:10px;border-radius:99px;padding:3px 10px;background:#0b050bcc;color:#f3e9ee;font-size:12px;font-weight:600}.sk.on .sk-tag{background:#ffd25a;color:#2a1406}
 .sk-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:4px 14px 14px}.sk-body>b{font:700 17px/1.25 Georgia,serif;color:#ffe9b8}.sk-body>button{margin-top:auto}
 .sk-need{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:13px}.sk-need .bar{grid-column:1/-1;margin:0;height:5px;border-radius:99px;background:#ffffff18;overflow:hidden}.sk-need .bar i{display:block;height:100%;background:linear-gradient(90deg,#3f63e8,#9db4ff)}
-.mus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:10px}.mus label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.mus-v input{width:min(220px,46vw);accent-color:#ffd25a}
+::highlight(tu){color:transparent}.mus{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:10px}.mus label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.mus-v input{width:min(220px,46vw);accent-color:#ffd25a}
 .sk-mus{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #ffffff1f;padding-top:9px;font-size:13px}.sk-mus span{flex:1 1 100%;overflow-wrap:anywhere}.sk-mus button{flex:1 1 auto}
 @media(max-width:640px){.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sk-pic{height:150px}.sk-pic img{height:144px}.sk-body{padding:4px 10px 12px}.sk-body>b{font-size:15px}.sk[data-sk=velvet]{grid-column:1/-1;order:-1}}
 .hub-flash{animation:hubFlash 1.6s ease-out}
@@ -948,8 +948,8 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
       <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
     </div>
-    <div class="panel"><h3>🎵 Musique</h3><div id="optMus"></div>
-      <div class="opt-sub" style="margin-top:6px">Pour donner sa propre musique à une tenue du croupier, passe par sa garde-robe, dans la boutique. Ces réglages sont propres à cet appareil.</div></div>
+    <div class="panel"><h3>🎵 Musique et voix</h3><div id="optMus"></div><div id="optVox"></div>
+      <div class="opt-sub" style="margin-top:6px">Pour donner sa propre musique à une tenue du croupier, passe par sa garde-robe, dans la boutique. Quand le croupier parle, un clic sur sa bulle affiche tout le texte. Ces réglages sont propres à cet appareil.</div></div>
     <div class="panel" id="ratePanel"><h3>🎚 Taux des belles cartes</h3>
       <div class="opt-sub" id="luckInfo"></div>
       <div class="row" style="justify-content:flex-start;margin:10px 0"><span class="stats">Chance globale :</span>
@@ -2110,12 +2110,187 @@ document.addEventListener('input',e=>{if(!e.target.matches('[data-musvol]'))retu
 $('optMus').innerHTML=musCtl();$('hubAmb').onclick=()=>musSet(!musOn());musUi();
 function chime(){if(muted||!musOn())return;beep([1319,1760,2093,2637],.22,.035)}
 function laugh(){
-  if(muted||!musOn()||!ac||Date.now()-lastLaugh<15000)return;lastLaugh=Date.now();
+  if(voxOn()||muted||!musOn()||!ac||Date.now()-lastLaugh<15000)return;   // avec la voix, il rit lui-même (voxScore)
+  lastLaugh=Date.now();
   try{[0,1,2,3].forEach(i=>{const t=ac.currentTime+.1+i*.19,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
     o.type='sawtooth';o.frequency.setValueAtTime(190-i*14,t);o.frequency.exponentialRampToValueAtTime(120-i*10,t+.15);
     f.type='bandpass';f.frequency.value=700;f.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
     o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)})}catch(e){}
 }
+/* ---- voix du croupier ----
+   Du « yaourt » entièrement synthétisé, aucun fichier : une source et trois formants qui suivent les voyelles du texte, syllabe par syllabe.
+   La bulle s'écrit au même rythme. voxScore = partition (syllabes et heure d'apparition de chaque lettre), voxRender = son, speak = bulle + voix.
+   Un clic sur la bulle affiche tout et le fait taire. Une seule voix à la fois. */
+const VOX_VOL=60,VOX_MAX=4.6;                            // VOX_MAX : secondes ; une réplique plus longue est dite plus vite
+/* f = hauteur (Hz), r = débit, wave = source, lp = douceur, fm/body = part des formants / du grave, sh = taille de la bouche, br = souffle, du = durée d'une syllabe, nv = niveau */
+const VOX_T={
+  velours:{l:'Velours (grave et feutré)',f:112,r:1,wave:'sawtooth',lp:2300,fm:1,body:.5,sh:.94,br:.05,du:.97,nv:.62},
+  malice:{l:'Malice (plus aigu, bavard)',f:205,r:.86,wave:'sawtooth',lp:4200,fm:1,body:.2,sh:1.16,br:.02,du:.86,nv:.85},
+  pixel:{l:'Pixel (petits bips de vieux jeu)',f:165,r:.9,wave:'square',lp:1100,fm:.12,body:.8,sh:1,br:0,du:.52,nv:.3}};
+/* f = hauteur, r = secondes par syllabe, sp = ampleur (demi-tons), dn = pente de la phrase, du = lié ou piqué, vb = vibrato, br = souffle, v = force */
+const VOX_M={
+  charmant:{f:1,r:.112,sp:3,dn:-2,du:1,vb:.1,br:1,v:1},
+  heureux:{f:1.16,r:.098,sp:5,dn:1,du:.92,vb:.1,br:1,v:1},
+  surpris:{f:1.32,r:.088,sp:7,dn:-3,du:.85,vb:0,br:1.4,v:1.05},
+  calcul:{f:.94,r:.12,sp:1.2,dn:0,du:.62,vb:0,br:.6,v:.9},
+  arrogant:{f:.92,r:.124,sp:4,dn:-4,du:1,vb:.12,br:1,v:1},
+  triste:{f:.88,r:.138,sp:2,dn:-4,du:1,vb:.05,br:1.6,v:.85},
+  agace:{f:1.04,r:.09,sp:3,dn:-1,du:.68,vb:0,br:.6,v:1.15},
+  seducteur:{f:.84,r:.146,sp:3,dn:-3,du:1.02,vb:.28,br:2.6,v:.9}};
+const VOX_V={a:[740,1300,2500],e:[470,1450,2400],E:[520,1850,2550],i:[300,2150,2950],o:[430,850,2400],u:[300,1750,2250],U:[320,780,2250],A:[620,950,2400],O:[450,760,2350],I:[600,1550,2500],m:[260,950,2200]};
+const VOX_G=[[/^(eau|au|ô)/,'o'],[/^(ou|où|oû)/,'U'],[/^oi/,'a'],[/^(ai|ei|ê|è|é|ë)/,'E'],[/^(œu|eu|œ)/,'e'],[/^[ae][nm](?![aeiouyéèêàâîôûhnm])/,'A'],[/^o[nm](?![aeiouyéèêàâîôûhnm])/,'O'],[/^[iu][nm](?![aeiouyéèêàâîôûhnm])/,'I'],
+  [/^[aàâ]/,'a'],[/^e/,'e'],[/^[iîïy]/,'i'],[/^o/,'o'],[/^[uùûü]/,'u']];
+const voxOn=()=>lsGet('booster_sim_voix')!=='0';
+const voxVol=()=>{const v=lsGet('booster_sim_voix_vol');return v==null||v===''||isNaN(v)?VOX_VOL:Math.min(100,Math.max(0,+v))};
+const voxTone=()=>{const t=lsGet('booster_sim_voix_timbre');return Object.hasOwn(VOX_T,t||'')?t:'velours'};
+function voxScore(txt,mood,tone,ha){
+  const M=VOX_M[mood]||VOX_M.charmant,R=M.r*VOX_T[tone].r,s=txt.toLowerCase(),at=new Float32Array(s.length+1),ev=[];
+  let t=0,par=0,from=0;                                  // par : entre parenthèses c'est le narrateur, pas lui ; from : 1re syllabe de la phrase
+  if(ha)for(let i=0;i<3;i++){ev.push({t,d:.1,v:'a',c:'h',st:3-i*2.5,g:.8});t+=.125}   // petit rire avant de parler
+  if(ha)t+=.12;
+  from=ev.length;
+  const close=(end,last)=>{                              // mélodie : pente de la phrase, puis sa fin selon la ponctuation
+    const p=ev.slice(from),n=p.length;from=ev.length;
+    p.forEach((e,i)=>{e.st+=M.dn*(n>1?i/(n-1)-.3:0);if(end==='?'&&i>=n-3)e.st+=[8,4,1.5][n-1-i];if(end==='!'&&i===0){e.st+=2;e.g*=1.15}if(end==='.'&&i===n-1)e.st-=2.5});
+    if(n&&last&&end==='?')p[n-1].up=1;
+  };
+  for(let i=0;i<s.length;){
+    const w=/^[a-zà-öø-ÿœ]+/.exec(s.slice(i));
+    if(w){
+      const W=w[0],syl=[];let c0=0;
+      for(let k=0;k<W.length;){
+        const r=W.slice(k),g=VOX_G.find(x=>x[0].test(r));if(!g){k++;continue}
+        const len=g[0].exec(r)[0].length;
+        if(syl.length&&/^e(s|nt)?$/.test(r)){k=W.length;break}                 // e muet en fin de mot
+        syl.push({a:c0,v:g[1],c:k>c0?W.slice(c0,k):''});k+=len;c0=k;
+      }
+      if(!syl.length)syl.push({a:0,v:'m',c:''});                               // mot sans voyelle : bouche fermée
+      syl.forEach((y,n)=>{
+        const b=n+1<syl.length?syl[n+1].a:W.length,h=(W.charCodeAt(y.a)*7+W.length*13+n*29)%11/10-.5;   // hauteur tirée des lettres : la même réplique sonne toujours pareil
+        for(let k=y.a;k<b;k++)at[i+k]=t+(k-y.a)/(b-y.a)*R;
+        if(!par)ev.push({t,d:R,v:y.v,c:y.c.slice(-2),st:h*M.sp,g:n?.9:1});
+        t+=R;
+      });
+      i+=W.length;t+=R*.12;continue;
+    }
+    const ch=s[i];at[i]=t;
+    if(/\d/.test(ch)){if(!par)ev.push({t,d:R,v:'aeiouEAOIU'[+ch],c:'t',st:0,g:.9});t+=R}
+    else if(ch==='(')par++;
+    else if(ch===')')par=Math.max(0,par-1);
+    else if(/[.!?…\n]/.test(ch)){
+      const p=ev[ev.length-1];if(ch==='…'&&p&&from<ev.length){p.d*=1.6;t=Math.max(t,p.t+p.d)}
+      close(ch,true);if(!/[.!?…]/.test(s[i+1]||'')&&!/^\s*[!?]/.test(s.slice(i+1)))t+=ch==='…'?.3:.22;
+    }else if(/[,;:—]/.test(ch))t+=.11;
+    i++;
+  }
+  close('',false);
+  const k=Math.min(1,VOX_MAX/Math.max(t,.01));let z=-1;at[s.length]=t;
+  for(let i=0;i<at.length;i++)at[i]*=k;
+  return {at,T:t*k,M,tone,ev:ev.filter(e=>{e.t*=k;e.d*=k;if(e.t-z<.062)return false;z=e.t;return true})};
+}
+function voxRender(ctx,dest,sc,t0){
+  const T=VOX_T[sc.tone],M=sc.M,end=t0+sc.T+.25,o=ctx.createOscillator(),lfo=ctx.createOscillator(),lg=ctx.createGain(),lp=ctx.createBiquadFilter(),amp=ctx.createGain(),out=ctx.createGain(),body=ctx.createBiquadFilter(),bg=ctx.createGain(),n=ctx.createBufferSource(),ng=ctx.createGain(),cf=ctx.createBiquadFilter(),cg=ctx.createGain();
+  const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  o.type=T.wave;lfo.frequency.value=5.2;lg.gain.value=M.vb*T.f*.12;lfo.connect(lg).connect(o.frequency);
+  lp.type='lowpass';lp.frequency.value=T.lp*(sc.M===VOX_M.agace?1.3:1);lp.Q.value=.4;o.connect(lp);
+  n.buffer=nb;n.loop=true;ng.gain.value=T.br*M.br;n.connect(ng).connect(lp);
+  const F=[[7,1],[9,.6],[9,.28]].map(([q,g])=>{const f=ctx.createBiquadFilter(),a=ctx.createGain();f.type='bandpass';f.Q.value=q;a.gain.value=g*T.fm*2.2;lp.connect(f).connect(a).connect(amp);return f});
+  body.type='lowpass';body.frequency.value=T.fm<.5?1400:330;bg.gain.value=T.body;lp.connect(body).connect(bg).connect(amp);
+  cf.type='bandpass';cf.Q.value=1.1;cg.gain.value=0;n.connect(cf).connect(cg).connect(out);   // consonnes : un peu de souffle, à côté de la voix
+  amp.gain.value=0;amp.connect(out);out.gain.value=T.nv*M.v;out.connect(dest);
+  sc.ev.forEach((e,i)=>{
+    const t=t0+e.t,nx=sc.ev[i+1],du=Math.max(.035,e.d*T.du*M.du),legato=T.du*M.du>.9&&nx&&nx.t-e.t<e.d*1.2,L=legato?nx.t-e.t:du,f=T.f*M.f*Math.pow(2,e.st/12),c=e.c,V=VOX_V[e.v];
+    const soft=/[sfzvjhx]|c[eéèêiîy]?$/.test(c)&&!/[ckqg]$/.test(c),hard=/[ptkcqbdg]$/.test(c),a=hard?.008:.022,p=.5*e.g*(e.v==='m'?.7:1);
+    o.frequency.setTargetAtTime(f,t,.014);if(e.up)o.frequency.setTargetAtTime(f*1.3,t+L*.35,L*.4);
+    F.forEach((b,j)=>b.frequency.setTargetAtTime(V[j]*T.sh,t,.013));
+    amp.gain.setValueAtTime(legato||i&&sc.ev[i-1].leg?p*(hard?.08:.3):.0001,t);e.leg=legato;
+    amp.gain.linearRampToValueAtTime(p,t+a);amp.gain.linearRampToValueAtTime(p*.72,t+L*.65);amp.gain.linearRampToValueAtTime(legato?p*.3:.0001,t+L-.002);
+    if((soft||hard)&&T.br){const cv=soft?.05:.075,cd=soft?.045:.016;cf.frequency.setValueAtTime(/[sz]/.test(c)?5200:/[tdj]|ch/.test(c)?3200:1700,t);cg.gain.setValueAtTime(.0001,t);cg.gain.linearRampToValueAtTime(cv,t+.006);cg.gain.linearRampToValueAtTime(.0001,t+cd)}
+  });
+  o.start(t0);lfo.start(t0);n.start(t0);[o,lfo,n].forEach(x=>x.stop(end));
+  o.onended=()=>{out.disconnect();dest.disconnect()};
+}
+const voxHl=window.Highlight&&CSS.highlights;            // cache la fin du texte sans toucher au contenu de la bulle (ni à sa taille) ; sans ça, le texte s'affiche d'un coup
+let voxNow=null,voxLast=null,voxHa=0;
+function voxStop(){                                      // tout le texte s'affiche, la voix se tait en douceur
+  const v=voxNow;if(!v)return;voxNow=null;clearTimeout(v.w);cancelAnimationFrame(v.raf);
+  if(voxHl)voxHl.delete('tu');v.pics.forEach(p=>p.an.cancel());
+  if(v.out){const g=v.out.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.018);setTimeout(()=>v.out.disconnect(),160)}
+}
+function voxHush(){voxStop();voxLast=null}
+function voxBind(v){                                     // relie la partition aux textes affichés
+  v.pics.forEach(p=>p.an.cancel());v.nodes=[];v.pics=[];let n=0;
+  const w=document.createTreeWalker(v.el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:x=>x.nodeType===1&&x.matches('.who,.acts')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let txt='';
+  while(w.nextNode()){const x=w.currentNode;
+    if(x.nodeType===3){v.nodes.push({x,n});txt+=x.data;n+=x.data.length}
+    else if(x.tagName==='BR'){txt+='\n';n++}
+    else if(x.classList.contains('bic'))v.pics.push({x,n})}
+  return txt;
+}
+function voxHide(v){                                     // cache ce qui n'est pas encore dit
+  const fin=v.nodes[v.nodes.length-1];if(!fin)return;
+  v.range=new Range();v.range.setStart(v.nodes[0].x,0);v.range.setEnd(fin.x,fin.x.data.length);
+  voxHl.set('tu',new Highlight(v.range));v.pics.forEach(p=>p.an=p.x.animate([{opacity:0},{opacity:0}],{duration:3e4}));voxShow(v);
+}
+function voxShow(v){
+  while(v.i<v.sc.at.length-1&&v.sc.at[v.i]<=v.s)v.i++;
+  let k=v.nodes.length-1;while(k>0&&v.nodes[k].n>v.i)k--;
+  const N=v.nodes[k];v.range.setStart(N.x,Math.min(N.x.data.length,Math.max(0,v.i-N.n)));
+  v.pics.forEach(p=>{if(p.n<v.i)p.an.cancel()});
+}
+function voxPlay(sc,wait=0){                             // renvoie la sortie, pour pouvoir couper ; rien si le navigateur n'autorise pas encore le son
+  if(muted||!ac||ac.state!=='running'||document.hidden||!voxVol())return null;
+  const out=ac.createGain();out.gain.value=Math.pow(voxVol()/VOX_VOL,2);out.connect(ac.destination);voxRender(ac,out,sc,ac.currentTime+.02+wait);return out;
+}
+/* el : la bulle, déjà remplie. Renvoie la durée en millisecondes */
+function speak(el,mood){
+  if(!voxOn()){voxHush();return 0}
+  icons(el);
+  const v={el,i:0,s:0,pics:[]},txt=voxBind(v),write=voxHl&&!matchMedia('(prefers-reduced-motion:reduce)').matches,p=voxNow;
+  if(p&&p.el===el&&p.txt===txt){voxBind(p);if(p.range)voxHide(p);return p.sc.T*1000}   // bulle redessinée à l'identique : il continue sa phrase
+  voxStop();
+  if(voxLast&&voxLast.el===el&&voxLast.txt===txt)return 0;                              // déjà dit : il ne se répète pas
+  voxLast={el,txt};
+  const ha=(mood==='arrogant'||mood==='calcul')&&Date.now()-voxHa>15000;
+  v.txt=txt;v.sc=voxScore(txt,mood,voxTone(),ha);voxNow=v;
+  if(write)voxHide(v);
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}
+  v.w=setTimeout(()=>{                                   // un instant plus tard : si une autre réplique arrive aussitôt, seule la dernière est dite
+    if(ha)voxHa=Date.now();
+    try{v.out=voxPlay(v.sc)}catch(e){}
+    const t0=performance.now(),step=()=>{
+      if(voxNow!==v)return;
+      if(!el.isConnected||document.hidden){voxStop();return}
+      v.s=(performance.now()-t0)/1000-.02;
+      if(v.s>v.sc.T){v.out=null;voxStop();return}
+      if(v.range)voxShow(v);v.raf=requestAnimationFrame(step)};
+    step();
+  },50);
+  return v.sc.T*1000;
+}
+document.addEventListener('pointerdown',e=>{             // clic sur la bulle, même là où elle laisse passer la souris
+  if(!voxNow||e.target.closest('.acts'))return;
+  const r=voxNow.el.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)voxStop();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)voxStop()});
+/* réglages, dans les Options */
+const VOX_TRY=[['Bienvenue dans ma boutique, petite âme. Que puis-je pour toi ?','charmant'],['Oh ! Voilà une bien belle carte !','surpris'],['Mes prix sont honnêtes. Enfin, presque.','arrogant'],['Approche. Celle-ci, je la gardais pour toi…','seducteur']];
+let voxTryN=0,voxTryOut=null;
+function voxTry(next){
+  voxStop();if(voxTryOut){voxTryOut.gain.setTargetAtTime(0,ac.currentTime,.018);voxTryOut=null}
+  if(next)voxTryN++;
+  if(muted){toast('Le son est coupé : le bouton 🔊 en haut le remet.');return}
+  const x=VOX_TRY[voxTryN%VOX_TRY.length];
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume().then(()=>{if(voxTryOut)voxTryOut.gain.setTargetAtTime(0,ac.currentTime,.018);voxTryOut=voxPlay(voxScore(x[0],x[1],voxTone()))}).catch(()=>{})}catch(e){}
+}
+$('optVox').innerHTML=`<div class="mus"><label><input type="checkbox" id="voxOn"> Voix du croupier</label><label class="mus-v">Volume <input type="range" id="voxVol" min="0" max="100" step="1" aria-label="Volume de la voix"></label></div><div class="row" style="justify-content:flex-start;margin-top:8px"><span class="stats">Timbre :</span><select id="voxTone" aria-label="Timbre de la voix">${Object.entries(VOX_T).map(([k,x])=>`<option value="${k}">${x.l}</option>`).join('')}</select><button id="voxTry">▶ Écouter</button></div>`;
+function voxUi(){const on=voxOn();$('voxOn').checked=on;$('voxVol').value=voxVol();$('voxTone').value=voxTone();['voxVol','voxTone','voxTry'].forEach(i=>$(i).disabled=!on)}
+$('voxOn').onchange=e=>{lsSet('booster_sim_voix',e.target.checked?'1':'0');voxUi();if(e.target.checked)voxTry();else{voxHush();if(voxTryOut){voxTryOut.gain.setTargetAtTime(0,ac.currentTime,.018);voxTryOut=null}}};
+$('voxVol').onchange=e=>{lsSet('booster_sim_voix_vol',e.target.value);voxTry()};
+$('voxTone').onchange=e=>{lsSet('booster_sim_voix_timbre',e.target.value);voxTry()};
+$('voxTry').onclick=()=>voxTry(true);voxUi();
 document.addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
 document.addEventListener('visibilitychange',musSync);
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),3800)}
@@ -2540,7 +2715,7 @@ function layPack(auto){                                      // auto : boosters 
     if(pk)tearPack(pk,end,auto?300:460);else end();
   };
   stage.onclick=e=>{if(laid&&stage.contains(e.target))laid()};   // le clic du bouton qui vient de disparaître ne compte pas
-  revealNextFn=go;readyPack(go);
+  revealNextFn=go;voxStop();readyPack(go);
   const pk=$('pack');slideIn(pk,auto?260:480);sndSlide(auto?.24:.4);
   if(pk){pk.focus({preventScroll:true});const b=pk.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight)pk.scrollIntoView({block:'center',behavior:CALM()?'auto':'smooth'})}
   if(auto)setTimeout(go,280);
@@ -2746,12 +2921,13 @@ function bunny(txt,mood){
   let el=document.getElementById('bunny');
   const big=BUNNY_BIG();
   if(el&&el._big!==big){el.remove();el=null}
-  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>el.classList.remove('on');void el.offsetWidth}
+  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{el.classList.remove('on');voxStop()};void el.offsetWidth}
   if(big){const l=skinMoods(),u=l[mood]||l.charmant,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
   el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'charmant');
-  clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55));
+  const ms=speak(el.querySelector('.bb'),mood);
+  clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55,ms+1800));
 }
-function hushBunny(){eyeStop();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
+function hushBunny(){eyeStop();voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
 function bunnyFlip(cur,item,info){
   cur._b=cur._b||{n:0,v:[],said:0};const B=cur._b;
@@ -4250,7 +4426,7 @@ function renderHubTimer(){
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
 let sayMood;                                             // humeur de la réplique affichée
-function say(html,acts='',mood){sayMood=mood;setMood(mood);if(mood==='arrogant'||mood==='calcul')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`}
+function say(html,acts='',mood){sayMood=mood;setMood(mood);if(mood==='arrogant'||mood==='calcul')laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`;speak($('hubBubble'),mood)}
 /* ---------- échange de doublons avec le démon ---------- */
 const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
 const RAR_ABBR={'Common':'C','Uncommon':'U','Rare':'R','Super Rare':'SR','Legendary':'L','Epic':'E','Enchanted':'Ench','Iconic':'Ico','Promo ★':'PR★','Promo':'PR','Alt Rune':'Rune alt','Token':'Tok','Alt Art':'AA','Special Alt':'SA','Overnumber':'ON','Signature':'Sig','Ultimate':'Ult'};
@@ -4621,7 +4797,7 @@ function duelOpen(){
   const q=s=>lb.querySelector(s),fl=q('.du-fl'),box=q('.du-box'),wait=(ms,f)=>setTimeout(()=>{if(lb.isConnected)f()},ms);
   const talk=k=>{const x=DU_LINES[k],l=k==='deal'?x.l.concat(CR_DEAL[crLv()]||[]):x.l,p=l.length>1?l.filter(t=>t!==last):l;last=pickLine(p);
     const im=q('.demon img'),u=skinMoods()[x.m];if(im.getAttribute('src')!==u)im.src=u;q('.demon').className='demon m-'+x.m+(k==='sulk'?' boude':'');
-    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${last}`;if(x.m==='arrogant')laugh()};
+    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${last}`;if(x.m==='arrogant')laugh();speak(q('.bubble'),x.m)};
   const back=()=>{fl.style.transition='none';fl.style.transform='';fl.className='du-fl';fl.innerHTML='<div class="du-bk"><img src="images/logo.webp" alt=""></div>';void fl.offsetWidth;fl.style.transition=''};
   const ladder=()=>{const ok=D.trail.length-1-(D.end==='lost'?1:0);
     q('.du-lad').innerHTML=DUEL.pot.map((p,i)=>{const c=D.trail[i+1],ko=D.end==='lost'&&i===ok;
@@ -4666,7 +4842,7 @@ function duelOpen(){
     });
   }
   function close(){
-    const full=D.end==='full';duelPay();document.removeEventListener('keydown',key,true);lb.remove();
+    const full=D.end==='full';duelPay();document.removeEventListener('keydown',key,true);lb.remove();voxStop();
     if(document.body.dataset.view==='hub'){renderHub();if(D.end)say(full?DU_LINES.bye.l[0]:'La table t\'attend demain. Moi aussi, d\'ailleurs.','',full?'agace':'charmant');const b=$('duelGo');if(b)b.focus({preventScroll:true})}
   }
   function key(e){
