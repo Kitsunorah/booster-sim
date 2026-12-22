@@ -131,6 +131,9 @@ body:has(#sgn) .flash{z-index:120}
 @keyframes pop{30%{transform:scale(1.25) rotate(-2deg)}}
 .tag-top{color:var(--gold)}.tag-rr{color:var(--rr)}.tag-r{color:var(--r)}.tag-u{color:var(--u)}
 .favmark{position:absolute;right:3px;top:2px;z-index:6;color:var(--gold);font-size:15px;text-shadow:0 0 4px #000}
+/* face cachée : pas d'étoile, elle dirait quelle carte attend dessous ; elle arrive une fois la carte retournée */
+.card>.favmark{transition:opacity .2s .35s}.card:not(.flipped)>.favmark{opacity:0;visibility:hidden;transition:none}
+.card:not(.flipped) .front{visibility:hidden}   /* ni lue par un lecteur d'écran, ni trouvée par Ctrl+F */
 .cnt{position:absolute;left:3px;top:3px;background:#000c;border-radius:99px;font-size:10px;padding:0 6px;z-index:6;font-weight:700}
 .price{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#000e;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:11px;padding:1px 8px;z-index:7;white-space:nowrap;font-weight:700}
 .price.no{border-color:#555;color:#777}
@@ -928,6 +931,57 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 @media(max-width:900px) and (min-width:641px){.hub-scene{grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:12px}}
 @media(max-width:640px){.hub-scene{grid-template-columns:minmax(0,1fr) auto;gap:14px 8px;padding:12px}.scene-r{grid-column:1/-1;grid-row:2}#hub:not([data-page=home]) .hub-scene{grid-template-columns:minmax(0,1fr)}#hubJars{gap:4px;min-height:0}.jar{width:68px}.jar-tip{display:none}.jar-top{height:62px}.jar-top img{height:62px}}
 @media(prefers-reduced-motion:reduce){.jar-liq,.jar-liq::before,.jar-liq b,.jar.rdy .jar-tube{animation:none;transition:none}}
+/* ===================== journal de l'âme (HUB.jr) : un vieux registre ouvert sur le comptoir, page « jour » de la boutique ===================== */
+#hub:not([data-page=jour]) #hubJour{display:none}#hubJour{margin-top:14px}
+#hub[data-page=jour] .hub-scene{grid-template-columns:minmax(0,132px) minmax(0,1fr);padding:10px 16px}
+@media(min-width:1000px){.hub-nav{gap:6px}.hub-nav button{padding-inline:12px}}
+.jr{--encre:#3b1a16;--pale:#76523c;--rouge:#8e1f35;max-width:1120px;margin:0 auto}
+.jr-tabs{display:flex;gap:6px;padding:0 34px;position:relative;z-index:1;margin-bottom:-6px}
+#hub .jr-tabs button{flex:0 1 auto;min-height:44px;padding:9px 18px 15px;border:0;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#8d2a3f,#5d1426);color:#ffe9d0;font:700 15px Georgia,serif;box-shadow:inset 0 0 0 1px #ffd9a02e,0 -2px 8px #0006;transition:transform .16s}
+#hub .jr-tabs button:nth-child(2){--a:#3f5f7a;--b:#1f3447}#hub .jr-tabs button:nth-child(3){--a:#4d6e4a;--b:#243c26}#hub .jr-tabs button:nth-child(4){--a:#99712a;--b:#5c3f10}
+#hub .jr-tabs button:nth-child(n+2){background:linear-gradient(180deg,var(--a),var(--b))}
+#hub .jr-tabs button:not(.on){transform:translateY(7px);filter:brightness(.82)}#hub .jr-tabs button:not(.on):hover{transform:translateY(3px);filter:none}
+.jr-book{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;padding:13px 15px 15px;border-radius:14px;perspective:2600px;background:linear-gradient(150deg,color-mix(in srgb,var(--h-door) 78%,#fff),var(--h-door) 40%,color-mix(in srgb,var(--h-door) 60%,#000));box-shadow:0 22px 40px #000b,0 3px 6px #0009,inset 0 0 0 1px #ffffff26,inset 0 0 0 5px #c99a4633}
+.jr-book::before,.jr-book::after{content:"";position:absolute;width:42px;height:42px;background:linear-gradient(135deg,#ffe6a0,#b87a1c 60%,#7a4a0c);pointer-events:none}
+.jr-book::before{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%);border-radius:14px 0 0}.jr-book::after{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:0 0 14px}
+.jr-pg{position:relative;z-index:1;min-width:0;min-height:610px;padding:24px 34px 40px;color:var(--encre);font:15px/1.5 Georgia,serif;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .06' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .42 -.13'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 45%,#f8ecd2,#f0dfbd 68%,#ddc293)}
+.jr-pg.l{border-radius:7px 2px 2px 7px;box-shadow:inset -34px 0 34px -26px #5a301688,inset 0 0 26px #a8743a40}.jr-pg.r{border-radius:2px 7px 7px 2px;box-shadow:inset 34px 0 34px -26px #5a301688,inset 0 0 26px #a8743a40}
+.jr-pg h3{margin:0 0 2px;font:700 23px/1.2 Georgia,serif;color:var(--rouge)}.jr-pg h3+.jr-s{margin-bottom:12px}
+.jr-s{font-size:13.5px;color:var(--pale);line-height:1.45}.jr-pg h4{margin:16px 0 6px;font:700 15px Georgia,serif;color:var(--rouge);border-bottom:1px solid #8e1f3540;padding-bottom:3px}
+.jr-no{position:absolute;bottom:13px;font-size:13px;color:var(--pale)}.jr-pg.l .jr-no{left:34px}.jr-pg.r .jr-no{right:34px}
+/* note du croupier, à l'encre rouge dans la marge */
+.jr-note{position:relative;margin:16px 0 0;padding:2px 4px 2px 14px;border-left:2px solid #8e1f3566;font:italic 15.5px/1.5 Georgia,serif;color:var(--rouge);transform:rotate(-.7deg)}
+.jr-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.jr-hero .jr-c{position:relative;width:min(232px,60vw);margin:20px 0 14px;padding:9px;background:#fffaf0;box-shadow:0 8px 20px #4a240e80,0 0 0 1px #c9a86a80;transform:rotate(-1.6deg)}
+.jr-hero .jr-c::before{content:"";position:absolute;z-index:6;left:50%;top:-13px;width:88px;height:26px;margin-left:-44px;background:linear-gradient(90deg,#e4cf9ac7,#f5e7bfd9,#e4cf9ac7);box-shadow:0 1px 3px #0003;transform:rotate(1.5deg);pointer-events:none}
+.jr-hero .jr-c .card{width:100%;height:auto;margin:0}.jr-hero .jr-c:has(.card.land){width:min(320px,74vw)}
+.jr-hero b.nm{font-size:19px;line-height:1.25}
+.jr-l{display:grid;gap:4px}
+#hub .jr-f{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:3px 12px;align-items:center;width:100%;min-height:67px;padding:3px 6px 3px 2px;border:0;border-bottom:1px dotted #8a5a3a80;border-radius:4px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#hub .jr-f:hover{background:#b8762a24}#hub .jr :is(button):focus-visible{outline:3px solid var(--rouge);outline-offset:1px}#hub .jr-tabs button:focus-visible{outline-color:#ffd25a}
+.jr-f .th{display:block;width:44px;height:60px;border:2px solid #fffaf0;box-shadow:0 2px 6px #4a240e80;background:#d9c09a;overflow:hidden;font-size:9px;line-height:1.1}.jr-f:nth-child(odd) .th{transform:rotate(-2deg)}.jr-f:nth-child(even) .th{transform:rotate(1.6deg)}
+.jr-f .th img{width:100%;height:100%;object-fit:cover;display:block}.jr-f .tx{min-width:0;line-height:1.3}.jr-f .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.jr-f .tx span{display:block;font-size:13px;color:var(--pale);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jr-f .dt{font-size:13px;color:var(--rouge);text-align:right;white-space:nowrap}
+#hub .jr-k{display:inline-flex;gap:4px;margin:0 0 8px}#hub .jr-k button,#hub .jr-ft button{min-height:34px;padding:5px 13px;border:1px solid #8a5a3a80;border-radius:99px;background:#fff6e08c;color:var(--encre);font:600 13px Georgia,serif}#hub .jr-k button.on{background:var(--rouge);border-color:var(--rouge);color:#fff3dc}
+.jr-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;padding:9px 0;border-bottom:1px dotted #8a5a3a80}.jr-r>b{font-size:21px;color:var(--rouge);text-align:right;white-space:nowrap}.jr-r>span{font-weight:700}.jr-r>small{grid-column:1/-1;font-size:13px;color:var(--pale);line-height:1.4}.jr-r.no>b{color:#76523c99}.jr-r.no>span{font-weight:400;color:var(--pale)}
+.jr-big{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}.jr-big b{font-size:52px;line-height:1;color:var(--encre)}
+.jr-tally{display:flex;flex-wrap:wrap;gap:8px 11px;margin:12px 0;color:var(--encre)}.jr-tally svg{height:29px;width:auto;overflow:visible}.jr-tally path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.jr-t{position:relative;padding:0 0 13px 24px}.jr-t::before{content:"";position:absolute;left:6px;top:9px;bottom:-9px;width:2px;background:#8e1f3540}.jr-t:last-child::before{display:none}.jr-t::after{content:"";position:absolute;left:1px;top:6px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ec5470,#a8163a 50%,#5c0a20);box-shadow:0 1px 3px #0006}
+.jr-t small{display:block;font-size:13px;color:var(--rouge)}.jr-t b{line-height:1.3}.jr-t span{display:block;font-size:13px;color:var(--pale);line-height:1.4}
+.jr-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin:10px 0 4px}.jr-n div{line-height:1.25}.jr-n b{display:block;font-size:24px;color:var(--encre)}.jr-n span{font-size:13px;color:var(--pale)}
+.jr-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:112px;margin-top:8px}.jr-m div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;line-height:1.3;color:var(--pale)}.jr-m i{display:block;width:100%;max-width:22px;min-height:1px;background:var(--rouge);border-radius:4px 4px 0 0}
+.jr-g{display:grid;grid-template-columns:minmax(0,1fr) 38% 46px;gap:8px;align-items:center;font-size:14px;padding:3px 0}.jr-g>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jr-g>span:last-child{text-align:right;color:var(--pale)}.jr-g>i{display:block;height:9px;background:var(--rouge);border-radius:0 4px 4px 0}
+.jr-w p{margin:0 0 11px;font-size:15.5px;line-height:1.5}.jr-w .jr-l{margin:0 0 10px}
+.jr-sg{display:flex;align-items:center;gap:16px;margin-top:14px}.jr-sg .jar-seal{width:78px;height:78px;flex:none;font-size:27px;transform:rotate(-9deg)}.jr-sg .jar-seal small{font-size:11px}.jr-sg.in .jar-seal{animation:jrSeal .55s cubic-bezier(.3,1.5,.5,1) .5s backwards}@keyframes jrSeal{from{transform:scale(2.6) rotate(14deg);opacity:0}}
+.jr-sg .vide{width:78px;height:78px;flex:none;border:2px dashed #8e1f3573;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.2;color:var(--pale)}
+.jr-sg b{display:block;font-size:18px;color:var(--rouge)}.jr-sg .sgn{font:italic 700 20px Georgia,serif;color:var(--encre)}
+.jr-ft{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;color:var(--h-dim);font-size:14px}#hub .jr-ft button{min-height:42px;min-width:46px;font-size:15px;padding:7px 18px;background:#f0dfbd}#hub .jr-ft button:disabled{opacity:.35}
+.jr-lf{position:absolute;z-index:5;transform-style:preserve-3d;pointer-events:none}.jr-lf>.jr-pg{position:absolute;inset:0;min-height:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.jr-lf>.jr-pg:last-child{transform:rotateY(180deg)}
+.jr-ph{position:absolute;z-index:3;overflow:hidden;min-height:0;pointer-events:none}
+@media(max-width:820px){.jr-book{grid-template-columns:minmax(0,1fr);padding:9px}.jr-pg{min-height:0;padding:18px 18px 34px}.jr-pg.l{border-radius:6px 6px 0 0;box-shadow:inset 0 0 26px #a8743a40}.jr-pg.r{border-radius:0 0 6px 6px;box-shadow:inset 0 0 26px #a8743a40;border-top:1px dashed #8a5a3a80}.jr-pg.l .jr-no{left:18px}.jr-pg.r .jr-no{right:18px}.jr-pg:empty{display:none}
+ .jr-tabs{padding:0 8px;gap:4px}#hub .jr-tabs button{flex:1 1 0;min-width:0;padding:8px 2px 14px;font-size:13px}#hub[data-page=jour] .hub-scene{grid-template-columns:84px minmax(0,1fr)!important;padding:10px}#hub[data-page=jour] .scene-r{grid-column:auto;grid-row:auto}.jr-n b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.jr-sg.in .jar-seal{animation:none}}
 /* gros plan d'une carte de la vitrine */
 #promoLB.vz .pcard{pointer-events:auto;width:min(400px,76vw,calc(66vh*.716))}#promoLB.vz .pcard.ld{width:min(620px,88vw,calc(62vh*1.378))}
 #promoLB.vz{background:radial-gradient(circle at 50% 42%,#4a1c12f2,#0b0406f7 65%)}
@@ -1018,7 +1072,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Musique">🎵</button>
   </div>
-  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
+  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="jour">✍️ Journal</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="dm-cell"><div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div><div id="hubVis"></div></div>
@@ -1035,6 +1089,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <div id="hubSoul"></div>
   <div id="hubAch"></div>
   <div id="hubSkin"></div>
+  <div id="hubJour"></div>
 </div>
 </section>
 <header>
@@ -1968,6 +2023,7 @@ function bp04Codes(){   // 22/12/2026 : six ※GR de BP04 portaient le code des 
     [sv.col,sv.ownedVariants,sv.fav].forEach(m=>{if(m&&m[o]!==undefined){m[n]=m[o];delete m[o]}});
     (sv.chases||[]).forEach(x=>{if(x.id===o)x.id=n});
     if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g==='mlp'&&e.id===o)e.id=n});
+    if(HUB&&HUB.jr){const J=HUB.jr,L=Object.values(J.y||{}).flatMap(y=>y.f||[]);if(J.worst&&J.worst.end)L.push(J.worst.end);L.forEach(x=>{if(x[1]==='mlp'&&x[2]===o)x[2]=n})}   // journal
     grMove('mlp',o,n)}
   sv.bp04=1;persist('mlp');
 }
@@ -2138,7 +2194,7 @@ function unlockGame(g,how){
     if(how==='key'){if(HUB.keys<LOCK.gameKeys){toast(`Il te faut ${LOCK.gameKeys} 🗝️`);return false}HUB.keys-=LOCK.gameKeys}
     else{if(HUB.coins<LOCK.gameCoins){toast(`Il te manque ${LOCK.gameCoins-HUB.coins} 🪙`);return false}HUB.coins-=LOCK.gameCoins}
   }
-  L.games[g]=1;L.sets[g]=L.sets[g]||{};saveHub();beep([330,440,554,659,880]);return true;
+  L.games[g]=1;L.sets[g]=L.sets[g]||{};jrState().g[g]=Date.now();saveHub();beep([330,440,554,659,880]);return true;
 }
 function gainKeys(n,why){HUB.keys+=n;saveHub();toast(`🗝️ +${n} clef${n>1?'s':''}${why?' — '+why:''}`);beep([880,1175,1568]);if(typeof updCoins==='function'&&S)updCoins()}
 function dailyKey(){if(HUB.dailyN>0&&HUB.dailyN%LOCK.dailyKeyEvery===0){setTimeout(()=>gainKeys(1,'bonus de fidélité'),600)}}
@@ -3058,7 +3114,7 @@ function tearPack(pk,done,ms=460){
   setTimeout(done,ms);
 }
 function layPack(auto){                                      // auto : boosters d'une display, il se déchire sans attendre
-  const ep=epoch;
+  const ep=epoch;clearTimeout(bunnyNext);                    // booster suivant : l'avis en attente sur le précédent n'a plus lieu d'être
   revealNextFn=null;$('table').classList.remove('near');stage.style.minHeight=stage.offsetHeight+'px';   // même hauteur que les cartes d'avant : la page ne saute pas
   const from=dispSync();G.mountPack(queue[qi].k);
   const h=stage.querySelector('.hint');if(h)h.textContent=auto?'':COARSE?'Touche le booster, ou glisse le doigt en travers pour le déchirer':'Clique sur le booster pour le déchirer';
@@ -3175,7 +3231,9 @@ function showPack(){
     if(item.seen){const n=el.querySelector('.inner');n.style.transition='none';setTimeout(()=>n.style.transition='',60)}   // elle revient de sa mise en scène déjà retournée
     el.classList.add('flipped');flipped++;
     const t=c.t;beep(SND[t]);haptic(t,variant);
-    if(t==='top'){if(!item.seen)flash();S.tops++}
+    if(t==='top'){if(!item.seen)flash();S.tops++;
+      wkTouch();HUB.wk.top++;                               // seulement une fois retournée : sinon la boutique et les missions dévoilent la carte
+      if(!cur.isGodPack&&(c.sg||!cur.bigSg)){HUB.lastBig={nm:c.nm,g:G.id,god:false,at:Date.now()};if(c.sg)cur.bigSg=1}saveHub()}
     if(c.sg&&item.seen)toast(`✍️ Carte signée ! ${c.nm} (${c.r})`);
     else if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
     if(t==='top'||t==='rr'||variant){
@@ -3184,7 +3242,7 @@ function showPack(){
       S.log=S.log.slice(0,30);
       if(queue.length>1)boxHits.push({card:c,variant});
     }
-    const info=grantCard(c,variant);
+    const info=grantCard(c,variant);item.neuf=info.newBase;
     if(S.pending){const ix=cur.items.indexOf(item);if(ix>=0&&!S.pending.done.includes(ix))S.pending.done.push(ix)}
     statsFlip(item,cur);
     if(chaseGet(c.id))chaseHit(c,'pack');
@@ -3246,7 +3304,7 @@ function showPack(){
   if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
   stage.style.minHeight='';dealCards(els.filter(e=>!e.classList.contains('flipped')),ep);near();
   if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
-  if(!RES){const big=cur.isGodPack?cur.items[cur.items.length-1].card:cur.items.map(i=>i.card).filter(c=>c.t==='top').sort((a,b)=>(b.sg||0)-(a.sg||0))[0];if(big){HUB.lastBig={nm:big.nm,g:G.id,god:!!cur.isGodPack,at:Date.now()};saveHub()}wkTouch();HUB.wk.top+=cur.items.filter(i=>i.card.t==='top').length;saveHub()}
+  if(!RES&&cur.isGodPack){HUB.lastBig={nm:cur.items[cur.items.length-1].card.nm,g:G.id,god:true,at:Date.now()};saveHub()}   // le God Pack est annoncé dès l'ouverture ; les autres belles cartes : dans doFlip
   if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
   function finish(){
@@ -3254,6 +3312,7 @@ function showPack(){
     $('ctrl').innerHTML='';
     const more=qi<queue.length-1;
     if(!more&&S.pending){S.pending=null;save()}
+    const vu=S.pending&&S.pending.fin===qi;if(S.pending)S.pending.fin=qi;   // page rechargée entre deux boosters d'une display : celui-ci est déjà compté
     bunnyEnd(cur);
     const b=document.createElement('button');b.className='main';
     if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;layPack(true)}}
@@ -3263,10 +3322,10 @@ function showPack(){
     }
     $('ctrl').appendChild(b);
     if(!more){const b2=document.createElement('button');b2.textContent=labels().box;b2.onclick=()=>buyDisplay();$('ctrl').appendChild(b2)}
-    statsPackDone(cur);
+    if(!vu)statsPackDone(cur);
     autoSellRun();
     checkAch();
-    hubPackDone(cur);
+    if(!vu)hubPackDone(cur);
   }
 }
 /* ---------- mise en scène d'une carte signée ----------
@@ -3371,29 +3430,32 @@ function signPlay(c,variant,from,im,end){
 const BUNNY_PC=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
 const BUNNY_BIG=()=>BUNNY_PC.matches&&lsGet('booster_sim_bunny_big')!=='0';
 const BUNNY_ON=()=>lsGet('booster_sim_bunny')!=='0';
-let bunnyT=0;
+let bunnyT=0,bunnyNext=0;                               // bunnyNext : son avis sur le booster, en attente
 function bunny(txt,mood,max){                            // max : secondes de voix, pour les répliques longues, qui restent aussi plus longtemps à l'écran
-  if(!BUNNY_ON())return;
+  if(!BUNNY_ON())return 0;
+  clearTimeout(bunnyNext);                               // une réplique plus récente remplace l'avis en attente
   let el=document.getElementById('bunny');
   const big=BUNNY_BIG();
   if(el&&el._big!==big){el.remove();el=null}
-  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{el.classList.remove('on');voxStop()};void el.offsetWidth}
+  if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{clearTimeout(bunnyNext);el.classList.remove('on');voxStop()};void el.offsetWidth}
   if(big){const l=skinMoods(),u=l[mood]||l.charmant,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
   el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'charmant');
   const ms=speak(el.querySelector('.bb'),mood,max);
   clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*(max?85:55),ms+1800));
+  return Math.max(3200,txt.length*45,ms+1200);           // le temps de l'entendre et de la lire, un peu avant que la bulle ne parte
 }
-function hushBunny(){eyeStop();voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
+function hushBunny(){eyeStop();clearTimeout(bunnyNext);voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
 function bunnyFlip(cur,item,info){
   cur._b=cur._b||{n:0,v:[],said:0};const B=cur._b;
   if(info.newBase||info.newVariant)B.n++;
   if(item.variant)B.v.push(item.variant);
   if(B.said>=1||cur.isGodPack)return;
+  const tell=(l,m)=>{B.said++;B.until=Date.now()+bunny(bPick(l),m)};   // until : bunnyEnd attend la fin de cette réaction
   const c=item.card,nm='<b>'+esc(c.nm)+'</b>';
-  if(c.sg){B.said++;bunny(bPick([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`]),'surpris')}
-  else if(c.t==='top'){B.said++;bunny(bPick([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`]),'surpris')}
-  else if(item.variant&&TOP_VARIANTS.includes(item.variant)){B.said++;bunny(bPick([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`]),'surpris')}
+  if(c.sg)tell([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`],'surpris');
+  else if(c.t==='top')tell([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`],'surpris');
+  else if(item.variant&&TOP_VARIANTS.includes(item.variant))tell([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`],'surpris');
 }
 function bunnyEnd(cur){
   const B=cur._b||{n:0,v:[]},its=cur.items,best=its.reduce((m,i)=>Math.max(m,TIERS.indexOf(i.card.t)),0),bestC=its.find(i=>TIERS.indexOf(i.card.t)===best).card,nm='<b>'+esc(bestC.nm)+'</b>';
@@ -3409,7 +3471,7 @@ function bunnyEnd(cur){
   else if(B.n>=Math.ceil(its.length/2)){t=bPick([`${B.n} nouvelles cartes pour ta collection. Petit à petit, l'âme se remplit.`,'Rien de brillant, mais que des nouveautés. Ça compte, non ?']);m='charmant'}
   else{t=bPick(['Hm. Que des cartes de remplissage. Ne me regarde pas comme ça, je ne fais que vendre.','Aïe. Celui-là ne restera pas dans les annales. Un autre pour te consoler ?','Bah. Même les plus belles âmes tirent des boosters tristes.','Des communes, des communes… Le prochain, peut-être ?']);m='triste'}
   if(!cur.isGodPack&&!sgC&&(best===4||m==='triste')&&Math.random()<.22)t=bPick(CR_PULL[crLv()][best===4?'hi':'lo']);
-  setTimeout(()=>bunny(t,m),450);
+  clearTimeout(bunnyNext);bunnyNext=setTimeout(()=>bunny(t,m),Math.max(450,(B.until||0)-Date.now()));   // la carte la plus rare est souvent la dernière : on ne lui coupe pas la parole
 }
 /* ---------- il s'impatiente quand des cartes restent face cachée ----------
    Volontairement secret : ne rien en afficher ni en décrire ailleurs. Aucune pénalité, rien d'enregistré, rien qui renseigne sur les cartes.
@@ -3800,7 +3862,7 @@ function applyImport(o){
     if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
     const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
     ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
-    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
+    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;delete HUB.jr;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
     saveHub();
   }else{
     if(!o||typeof o.col!=='object')throw 0;
@@ -5166,7 +5228,7 @@ function hubPackDone(pack){                               // toutes les cartes r
   const tops=pack.items.filter(i=>i.card.t==='top').length;
   HUB.dry=tops?0:(HUB.dry||0)+1;
   if(tops>1&&!pack.isGodPack)setEgg('twins');
-  checkHubAch();
+  jrPack(pack);checkHubAch();
 }
 /* patience du croupier : elle s'use à chaque clic (petHeat) et revient après 30 s de calme. u = dernier clic du palier, m = humeur, l = répliques, s = réplique propre à une tenue (SKINS) */
 const PET_CALM=30e3,PET_SULK=20e3;
@@ -5943,6 +6005,239 @@ function gradeOpen(o={}){                                 // o : {tab:'pick'|'mi
   q('.du-x').onclick=close;document.addEventListener('keydown',key,true);
   if(o.id)card({g:o.g,id:o.id,v:o.v||''});else pick();
 }
+/* ---------- le journal de l'âme ----------
+   HUB.jr = {at: ouverture du journal, y: {année: bilan}, d: compteurs du jour, r: records {n, at}, dry: série sans merveille en cours {n, at}, worst: la pire {n, at, to, end: carte},
+   luck: boosters de suite avec une merveille, days: jours d'affilée {n, at, last}, g: {jeu: date d'ouverture}, vu: {année: bilan lu}}.
+   Bilan d'une année : p boosters, c cartes, t merveilles, v reflets, s signées, x God Packs, w cartes nouvelles, j jours de présence, dry pire série, m boosters par mois,
+   g boosters par jeu, f trouvailles [date, jeu, carte, reflet, set, 1 si God Pack] (date 0 = avant l'ouverture du journal).
+   Merveille = carte du niveau « top ». Tout le reste (exclusives, expertises, tournois, contrat, succès) est relu dans la sauvegarde, qui en garde déjà la date.
+   Ne rien y montrer de HUB.hb ni des succès cachés pas encore trouvés. */
+const JR_CAP=150,JR_MIN=6;                               // trouvailles gardées par an (les plus belles) ; note à partir de laquelle une carte entre au journal
+const JR_TOP={};
+function jrRank(g,c){                                    // 0 à 3 : place de la rareté parmi les merveilles de son jeu
+  if(c.t!=='top')return 0;const o=GAMES[g].ordOf;
+  if(!o)return /SEC|SSP|SIR|MKS/.test(c.r)?2:1;
+  const b=JR_TOP[g]||(JR_TOP[g]=(r=>[Math.min(...r),Math.max(...r)])(Object.values(GAMES[g].CARD).filter(x=>x.t==='top').map(x=>o(x.r))));
+  return b[1]>b[0]?3*(o(c.r)-b[0])/(b[1]-b[0]):1;
+}
+const jrScore=(g,c,v)=>({c:0,u:.5,r:1.5,rr:4,top:10}[c.t]||0)+jrRank(g,c)+(c.sg?14:0)+(v?1.6*Math.log2(VMULT[v]||1):0);
+const jrCard=e=>GAMES[e[1]]&&GAMES[e[1]].CARD[e[2]];
+const jrNewY=()=>({p:0,c:0,t:0,v:0,s:0,x:0,w:0,j:0,dry:0,m:Array(12).fill(0),g:{},f:[]});
+const jrYear=(J,y=new Date().getFullYear())=>J.y[y]=J.y[y]||jrNewY();
+const jrPact=()=>HUB.pact>1e12?+HUB.pact:0;
+const jrSame=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
+function jrAdd(Y,e){
+  Y.f.push(e);if(Y.f.length<=JR_CAP)return;
+  let k=0,m=1/0;Y.f.forEach((x,i)=>{const c=jrCard(x),s=c?jrScore(x[1],c,x[3]):0;if(s<m){m=s;k=i}});Y.f.splice(k,1);
+}
+function jrState(){
+  if(HUB.jr&&HUB.jr.y)return HUB.jr;
+  const now=Date.now(),P=jrPact(),J=HUB.jr={at:now,y:{},d:{d:todayStr(),p:0,t:0,w:0},r:{},dry:{n:+HUB.dry||0,at:0},worst:null,luck:0,days:{n:0,at:now,last:''},g:{},vu:{}},Y=jrYear(J);
+  const day=P&&jrSame(P,now),at=day?P:0,sum=f=>GAME_IDS.reduce((a,g)=>a+(+f(SAVES[g])||0),0),all=sum(s=>s.packs);
+  /* partie commencée cette année : ses totaux sont ceux de l'année */
+  if(all&&P&&new Date(P).getFullYear()===new Date().getFullYear()){
+    Y.p=all;Y.c=sum(s=>s.st&&s.st.cardsSeen);Y.t=sum(s=>s.tops);Y.v=sum(s=>s.variantsPulled);Y.x=sum(s=>s.godPacks);Y.w=hubUniq();
+    Y.s=sum(s=>{const K=GAMES.ws.CARD;return s===SAVES.ws?Object.keys(s.col).reduce((a,id)=>a+(K[id]&&K[id].sg?s.col[id]:0),0):0});
+    Y.j=day?1:Math.max(1,+HUB.dailyN||0);GAME_IDS.forEach(g=>{if(SAVES[g].packs)Y.g[g]=SAVES[g].packs});
+    if(new Date(P).getMonth()===new Date().getMonth())Y.m[new Date().getMonth()]=all;
+    if(day){J.d={d:todayStr(),p:all,t:Y.t,w:Y.w};J.days={n:1,at:now,last:todayStr()};if(J.dry.n===all)J.dry.at=P;
+      J.r.day={n:all,at:P};if(Y.t)J.r.top={n:Y.t,at:P};if(Y.w)J.r.neuf={n:Y.w,at:P}}
+  }
+  const w=Math.max(J.dry.n,HUB.hach&&HUB.hach.house?20:0);if(w)J.worst={n:w,at:w===J.dry.n?J.dry.at:0,to:0,live:w===J.dry.n?1:0};
+  Y.dry=w;
+  /* les 30 dernières belles cartes de chaque jeu : la boutique en avait gardé la liste, sans les dates */
+  GAME_IDS.forEach(g=>{const K=GAMES[g].CARD,T=GAMES[g].SETS;(SAVES[g].log||[]).slice().reverse().forEach(([code,nm,r,k,v])=>{
+    const st=T[k];if(!st)return;const id=st.ids.concat(st.sg||[]).find(i=>K[i]&&K[i].code===code&&K[i].nm===nm&&K[i].r===r);
+    if(id&&jrScore(g,K[id],v)>=JR_MIN)jrAdd(Y,[at,g,id,v||'',k,0])})});
+  saveHub();return J;
+}
+const jrRec=(J,k,n,at=Date.now())=>{if(n>0&&(!J.r[k]||n>J.r[k].n))J.r[k]={n,at}};
+function jrPack(pack){                                   // toutes les cartes d'un booster sont retournées
+  const J=jrState(),Y=jrYear(J),now=Date.now(),td=todayStr(),g=G.id,I=pack.items;
+  if(J.d.d!==td)J.d={d:td,p:0,t:0,w:0};
+  if(J.days.last!==td){const y=new Date();y.setDate(y.getDate()-1);const ok=J.days.last===y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();J.days={n:ok?J.days.n+1:1,at:ok?J.days.at:now,last:td};Y.j++}
+  const tops=I.filter(i=>i.card.t==='top'),neuf=I.filter(i=>i.neuf).length;
+  Y.p++;Y.m[new Date().getMonth()]++;Y.g[g]=(Y.g[g]||0)+1;Y.c+=I.length;Y.t+=tops.length;Y.v+=I.filter(i=>i.variant).length;Y.s+=I.filter(i=>i.card.sg).length;Y.x+=pack.isGodPack?1:0;Y.w+=neuf;
+  J.d.p++;J.d.t+=tops.length;J.d.w+=neuf;
+  I.forEach(i=>{if(jrScore(g,i.card,i.variant)>=JR_MIN)jrAdd(Y,[now,g,i.card.id,i.variant||'',pack.k,pack.isGodPack?1:0])});
+  if(tops.length){
+    J.luck++;const b=tops.slice().sort((a,b)=>jrScore(g,b.card,b.variant)-jrScore(g,a.card,a.variant))[0];
+    if(J.worst&&J.worst.live){J.worst.live=0;J.worst.to=now;J.worst.end=[now,g,b.card.id,b.variant||'',pack.k,0]}
+    J.dry={n:0,at:0};
+  }else{
+    J.luck=0;if(!J.dry.n++)J.dry.at=now;
+    if(!J.worst||J.dry.n>J.worst.n)J.worst={n:J.dry.n,at:J.dry.at,to:0,live:1};
+    Y.dry=Math.max(Y.dry,J.dry.n);
+  }
+  jrRec(J,'day',J.d.p);jrRec(J,'top',J.d.t);jrRec(J,'neuf',J.d.w);jrRec(J,'luck',J.luck);jrRec(J,'days',J.days.n);jrRec(J,'coins',HUB.coins);
+}
+/* ce qu'il écrit dans la marge et dans les bilans : N = nom de la carte, X = nombre, J = jeu */
+const JR_HI=[['Tiens, tu as trouvé le registre. J\'écris tout. Surtout ce que tu préférerais oublier.','charmant'],['Ton journal. Je tiens la plume, tu fournis les émotions. Tourne les pages doucement.','heureux'],['Ne fais pas attention aux notes dans la marge. Elles sont de moi. Donc elles sont justes.','arrogant'],['Chaque âme a son registre. Le tien commence à sentir bon la vieille encre.','seducteur']];
+const JR_CH={rec:[['Les records. Les tiens, évidemment. Les miens ne tiendraient pas dans la boutique.','arrogant'],['À droite, c\'est la page noire. Je la relis les jours de pluie.','calcul']],date:[['Les grandes dates. J\'étais là à chacune d\'elles. Derrière le comptoir, comme toujours.','charmant'],['On oublie vite les jours heureux. Moi non : je suis payé pour.','heureux']],an:[['Le bilan. Assieds-toi. Certaines âmes préfèrent être assises.','calcul'],['J\'ai pesé mes mots. Et ton âme, au passage.','seducteur']]};
+const JR_SAY={
+  sg:['Signée de la main même. J\'ai vérifié l\'encre. Deux fois. Avec les dents.','Une signature. La seule, ici, que je n\'ai pas obtenue au bas d\'un contrat.'],
+  or:['Dorée. J\'ai dû baisser les bougies : elle faisait de l\'ombre à mes dents.','De l\'or, dans du carton. Et on dit que c\'est moi, l\'escroc.'],
+  god:['Un God Pack. J\'ai recompté le stock toute la nuit. Il ne m\'en manquait qu\'un. Celui-là.'],
+  v:['Ce reflet n\'était pas prévu à l\'inventaire. Je laisse passer. Une fois.','Elle change de couleur quand je lui parle. Je lui parle souvent.'],
+  top:['La plus belle de toutes, pour l\'instant. « Pour l\'instant », c\'est ma formule préférée.','Je me souviens du bruit de l\'emballage. Et du tien, juste après.'],
+  dry:[[0,['Rien à écrire sur cette page. C\'est vexant. Je l\'avais pourtant encadrée de noir.']],[1,['Une petite averse. J\'ai vu des âmes pleurer pour moins, mais j\'ai surtout vu des âmes pleurer pour plus.','Ce n\'est pas une série noire, ça. C\'est un léger gris.']],[15,['Là, j\'ai commencé à prendre des notes. Par compassion. Et pour les statistiques.','Tu n\'as rien dit, mais tes soupirs éteignaient les bougies.']],[30,['J\'ai vérifié que je ne t\'avais pas vendu des emballages vides. Non. Hélas pour toi.','À ce stade, même Jasper le corbeau avait de la peine. Il me l\'a dit. Il mentait peut-être.']],[60,['Je l\'ai fait lire à d\'autres démons. L\'un d\'eux a demandé si c\'était légal.','Cette page, je la garde sous clef. Les jeunes âmes ne doivent pas la voir.']]],
+  live:['Et la série court toujours… Je n\'ose pas poser ma plume.'],
+  /* bilan : [seuil, répliques], le plus haut seuil atteint l'emporte */
+  vol:[[1,['X booster(s) seulement. Une mise en bouche. Je te vois venir : l\'an prochain, il me faudra un plus gros registre.','X booster(s). L\'encre du contrat n\'était pas sèche que tu en redemandais déjà.']],[100,['X boosters ouverts. C\'est une belle année. Pour moi, surtout.','X boosters. J\'ai gardé tous les emballages. Ne demande pas pourquoi.']],[600,['X boosters. Mes fournisseurs m\'envoient des chocolats. Je ne partage pas.','X boosters en une année. J\'ai dû engager quelqu\'un pour balayer. C\'est moi.']],[2000,['X boosters. J\'ai relu le chiffre trois fois, puis j\'ai commandé un deuxième coffre.','X boosters. On parle de toi en bas. Avec respect. C\'est rare, en bas.']]],
+  one:['Ton cœur appartient à J : X % de tes boosters. Les autres jeux font semblant de ne pas être jaloux.','X % de tes boosters viennent de J. J\'appelle ça de la fidélité. Mon comptable appelle ça un abonnement.'],
+  many:['Tu as goûté à X jeux différents. Une vraie dégustation. J\'ai adoré te voir changer de verre.','X jeux dans la même année. Tu ne choisis pas, tu collectionnes les collections. Bravo.'],
+  fav:['J reste ton préféré, avec X % de tes boosters. Je lui ai mis une petite étoile.','C\'est J qui l\'emporte : X % de tes boosters. J\'avais parié dessus. Avec moi-même.'],
+  best:['Et puis, il y a eu celle-ci. J\'ai laissé une page entière autour, par respect.','Si je ne devais garder qu\'une carte de cette année, ce serait elle. Rassure-toi, elle est à toi. Pour l\'instant.'],
+  bestNo:['Aucune merveille cette année. Aucune. J\'écris cette ligne en petit, tu fais semblant de ne pas la voir.'],
+  dur:[[0,['La malchance t\'a à peine effleurée : jamais plus de X booster(s) d\'affilée sans merveille. C\'est suspect.']],[12,['X boosters d\'affilée sans une merveille. Tu as tenu. J\'ai failli avoir pitié. Failli.','Une série de X boosters pour rien. J\'ai admiré ton dos bien droit.']],[35,['X boosters de suite sans merveille… et tu es revenue. C\'est là que j\'ai su que tu étais des nôtres.','X boosters de suite, et rien. Un autre aurait fermé le classeur. Toi, tu as demandé le suivant.']]],
+  sign:['X carte(s) signée(s) ! Quelqu\'un, là-haut, t\'aime bien. Ce n\'est pas moi. Je suis en bas.'],
+  gods:['X God Pack(s). J\'ai porté plainte contre le hasard. L\'affaire suit son cours.'],
+  tour:['X tournoi(s) gagné(s). Barnabé a payé sa tournée. Silas, lui, vérifie encore ses calculs.'],
+  excl:['X carte(s) exclusive(s) repartie(s) avec toi. Je les imprime moi-même, tu sais. J\'ai de l\'encre sous les griffes.'],
+  neuf:['X nouvelles cartes dans tes classeurs. Les étagères grincent. Moi aussi, mais de plaisir.'],
+  pres:[[1,['Tu es venue X jour(s). La clochette commence à reconnaître ta main.']],[40,['X jours à pousser ma porte. Je ne compte pas. C\'est la clochette qui compte.']],[150,['X jours dans ma boutique cette année. Il y a des meubles qui sont là moins souvent.']]],
+  fin:['Voilà. Je signe, je souffle sur l\'encre, je tourne la page. L\'année prochaine est toute blanche. Viens la tacher.','Registre fermé. Il y a eu des soupirs, des cris, et un peu de moi dans les marges. À l\'année prochaine, petite âme.'],
+  cours:['L\'année n\'est pas finie, alors je garde ma plume levée. Je signerai le 31 décembre. Tâche de m\'étonner d\'ici là.','Ceci n\'est qu\'un brouillon. Le vrai bilan porte mon sceau, et mon sceau ne sort de sa boîte que le 31 décembre.']};
+const JR_MARK=[[0,'Âme prometteuse'],[150,'Âme assidue'],[600,'Âme dévouée'],[2000,'Âme remarquable'],[5000,'Pièce de collection']];
+const jrAt=(L,n)=>L.filter(x=>n>=x[0]).pop()[1];
+let jrCh='tr',jrP=0,jrSort='date',jrY=0,jrHi=null,jrL=[],jrSeen={},jrSealed=0;
+const jrFmt=(t,o)=>new Date(t).toLocaleDateString('fr-FR',o).replace(/^1 /,'1er ');
+const jrDay=(t,y)=>t>1e12?jrFmt(t,{day:'numeric',month:'long',...(y||new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}):'avant ce journal';
+const jrSpan=(a,b)=>a>1e12&&b>1e12?jrSame(a,b)?`le ${jrDay(a)}`:`du ${jrDay(a)} au ${jrDay(b)}`:b>1e12?`terminée le ${jrDay(b)}`:a>1e12?`depuis le ${jrDay(a)}`:'commencée avant ce journal';
+const jrPl=(s,n)=>s.replace(/\bX\b/g,achFr(n)).replace(/\((s|e|es)\)/g,n>1?'$1':'');
+const jrPick=(k,L)=>L[Math.floor(seededRng(k)()*L.length)];   // même année, même phrase : un bilan ne change pas d'avis à chaque visite
+const jrDone=y=>Date.now()>=new Date(y,11,31).getTime();   // le sceau est posé le 31 décembre
+function jrDue(all){                                       // bilan signé, pas encore lu : annoncé une fois par jour, du 31 décembre au 31 janvier (all : même déjà annoncé aujourd'hui)
+  const J=HUB.jr,d=new Date(),y=d.getMonth()===11&&d.getDate()===31?d.getFullYear():d.getMonth()===0?d.getFullYear()-1:0;
+  return y&&J&&J.y&&J.y[y]&&J.y[y].p&&J.vu[y]!==1&&(all||J.vu[y]!==todayStr())?y:0;
+}
+const jrFinds=J=>Object.values(J.y).flatMap(Y=>Y.f).filter(jrCard);
+const jrBeau=(a,b)=>jrScore(b[1],jrCard(b),b[3])-jrScore(a[1],jrCard(a),a[3])||b[0]-a[0];
+const jrSet=e=>{const s=GAMES[e[1]].SETS[e[4]];return s?s.name||s.n||e[4]:''};
+function jrRow(e){
+  const c=jrCard(e),i=jrL.push(e)-1;
+  return `<button class="jr-f" data-jf="${i}" title="${esc(jrSet(e))}"><span class="th"></span><span class="tx"><b>${c.sg?'✍️ ':''}${esc(c.nm)}</b><span>${GAMES[e[1]].icon} ${esc(GAMES[e[1]].short)} · ${esc(c.r)}${e[3]?' · '+esc(VLABEL[e[3]]||e[3]):''}${e[5]?' · God Pack':''}</span></span><span class="dt">${e[0]?jrFmt(e[0],{day:'numeric',month:'short',...(new Date(e[0]).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}):'avant'}</span></button>`;
+}
+const jrNote=t=>`<div class="jr-note">${t}</div>`;
+const JR_PAGES={
+  tr(J){
+    const F=jrFinds(J);
+    if(!F.length)return [`<h3>Ma plus belle trouvaille</h3><div class="jr-s">Journal ouvert le ${jrDay(J.at,1)}.</div><p>La page est blanche. La plume est prête.</p>${jrNote('J\'attends ta première merveille. J\'ai déjà taillé la plume. Ouvre donc un booster.')}`,'<h3>Toutes mes trouvailles</h3><div class="jr-s">Les merveilles, les signées et les plus beaux reflets s\'écriront ici, avec leur date.</div>'];
+    const b=F.slice().sort(jrBeau)[0],c=jrCard(b),i=jrL.push(b)-1;
+    const hero=`<h3>Ma plus belle trouvaille</h3><div class="jr-hero"><div class="jr-c" data-jhero="${i}"></div><b class="nm">${esc(c.nm)}</b><div class="jr-s">${GAMES[b[1]].icon} ${esc(GAMES[b[1]].short)} · ${esc(jrSet(b))}<br>${asGame(b[1],()=>G.rarLabel(c))}${b[3]?' · '+esc(VLABEL[b[3]]||b[3]):''}<br>${b[0]?`Tirée le ${jrFmt(b[0],{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`:'Tirée avant l\'ouverture de ce journal'}</div></div>${jrNote(jrPick(b[2]+b[3],c.sg?JR_SAY.sg:b[3]==='gold'?JR_SAY.or:b[5]?JR_SAY.god:b[3]?JR_SAY.v:JR_SAY.top))}`;
+    const L=F.sort(jrSort==='date'?(a,b)=>b[0]-a[0]:jrBeau),N=7,out=[hero];
+    for(let p=0;p<L.length;p+=N)out.push((p?`<h3>Mes trouvailles <span class="jr-s">(suite)</span></h3>`:`<h3>Toutes mes trouvailles</h3><div class="jr-k" role="group" aria-label="Classer les trouvailles"><button data-jsort="date"${jrSort==='date'?' class="on" aria-pressed="true"':''}>Par date</button><button data-jsort="beau"${jrSort==='beau'?' class="on" aria-pressed="true"':''}>Par beauté</button></div>`)+`<div class="jr-l">${L.slice(p,p+N).map(jrRow).join('')}</div>`);
+    return out;
+  },
+  rec(J){
+    const R=J.r,row=(nm,v,ds)=>`<div class="jr-r${v?'':' no'}"><span>${nm}</span><b>${v||'à écrire'}</b>${v&&ds?`<small>${ds}</small>`:''}</div>`,le=x=>x?x.at?`le ${jrDay(x.at)}`:'avant ce journal':'',s=(n,w)=>`${achFr(n)} ${w}${n>1?'s':''}`;
+    const best=GAME_IDS.map(g=>[g,SAVES[g].st&&SAVES[g].st.best]).filter(x=>x[1]&&x[1].score>0).sort((a,b)=>b[1].score-a[1].score)[0];
+    const gr=grList().sort((a,b)=>b.e.n-a.e.n||a.e.at-b.e.at)[0];
+    const tv=Object.entries(HUB.tourn||{}).flatMap(([d,o])=>Object.entries(o).map(([g,r])=>({d,g,r}))).filter(x=>x.r.rank&&GAMES[x.g]).sort((a,b)=>a.r.rank-b.r.rank||(b.r.n||0)-(a.r.n||0))[0];
+    const tvAt=d=>{const [y,m,j]=d.split('-').map(Number);return new Date(y,m-1,j,12).getTime()};
+    const left=`<h3>Mes records</h3><div class="jr-s">Tous jeux confondus.</div>`+
+      row('La plus grosse journée',R.day&&s(R.day.n,'booster'),le(R.day))+
+      row('Le jour de grâce',R.top&&s(R.top.n,'merveille'),le(R.top))+
+      row('La plus belle moisson',R.neuf&&s(R.neuf.n,'nouvelle')+(R.neuf.n>1?' cartes':' carte'),R.neuf&&'en un jour, '+le(R.neuf))+
+      row('Merveilles d\'affilée',R.luck&&R.luck.n>1&&s(R.luck.n,'booster'),R.luck&&'de suite avec une merveille, '+le(R.luck))+
+      row('Jours d\'affilée',R.days&&R.days.n>1&&s(R.days.n,'jour'),R.days&&'à ouvrir des boosters, jusqu\'au '+jrDay(R.days.at))+
+      row('La bourse la plus lourde',R.coins&&achFr(R.coins.n)+' 🪙',le(R.coins))+
+      (best?row('Le meilleur booster',GAMES[best[0]].icon+' '+esc(GAMES[best[0]].short),`${esc((GAMES[best[0]].SETS[best[1].set]||{}).name||(GAMES[best[0]].SETS[best[1].set]||{}).n||'')}, le ${jrDay(best[1].ts)} : ${best[1].cards.slice(-3).reverse().map(x=>esc(x[0])).join(', ')}`):row('Le meilleur booster'))+
+      (gr?row('La meilleure expertise',grFr(gr.e.n)+' / 10',`${esc(GAMES[gr.g].CARD[gr.id].nm)}${gr.e.at>1e12?', le '+jrDay(gr.e.at):''}`):'')+
+      (tv?row('Le meilleur tournoi',tvOrd(tv.r.rank)+' sur '+tv.r.n,`${esc(GAMES[tv.g].short)}, le ${jrDay(tvAt(tv.d))}`):'');
+    const W=J.worst,n=W?W.n:0,five=Math.floor(Math.min(n,75)/5),rest=Math.min(n,75)%5,bar=k=>`<svg viewBox="0 0 ${k===5?46:k*9+1} 32" aria-hidden="true"><path d="${Array.from({length:Math.min(k,4)},(_,i)=>`M${5+i*9+(i%2)} 2L${4+i*9} 30`).join('')}${k===5?'M0 24L42 7':''}"/></svg>`;
+    const by=GAME_IDS.map(g=>[g,(SAVES[g].st&&SAVES[g].st.maxNoRare)||0]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const right=`<h3>La page noire</h3><div class="jr-s">Ma pire série : boosters ouverts d'affilée, tous jeux confondus, sans une seule merveille (carte de la plus haute rareté).</div>`+
+      (n?`<div class="jr-big" style="margin-top:14px"><b>${achFr(n)}</b><span>booster${n>1?'s':''} pour rien<br><span class="jr-s">${W.live?`en cours, ${jrSpan(W.at,0)}`:jrSpan(W.at,W.to)}</span></span></div><div class="jr-tally" role="img" aria-label="${n} bâtons">${bar(5).repeat(five)}${rest?bar(rest):''}${n>75?`<span class="jr-s">… et ${achFr(n-75)} de plus</span>`:''}</div>`:'')+
+      (W&&W.end&&jrCard(W.end)?`<h4>Celle qui m'a délivrée</h4>${jrRow(W.end)}`:'')+
+      (W&&!W.live&&J.dry.n?`<p class="jr-s" style="margin:12px 0 0">En ce moment : ${s(J.dry.n,'booster')} sans merveille.</p>`:'')+
+      (by.length?`<h4>Par jeu, sans aucune belle carte</h4>${by.map(([g,k])=>`<div class="jr-g"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}</span><i style="width:${k/by[0][1]*100}%"></i><span>${k}</span></div>`).join('')}`:'')+
+      jrNote(jrPick('noir'+Math.floor(n/5),jrAt(JR_SAY.dry,n))+(W&&W.live&&n>=15?' '+JR_SAY.live[0]:''));
+    return [left,right];
+  },
+  date(J){
+    const L=[],add=(at,nm,ds='')=>{if(at>1e12)L.push({at,nm,ds})},P=jrPact(),day=d=>{const [y,m,j]=d.split('-').map(Number);return new Date(y,m-1,j,20).getTime()};
+    add(P,'✍️ Signature du pacte','Une âme, une plume, un comptoir.');add(J.at,'📰 Ouverture de ce journal');
+    Object.entries(J.g).forEach(([g,at])=>{if(GAMES[g])add(at,`${GAMES[g].icon} ${esc(GAMES[g].short)} ouvre ses portes`)});
+    SOUL_TIERS.forEach((t,i)=>add((HUB.soulC||{})[t.n],`📜 Palier ${i+1} du contrat`,`${achFr(t.n)} boosters ouverts`));
+    EXCL_ALL().forEach(t=>add(HUB.excl[t.id],`🏅 ${esc(t.name)}`,esc(t.desc)));
+    grList().filter(x=>x.e.n>=9.5).forEach(x=>add(x.e.at,`🔍 ${grFr(x.e.n)} / 10 à l'expertise`,esc(GAMES[x.g].CARD[x.id].nm)));
+    Object.entries(HUB.tourn||{}).forEach(([d,o])=>Object.entries(o).forEach(([g,r])=>{if(tournWon(r)&&GAMES[g])add(day(d),`🏆 Tournoi ${esc(GAMES[g].short)} gagné`,r.n?`Première sur ${r.n}`:'')}));
+    HUB_ACH.forEach(a=>{if(!a.rw.card&&((a.rw.keys||0)>1||a.hide))add((HUB.hach||{})[a.id],`🏆 ${esc(a.nm)}`,esc(a.ds))});
+    const gods={};jrFinds(J).forEach(e=>{const c=jrCard(e);if(c.sg)add(e[0],`✍️ ${esc(c.nm)}`,`Carte signée (${esc(c.r)}), ${esc(jrSet(e))}`);if(e[5]&&!gods[e[0]]){gods[e[0]]=1;add(e[0],'✨ God Pack',`${esc(GAMES[e[1]].short)}, ${esc(jrSet(e))}`)}});
+    L.sort((a,b)=>b.at-a.at);const N=8,out=[];
+    for(let p=0;p<L.length;p+=N)out.push(`<h3>Grandes dates${p?' <span class="jr-s">(suite)</span>':''}</h3>${p?'':'<div class="jr-s">De la plus récente à la plus ancienne.</div>'}<div style="margin-top:12px">${L.slice(p,p+N).map(x=>`<div class="jr-t"><small>${jrDay(x.at,1)}</small><b>${x.nm}</b>${x.ds?`<span>${x.ds}</span>`:''}</div>`).join('')}</div>`);
+    if(out.length%2)out.push(`<h3>La suite</h3><div class="jr-s">Cette page attend.</div>${jrNote('Je laisse toujours un peu de place. On ne sait jamais ce qu\'un booster nous réserve.')}`);
+    return out;
+  },
+  an(J){
+    const ys=Object.keys(J.y).map(Number).filter(y=>J.y[y].p).sort((a,b)=>b-a);
+    if(!ys.length)return [`<h3>Bilan de l'année</h3><div class="jr-s">Il s'écrira dès le premier booster.</div>`,jrNote('Rien à résumer. C\'est le bilan le plus court de ma carrière.')];
+    if(!ys.includes(jrY))jrY=ys[0];
+    const y=jrY,Y=J.y[y],end=jrDone(y),K=k=>'an'+y+k,cnt=o=>Object.values(o||{}).filter(t=>t>1e12&&new Date(t).getFullYear()===y).length;
+    const ex=cnt(HUB.excl),tw=Object.entries(HUB.tourn||{}).filter(([d])=>+d.split('-')[0]===y).reduce((a,[,o])=>a+Object.values(o).filter(tournWon).length,0);
+    const by=Object.entries(Y.g).filter(x=>GAMES[x[0]]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...Y.m),MO='JFMAMJJASOND';
+    const st=Math.max(jrPact()||J.at,new Date(y,0,1).getTime()),num=(n,l)=>`<div><b>${achFr(n)}</b><span>${l}</span></div>`,pl=(n,a,b)=>n>1?b:a;
+    const left=(ys.length>1?`<div class="jr-k" role="group" aria-label="Année">${ys.map(v=>`<button data-jy="${v}"${v===y?' class="on" aria-pressed="true"':''}>${v}</button>`).join('')}</div>`:'')+
+      `<h3>Bilan ${y}</h3><div class="jr-s">${new Date(st).getMonth()||new Date(st).getDate()>1?`Depuis le ${jrDay(st,1)}`:'Du 1er janvier au 31 décembre'}${end?'':' · année en cours'}</div><div class="jr-n">`+
+      num(Y.p,pl(Y.p,'booster ouvert','boosters ouverts'))+num(Y.w,pl(Y.w,'nouvelle carte','nouvelles cartes'))+num(Y.j,pl(Y.j,'jour à la boutique','jours à la boutique'))+num(Y.t,pl(Y.t,'merveille','merveilles'))+num(Y.v,pl(Y.v,'reflet','reflets'))+num(ex,pl(ex,'exclusive','exclusives'))+
+      (Y.s?num(Y.s,pl(Y.s,'carte signée','cartes signées')):'')+(Y.x?num(Y.x,pl(Y.x,'God Pack','God Packs')):'')+(tw?num(tw,pl(tw,'tournoi gagné','tournois gagnés')):'')+`</div>`+
+      `<h4>Boosters par jeu</h4>${by.slice(0,5).map(([g,n])=>`<div class="jr-g"><span>${GAMES[g].icon} ${esc(GAMES[g].short)}</span><i style="width:${n/by[0][1]*100}%"></i><span>${achFr(n)}</span></div>`).join('')}${by.length>5?`<div class="jr-s">et ${by.length-5} autre${by.length>6?'s':''} jeu${by.length>6?'x':''} : ${achFr(by.slice(5).reduce((a,x)=>a+x[1],0))}</div>`:''}`+
+      (Y.m.filter(Boolean).length>1?`<h4>Boosters par mois</h4><div class="jr-m">${Y.m.map((n,i)=>{const nm=new Date(y,i,1).toLocaleDateString('fr-FR',{month:'long'});return `<div title="${nm} : ${achFr(n)} booster${n>1?'s':''}">${n?achFr(n):''}<i style="height:${n/mx*70}%"></i><span aria-label="${nm}">${MO[i]}</span></div>`}).join('')}</div>`:'');
+    const T=[],say=(k,L,n=0)=>T.push(`<p>${jrPl(esc(jrPick(K(k),L)),n)}</p>`);
+    say('vol',jrAt(JR_SAY.vol,Y.p),Y.p);
+    if(by.length){const pc=Math.round(by[0][1]/Y.p*100),J0=esc(GAMES[by[0][0]].short);T.push(`<p>${(by.length>=6&&pc<45?jrPl(jrPick(K('g'),JR_SAY.many),by.length):jrPl(jrPick(K('g'),pc>=60&&by.length>1?JR_SAY.one:JR_SAY.fav),pc)).replace(/\bJ\b(?!')/g,()=>`<b>${J0}</b>`)}</p>`)}
+    const F=Y.f.filter(jrCard).sort(jrBeau)[0];
+    if(F){say('best',JR_SAY.best);T.push(`<div class="jr-l">${jrRow(F)}</div>`)}else if(!Y.t)say('best',JR_SAY.bestNo);
+    if(Y.p>=5)say('dur',jrAt(JR_SAY.dur,Y.dry),Y.dry);
+    const plus=[Y.s&&['sign',Y.s],Y.x&&['gods',Y.x],tw&&['tour',tw],ex&&['excl',ex],Y.w>=100&&['neuf',Y.w]].filter(Boolean)[0];if(plus)say(plus[0],JR_SAY[plus[0]],plus[1]);
+    if(Y.j)say('pres',jrAt(JR_SAY.pres,Y.j),Y.j);
+    say('fin',end?JR_SAY.fin:JR_SAY.cours);
+    const right=`<h3>Ce qu'en dit le croupier</h3><div class="jr-w" style="margin-top:12px">${T.join('')}</div><div class="jr-sg${end&&jrSealed!==y?' in':''}">${end?`<span class="jar-seal">${y}<small>signé</small></span>`:'<span class="vide">sceau le 31 déc.</span>'}<div><span class="jr-s">Appréciation${end?'':' provisoire'}</span><b>${jrAt(JR_MARK,Y.p)}</b><span class="sgn">${end?'Le croupier':''}</span></div></div>`;
+    if(end&&document.body.dataset.view==='hub'&&hubPage==='jour'){jrSealed=y;if(J.vu[y]!==1){J.vu[y]=1;saveHub()}}
+    return [left,right];
+  }
+};
+const JR_NAMES={tr:'Trouvailles',rec:'Records',date:'Dates',an:'Bilan'};
+function jrDraw(go){                                     // go : 1 ou -1, la feuille se tourne ; absent : simple mise à jour
+  const box=$('hubJour');if(!box)return;
+  const old=go&&!CALM()?[...box.querySelectorAll('.jr-book>.jr-pg')]:[],one=matchMedia('(max-width:820px)').matches;
+  const at=old.map(e=>({l:e.offsetLeft,t:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}));
+  jrL=[];const P=JR_PAGES[jrCh](jrState()),N=Math.ceil(P.length/2);jrP=Math.max(0,Math.min(jrP,N-1));
+  const pg=(i,c)=>{const h=P[jrP*2+i];return `<div class="jr-pg ${c}">${h?h+`<span class="jr-no">${jrP*2+i+1}</span>`:one?'':'<div></div>'}</div>`};
+  box.innerHTML=`<div class="jr"><div class="jr-tabs" role="group" aria-label="Chapitres du journal">${Object.keys(JR_NAMES).map(k=>`<button data-jch="${k}"${k===jrCh?' class="on" aria-current="page"':''}>${JR_NAMES[k]}</button>`).join('')}</div><div class="jr-book">${pg(0,'l')}${pg(1,'r')}</div>${N>1?`<div class="jr-ft"><button data-jgo="-1" aria-label="Pages précédentes"${jrP?'':' disabled'}>‹</button><span>${jrP+1} / ${N}</span><button data-jgo="1" aria-label="Pages suivantes"${jrP<N-1?'':' disabled'}>›</button></div>`:''}</div>`;
+  box.querySelectorAll('[data-jf]').forEach(b=>{const e=jrL[b.dataset.jf],c=jrCard(e);b.querySelector('.th').appendChild(vitThumb({g:e[1],c,nm:c.nm}));b.onclick=()=>jrShow(e)});
+  box.querySelectorAll('[data-jhero]').forEach(h=>{const e=jrL[h.dataset.jhero],c=jrCard(e),el=asGame(e[1],()=>cardEl(c,e[3]||null));
+    el.style.setProperty('--ar',e[1]==='mlp'||e[1]==='kc'?'780/1075':'63/88');el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>el.classList.toggle('land',m.naturalWidth>m.naturalHeight)));
+    el.classList.add('flipped');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',c.nm+', voir en grand');el.onclick=()=>jrShow(e);el.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();jrShow(e)}};h.appendChild(el)});
+  if(!old.length)return;
+  const bk=box.querySelector('.jr-book'),now=[...bk.children];
+  if(one){now.forEach(e=>e.animate([{opacity:0,transform:`translateX(${go*26}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'}));return}
+  /* la feuille : l'ancienne page d'un côté, la nouvelle de l'autre ; dessous, l'ancienne page d'en face attend d'être recouverte */
+  const f=go>0,h=Math.max(at[0].h,now[0].offsetHeight),w=now[0].offsetWidth,lf=document.createElement('div'),cp=e=>{const c=e.cloneNode(true);c.querySelectorAll('[tabindex]').forEach(x=>x.removeAttribute('tabindex'));return c};
+  const ph=old[f?0:1];ph.classList.add('jr-ph');Object.assign(ph.style,{left:now[f?0:1].offsetLeft+'px',top:now[0].offsetTop+'px',width:w+'px',height:now[0].offsetHeight+'px'});
+  lf.className='jr-lf';lf.setAttribute('aria-hidden','true');ph.setAttribute('aria-hidden','true');ph.inert=lf.inert=true;
+  Object.assign(lf.style,{left:now[f?1:0].offsetLeft+'px',top:now[0].offsetTop+'px',width:w+'px',height:Math.min(h,now[0].offsetHeight)+'px',transformOrigin:f?'0 50%':'100% 50%'});
+  lf.append(old[f?1:0],cp(now[f?0:1]));bk.append(ph,lf);
+  const end=()=>{ph.remove();lf.remove()};
+  lf.animate([{transform:'rotateY(0)'},{transform:`rotateY(${f?-180:180}deg)`}],{duration:680,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'}).onfinish=end;setTimeout(end,900);
+}
+function jrShow(e){
+  const c=jrCard(e);showCardWin(c,e[3]||null,e[0]?`Tirée le ${jrDay(e[0],1)}`:'Tirée avant l\'ouverture du journal',e[1]);
+}
+function jrOpen(){                                     // à l'arrivée sur la page
+  jrState();jrHi=pickLine(JR_HI);jrP=0;jrSeen={};jrY=jrDue(1);jrCh=jrY?'an':'tr';
+}
+$('hubJour').addEventListener('click',e=>{
+  const b=e.target.closest('[data-jch],[data-jgo],[data-jsort],[data-jy]');if(!b)return;const d=b.dataset;let go=1,foc='';
+  if(d.jch){if(d.jch===jrCh)return;const o=Object.keys(JR_NAMES);go=o.indexOf(d.jch)>o.indexOf(jrCh)?1:-1;jrCh=d.jch;jrP=0;foc=`[data-jch=${jrCh}]`}
+  else if(d.jgo){go=+d.jgo;jrP+=go;foc=`[data-jgo="${go}"]`}
+  else if(d.jsort){if(jrSort===d.jsort)return;jrSort=d.jsort;go=0;foc=`[data-jsort=${jrSort}]`}
+  else{if(jrY===+d.jy)return;go=+d.jy<jrY?-1:1;jrY=+d.jy;foc=`[data-jy="${jrY}"]`}
+  jrDraw(go);if(go)sndPage();const f=$('hubJour').querySelector(foc);if(f)f.focus({preventScroll:true});
+  if(go&&matchMedia('(max-width:820px)').matches&&$('hubJour').getBoundingClientRect().top<0)$('hubJour').scrollIntoView({block:'start',behavior:CALM()?'auto':'smooth'});
+  if(d.jch&&JR_CH[jrCh]&&!jrSeen[jrCh]){jrSeen[jrCh]=1;jrHi=pickLine(JR_CH[jrCh]);say(jrHi[0],'',jrHi[1])}
+});
 /* ---------- jauges verticales de l'accueil ----------
    Contrat de l'âme : du palier précédent au prochain, le tube se vide quand on réclame. Événement saisonnier : une jauge par événement en cours (SEASONAL).
    Le HTML n'est réécrit que s'il change, et le niveau repart de l'ancien : le liquide monte quand on revient d'une ouverture. */
@@ -5998,8 +6293,10 @@ function renderHub(){
     $('hubPact').onclick=()=>{HUB.pact=Date.now();saveHub();beep([196,262,330,392]);say('Parfait. Le contrat est scellé… Choisis maintenant ton premier jeu. Un seul, pour commencer : le reste, il faudra le mériter.','','arrogant');setTimeout(renderHub,2600)};
   }else if((()=>{const n=checkNews()||(HUB.news&&HUB.news[0]&&!HUB.newsSeen?HUB.news[0]:null);if(!n)return false;HUB.newsSeen=1;saveHub();say(`Psst… du nouveau est arrivé dans ma boutique !<br>${newsLines(n).join('<br>')}<br><span class="sub">Les nouveaux boosters se débloquent comme les autres : une clef ou des pièces.</span>`,'','heureux');return true})()){
   }else if((()=>{if(crNew)crVisit();crNew=false;if(!crHold||Date.now()>crHold.t)return false;say(crHold.h,'',crHold.m);return true})()){
+  }else if(hubPage==='jour'){say(jrHi[0],'',jrHi[1])
   }else if(hubPage==='skin'){say(SKIN_HELLO,'','charmant')
   }else if(skinNew()){say(skinNew().won,'<button class="gold" data-hgo="skin">👔 Ouvrir la garde-robe</button>','surpris')
+  }else if(jrDue()){const y=jrDue();HUB.jr.vu[y]=todayStr();saveHub();say(`J'ai signé ton bilan ${y}. L'encre sèche encore. Tu viens le lire, ou tu as peur de ce que j'ai écrit ?`,'<button class="gold" data-hgo="jour">✍️ Lire mon bilan</button>','calcul')
   }else if(HUB.lastBig&&HUB.lastBig.at>(HUB.bigSeen||0)){const lb=HUB.lastBig;HUB.bigSeen=Date.now();saveHub();say(lb.god?`Un God Pack ?! Toutes les cartes brillent… Je… je n'avais jamais vu ça. Ton âme a de la chance, on dirait.`:`Attends… tu as tiré <b>${esc(lb.nm)}</b> ?! ${GAMES[lb.g]?GAMES[lb.g].icon:''} Montre-moi ça. Non, vraiment, montre-moi ça.`,'','surpris')}
   else if(hubPage==='home'&&HUB.vis&&HUB.vis.cur&&!HUB.vis.cur.said){const c=HUB.vis.cur;c.said=1;saveHub();const l=pickLine(VISITORS[c.id].cr);say(l[0],'<button class="gold" data-vis>🤝 Aller le voir</button>'.replace('le voir',/chatte|biche/.test(c.id)?'la voir':'le voir'),l[1])}
   else if(ev&&!HUB.gifts[td])say(`Jour de fête : <b>${esc(ev.name)}</b> ! Pour l'occasion, je t'offre un booster avec un reflet garanti. Ne dis pas que je ne suis pas généreux.`,'','charmant');
@@ -6033,7 +6330,7 @@ function renderHub(){
   back.unshift(duelCard(),gradeCard());renderJars();renderVis();
   $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');
-  Object.entries({coll:['hubColl',hubCollHtml],miss:['hubMiss',()=>miss.join('')+gameMissionsHtml()],cal:['hubCal',hubCalHtml],soul:['hubSoul',hubSoulHtml],ach:['hubAch',hubAchHtml],skin:['hubSkin',hubSkinHtml]}).forEach(([p,[id,f]])=>$(id).innerHTML=p===hubPage?f():'');   // seule la page affichée est construite (l'arrière-boutique l'est toujours)
+  Object.entries({coll:['hubColl',hubCollHtml],miss:['hubMiss',()=>miss.join('')+gameMissionsHtml()],cal:['hubCal',hubCalHtml],soul:['hubSoul',hubSoulHtml],ach:['hubAch',hubAchHtml],skin:['hubSkin',hubSkinHtml],jour:['hubJour',()=>'']}).forEach(([p,[id,f]])=>$(id).innerHTML=p===hubPage?f():'');if(hubPage==='jour')jrDraw();else jrState();   // seule la page affichée est construite (l'arrière-boutique l'est toujours)
   /* portes */
   const firstPick=!Object.keys(lockState().games).length;
   $('hubDoors').innerHTML=hubPage!=='home'?'':GAME_IDS.map(g=>{
@@ -6209,7 +6506,7 @@ const dispCost=(g,k)=>{const G0=GAMES[g],b=G0.recipe&&G0.SETS[k]&&G0.SETS[k].pk.
 const dispMin=g=>{const ks=openSetsOf(g);return ks.length?Math.min(...ks.map(k=>dispCost(g,k))):dispCost(g,Object.keys(GAMES[g].SETS).find(k=>GAMES[g].SETS[k].openable))};
 const dispCosts=g=>(new Set(openSetsOf(g).map(k=>dispCost(g,k))).size>1?'dès ':'')+dispMin(g).toLocaleString('fr-FR');
 function hubSetPage(p){voxStop();
-  hubPage=p;$('hub').dataset.page=p;
+  hubPage=p;$('hub').dataset.page=p;if(p==='jour')jrOpen();
   if(p==='skin'&&skinNew()){HUB.skinS=HUB.skinS||{};SKINS.filter(skinWon).forEach(s=>HUB.skinS[s.id]=1);saveHub()}
   $('hubNav').querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',b.dataset.hp===(p==='ach'?'miss':p)));
 }
