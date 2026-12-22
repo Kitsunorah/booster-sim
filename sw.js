@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v83';
+const V = 'booster-sim-v84';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
 const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com', 'swudb.com', 'cdn.swu-db.com', 'limitlesstcg.nyc3.cdn.digitaloceanspaces.com', 'world.digimoncard.com', 'digimoncard.com', 'api.gatcg.com', 'www.dbs-cardgame.com', 'tcgplayer-cdn.tcgplayer.com'];
