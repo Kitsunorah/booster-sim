@@ -207,7 +207,7 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 .opt-sub{color:var(--dim);font-size:13px}
 
 /* ----- lightbox ----- */
-#lb{position:fixed;inset:0;background:#05060bee;z-index:100;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px}
+#lb{position:fixed;inset:0;background:#05060bee;z-index:100;display:flex;overflow:auto;align-items:safe center;justify-content:center;gap:10px;padding:16px}
 #lb .lbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(92vw,620px)}
 #lbWrap{position:relative;display:inline-block;border-radius:12px;transition:transform .08s ease-out;line-height:0}
 #lb img{max-height:70vh;max-width:100%;border-radius:12px;box-shadow:0 20px 70px #000}
@@ -235,7 +235,7 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 @media(min-width:1650px){#bunny.big.on img{pointer-events:auto}}
 #bunny.m-heureux img{animation:bnHop .45s ease 2}#bunny.m-surpris img{animation:bnShake .12s linear 5}#bunny.m-triste:not(.big) img{filter:saturate(.6) brightness(.85);transform:translateY(4px)}
 @keyframes bnHop{50%{transform:translateY(-10px)}}@keyframes bnShake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-#lbX{position:absolute;top:12px;right:12px;z-index:20}
+#lbX{position:fixed;top:12px;right:12px;z-index:20}
 footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0 0 8px #000;font-size:12px;text-align:center;padding:20px}
 
 /* ===== variantes : élément .vfx dédié (indépendant du holo et de la brillance des raretés) ===== */
@@ -721,13 +721,13 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 /* ===== partie du jour contre le croupier (plus haut ou plus bas) ===== */
-#duelLB,#tournLB,#visLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
-:is(#duelLB,#tournLB,#visLB) .du-box{position:relative;width:min(860px,100%);outline:none}
-:is(#duelLB,#tournLB,#visLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
-:is(#duelLB,#tournLB,#visLB) .demon{max-width:none;margin:0 0 -22px}
-:is(#duelLB,#tournLB,#visLB) .bubble{min-height:104px;box-sizing:border-box}
-:is(#duelLB,#tournLB,#visLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
-:is(#duelLB,#tournLB,#visLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
+#duelLB,#tournLB,#visLB,#gradeLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-box{position:relative;width:min(860px,100%);outline:none}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .demon{max-width:none;margin:0 0 -22px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{min-height:104px;box-sizing:border-box}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
 .du-play{display:flex;justify-content:center;gap:34px}
 .du-spot{width:min(158px,33vw,23vh);min-width:96px;aspect-ratio:5/7;position:relative;border-radius:10px;perspective:900px}
 .du-spot::before{content:"";position:absolute;inset:-6px;border:1px dashed #e8bd6a55;border-radius:14px}
@@ -761,10 +761,10 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .du-rule{margin:11px 0 0;text-align:center;font-size:13px;line-height:1.4;color:#f0d3db}
 .du-coin{position:absolute;top:-30px;z-index:4;font-size:24px;pointer-events:none;animation:duCoin 1.9s ease-in forwards}
 @keyframes duCoin{to{transform:translateY(720px) rotate(540deg);opacity:.2}}
-@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB,#visLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB,#visLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB,#visLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
-  :is(#duelLB,#tournLB,#visLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
+@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
+  :is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
 @media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
-@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB,#visLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB,#visLB) .bubble{min-height:88px}:is(#duelLB,#tournLB,#visLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{min-height:88px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
 /* ===== soirée du tournoi (samedi) : même table que la partie du jour ===== */
 #tournLB .du-top{grid-template-columns:min(190px,21vh) minmax(0,1fr)}#tournLB .bubble{min-height:88px}#tournLB .du-table{padding:14px 18px 12px}
 .tv-h{display:flex;justify-content:space-between;gap:12px;font:700 17px/1.3 Georgia,serif;color:#ffe9b8}.tv-h span:last-child{color:#ffd25a;text-align:right}
@@ -933,6 +933,53 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
  .vt .t-can{left:9px;width:25px;top:-16px}.vt .t-can.b{left:38px;width:20px;top:-3px}.vt-in{padding:12px 8px 0}.vt-row{--cw:78px;gap:8px;padding:0 0 12px;margin-bottom:11px}.vt-row.big{--cw:96px}.vt-row::after{left:-8px;right:-8px;height:9px}.vt .t-bord{height:32px;margin:0 -6px}
  #vitLB{padding:0}.vl-box{height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.vl-hd{padding:10px 12px}.vl-hd .sub{display:none}.vl-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,46vh);margin-inline:auto}.vl-flt{padding:8px 12px 0;flex-wrap:nowrap;overflow-x:auto;flex:none}.vl-flt button{white-space:nowrap;flex:none}.vl-flt.q input{flex:1}.vl-list{padding:10px 12px 20px}.vl-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}}
 @media(prefers-reduced-motion:reduce){.vt .fl,.vt .t-can::before,.vt-lum,.vt-lum::before,.vt.near .fl,.vt.near .vt-lum{animation:none}}
+/* ===================== cartes gradées (HUB.gr) : la coque, les défauts, l'expertise sous la loupe =====================
+   La coque est dans .inner : elle s'incline avec la carte. Tout est en % ou en cqw, pour suivre la taille de la carte. */
+.gslab{position:absolute;inset:-19% -6% -5%;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden;pointer-events:none;container-type:inline-size;border-radius:6%/4%;border:1px solid #ffffff66;
+  background:linear-gradient(#0000,#0000) padding-box;box-shadow:inset 0 0 0 1.5cqw #dfeaf52e,inset 0 0 6cqw #ffffff24,0 6px 14px #0009;z-index:5}
+.gslab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,#ffffff38,#ffffff0d 16%,transparent 30%,transparent 72%,#ffffff1f 86%,transparent)}
+.gs-l{position:absolute;left:4.5%;right:4.5%;top:2%;height:11.4%;display:flex;align-items:stretch;overflow:hidden;border-radius:2.5cqw;background:linear-gradient(180deg,#fff8ea,#ecd9b6);color:#3a1220;box-shadow:inset 0 0 0 1px #b98a3c,0 1px 3px #0008;font-family:Georgia,serif;text-align:left}
+.gs-l>span{flex:1;min-width:0;align-self:center;padding:0 2cqw 0 3cqw;font-size:4.6cqw;line-height:1.25;white-space:nowrap;overflow:hidden}.gs-l>span b{display:block;font-size:6.8cqw;overflow:hidden;text-overflow:ellipsis}.gs-l small{display:block;font-size:5cqw;opacity:.75;overflow:hidden;text-overflow:ellipsis}
+.gs-l>b{flex:none;width:21cqw;display:grid;place-items:center;font:700 12.5cqw/1 Georgia,serif;background:linear-gradient(180deg,#8c2340,#4d0f22);color:#ffe9b8}
+.gslab.g9 .gs-l{background:linear-gradient(180deg,#8c2340,#4d0f22);color:#ffe9b8;box-shadow:inset 0 0 0 1px #ffd25a}.gslab.g9 .gs-l>b{background:linear-gradient(180deg,#ffe9a3,#d79a24);color:#3a1220}
+.gslab.g10{border-color:#ffd25a;box-shadow:inset 0 0 0 1.5cqw #ffd25a55,inset 0 0 8cqw #ffd25a44,0 0 18px #ffd25a77,0 6px 14px #0009}.gslab.g10 .gs-l{background:linear-gradient(110deg,#ffe9a3,#d79a24 35%,#fff6cf 50%,#d79a24 65%,#ffe9a3);background-size:220% 100%;color:#2a1406;animation:grOr 5s linear infinite}.gslab.g10 .gs-l>b{background:linear-gradient(180deg,#2a0a16,#000);color:#ffd25a}
+@keyframes grOr{to{background-position:-220% 0}}
+.card.land .gslab{inset:-25% -4.5% -6%}.card.land .gs-l{height:14.5%}.card.land .gs-l>span b{font-size:5cqw}.card.land .gs-l small{font-size:3.7cqw}.card.land .gs-l>b{width:15cqw;font-size:9cqw}
+.gdf{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;overflow:hidden}
+.gdf i{position:absolute;display:block;width:var(--s);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg))}.gdf i.co{transform:rotate(var(--r,0deg))}.gdf svg{display:block;width:100%;height:100%;overflow:visible}
+.gdf i.ctr{transform:none;aspect-ratio:auto;background:linear-gradient(90deg,#fbf3df,#e9dcbd);box-shadow:0 0 2px #0006}
+.vt .card.gd{width:calc(var(--cw)*.86);flex-basis:calc(var(--cw)*.86);margin:calc(var(--cw)*.24) calc(var(--cw)*.05) calc(var(--cw)*.06)}.vt .card.land.gd{width:calc(var(--cw)*1.08);flex-basis:calc(var(--cw)*1.08)}
+#promoLB.vz .pcard .card.gd{width:86%;margin:20% auto 5%}#promoLB.vz .pcard .card.land.gd{width:90%;margin:16% auto 4%}
+.grn{position:absolute;right:3px;bottom:3px;z-index:7;min-width:1.7em;padding:2px 5px;border-radius:99px;background:linear-gradient(180deg,#8c2340,#4d0f22);color:#ffe9b8;box-shadow:0 0 0 1px #d9a844,0 2px 5px #000a;font:700 12px/1.3 Georgia,serif;text-align:center;pointer-events:none}.grn.g9{background:linear-gradient(180deg,#ffe9a3,#d79a24);color:#3a1220}.grn.g10{background:#16060c;color:#ffd25a;box-shadow:0 0 0 1.5px #ffd25a,0 0 10px #ffd25a}
+#lbCap .grl{display:inline-block;margin-top:5px;color:var(--gold);font-weight:700}
+#gradeLB .du-top{grid-template-columns:min(200px,23vh) minmax(0,1fr)}#gradeLB .bubble{min-height:92px}#gradeLB .du-table{padding:16px 18px 14px}
+.gr-play{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:22px;align-items:center;min-height:min(420px,50vh)}
+.gr-c{position:relative;width:min(250px,30vh,100%);margin:0 auto}.gr-c.ld{width:min(330px,100%)}
+.gr-c .card,.gr-c .card.land{width:100%;height:auto;margin:0;cursor:default}.gr-c .card.flipped[data-t]{animation:none}.gr-c :is(.favmark,.badge,.vbadge){display:none}
+.gr-c.sl{padding:calc(min(250px,30vh)*.29) 0 calc(min(250px,30vh)*.08)}
+.gr-c.sl .gslab{animation:grSlab .7s cubic-bezier(.2,1.1,.4,1)}@keyframes grSlab{from{opacity:0;translate:0 -46%}60%{opacity:1}}
+.gr-c.gr-x .card .gdf{opacity:0}
+.gr-lens{position:absolute;z-index:9;width:58%;aspect-ratio:1;left:50%;top:50%;margin:-29% 0 0 -29%;pointer-events:none;opacity:0;transition:left var(--lt,.9s) cubic-bezier(.45,.05,.3,1),top var(--lt,.9s) cubic-bezier(.45,.05,.3,1),opacity .35s}
+.gr-lens.on{opacity:1}.gr-lens::before{content:"";position:absolute;left:83%;top:83%;width:56%;height:13%;border-radius:0 99px 99px 0;transform-origin:0 50%;transform:rotate(45deg);background:linear-gradient(180deg,#a35a34,#5b2d1b 55%,#2f150c);box-shadow:0 6px 12px #000a,inset 0 0 0 1px #0006}
+.gr-gl{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#12070c;box-shadow:0 0 0 5px #d9a844,0 0 0 7px #6b3f12,0 14px 30px #000b}
+.gr-gl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,#ffffff55,transparent 34%),radial-gradient(circle,transparent 62%,#0007);box-shadow:inset 0 0 18px #0009}
+.gr-z{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform var(--lt,.9s) cubic-bezier(.45,.05,.3,1)}.gr-z .front{transform:none;backface-visibility:visible;border-radius:18px}
+.gr-ok{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:#ffe27a;text-shadow:0 0 18px #ffd25a;opacity:0;z-index:1}.gr-ok.on{animation:grOk 1s ease-out}@keyframes grOk{30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.5) rotate(40deg)}}
+.gr-rows{display:grid;gap:7px}.gr-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:8px 12px;border-radius:11px;background:#0000003d;border:1px solid #ffffff1c;transition:border-color .3s,background .3s;min-height:58px}
+.gr-r b{font:700 15px/1.25 Georgia,serif;color:#fff3d6}.gr-r em{grid-row:1/3;grid-column:2;font:700 24px/1 Georgia,serif;color:#ffd25a;min-width:1.6em;text-align:right}.gr-r span{font-size:13px;line-height:1.35;color:#f0d3db}
+.gr-r.on{border-color:#ffd25a;background:#ffd25a1f}.gr-r.ten{border-color:#ffd25a99;background:#ffd25a24}.gr-r.wait em{opacity:.35}
+.gr-note{text-align:center;margin-bottom:10px}.gr-note b{display:block;font:700 62px/1 Georgia,serif;color:#ffd25a;text-shadow:0 3px 14px #000a;animation:promoIn .6s ease-out}.gr-note b small{font-size:24px;opacity:.75}.gr-note span{display:block;font:italic 700 17px/1.4 Georgia,serif;color:#fff3d6}
+.gr-note.g10 b{font-size:78px;text-shadow:0 0 30px #ffd25a}.gr-note.sm b{font-size:44px}
+.gr-inf{text-align:center;font-size:14px;line-height:1.5;color:#fff3d6}.gr-inf b{color:#ffd25a}.gr-inf .sub{display:block;margin-top:6px;font-size:13px;color:#f0d3db}
+#gradeLB .du-acts{min-height:62px;margin:12px 0 2px}#gradeLB .du-table.or{animation:grGold 1.6s ease-out}@keyframes grGold{0%,45%{box-shadow:0 0 0 4px #ffd25a,0 0 90px #ffd25a,inset 0 0 90px #ffd25a88}}
+.gr-tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.gr-tabs button,.gr-tabs select{min-height:38px;border-radius:99px;padding:5px 14px;font-size:14px;color:#f3e9ee;background:#00000055;border:1px solid #ffffff2a}.gr-tabs button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent;font-weight:700}
+.gr-tabs input{flex:1 1 150px;min-width:0;min-height:38px;box-sizing:border-box;padding:7px 13px;border-radius:99px;border:1px solid #ffffff33;background:#0006;color:inherit;font:inherit;font-size:14px}.gr-tabs select option{background:#241019}
+.gr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;height:min(410px,46vh);grid-auto-rows:max-content;align-content:start;overflow:auto;overscroll-behavior:contain;padding:3px;scrollbar-width:thin;scrollbar-color:#c99a46 transparent}
+#gradeLB .vl-c .im{flex:none}#gradeLB .vl-c{background:#00000040;border:1px solid #ffffff24;color:#f3e9ee}#gradeLB .vl-c:hover,#gradeLB .vl-c:focus-visible{border-color:#ffd25a}.vl-c .im{position:relative}.gr-grid .none{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.6;color:#f0d3db;padding:40px 10px}.vl-c .fee{color:#ffd25a;font-weight:700}
+@media(max-width:640px){#gradeLB{align-items:flex-start;padding:6px}#gradeLB .du-top{grid-template-columns:104px minmax(0,1fr)}#gradeLB .bubble{min-height:104px}#gradeLB .du-table{padding:12px 9px 10px}
+  .gr-play{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0}.gr-c{width:min(178px,48vw)}.gr-c.ld{width:min(270px,74vw)}.gr-c.sl{padding:50px 0 14px}.gr-rows{gap:5px}.gr-r{padding:6px 10px;min-height:50px}.gr-r em{font-size:20px}.gr-r span{font-size:12px}.gr-note b{font-size:46px}.gr-note.g10 b{font-size:58px}
+  #gradeLB .du-acts button{flex:1 1 auto;white-space:normal}.gr-grid{grid-template-columns:repeat(3,minmax(0,1fr));height:52vh;gap:7px}}
+@media(prefers-reduced-motion:reduce){#gradeLB *,.gslab *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -1146,7 +1193,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button class="nav" id="lbPrev">‹</button>
   <div class="lbc" id="lbBox">
     <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
-    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbSign" class="hidden">✍️ Revoir la signature</button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbGr" class="hidden"></button><button id="lbSign" class="hidden">✍️ Revoir la signature</button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
   </div>
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
@@ -1889,7 +1936,7 @@ function fixStart(){
 function promoDedup(){   // promos en double (même image) fusionnées : les exemplaires déjà gagnés passent sur la carte gardée
   GAME_IDS.forEach(g=>{const d=DATA.games&&DATA.games[g]&&DATA.games[g].sets&&DATA.games[g].sets.PR&&DATA.games[g].sets.PR.dup,sv=SAVES[g];if(!d||!sv)return;let ch=0;
     Object.entries(d).forEach(([o,n])=>{if(sv.col[o]){sv.col[n]=(sv.col[n]||0)+sv.col[o];delete sv.col[o];ch=1}if(sv.fav&&sv.fav[o]){sv.fav[n]=1;delete sv.fav[o];ch=1}
-      if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g===g&&e.id===o)e.id=n})});
+      if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g===g&&e.id===o)e.id=n});grMove(g,o,n)});
     if(ch)persist(g)});
 }
 function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=(HUB.prizes||[]).filter(p=>!/perdus au rechargement/.test(p.label||''));HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
@@ -2825,6 +2872,8 @@ function showLB(){
   const fv=$('lbFav');fv.classList.toggle('hidden',!isOwnedBase(id));fv.textContent=S.fav[id]?'★ Favori (retirer)':'☆ Ajouter aux favoris';
   {const b=$('lbVit'),on=vitItems().some(x=>x.key===G.id+'|'+id);b.classList.toggle('hidden',!on&&!isOwnedBase(id));b.textContent=on?'🕯️ En vitrine (retirer)':'🕯️ Mettre en vitrine'}
   $('lbSign').classList.toggle('hidden',!c.sg||!isOwnedBase(id));
+  {const b=$('lbGr'),own=grQty(G.id,id,lbActiveVar)>0,e=own&&grOf(G.id,id,lbActiveVar),fee=grFee(c);b.classList.toggle('hidden',!own);b.textContent=e?`🔍 Note ${grFr(e.n)} / 10 · voir la coque`:`🔍 Faire expertiser · ${fee?fee+' 🪙':'offert'}`;
+    if(e)$('lbCap').insertAdjacentHTML('beforeend',`<br><span class="grl">🏅 ${grFr(e.n)} / 10 · ${GR_NM(e.n)}</span>`)}
   const ch=$('lbChase'),isTarget=!!chaseGet(id);
   ch.classList.toggle('hidden',isOwnedBase(id)&&!isTarget||!G.SETS[sel.value]);
   ch.textContent=isTarget?'🎯 Cible actuelle (annuler)':'🎯 Chasser cette carte';
@@ -2836,6 +2885,7 @@ const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;showLB()};
 $('lbPrev').onclick=e=>{e.stopPropagation();lbStep(-1)};$('lbNext').onclick=e=>{e.stopPropagation();lbStep(1)};
 $('lbX').onclick=closeLB;$('lb').onclick=e=>{if(!e.target.closest('.lbc')&&!e.target.closest('.nav'))closeLB()};
 $('lbFav').onclick=()=>{const id=lbList[lbI].id;if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();showLB();checkAch();refreshView()};
+$('lbGr').onclick=()=>gradeOpen({g:G.id,id:lbList[lbI].id,v:lbActiveVar});
 $('lbVit').onclick=()=>{const id=lbList[lbI].id,ok=vitToggle({g:G.id,id,v:lbActiveVar});
   toast(!ok?`Ta vitrine est pleine (${VIT_MAX} cartes) : fais de la place depuis la boutique`:vitItems().some(x=>x.key===G.id+'|'+id)?'🕯️ Exposée dans la vitrine de la boutique':'Retirée de la vitrine');if(ok)beep([523,659]);showLB()};
 /* revente d'un seul doublon depuis la grande carte (garde toujours 1 exemplaire) */
@@ -3408,7 +3458,7 @@ function renderColl(){
     shown.push(c);
     const el=cardEl(c,bestVariantOf(id));el.classList.add('flipped');if(!owned)el.classList.add('missing');
     el.onclick=()=>openLB(shown,shown.indexOf(c),[],true);
-    if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);
+    if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);grTag(el,grBest(G.id,c.id));
     g.appendChild(el);
   });
 }
@@ -3433,7 +3483,7 @@ function binderPage(p,side){
     if(isOwnedBase(c.id)){
       const el=cardEl(c,bestVariantOf(c.id));el.classList.add('flipped');el.onclick=()=>openLB(owned,owned.indexOf(c),[],false);
       el.querySelectorAll('.front img').forEach(im=>im.loading='eager');   // la page du dessous doit être prête avant d'être découverte
-      if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);
+      if(n>1)el.insertAdjacentHTML('beforeend',`<span class="cnt">x${n}</span>`);grTag(el,grBest(G.id,c.id));
       el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')eyeLook(c,el)});
       el.addEventListener('pointerleave',()=>clearTimeout(eyeT));
       pk.appendChild(el);pg._cards.push([c,el]);
@@ -3718,7 +3768,7 @@ function applyImport(o){
     if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
     const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
     ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
-    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
+    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
     saveHub();
   }else{
     if(!o||typeof o.col!=='object')throw 0;
@@ -3790,7 +3840,7 @@ $('codeApply').onclick=async()=>{
 $('codeClose').onclick=()=>{$('codeBox').classList.add('hidden');$('codeTxt').value=''};
 $('btnReset').onclick=()=>{
   if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, boosters ouverts, succès, réglages) ? Les autres jeux, tes pièces, tes clefs et ta réserve de boosters ne sont pas touchés.`)){
-    SAVES[G.id]=DEFAULTS(G.id);bindHub(G.id);persist(G.id);setGame(G.id);
+    SAVES[G.id]=DEFAULTS(G.id);grForget(G.id);bindHub(G.id);persist(G.id);setGame(G.id);
   }
 };
 
@@ -4598,6 +4648,7 @@ async function pullCard(vit){
       const words=it.card.nm.split(' ');let line='',yy=y0+ch/2+22;words.forEach(wd=>{if((line+' '+wd).length>16){x.fillText(line.trim(),cx+cw/2,yy);yy+=20;line=wd}else line+=' '+wd});x.fillText(line.trim(),cx+cw/2,yy)}
     x.restore();
     x.lineWidth=5;x.strokeStyle=col;x.beginPath();x.roundRect?x.roundRect(cx,y0,cw,ch,10):x.rect(cx,y0,cw,ch);x.stroke();
+    if(it.gr){x.beginPath();x.arc(cx+cw-10,y0+10,25,0,7);x.fillStyle=it.gr.n>=10?'#16060c':it.gr.n>=9?'#e2ab35':'#6d1531';x.fill();x.lineWidth=3;x.strokeStyle='#ffd25a';x.stroke();x.textAlign='center';x.fillStyle=it.gr.n>=10?'#ffd25a':it.gr.n>=9?'#3a1220':'#ffe9b8';x.font='bold 22px Georgia,serif';x.fillText(grFr(it.gr.n),cx+cw-10,y0+18)}
     x.textAlign='center';x.fillStyle=col;x.font='bold 20px system-ui,sans-serif';
     x.fillText(it.card.r+(it.variant?' · '+(VLABEL[it.variant]||it.variant):''),cx+cw/2,y0+ch+34);
     x.fillStyle=v('--txt');x.font='17px system-ui,sans-serif';
@@ -4997,6 +5048,8 @@ const HUB_ACH=[
   {id:'biblio1',cat:'coll',nm:'Bibliothèque infernale I',ds:'Posséder 1 000 cartes différentes, tous jeux confondus',n:1000,p:hubUniq,rw:{coins:300,keys:1}},
   {id:'biblio5',cat:'coll',nm:'Bibliothèque infernale II',ds:'Posséder 5 000 cartes différentes, tous jeux confondus',n:5000,p:hubUniq,rw:{coins:1500,keys:3}},
   {id:'biblio10',cat:'coll',nm:'Bibliothèque infernale III',ds:'Posséder 10 000 cartes différentes, tous jeux confondus',n:10000,p:hubUniq,rw:{coins:4000,card:'croupier_biblio'}},
+  {id:'grade10',cat:'coll',nm:'L\'œil du croupier',ds:'Faire expertiser 10 cartes',n:10,p:h=>h.gr&&h.gr.n||0,rw:{coins:200}},
+  {id:'gradeTen',cat:'luck',nm:'Dix sur dix',ds:'Recevoir la note de 10 pour une carte expertisée',n:1,p:h=>h.gr&&h.gr.tens||0,rw:{coins:500,keys:2}},
   {id:'rainbow',cat:'luck',nm:'Arc-en-ciel',ds:`Obtenir les ${ALL_VARIANTS.length} reflets au moins une fois, tous jeux confondus`,n:ALL_VARIANTS.length,p:hubKinds,rw:{coins:800,keys:2}},
   {id:'stars5',cat:'luck',nm:'Pluie d\'étoiles',ds:'Obtenir une carte de rareté maximale dans 5 jeux différents',n:5,p:hubTopGames,rw:{coins:600,keys:1}},
   {id:'house',cat:'luck',nm:'La maison gagne toujours',ds:'Ouvrir 20 boosters d\'affilée sans carte de rareté maximale',n:20,p:h=>h.dry||0,rw:{prize:1},mood:'arrogant',
@@ -5471,7 +5524,7 @@ function vitGet(e){                                       // ce qu'il faut pour 
   if(e.x){const th=HUB.excl[e.x]&&EXCL_ALL().find(t=>t.id===e.x);return th?{key:vitKey(e),raw:{x:e.x},nm:th.name,where:'🏅 Carte exclusive',th,vs:['']}:null}
   const G0=GAMES[e.g],c=G0&&G0.CARD[e.id];if(!c)return null;
   const vs=vitVars(e.g,e.id);if(!vs.length)return null;
-  const v=vs.includes(e.v)?e.v:vs[vs.length-1];
+  const gi=vs.findIndex(x=>grOf(e.g,e.id,x)),v=vs.includes(e.v)?e.v:vs[gi>=0?gi:vs.length-1];   // sans choix : la version gradée, sinon la plus rare
   return {key:vitKey(e),raw:{g:e.g,id:e.id,v},nm:c.nm,where:`${G0.icon} ${G0.short}`,g:e.g,c,v,vs};
 }
 function vitAuto(){                                       // les favoris, les plus belles d'abord, un jeu après l'autre
@@ -5491,21 +5544,22 @@ function vitThumb(it){
   if(it.th)im.src=`images/promo/${it.th.id}.webp`;else asGame(it.g,()=>loadImg(im,it.c,()=>im.replaceWith(it.nm)));
   return im;
 }
-function vitEl(it){
+function vitEl(it,bare){                                  // bare : sans la coque
   let el;
   if(it.th){
     el=document.createElement('div');el.className='card';el.dataset.t='top';el.dataset.foil='gold';el.style.setProperty('--ar','.716');
     el.innerHTML=`<div class="inner"><div class="face front"><img alt="" src="images/promo/${it.th.id}.webp"></div></div>`;addTilt(el,true);
   }else{el=asGame(it.g,()=>cardEl(it.c,it.v||null));el.style.setProperty('--ar',it.g==='mlp'||it.g==='kc'?'780/1075':'63/88');
-    el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>el.classList.toggle('land',m.naturalWidth>m.naturalHeight)))}
+    el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>el.classList.toggle('land',m.naturalWidth>m.naturalHeight)));
+    if(!bare)grSlab(el,it.g,it.c,grOf(it.g,it.c.id,it.v))}
   el.classList.add('flipped');return el;
 }
-const vitCap=it=>it.th?'Carte exclusive':asGame(it.g,()=>G.rarLabel(it.c))+(it.v?` · ${esc(VLABEL[it.v]||it.v)}`:'');
+const vitCap=it=>it.th?'Carte exclusive':asGame(it.g,()=>G.rarLabel(it.c))+(it.v?` · ${esc(VLABEL[it.v]||it.v)}`:'')+(e=>e?`<br>🏅 ${grFr(e.n)} / 10 · ${GR_NM(e.n)}<br><span style="font-size:13px">${grDetail(e)}</span>`:'')(grOf(it.g,it.c.id,it.v));
 let vitSig='';
 function renderVitHub(){
   const box=$('hubVit');if(!box)return;
   if(!HUB.pact){box.innerHTML='';vitSig='';return}
-  const L=vitItems(),n=L.length,cols=VIT_MQ.matches?4:6,sig=JSON.stringify([cols,L.map(i=>i.raw)]);
+  const L=vitItems(),n=L.length,cols=VIT_MQ.matches?4:6,sig=JSON.stringify([cols,L.map(i=>[i.raw,i.th?0:(grOf(i.g,i.c.id,i.v)||{}).no])]);
   if(sig===vitSig&&box.firstChild)return;vitSig=sig;      // rien n'a changé : on ne rallume pas les bougies
   const can=k=>`<div class="t-prop t-can ${k}" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div>`;
   box.innerHTML=`<div class="vt">${['','b','c','d'].map(can).join('')}<div class="vt-top"><h3>Ta vitrine${n?` <small>${n} / ${VIT_MAX}</small>`:''}</h3>${n?'<button id="vtShare" aria-label="Partager ma vitrine" title="Partager ma vitrine">📸</button><button id="vtEdit">✋ Arranger</button>':''}</div><div class="vt-in">${n?'':'<div class="vt-none">Une vitrine vide, et toutes ces bougies pour rien.<br><button class="gold" id="vtEdit">🕯️ Choisir mes cartes</button></div>'}<div class="vt-lum" aria-hidden="true"></div></div><div class="t-bord" aria-hidden="true"></div></div>`;
@@ -5523,7 +5577,7 @@ function renderVitHub(){
     lum.before(row);
   }
   $('vtEdit').onclick=vitOpen;
-  const s=$('vtShare');if(s)s.onclick=()=>pullCard(Object.assign(vitItems().map(i=>i.th?{card:{nm:i.nm,r:'Exclusive',t:'top'},variant:null,urls:[`images/promo/${i.th.id}.webp`]}:{card:i.c,variant:i.v||null,urls:asGame(i.g,()=>G.imgs(i.c))}),{shop:1}));
+  const s=$('vtShare');if(s)s.onclick=()=>pullCard(Object.assign(vitItems().map(i=>i.th?{card:{nm:i.nm,r:'Exclusive',t:'top'},variant:null,urls:[`images/promo/${i.th.id}.webp`]}:{card:i.c,variant:i.v||null,gr:grOf(i.g,i.c.id,i.v),urls:asGame(i.g,()=>G.imgs(i.c))}),{shop:1}));
 }
 VIT_MQ.addEventListener('change',()=>renderVitHub());
 /* ce qu'il en dit : une carte au plus toutes les 5 minutes, jamais par-dessus une réplique importante ; N = nom de la carte */
@@ -5622,6 +5676,229 @@ function vitOpen(){                                       // choisir et ranger ;
   el('input').oninput=e=>{q=e.target.value;max=90;grid()};
   strip();grid();el('.vl-box').focus({preventScroll:true});
 }
+/* ---------- cartes gradées : le croupier expertise une carte à la loupe et la rend sous coque ----------
+   HUB.gr = {n: expertises faites, tens: nombre de 10, c: {"jeu|carte|reflet": {n: note, s: [centrage, coins, bords, surface], d: [défauts], no: certificat, at: date}}}.
+   L'état est tiré et enregistré dès que la carte est confiée : recharger la page n'y change rien. Une nouvelle expertise prend un doublon ; la mieux notée
+   des deux reste sous coque, l'autre est rachetée au prix de revente habituel. La vente garde toujours un exemplaire : c'est lui qui est sous coque.
+   La note suit la moyenne des quatre critères, sans dépasser le plus faible de plus d'un demi-point. 10 = quatre fois 10, environ 1 carte sur 110. */
+const GR_FEE={c:20,u:30,r:60,rr:120,top:250};             // prix d'une expertise ; la toute première est offerte
+const GR_W=[[10,31],[9.5,19],[9,17],[8.5,12],[8,9],[7.5,5],[7,3.5],[6,2.5],[5,1]];   // état d'un critère : [note, poids]
+const GR_CRIT=['Centrage','Coins','Bords','Surface'];
+const GR_KIND=[['ctr'],['corne','croc'],['usure','ongle'],['cire','poil','griffe','the']];
+const GR_NM=n=>n>=10?'Sans défaut':n>=9.5?'Presque irréelle':n>=9?'Superbe':n>=8.5?'Très belle':n>=7.5?'Belle':n>=6.5?'Honnête':'Elle a vécu';
+const grFr=n=>String(n).replace('.',',');
+const grCls=n=>n>=10?' g10':n>=9?' g9':'';
+const grKey=(g,id,v)=>g+'|'+id+'|'+(v||'');
+const grState=()=>{const s=HUB.gr=HUB.gr||{};s.n=+s.n||0;s.tens=+s.tens||0;s.c=s.c||{};return s};
+const grQty=(g,id,v)=>v?((SAVES[g].ownedVariants||{})[id]||{})[v]||0:SAVES[g].col[id]||0;
+const grOf=(g,id,v)=>HUB&&HUB.gr&&HUB.gr.c&&grQty(g,id,v)>0&&HUB.gr.c[grKey(g,id,v)]||null;
+const grBest=(g,id)=>vitVars(g,id).map(v=>grOf(g,id,v)).filter(Boolean).sort((a,b)=>b.n-a.n)[0]||null;   // la meilleure note, tous reflets confondus
+const grFee=c=>grState().n?GR_FEE[c.t]:0;
+const grList=()=>Object.entries(grState().c).map(([k,e])=>{const p=k.split('|'),g=p.shift(),v=p.pop(),id=p.join('|');return {g,id,v,e}}).filter(x=>GAMES[x.g]&&GAMES[x.g].CARD[x.id]&&grOf(x.g,x.id,x.v));
+const grTag=(el,e)=>{if(e)el.insertAdjacentHTML('beforeend',`<span class="grn${grCls(e.n)}" title="Note du croupier : ${grFr(e.n)} / 10">${grFr(e.n)}</span>`)};
+function grForget(g){const s=grState();Object.keys(s.c).forEach(k=>{if(k.startsWith(g+'|'))delete s.c[k]});saveHub()}   // jeu remis à zéro
+function grMove(g,o,n){                                   // carte renommée (promos fusionnées) : la meilleure note suit
+  const c=HUB&&HUB.gr&&HUB.gr.c;if(!c)return;
+  Object.keys(c).forEach(k=>{if(!k.startsWith(`${g}|${o}|`))return;const to=`${g}|${n}|${k.slice(g.length+o.length+2)}`;if(!c[to]||c[to].n<c[k].n)c[to]=c[k];delete c[k]});
+}
+function grDraw(){                                        // l'état d'un exemplaire, défauts compris (places en % de la carte)
+  const tot=GR_W.reduce((a,w)=>a+w[1],0),one=()=>{let r=Math.random()*tot;for(const [n,w] of GR_W)if((r-=w)<0)return n;return 10},R=(a,b)=>Math.round((a+Math.random()*(b-a))*10)/10;
+  const s=GR_CRIT.map(one),avg=s.reduce((a,b)=>a+b,0)/4,n=Math.min(Math.floor(avg*2)/2,Math.min(...s)+.5,10);
+  const d=s.map((q,i)=>{
+    if(q>=10)return 0;
+    const k=rnd(GR_KIND[i]),z=(10-q)/5,side=Math.floor(Math.random()*4);   // z : gravité, de 0,1 à 1 ; side : quart de tour
+    if(k==='ctr')return [k,0,0,side,R(1.2+z*5,1.6+z*6)];
+    if(i===1)return [k,side===1||side===2?100:0,side>1?100:0,side*90,R(7+z*12,9+z*14)];
+    if(i===2){const p=R(22,78);return [k,side===0||side===2?p:side===1?100:0,side===1||side===3?p:side===2?100:0,side*90,R(14+z*18,18+z*24)]}
+    return [k,R(22,78),R(20,80),R(0,359),k==='the'?R(34+z*16,42+z*20):k==='cire'?R(7+z*10,9+z*13):R(18+z*18,22+z*24)];
+  });
+  return {n,s,d};
+}
+const GR_SVG={
+  corne:'<path d="M0 0H26L0 26Z" fill="#f8efdb"/><path d="M26 0L0 26 15 17Z" fill="#cdb78e"/><path d="M26 0L0 26" stroke="#0007" stroke-width="1.3"/>',
+  croc:'<path d="M0 0H30C31 7 26 9 21 9 22 15 16 19 11 18 11 24 6 29 0 28Z" fill="#f4e8cd"/><path d="M30 0C31 7 26 9 21 9 22 15 16 19 11 18 11 24 6 29 0 28" fill="none" stroke="#3a2412aa" stroke-width="1.4"/>',
+  usure:'<path d="M2 20H38L35 23 31 22 28 25 24 22.5 20 26 16 23 12 24.5 8 22 5 23Z" fill="#fbf3df"/><path d="M5 23L8 22 12 24.5 16 23 20 26 24 22.5 28 25 31 22 35 23" fill="none" stroke="#0005" stroke-width=".7"/>',
+  ongle:'<path d="M16 20H24L20.6 31Z" fill="#f8efdb"/><path d="M16 20L20.6 31 24 20" fill="none" stroke="#0008" stroke-width=".9"/><path d="M27 20H31L28.4 26Z" fill="#f8efdb"/>',
+  cire:'<path d="M20 3C28 2 36 9 35 18 38 26 31 37 21 36 12 39 3 31 5 21 2 12 11 3 20 3Z" fill="#7a0f24"/><path d="M20 8C26 7 31 12 30 19 31 26 26 31 20 31 13 32 9 26 10 20 9 13 14 8 20 8Z" fill="#a8203c"/><path d="M13 15C15 11 19 10 23 11" fill="none" stroke="#ffc9d0" stroke-width="2.2" stroke-linecap="round"/>',
+  poil:'<path d="M3 29C10 12 23 5 37 14" fill="none" stroke="#fff8" stroke-width="1.5" stroke-linecap="round"/><path d="M3 28.5C10 11.5 23 4.5 37 13.5" fill="none" stroke="#2c2630" stroke-width=".95" stroke-linecap="round"/>',
+  griffe:'<g fill="#fff7e6" stroke="#0009" stroke-width=".5"><path d="M7 5C10 15 14 26 19 35 13 27 8 16 7 5Z"/><path d="M16 3C19 14 23 26 28 37 21 27 17 15 16 3Z"/><path d="M26 5C28 14 31 23 35 31 29 24 26 15 26 5Z"/></g>',
+  the:'<circle cx="20" cy="20" r="16" fill="#8a5a2212" stroke="#7a4a1a" stroke-opacity=".6" stroke-width="2.2" stroke-dasharray="58 4 26 13"/><circle cx="20" cy="20" r="14.3" fill="none" stroke="#7a4a1a" stroke-opacity=".28" stroke-width="1"/>'
+};
+const GR_SAY={                                            // ce qu'il note à côté de chaque critère ; k : défaut, _ : rien à redire
+  _:['Rien. J\'ai regardé deux fois.','Au millimètre.','Rien, et ça m\'agace.','Intact.'],
+  ctr:['L\'image a glissé. Un peu comme toi vers mon comptoir.','Décalée. La presse avait bu.'],
+  corne:['Un coin corné.','Un coin a plié. Il n\'a rien avoué.'],croc:['On l\'a grignotée. Je ne vois pas qui.','Une marque de dents. Longues, les dents.'],
+  usure:['Le bord blanchit. Ça arrive aux meilleurs.','Un bord qui a frotté.'],ongle:['Une entaille. Ma manucure, sans doute.','Deux petites encoches.'],
+  cire:['Une goutte de cire. Mes bougies pleurent.','De la cire. Elle est d\'époque.'],poil:['Un poil de lièvre. Aucun commentaire.','Un poil. Gris. Élégant.'],
+  griffe:['Un coup de griffe. Il était tard.','Trois griffes. Je plaide l\'enthousiasme.'],the:['Un rond de tasse. Le thé était bon.','Un rond de thé. Je cherchais un dessous-de-verre.']
+};
+const GR_LINES={                                          // N : nom de la carte
+  pick:[['Pose-la là, doucement. Je mets mes gants, je sors la loupe, et je dis la vérité. Une fois n\'est pas coutume.','charmant'],['Tu veux savoir ce qu\'elle vaut vraiment ? Attention, petite âme. Je suis honnête avec les cartes.','seducteur']],
+  first:[['Première expertise ? Elle est pour moi. La deuxième sera pour toi. Enfin, pour ta bourse.','calcul']],
+  none:[['Tu n\'as rien à me confier. Reviens avec une carte. Ou avec un booster, c\'est pareil en plus long.','triste']],
+  card:[['N… Oui. Je peux m\'en occuper. Rien ne sera caché, rien ne sera effacé.','charmant'],['Confie-moi N. Je te la rends sous coque, avec une note. Et je ne négocie pas.','arrogant']],
+  again:[['Tu contestes ma note ? Amène l\'autre exemplaire. Je garde le plus beau des deux sous coque.','calcul'],['Une seconde chance pour N ? Tu as un doublon, j\'ai une loupe.','seducteur']],
+  seen:[['La voilà, bien au chaud sous sa coque. Je n\'ai pas changé d\'avis.','charmant']],
+  exam:[['Ne respire pas. Ne parle pas. Ne cligne pas trop fort.','calcul'],['Voyons voir… Approche la bougie. Pas si près.','calcul']],
+  ten3:[['Trois fois dix. Je… Personne ne bouge.','surpris'],['Attends. Attends, attends, attends.','surpris']],
+  g10:[['Dix. Dix sur dix. En combien de siècles… Laisse-moi la regarder encore un peu.','surpris'],['Rien. Pas un défaut. J\'ai cherché, crois-moi, j\'ai tout fait pour en trouver un.','surpris']],
+  g9:[['Superbe. J\'ai failli la garder. J\'ai même pensé à une excuse.','heureux'],['Voilà une carte qui sait se tenir. Mets-la en vitrine, qu\'on en parle.','heureux']],
+  g8:[['Belle pièce. Le défaut ? Quel défaut ? Ah, celui-là. Oublions.','charmant'],['Très correct. Si on plisse les yeux, c\'est un neuf.','charmant']],
+  g7:[['Elle a son petit caractère. Moi aussi, et regarde où j\'en suis.','arrogant'],['Honnête. Ce qui, dans cette boutique, est déjà rare.','calcul']],
+  g5:[['Elle a vécu. Nous dirons que c\'est du charme.','triste'],['Je reconnais ces marques. Je ne dirai pas d\'où.','agace']],
+  up:[['Ah ! Celle-ci est plus belle. Je change la coque, et je te reprends l\'autre.','heureux']],
+  down:[['Moins belle que la première. Celle sous coque ne bouge pas, je te reprends l\'autre.','triste']]
+};
+function grSlab(el,g,c,e){                                // habille une carte retournée : défauts sur la face, coque autour
+  if(!e)return el;
+  el.classList.add('gd');const f=el.querySelector('.front'),l=document.createElement('div');l.className='gdf';
+  l.innerHTML=e.d.map(d=>{
+    if(!d)return '';const [k,x,y,r,s]=d;
+    if(k==='ctr')return `<i class="ctr" style="${['top:0;left:0;right:0;height','right:0;top:0;bottom:0;width','bottom:0;left:0;right:0;height','left:0;top:0;bottom:0;width'][r]}:${s}%"></i>`;
+    if(!GR_SVG[k])return '';
+    const co=k==='corne'||k==='croc',org=co?`transform-origin:0 0;`:'';
+    return `<i class="${co?'co':''}" style="left:${x}%;top:${y}%;--s:${s}%;--r:${r}deg;${org}"><svg viewBox="0 0 40 40">${GR_SVG[k]}</svg></i>`}).join('');
+  f.appendChild(l);
+  el.querySelector('.inner').insertAdjacentHTML('beforeend',`<div class="gslab${grCls(e.n)}"><div class="gs-l"><span><b>${esc(c.nm)}</b><small>${esc(GAMES[g].short)} · ${esc(c.r)} · n° ${e.no}</small></span><b>${grFr(e.n)}</b></div></div>`);
+  return el;
+}
+const grDetail=e=>GR_CRIT.map((n,i)=>`${n} ${grFr(e.s[i])}`).join(' · ');
+function gradeCard(){                                     // carte de l'arrière-boutique
+  const s=grState(),L=grList(),b=L.reduce((m,x)=>Math.max(m,x.e.n),0);
+  return `<div class="hub-card"><h3>🔍 L'expertise du croupier</h3><div class="sub">Confie-lui une carte : il l'examine à la loupe, la note sur 10 et te la rend sous coque, prête pour la vitrine. Son état est fixé pour toujours, mais un doublon offre une deuxième chance.</div>
+    <div class="acts" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="gold" data-grade="pick">🔍 Confier une carte${s.n?'':' · la 1re est offerte'}</button>${L.length?'<button data-grade="mine">🏅 Mes cartes gradées</button>':''}</div>
+    ${L.length?`<div class="sub" style="margin-top:8px">${L.length} carte${L.length>1?'s':''} sous coque · meilleure note : ${grFr(b)}${s.tens?` · ${s.tens} fois 10`:''}</div>`:''}</div>`;
+}
+$('hub').addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(b)gradeOpen({tab:b.dataset.grade})});
+function gradeOpen(o={}){                                 // o : {tab:'pick'|'mine'} depuis la boutique, ou {g,id,v} depuis une carte affichée en grand
+  if($('gradeLB'))return;
+  hushBunny();
+  const lb=document.createElement('div'),reduced=CALM(),from=document.activeElement;let busy=false,last='',seq=0,tabN=o.tab||'pick',game='',find='',max=60;
+  lb.id='gradeLB';
+  lb.innerHTML=`<div class="du-box" role="dialog" aria-modal="true" aria-label="L'expertise du croupier" tabindex="-1"><button class="du-x" aria-label="Fermer">✕</button>
+    <div class="du-top"><div class="demon"><img alt="Le croupier" width="648" height="864" draggable="false"></div><div class="bubble" aria-live="polite"></div></div>
+    <div class="du-table"><div class="gr-m"></div><div class="du-acts"></div></div></div>`;
+  document.body.appendChild(lb);
+  const q=s=>lb.querySelector(s),box=q('.du-box'),M=q('.gr-m');
+  const wait=(ms,f)=>{const n=seq;setTimeout(()=>{if(lb.isConnected&&n===seq)f()},reduced?Math.min(ms,350):ms)};
+  const talk=(k,nm)=>{const P=GR_LINES[k],L=P.length>1?P.filter(x=>x[0]!==last):P,x=pickLine(L);last=x[0];
+    const im=q('.demon img'),u=skinMoods()[x[1]];if(im.getAttribute('src')!==u)im.src=u;q('.demon').className='demon m-'+x[1];
+    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${x[0].replace(/\bN\b/g,()=>`<b>${esc(nm||'')}</b>`)}`;speak(q('.bubble'),x[1])};
+  const acts=(...B)=>{const a=q('.du-acts');a.innerHTML='';B.filter(Boolean).forEach(([t,f,cls,off])=>{const b=document.createElement('button');b.innerHTML=t;b.className=cls||'';b.disabled=!!off;b.onclick=f;a.appendChild(b)});if(!lb.contains(document.activeElement))box.focus({preventScroll:true})};
+  const pickBtn=['Une autre carte',()=>pick('pick')];
+
+  function pick(tab){                                      // choisir une carte à confier, ou revoir celles sous coque
+    seq++;busy=false;if(tab)tabN=tab;
+    const all=[],mine=grList().sort((a,b)=>b.e.n-a.e.n||b.e.at-a.e.at);
+    if(tabN==='mine')mine.forEach(x=>all.push({...x,c:GAMES[x.g].CARD[x.id]}));
+    else GAME_IDS.forEach(g=>{const sv=SAVES[g],K=GAMES[g].CARD;new Set([...Object.keys(sv.col),...Object.keys(sv.ownedVariants||{})]).forEach(id=>{const c=K[id];if(c)vitVars(g,id).forEach(v=>{if(!grOf(g,id,v))all.push({g,id,v,c,r:TIERS.indexOf(c.t)+(c.sg?1:0)+(v?.2+ALL_VARIANTS.indexOf(v)/100:0)+(sv.fav[id]?10:0)})})})});
+    if(tabN!=='mine')all.sort((a,b)=>b.r-a.r);
+    const gs=GAME_IDS.filter(g=>all.some(x=>x.g===g));if(!gs.includes(game))game='';
+    M.innerHTML=`<div class="gr-tabs"><button data-t="pick">🔍 À confier</button><button data-t="mine">🏅 Sous coque (${mine.length})</button>${gs.length>1?`<select aria-label="Jeu"><option value="">Tous les jeux</option>${gs.map(g=>`<option value="${g}"${g===game?' selected':''}>${esc(GAMES[g].short)}</option>`).join('')}</select>`:''}<input type="search" placeholder="Chercher une carte…" aria-label="Chercher une carte" value="${esc(find)}"></div><div class="gr-grid"></div>`;
+    const grid=()=>{
+      const s=find.trim().toLowerCase(),L=all.filter(x=>(!game||x.g===game)&&(!s||(x.c.nm+' '+(x.c.code||'')).toLowerCase().includes(s))),G1=q('.gr-grid');G1.innerHTML='';
+      L.slice(0,max).forEach(x=>{const b=document.createElement('button'),fee=grFee(x.c);b.className='vl-c';
+        b.innerHTML=`<span class="im"></span><span class="nm">${GAMES[x.g].icon} ${esc(x.c.nm)}</span><span>${x.v?esc(VLABEL[x.v]||x.v):esc(x.c.r)}</span>${x.e?'':`<span class="fee">${fee?fee+' 🪙':'offerte'}</span>`}`;
+        const im=b.querySelector('.im');im.appendChild(vitThumb({g:x.g,c:x.c,nm:x.c.nm}));grTag(im,x.e);b.onclick=()=>card(x);G1.appendChild(b)});
+      if(L.length>max){const b=document.createElement('button');b.className='vl-c';b.textContent=`Voir la suite (${achFr(L.length-max)})`;b.onclick=()=>{max+=60;grid()};G1.appendChild(b)}
+      if(!L.length)G1.innerHTML=`<div class="none">${all.length?'Aucune carte ne correspond.':tabN==='mine'?'Aucune carte sous coque pour l\'instant.':'Aucune carte à confier : ouvre d\'abord un booster.'}</div>`;
+    };
+    lb.querySelectorAll('[data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===tabN);b.onclick=()=>{max=60;pick(b.dataset.t)}});
+    const se=q('.gr-tabs select');if(se)se.onchange=()=>{game=se.value;max=60;grid()};
+    q('.gr-tabs input').oninput=e=>{find=e.target.value;max=60;grid()};
+    grid();acts(['Fermer',()=>close()]);
+    if(!last||tab)talk(!all.length&&tabN!=='mine'?'none':tabN==='mine'&&mine.length?'seen':grState().n?'pick':'first');
+  }
+  const cardIn=(x,e)=>{                                    // la carte posée sur le tapis, sous coque si e
+    const w=q('.gr-c'),el=vitEl({g:x.g,c:x.c,v:x.v},1);w.classList.toggle('sl',!!e);if(e)grSlab(el,x.g,x.c,e);
+    const fit=()=>w.classList.toggle('ld',el.classList.contains('land'));fit();el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>setTimeout(fit)));
+    w.replaceChildren(el);return el;
+  };
+  const rows=e=>GR_CRIT.map((n,i)=>`<div class="gr-r${e?e.s[i]>=10?' ten':'':' wait'}"><b>${n}</b><em>${e?grFr(e.s[i]):'?'}</em><span>${e?grSay(e,i):'&nbsp;'}</span></div>`).join('');
+  const grSay=(e,i)=>{const L=GR_SAY[e.d[i]?e.d[i][0]:'_']||GR_SAY._;return L[(e.no+i)%L.length]};
+  const note=(e,cls='')=>`<div class="gr-note${grCls(e.n)}${cls}"><b>${grFr(e.n)}<small> / 10</small></b><span>${GR_NM(e.n)}</span></div>`;
+  const inVit=x=>vitItems().some(i=>i.key===x.g+'|'+x.id&&i.v===x.v);
+  const show=x=>[inVit(x)?'🕯️ En vitrine':'🕯️ Exposer en vitrine',()=>{
+    const L=vitItems(),i=L.findIndex(y=>y.key===x.g+'|'+x.id),it=vitGet({g:x.g,id:x.id,v:x.v});
+    if(i>=0)L[i]=it;else if(L.length>=VIT_MAX){toast(`Ta vitrine est pleine (${VIT_MAX} cartes) : fais de la place depuis la boutique`);return}else L.push(it);
+    vitStore(L);toast('🕯️ Exposée dans la vitrine de la boutique');beep([523,659]);buttons(x)},'gold',inVit(x)];
+  const again=x=>{const n=grQty(x.g,x.id,x.v)-1,f=grFee(x.c);return n>0&&[`🔍 Deuxième chance · ${f} 🪙`,()=>exam(x),'',HUB.coins<f]};
+  const buttons=x=>acts(show(x),again(x),pickBtn,['Fermer',()=>close()]);
+
+  function card(x){                                        // la fiche d'une carte, avant ou après expertise
+    seq++;busy=false;x.c=x.c||GAMES[x.g].CARD[x.id];x.v=x.v||'';
+    const e=grOf(x.g,x.id,x.v),n=grQty(x.g,x.id,x.v),fee=grFee(x.c),back=asGame(x.g,()=>sellValue(x.c,x.v||null));
+    M.innerHTML='<div class="gr-play"><div class="gr-c"></div><div class="gr-i"></div></div>';cardIn(x,e);
+    if(e){
+      q('.gr-i').innerHTML=note(e,' sm')+`<div class="gr-rows">${rows(e)}</div>${n>1&&e.n<10?`<div class="gr-inf"><span class="sub">Tu as ${n-1} doublon${n>2?'s':''}. Une deuxième chance en utilise un : la mieux notée des deux reste sous coque, l'autre t'est rachetée ${back} 🪙.</span></div>`:''}`;
+      acts(show(x),e.n<10&&again(x),pickBtn,['Fermer',()=>close()]);talk(n>1&&e.n<10?'again':'seen',x.c.nm);
+    }else{
+      q('.gr-i').innerHTML=`<div class="gr-inf"><b style="font:700 20px/1.3 Georgia,serif">${esc(x.c.nm)}</b><br>${esc(GAMES[x.g].short)} · ${asGame(x.g,()=>G.rarLabel(x.c))}${x.v?` · ${esc(VLABEL[x.v]||x.v)}`:''}<br><br>Centrage, coins, bords, surface : quatre notes, et une note finale sur 10.<span class="sub">Son état est fixé pour toujours. Elle reste dans ta collection.${n>1?` Avec tes ${n} exemplaires, tu auras droit à une deuxième chance.`:''}</span>${HUB.coins<fee?`<span class="sub">Il te manque ${fee-HUB.coins} 🪙.</span>`:''}</div>`;
+      acts([`🔍 Confier au croupier · ${fee?fee+' 🪙':'offerte'}`,()=>exam(x),'gold',HUB.coins<fee],pickBtn);talk('card',x.c.nm);
+    }
+  }
+  function exam(x){                                        // tout est décidé et enregistré ici ; la suite n'est que du théâtre
+    const s=grState(),k=grKey(x.g,x.id,x.v),old=grOf(x.g,x.id,x.v),fee=grFee(x.c),sv=SAVES[x.g];
+    if(busy||HUB.coins<fee||grQty(x.g,x.id,x.v)<(old?2:1))return;
+    busy=true;seq++;const e={...grDraw(),no:s.n+1,at:Date.now()},win=!old||e.n>old.n;let back=0;
+    s.n++;if(e.n>=10)s.tens++;HUB.coins-=fee;
+    if(old){back=asGame(x.g,()=>sellValue(x.c,x.v||null));HUB.coins+=back;if(x.v)sv.ownedVariants[x.id][x.v]--;else sv.col[x.id]--}
+    if(win)s.c[k]=e;
+    persist(x.g);
+    M.innerHTML=`<div class="gr-play"><div class="gr-c"></div><div class="gr-i"><div class="gr-rows" aria-live="polite">${rows()}</div></div></div>`;
+    const el=cardIn(x,null),w=q('.gr-c');w.classList.add('gr-x');const R=[...lb.querySelectorAll('.gr-r')];
+    grSlab(el,x.g,x.c,e);el.classList.remove('gd');el.querySelector('.gslab').remove();   // les défauts sont là, la coque viendra après
+    acts();talk('exam');beep([330,294]);el.style.pointerEvents='none';
+    w.insertAdjacentHTML('beforeend','<div class="gr-lens"><div class="gr-gl"><div class="gr-z"></div><div class="gr-ok">✦</div></div></div>');
+    const lens=w.querySelector('.gr-lens'),z=w.querySelector('.gr-z'),Z=2.5;
+    const fill=()=>{const f=el.querySelector('.front').cloneNode(true);f.querySelectorAll('.badge,.vbadge').forEach(b=>b.remove());z.replaceChildren(f);if(x.v)z.dataset.variant=x.v};
+    fill();el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>setTimeout(fill)));
+    const go=(px,py,ms)=>{                                 // place la loupe sur un point de la carte (en %), l'image grossie suit
+      const W=el.offsetWidth,H=el.offsetHeight,r=lens.offsetWidth/2;lens.style.setProperty('--lt',ms/1000+'s');
+      z.style.width=W+'px';z.style.height=H+'px';lens.style.left=el.offsetLeft+px/100*W+'px';lens.style.top=el.offsetTop+py/100*H+'px';
+      z.style.transform=`translate(${r-px/100*W*Z}px,${r-py/100*H*Z}px) scale(${Z})`};
+    const at=i=>{const d=e.d[i],c=v=>Math.max(9,Math.min(91,v));
+      if(!d)return [[50,50],[94,6],[4,50],[50,34]][i];
+      return d[0]==='ctr'?[[50,6],[94,50],[50,94],[6,50]][d[3]]:[c(d[1]),c(d[2])]};
+    go(50,50,0);wait(500,()=>lens.classList.add('on'));
+    let t=1000;
+    GR_CRIT.forEach((_,i)=>{
+      const tens=e.s.slice(0,i).every(n=>n>=10)?i:0,slow=tens>1?350*tens:0;   // tant que tout est parfait, il ralentit
+      wait(t,()=>{R[i].classList.add('on');go(...at(i),900);sndSlide(.35);if(tens===3)talk('ten3')});
+      t+=1250+slow;if(tens===3)[0,1,2,3].forEach(j=>wait(t-1100+j*260,()=>beep([140+j*14],.06,.07)));
+      wait(t,()=>{const r=R[i];r.classList.remove('wait','on');r.classList.toggle('ten',e.s[i]>=10);r.querySelector('em').textContent=grFr(e.s[i]);r.querySelector('span').textContent=grSay(e,i);
+        if(e.s[i]>=10){lens.querySelector('.gr-ok').classList.remove('on');void lens.offsetWidth;lens.querySelector('.gr-ok').classList.add('on');beep([784+i*110,1047+i*140],.14,.07)}else beep([392,e.s[i]>=8.5?440:311],.1,.06)});
+      t+=1000;
+    });
+    wait(t,()=>lens.classList.remove('on'));
+    wait(t+600,()=>{                                       // le verdict
+      busy=false;const now=grOf(x.g,x.id,x.v)||e;
+      M.innerHTML='<div class="gr-play"><div class="gr-c"></div><div class="gr-i"></div></div>';cardIn(x,now);sndSeal();
+      q('.gr-i').innerHTML=note(e)+`<div class="gr-inf">${grDetail(e)}<span class="sub">${old?win?`Mieux que ${grFr(old.n)} : elle prend la place sous coque. L'autre exemplaire t'est racheté ${back} 🪙.`:`${e.n===old.n?'Même note':'Moins bien'} que la première : celle notée ${grFr(old.n)} reste sous coque. Ce doublon t'est racheté ${back} 🪙.`:`Certificat n° ${e.no}. Fixé pour toujours.`}</span></div>`;
+      talk(e.n>=10?'g10':old?win?'up':'down':e.n>=9?'g9':e.n>=8?'g8':e.n>=6.5?'g7':'g5');
+      beep(e.n>=10?SND.sign:e.n>=9?SND.top:e.n>=8?SND.rr:SND.u);
+      if(e.n>=10){q('.du-table').classList.add('or');if(!reduced)for(let i=0;i<26;i++){const c=document.createElement('span');c.className='du-coin';c.textContent='⭐';c.style.left=Math.random()*96+'%';c.style.animationDelay=Math.random()*1.1+'s';c.onanimationend=()=>c.remove();q('.du-table').appendChild(c)}}
+      buttons(x);if(now.n>=10)[...lb.querySelectorAll('.du-acts button')].filter(b=>/Deuxième/.test(b.textContent)).forEach(b=>b.remove());
+      checkHubAch();
+    });
+  }
+  function close(){
+    seq++;document.removeEventListener('keydown',key,true);lb.remove();voxStop();checkHubAch();
+    if(S)updCoins();
+    if(document.body.dataset.view==='hub')renderHub();
+    else{if(!$('lb').classList.contains('hidden'))showLB();refreshView()}
+    const b=from&&from.isConnected?from:lb0();if(b)b.focus({preventScroll:true});
+  }
+  const lb0=()=>o.tab?$('hub').querySelector(`[data-grade="${o.tab}"]`):null;
+  function key(e){
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled),input,select')],i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    else{if(e.key.startsWith('Arrow'))e.stopPropagation();return}   // les flèches ne changent pas la carte affichée derrière
+    e.preventDefault();e.stopPropagation();
+  }
+  q('.du-x').onclick=close;document.addEventListener('keydown',key,true);
+  if(o.id)card({g:o.g,id:o.id,v:o.v||''});else pick();
+}
 /* ---------- jauges verticales de l'accueil ----------
    Contrat de l'âme : du palier précédent au prochain, le tube se vide quand on réclame. Événement saisonnier : une jauge par événement en cours (SEASONAL).
    Le HTML n'est réécrit que s'il change, et le niveau repart de l'ancien : le liquide monte quand on revient d'une ouverture. */
@@ -5709,7 +5986,7 @@ function renderHub(){
   }
   $('hubBanner').innerHTML=seaActive().map(s=>{const n=Math.min(s.n,(HUB.sea&&HUB.sea[s.id])||0),ok=!!HUB.excl[s.id],end=new Date(s.to+'T23:59:59'),dl=Math.max(0,Math.ceil((end-Date.now())/864e5));
     return `<div class="ev-banner${ok?' done':''}"><img src="images/promo/${s.id}.webp" alt="Carte de l'événement" data-excl="${s.id}" style="${ok?'':'filter:brightness(.5)'}"><div class="ev-body"><h2>🎄 Événement de fin d'année · ${esc(s.name)}</h2><div class="ev-sub">${ok?'Carte obtenue ! Le démon te souhaite de joyeuses fêtes, petite âme.':`Ouvre ${s.n} boosters dans n'importe quel jeu pour recevoir cette carte exclusive · encore ${dl} jour${dl>1?'s':''}`}</div><div class="ev-gauge"><i style="width:${n/s.n*100}%"></i><span>${ok?'✨ '+s.n+' / '+s.n+' ✨':n+' / '+s.n+' boosters'}</span></div></div></div>`}).join('');
-  back.unshift(duelCard());renderJars();renderVis();
+  back.unshift(duelCard(),gradeCard());renderJars();renderVis();
   $('hubSub').innerHTML=[['miss','🎯 Missions'],['ach',`🏆 Succès de la boutique · ${HUB_ACH.filter(a=>HUB.hach[a.id]).length} / ${HUB_ACH.length}`]].map(([p,l])=>`<button data-hgo="${p}"${p===hubPage?' class="on" aria-current="page"':''}>${l}</button>`).join('');
   $('hubEvents').innerHTML=box.join('');$('hubBack').innerHTML=back.join('');
   Object.entries({coll:['hubColl',hubCollHtml],miss:['hubMiss',()=>miss.join('')+gameMissionsHtml()],cal:['hubCal',hubCalHtml],soul:['hubSoul',hubSoulHtml],ach:['hubAch',hubAchHtml],skin:['hubSkin',hubSkinHtml]}).forEach(([p,[id,f]])=>$(id).innerHTML=p===hubPage?f():'');   // seule la page affichée est construite (l'arrière-boutique l'est toujours)
@@ -6316,7 +6593,7 @@ function visOpen(){
   const have=id=>sv.col[id]||0,tl=t=>esc(visRar(g,t)),coins=n=>`${viFr(n)} 🪙`;
   const slot=(card,cap,o={})=>{                           // une carte posée sur le tapis ; clic : gros plan, ou choix si o.on
     const d=document.createElement('div');d.className='vi-c'+(o.cls?' '+o.cls:'');let el;
-    if(card){el=vitEl({g,c:card,v:''});if(o.down)el.classList.remove('flipped')}
+    if(card){el=vitEl({g,c:card,v:''},1);if(o.down)el.classList.remove('flipped')}
     else{el=document.createElement('div');el.className='card';el.style.setProperty('--ar',g==='mlp'||g==='kc'?'780/1075':'63/88');el.innerHTML=`<div class="inner">${asGame(g,()=>G.backHtml(Object.values(K)[0]))}<div class="face front vi-pl">✍️<b>Une plume</b></div></div>`}
     el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',o.lab||card&&card.nm||'Carte');
     const go=o.on?()=>o.on(d,el):()=>{if(card&&el.classList.contains('flipped'))showCardWin(card,null,`${G0.icon} ${G0.short}`,g)};
