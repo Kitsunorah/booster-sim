@@ -9,8 +9,7 @@ Usage :
   python3 build.py --ws chemin/DB --mlp chemin/MLP-DB --out dossier_de_sortie
 
 Chaque série est facultative : si un dépôt est introuvable, l'autre est généré seul (le bouton de la
-série absente disparaît). Écrit dans le dossier de sortie : index.html, images.txt (liste d'images WS
-pour download_images.py) et, pour le MLP, cards/ + packs/ (images embarquées, ~52 Mo).
+série absente disparaît). Écrit dans le dossier de sortie : index.html et, pour le MLP, cards/ + packs/ (images embarquées, ~52 Mo).
 Mise à jour : `git pull` dans le dépôt concerné, puis relancer ce script.
 Les taux MLP viennent de MLP-DB/public/pack_config.json ; pour les sets sans config (BP02…), la recette
 de BP01 est réutilisée — remplace-la au besoin dans packs_override.json (même format que pack_config.json)."""
@@ -36,7 +35,6 @@ mlp_dir = first_existing(a.mlp, os.path.join(here, "MLP-DB"), "MLP-DB")
 out = a.out
 os.makedirs(out, exist_ok=True)
 data = {}
-img_lines = []      # lignes « clé<TAB>url » pour download_images.py
 
 # ------------------------------------------------------------------ Weiss Schwarz
 if ws_dir:
@@ -63,10 +61,6 @@ if ws_dir:
         elif len(nrows) >= 20:         # set EX / Premium Booster : cartes N uniquement
             ws[key] = {"n": exp, "c": nrows, "x": 1}
     data["ws"] = ws
-    for k, v in ws.items():
-        for r in v["c"]:
-            if r[3]:
-                img_lines.append(f"{k}\t{r[3] if r[3].startswith('http') else BASE + r[3]}")
     print(f"WS  : {len(ws)} sets, {sum(len(v['c']) for v in ws.values())} cartes")
 else:
     print("WS  : dépôt introuvable -> série ignorée (--ws chemin/vers/DB)")
@@ -168,9 +162,6 @@ if os.path.exists(kc_cards) and os.path.exists(kc_rec):
                      "packSize": r["packSize"], "types": r["types"], "off": off, "est": r.get("est", 0), "weights": r.get("weights", {}),
                      "back": back.replace("/s1600/", "/s300/") if back else None,
                      "cards": [[c["code"], c["name"], c["rar"], c["img"], ] for c in cards if c["img"]]}
-        for c in cards:
-            if c["img"]:
-                img_lines.append(f"kc_{key}\t" + c["img"].replace("/s1600/", "/s640/"))
         print(f"KC  : {key} — {len(cards)} cartes, box de {N} packs de {r['packSize']} cartes, hors recette : {off or 'aucune'}")
     if sets:
         data["kc"] = {"sets": sets}
@@ -184,10 +175,6 @@ pwa_dir = os.path.join(here, "pwa")
 if os.path.isdir(pwa_dir):                       # manifest, service worker, icônes (mode installable)
     for f in os.listdir(pwa_dir):
         shutil.copy2(os.path.join(pwa_dir, f), os.path.join(out, f))
-
-if img_lines:
-    with open(os.path.join(out, "images.txt"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(dict.fromkeys(img_lines)) + "\n")
 
 # jeux supplémentaires décrits par des données : games/<id>.json (même format que les sets Kayou, voir LISEZMOI)
 games_dir = os.path.join(here, "games")

@@ -1,15 +1,10 @@
-BOOSTER SIM — Weiss Schwarz 🎴 + My Little Pony (jeu de cartes) 🦄 + MLP Kayou (cartes à collectionner) 🌈 (une seule page)
+BOOSTER SIM — simulateur d'ouverture de boosters, 16 jeux dans une seule page
 
-Utilisation : ouvre index.html dans ton navigateur (aucun serveur). Garde le dossier complet :
-les images MLP sont dans cards/ et packs/ (elles marchent hors ligne).
+Utilisation : https://kitsunorah.github.io/booster-sim/ (appli installable, hors ligne pour les images déjà vues).
+Les images du MLP TCG sont dans cards/, les sachets dans packs/.
 
-Changer de série : les trois boutons 🎴 / 🦄 / 🌈 en haut. Chaque série a sa collection, ses pièces,
-son timer et ses succès. L'export de l'onglet Options contient les trois séries.
-
-Images Weiss Schwarz : chargées depuis le site officiel. Pour jouer hors ligne :
-  python3 download_images.py                  (tout : plusieurs Go)
-  python3 download_images.py --sets P3_SE46   (certains sets seulement, jokers * acceptés)
-puis cocher « Images locales » dans Options (série 🎴).
+Chaque jeu a sa collection, ses succès et ses réglages. Pièces, clefs, réserve de boosters et bonus du jour sont communs.
+L'export de l'onglet Options contient tous les jeux.
 
 Mettre à jour les données : git pull dans WeissSchwarz-ENG-DB et/ou MLP-DB, puis
   python3 build.py --ws chemin/WeissSchwarz-ENG-DB/DB --mlp chemin/MLP-DB
@@ -36,8 +31,7 @@ MLP KAYOU 🌈 (cartes à collectionner)
   Pour la forcer, modifie les recettes dans kc_recipes.json puis relance build.py.
 - Rainbow 002A : les SSR (15) et UR (19) ne sont dans aucune recette : elles s'achètent en boutique.
 - Cartes en paysage : détectées automatiquement au chargement de l'image (et mémorisées).
-- Les images viennent de data.mlpmerch.com (Blogger/Google) : il faut du réseau. Pour jouer hors ligne :
-    python3 download_images.py --sets 'kc_*'      puis cocher « Images locales » (série 🌈)
+- Les images viennent de data.mlpmerch.com (Blogger/Google) : il faut du réseau la première fois.
 - Mettre à jour les cartes : python3 fetch_kayou.py (4 requêtes) puis python3 build.py.
 - Les cartes communes à plusieurs produits (ex. les R/SR Moon présentes dans Fun Moments et Rainbow) comptent comme une seule carte.
 
@@ -263,5 +257,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Nouvelle tenue : ajouter une ligne body:not([data-theme])[data-skin=<id>] (interface) et une ligne body[data-skin=<id>] avec les --h-* (boutique) dans index.html et template.html. Les couleurs de rareté ne changent pas ; la couverture des classeurs MLP et Kayou garde la couleur du jeu (--jeu). Service worker v84.
 - 2026-12-22 : 16 jours d'événement de plus (EVENT_DAYS dans index.html et template.html), choisis avec Norah : MLP Kayou 21/04 et 16/06 ; Grand Archive 26/01, 24/07, 24/08 (dates du site de fans blog.silvie.org) ; Union Arena 10/01, 06/04, 04/07, 01/09, 19/09, 03/10 ; Fusion World 26/04 et 09/05 ; Gundam 02/03 ; Digimon 01/08 ; Battle Spirits 13/09. Service worker v85.
 - 2026-12-22 : 31 icônes de plus (décor, sons, podium, Options), 68 au total : tous les émojis de l'appli ont la leur. gen_icones.py sait garder le blanc utile (gants, verre, papier) : voir TROUS et PLEINS. Si la grille gagne une ligne : adapter background-size (.bic), les deux règles ::after voisines et le 13 de icoHtml. Au téléphone, la barre des jeux garde sa largeur dans les Options et les Stats. Service worker v86.
+- 2026-12-22 : textes des Options remis à jour (réglages par jeu ou communs, display toujours payée en pièces, réinitialisation d'un jeu, images hors ligne, export de tous les jeux) et diagnostic des dossiers cards/ et packs/ retiré. Service worker v87.
+  Option « Images locales » retirée avec download_images.py et images.txt : le cache hors ligne garde déjà les images vues ou préchargées.
 - 2026-12-22 : musique de fond, dans la boutique et dans les jeux (bloc « musique de fond » dans index.html et template.html). Elle remplace l'ancienne ambiance générée (bourdon et bougie). Thème : musique/theme-boutique.webm (morceau créé par Norah, Opus 96 kbit/s, -20 LUFS), téléchargé à la première écoute puis gardé hors ligne ; nouveau morceau = nouveau nom de fichier (MUS_SRC). La fin et le début se recouvrent 3 s (MUS_XF).
   Bouton 🎵 de la boutique, interrupteur et volume dans la Garde-robe et les Options, propres à l'appareil. Garde-robe : « Choisir ma musique » par tenue ; le fichier reste dans IndexedDB (base booster_sim_musique), jamais envoyé, absent des sauvegardes. Ne jamais mettre de morceau du commerce dans le dépôt, il est public. Service worker v88.
