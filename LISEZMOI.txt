@@ -87,7 +87,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 
 === v7 — Hub central : la Boutique du Lièvre ===
 - Nouvelle page d'accueil : un démon à tête de lièvre (sans nom pour l'instant) tient boutique. Bouton 🏠 pour y revenir depuis un jeu.
-- Portefeuille de pièces et timer de boosters offerts communs à tous les jeux. À la première ouverture, les pièces des jeux sont additionnées ; cartes, succès et stats ne bougent pas.
+- Portefeuille de pièces et timer de boosters offerts communs à tous les jeux. À la première ouverture, les pièces des anciennes sauvegardes sont additionnées ; une partie neuve démarre avec 1 200 pièces en tout (CFG_SHARED.startCoins) ; cartes, succès et stats ne bougent pas.
 - Displays achetés directement au démon, depuis chaque porte de jeu.
 - Tournoi local chaque samedi (simulé), un seul par semaine tous jeux confondus, MLP Kayou exclu : 300 pièces, 4 rondes, chances selon la force de la collection. Lots : boosters, cartes promo (si le jeu en a), pièces.
 - Jours d'événement (dates d'exemple : 10/10, 31/10, 25/12, 01/01) : booster reflet garanti à la 1re visite du jour.
@@ -258,5 +258,6 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 2026-12-22 : icônes de Norah à la place des émojis (images/icones.webp : 9 pour la boutique, 16 pour les jeux, 12 pour les cadenas, récompenses et missions). Le code écrit toujours des émojis ; ceux de ICO_CHAR (index.html et template.html) sont remplacés à l'affichage, partout, par la case correspondante. Un émoji absent de ICO_CHAR reste un émoji.
   Ajouter une icône : python3 gen_icones.py DOSSIER (planches de Norah), puis son nom dans ICO_NAMES (même ordre) et son émoji dans ICO_CHAR. Le booster n'a pas d'émoji à lui (🎴 = Weiss Schwarz) : écrire ${icoHtml('booster')}.
   Listes déroulantes, infobulles et boîtes de confirmation du navigateur n'acceptent pas d'image : les deux listes de jeux n'affichent plus que le nom. Service worker v82.
+- 2026-12-22 : pécule de départ : 1 200 pièces en tout pour une partie neuve (avant : 1 200 par jeu, soit 19 200). Les parties commencées avec les 16 jeux perdent une seule fois les 18 000 pièces en trop, sans descendre sous 1 200 (fixStart, HUB.startFix = montant retiré). Service worker v83.
 - 2026-12-22 : l'interface suit la tenue du croupier (bordeaux d'habitude, rouge et sapin à Noël, prune et or au Nouvel An, bleu nuit en Velvet Room), dans la boutique et dans les pages des jeux. C'est le thème « Assorti au croupier », celui par défaut ; l'ancien bleu reste disponible dans les Options sous « Selon la série », et un thème choisi garde la priorité dans les pages des jeux.
-  Nouvelle tenue : ajouter une ligne body:not([data-theme])[data-skin=<id>] (interface) et une ligne body[data-skin=<id>] avec les --h-* (boutique) dans index.html et template.html. Les couleurs de rareté ne changent pas ; la couverture des classeurs MLP et Kayou garde la couleur du jeu (--jeu). Service worker v83.
+  Nouvelle tenue : ajouter une ligne body:not([data-theme])[data-skin=<id>] (interface) et une ligne body[data-skin=<id>] avec les --h-* (boutique) dans index.html et template.html. Les couleurs de rareté ne changent pas ; la couverture des classeurs MLP et Kayou garde la couleur du jeu (--jeu). Service worker v84.
