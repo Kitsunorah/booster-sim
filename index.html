@@ -131,6 +131,8 @@ body:has(#sgn) .flash{z-index:120}
 @keyframes pop{30%{transform:scale(1.25) rotate(-2deg)}}
 .tag-top{color:var(--gold)}.tag-rr{color:var(--rr)}.tag-r{color:var(--r)}.tag-u{color:var(--u)}
 .favmark{position:absolute;right:3px;top:2px;z-index:6;color:var(--gold);font-size:15px;text-shadow:0 0 4px #000}
+/* face cachée : pas d'étoile, elle dirait quelle carte attend dessous ; elle arrive une fois la carte retournée */
+.card>.favmark{transition:opacity .2s .35s}.card:not(.flipped)>.favmark{opacity:0;transition:none}
 .cnt{position:absolute;left:3px;top:3px;background:#000c;border-radius:99px;font-size:10px;padding:0 6px;z-index:6;font-weight:700}
 .price{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#000e;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:11px;padding:1px 8px;z-index:7;white-space:nowrap;font-weight:700}
 .price.no{border-color:#555;color:#777}
