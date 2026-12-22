@@ -110,12 +110,12 @@ def pixel_head(path):
 
 def icons(path):
     logo = Image.open(path).convert("RGB")
-    for name, s in (("icon-192", 192), ("icon-512", 512), ("apple-touch-icon", 180)):
+    for name, s in (("croupier-192", 192), ("croupier-512", 512), ("apple-touch-icon", 180)):
         logo.resize((s, s), Image.LANCZOS).save(f"{HERE}/{name}.png", optimize=True)
     # icône « maskable » : Android rogne en rond, la tête doit tenir dans le cercle central (80 %)
     m = Image.new("RGB", (1024, 1024), logo.getpixel((0, 0)))
     m.paste(logo.resize((800, 800), Image.LANCZOS), (112, 112))
-    m.resize((512, 512), Image.LANCZOS).save(f"{HERE}/icon-maskable-512.png", optimize=True)
+    m.resize((512, 512), Image.LANCZOS).save(f"{HERE}/croupier-maskable-512.png", optimize=True)
     logo.resize((256, 256), Image.LANCZOS).save(f"{IMG}/logo.webp", quality=88, method=6)
 
 
