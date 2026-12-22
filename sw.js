@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v89';
+const V = 'booster-sim-v90';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
