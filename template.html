@@ -1039,8 +1039,11 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <label class="sw"><input type="checkbox" id="optBunny"><span><b>Commentaires du lièvre</b><br><span class="opt-sub">Le croupier réagit à chaque booster ouvert.</span></span></label>
       <div class="row hidden" id="rowBunnyBig" style="justify-content:flex-start;margin:0 0 8px"><span class="stats">Sur PC, il apparaît :</span>
         <select id="optBunnyBig" aria-label="Apparence du croupier pendant les tirages"><option value="1">En grand, avec ses expressions</option><option value="0">En petit, tête animée</option></select></div>
+      <div class="row" style="justify-content:flex-start;margin:0 0 4px"><span class="stats">Il bavarde quand tout est calme :</span>
+        <select id="optCause" aria-label="Fréquence des bavardages du croupier"><option value="1">Toutes les minutes</option><option value="2">Toutes les 2 minutes</option><option value="5">Toutes les 5 minutes</option><option value="10">Toutes les 10 minutes</option><option value="0">Jamais</option></select></div>
+      <div class="opt-sub" style="margin:0 0 8px">À la boutique et devant le tapis. Dans les jeux, il faut aussi « Commentaires du lièvre ».</div>
       <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne.</span></span></label>
-      <div class="opt-sub">Les commentaires du lièvre et la vibration valent pour tous les jeux, sur cet appareil. Les autres réglages ci-dessus, la vente automatique et les taux se choisissent jeu par jeu.</div>
+      <div class="opt-sub">Les commentaires et les bavardages du lièvre, et la vibration, valent pour tous les jeux, sur cet appareil. Les autres réglages ci-dessus, la vente automatique et les taux se choisissent jeu par jeu.</div>
     </div>
     <div class="panel"><h3>🎨 Confort et apparence</h3>
       <div class="row" style="justify-content:flex-start;margin-bottom:6px"><span class="stats">Vente automatique des doublons :</span>
@@ -1109,6 +1112,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
 </div>
+<script src="repliques.js"></script>
 <script>
 const DATA = /*DATA*/null;
 
@@ -2283,7 +2287,7 @@ const VOX_G=[[/^(eau|au|ô)/,'o'],[/^(ou|où|oû)/,'U'],[/^oi/,'a'],[/^(ai|ei|ê
 const voxOn=()=>lsGet('booster_sim_voix')!=='0';
 const voxVol=()=>{const v=lsGet('booster_sim_voix_vol');return v==null||v===''||isNaN(v)?VOX_VOL:Math.min(100,Math.max(0,+v))};
 const voxTone=()=>{const t=lsGet('booster_sim_voix_timbre');return Object.hasOwn(VOX_T,t||'')?t:'velours'};
-function voxScore(txt,mood,tone,ha){
+function voxScore(txt,mood,tone,ha,max=VOX_MAX){
   const M=VOX_M[mood]||VOX_M.charmant,R=M.r*VOX_T[tone].r,s=txt.toLowerCase(),at=new Float32Array(s.length+1),ev=[];
   let t=0,par=0,from=0;                                  // par : entre parenthèses c'est le narrateur, pas lui ; from : 1re syllabe de la phrase
   if(ha)for(let i=0;i<3;i++){ev.push({t,d:.1,v:'a',c:'h',st:3-i*2.5,g:.8});t+=.125}   // petit rire avant de parler
@@ -2324,7 +2328,7 @@ function voxScore(txt,mood,tone,ha){
     i++;
   }
   close('',false);
-  const k=Math.min(1,VOX_MAX/Math.max(t,.01));let z=-1;at[s.length]=t;
+  const k=Math.min(1,max/Math.max(t,.01));let z=-1;at[s.length]=t;
   for(let i=0;i<at.length;i++)at[i]*=k;
   return {at,T:t*k,M,tone,ev:ev.filter(e=>{e.t*=k;e.d*=k;if(e.t-z<.062)return false;z=e.t;return true})};
 }
@@ -2397,7 +2401,9 @@ function voxPlay(sc,wait=0){                             // renvoie la sortie, p
   const out=ac.createGain();out.gain.value=Math.pow(voxVol()/VOX_VOL,2);out.connect(ac.destination);voxRender(ac,out,sc,ac.currentTime+.02+wait);return out;
 }
 /* el : la bulle, déjà remplie. Renvoie la durée en millisecondes */
-function speak(el,mood){
+let voxAt=Date.now();                                    // dernière fois qu'il a dit quelque chose, même la voix coupée
+function speak(el,mood,max){
+  voxAt=Date.now();
   if(!voxOn()){voxHush();return 0}
   icons(el);
   const v={el,i:0,s:0,pics:[]},txt=voxBind(v),write=voxHl&&!matchMedia('(prefers-reduced-motion:reduce)').matches,p=voxNow;
@@ -2406,7 +2412,7 @@ function speak(el,mood){
   if(voxLast&&voxLast.el===el&&voxLast.txt===txt)return 0;                              // déjà dit : il ne se répète pas
   voxLast={el,txt};
   const ha=(mood==='arrogant'||mood==='calcul')&&Date.now()-voxHa>15000;
-  v.txt=txt;v.sc=voxScore(txt,mood,voxTone(),ha);voxNow=v;
+  v.txt=txt;v.sc=voxScore(txt,mood,voxTone(),ha,max);voxNow=v;
   if(write)voxHide(v);
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){}
   let tries=10,chk=0;
@@ -3136,7 +3142,7 @@ const BUNNY_PC=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fin
 const BUNNY_BIG=()=>BUNNY_PC.matches&&lsGet('booster_sim_bunny_big')!=='0';
 const BUNNY_ON=()=>lsGet('booster_sim_bunny')!=='0';
 let bunnyT=0;
-function bunny(txt,mood){
+function bunny(txt,mood,max){                            // max : secondes de voix, pour les répliques longues, qui restent aussi plus longtemps à l'écran
   if(!BUNNY_ON())return;
   let el=document.getElementById('bunny');
   const big=BUNNY_BIG();
@@ -3144,8 +3150,8 @@ function bunny(txt,mood){
   if(!el){el=document.createElement('div');el.id='bunny';el._big=big;el.innerHTML=big?'<div class="bb"></div><img alt="Le croupier" title="Cliquer pour le faire taire">':'<picture><source srcset="images/demon-pixel-fixe.webp" media="(prefers-reduced-motion:reduce)"><img src="images/demon-pixel.webp" alt="Le lièvre" title="Cliquer pour le faire taire"></picture><div class="bb"></div>';document.body.appendChild(el);el.querySelector('img').onclick=()=>{el.classList.remove('on');voxStop()};void el.offsetWidth}
   if(big){const l=skinMoods(),u=l[mood]||l.charmant,im=el.querySelector('img');if(im.getAttribute('src')!==u)im.src=u}
   el.querySelector('.bb').innerHTML=txt;el.className=(big?'big ':'')+'on m-'+(mood||'charmant');
-  const ms=speak(el.querySelector('.bb'),mood);
-  clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*55,ms+1800));
+  const ms=speak(el.querySelector('.bb'),mood,max);
+  clearTimeout(bunnyT);bunnyT=setTimeout(()=>el.classList.remove('on'),Math.max(4200,txt.length*(max?85:55),ms+1800));
 }
 function hushBunny(){eyeStop();voxHush();const b=$('bunny');if(b)b.classList.remove('on')}   // changement de page : il se tait
 const bPick=a=>a[Math.floor(Math.random()*a.length)];
@@ -4726,7 +4732,7 @@ let hubTick=null;
 function showHub(page){hushBunny();
   closeLB&&closeLB();hubSetPage(typeof page==='string'?page:'home');if(HUB.trial){HUB.trial=null;saveHub()}
   document.body.dataset.view='hub';document.title='La Boutique du Lièvre — Booster Sim';
-  crNew=true;crHold=null;renderHub();chime();
+  crNew=czNew=true;crHold=czKeep=null;renderHub();chime();
   clearInterval(hubTick);hubTick=setInterval(()=>{if(document.body.dataset.view==='hub')renderHubTimer();else clearInterval(hubTick)},1000);
   window.scrollTo(0,0);
 }
@@ -4745,7 +4751,7 @@ function renderHubTimer(){
   d.disabled=done;d.textContent=done?'Bonus du jour reçu':`Bonus du jour (+${GCFG(GAME_IDS[0]).daily} 🪙)`;
 }
 let sayMood;                                             // humeur de la réplique affichée
-function say(html,acts='',mood){sayMood=mood;setMood(mood);if((mood==='arrogant'||mood==='calcul')&&voxSeen($('hubBubble'))>0)laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`;speak($('hubBubble'),mood)}
+function say(html,acts='',mood,max){sayMood=mood;setMood(mood);if((mood==='arrogant'||mood==='calcul')&&voxSeen($('hubBubble'))>0)laugh();$('hubBubble').innerHTML=`<span class="who">Le démon lièvre</span>${html}${acts?`<div class="acts">${acts}</div>`:''}`;speak($('hubBubble'),mood,max)}
 /* ---------- échange de doublons avec le démon ---------- */
 const TRADES=[{from:['c','u'],to:'r',n:5},{from:['r'],to:'rr',n:5},{from:['rr'],to:'top',n:3}];
 const RAR_ABBR={'Common':'C','Uncommon':'U','Rare':'R','Super Rare':'SR','Legendary':'L','Epic':'E','Enchanted':'Ench','Iconic':'Ico','Promo ★':'PR★','Promo':'PR','Alt Rune':'Rune alt','Token':'Tok','Alt Art':'AA','Special Alt':'SA','Overnumber':'ON','Signature':'Sig','Ultimate':'Ult'};
@@ -5043,6 +5049,80 @@ function crChange(cost,quiet){                           // il se trompe en rend
   setTimeout(()=>toast(`Le croupier a mal compté ta monnaie (+${n} 🪙)`),700);
   if(!quiet&&(first||Math.random()<.25))setTimeout(()=>bunny(pickLine(CR_CHANGE),'arrogant'),900);
 }
+/* ---------- causette du croupier : répliques spontanées ----------
+   Contenu : CAUSE, dans repliques.js (chargé avant ce script ; absent, il se tait et le reste marche comme avant).
+   Il parle en arrivant à la boutique (CZ.hello), puis quand rien n'a été dit depuis czEvery() minutes ET que rien n'a été touché depuis CZ.calm : à la boutique, et dans les jeux sur l'onglet Ouverture quand le tapis est libre.
+   Après CZ.max répliques sans le moindre geste, il se tait jusqu'au prochain clic. Chaque réplique dite est retenue sur l'appareil (CZ_KEY) : elle ne revient pas tant qu'il en reste d'autres du même genre, et jamais avant CZ.gap autres. */
+const CZ={hello:.6,calm:20e3,max:12,gap:150,keep:60e3,vox:9},CZ_KEY='booster_sim_dites',CZ_M={c:'charmant',h:'heureux',s:'surpris',k:'calcul',a:'arrogant',t:'triste',g:'agace',d:'seducteur'};
+const czEvery=()=>{const v=lsGet('booster_sim_causette');return typeof CAUSE==='undefined'?0:v===null?2:+v||0};   // minutes ; 0 : jamais
+const czId=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+let czSaid=(lsGet(CZ_KEY)||'').split(' ').filter(Boolean),czNew=false,czKeep=null,czN=0,czAct=0,czMin='';
+function czDay(k,d){                                       // jours calculés de CAUSE.saisons
+  const y=d.getFullYear(),m=d.getMonth(),j=d.getDate(),last=j+7>31&&d.getDay()===0;
+  if(k==='ven13')return j===13&&d.getDay()===5;
+  if(k==='bissextile')return m===1&&j===29;
+  if(k==='ete')return m===2&&last;
+  if(k==='hiver')return m===9&&last;
+  if(k==='paques'){                                        // du vendredi saint au lundi (calcul grégorien de Butcher)
+    const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,q=Math.floor((a+11*h+22*l)/451),n=h+l-7*q+114;
+    const diff=Math.round((new Date(y,m,j)-new Date(y,Math.floor(n/31)-1,n%31+1))/864e5);return diff>=-2&&diff<=1}
+  return false;
+}
+const czLic=(g,ks)=>CAUSE.licences.filter(l=>l.g[g]&&ks.some(k=>l.g[g].test(k))).flatMap(l=>l.l);
+const czGame=g=>CAUSE.jeux[g==='kc'?'mlp':g]||[];
+function czPools(g){                                       // [poids, répliques] ; g : jeu à l'écran, vide à la boutique
+  const d=new Date(),h=d.getHours(),md=todayMD(),P=[],S=CAUSE.saisons.filter(s=>s.si?czDay(s.si,d):md>=s.du&&md<=s.au),day=s=>s.si||s.du===s.au;
+  P.push([g?.8:2,CAUSE.heures.filter(x=>x.h?h>=x.h[0]&&h<x.h[1]:x.j.includes(d.getDay())).flatMap(x=>x.l)]);
+  P.push([g?1.5:5,S.filter(day).flatMap(s=>s.l)],[g?.8:2,S.filter(s=>!day(s)).flatMap(s=>s.l).concat(seaActive().filter(s=>!HUB.excl[s.id]).flatMap(s=>CAUSE.evenements[s.id]||[]))]);
+  P.push([g?.6:1.5,CAUSE.general]);
+  if(g){P.push([5,czLic(g,[sel.value])],[czLic(g,[sel.value]).length?1.5:5,czGame(g)]);return P}
+  const ev=todayEvent(),og=GAME_IDS.filter(gameOpen),any=GAME_IDS[Math.floor(Math.random()*GAME_IDS.length)],q=og.length&&Math.random()<.85?bPick(og):any;
+  if(ev&&ev.g)P.push([5,ev.k&&czLic(ev.g,ev.k).length?czLic(ev.g,ev.k):czGame(ev.g)]);   // jour d'anniversaire : la série fêtée d'abord
+  const mine=czLic(q,openSetsOf(q)),all=czLic(q,Object.keys(GAMES[q].SETS));
+  P.push([all.length?5:0,mine.length&&Math.random()<.7?mine:all],[all.length?1:6,czGame(q)]);
+  const sk=skinNow();P.push([.8,CAUSE.tenues[sk?sk.id:'base']||[]]);
+  P.push([1,Object.keys(CAUSE.visiteurs).filter(id=>(HUB.hab||{})[id]||(HUB.vis&&HUB.vis.n||{})[id]).flatMap(id=>CAUSE.visiteurs[id])]);
+  return P;
+}
+function czTell(l){                                        // retient la réplique et la prépare
+  const id=czId(l);czSaid=czSaid.filter(x=>x!==id);czSaid.push(id);lsSet(CZ_KEY,czSaid.join(' '));
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),y=d.getFullYear();
+  const V={heure:`${d.getHours()} h ${p(d.getMinutes())}`,jour:d.toLocaleDateString('fr-FR',{weekday:'long'}),an:y,an1:y+1,noel:daysUntil('12-25')};
+  return [l.slice(l.indexOf(':')+1).replace(/\{(\w+)\}/g,(m,k)=>k in V?V[k]:m),CZ_M[l[0]]||'charmant'];
+}
+function czPick(g){
+  const L=czPools(g),P=L.map(([w,l])=>{
+    const n=l.map(x=>[x,czSaid.indexOf(czId(x))]),f=n.filter(x=>x[1]<0);
+    return [w,(f.length?f:n.filter(x=>czSaid.length-x[1]>CZ.gap)).map(x=>x[0])]}).filter(x=>x[0]&&x[1].length);
+  let r=Math.random()*P.reduce((s,x)=>s+x[0],0);for(const x of P)if((r-=x[0])<=0)return czTell(bPick(x[1]));
+  if(P.length)return czTell(bPick(P[0][1]));
+  const old=L.filter(x=>x[0]).flatMap(x=>x[1]).sort((a,b)=>czSaid.indexOf(czId(a))-czSaid.indexOf(czId(b)))[0];   // tout est récent : la plus ancienne
+  return old?czTell(old):null;
+}
+function czHello(){                                        // à l'arrivée, parfois à la place du bonjour ; gardée un moment, même si la page se redessine
+  if(czKeep&&Date.now()<czKeep.t)return czKeep.x;
+  const go=czNew&&czEvery()&&Math.random()<CZ.hello;czNew=false;czKeep=null;if(!go)return null;
+  const x=czPick('');if(x)czKeep={x,t:Date.now()+CZ.keep};return x;
+}
+function czFree(){                                         // en jeu : onglet Ouverture, rien par-dessus, aucune carte à retourner
+  if(!BUNNY_ON()||curTab!=='open'||stage.querySelector('#cards>.card:not(.flipped),#cards>[data-busy]'))return false;
+  const b=$('bunny'),t=document.elementFromPoint(innerWidth/2,innerHeight/2);
+  return !(b&&b.classList.contains('on'))&&(!t||t===document.body||t===document.documentElement||!!t.closest('main,header'));
+}
+setInterval(()=>{
+  const ev=czEvery(),now=Date.now();
+  if(!ev||!HUB||!HUB.pact||document.hidden||!document.hasFocus())return;
+  if(lazeAct>czAct){czAct=lazeAct;czN=0}
+  if(voxNow||now<petSulk||now-petAt<PET_CALM)return;
+  const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),spec=CAUSE.minutes[hm]&&czMin!==hm&&now-voxAt>8e3&&now-lazeAct>3e3;
+  if(!spec&&(now-lazeAct<CZ.calm||now-voxAt<ev*6e4||czN>=CZ.max))return;
+  const hub=document.body.dataset.view==='hub';
+  if(hub?!/^(home|back)$/.test(hubPage)||voxSeen($('hubBubble'))<1:!czFree())return;
+  if(spec)czMin=hm;else czN++;
+  const x=spec?czTell(bPick(CAUSE.minutes[hm])):czN===CZ.max?czTell(bPick(CAUSE.seul)):czPick(hub?'':G.id);if(!x)return;
+  if(hub){czKeep={x,t:now+CZ.keep};say(x[0],'',x[1],CZ.vox)}else bunny(x[0],x[1],CZ.vox);
+},1000);
+$('optCause').value=String(czEvery());$('optCause').onchange=e=>lsSet('booster_sim_causette',e.target.value);
 /* ---------- partie du jour contre le croupier : plus haut ou plus bas ----------
    Un paquet de 52 cartes, l'as est la plus forte. Cinq cartes à deviner ; après chaque bonne réponse, on encaisse ou on continue.
    Égalité : personne ne perd, la carte est remplacée. Aucune mise : une erreur fait perdre le pot, pas les pièces déjà gagnées.
@@ -5403,7 +5483,7 @@ function renderHub(){
   else if(sat&&tvReady())say(pickLine(DLINES.sat),'','charmant');
   else if(!Object.keys(lockState().games).length)say('Un seul jeu pour commencer, mon âme. Choisis bien : les autres portes s\'ouvrent avec des clefs… ou beaucoup de pièces.','','arrogant');
   else if(HUB.coins<100&&!HUB.timer.charges)say(crBroke(),'','triste');
-  else{const x=crHello();say(x[0],'',x[1])}
+  else{const z=czHello(),x=z||crHello();say(x[0],'',x[1],z?CZ.vox:undefined)}
   /* événements (accueil) ; échange, mystère et tournoi vont dans l'arrière-boutique */
   const box=[],back=[],miss=[];
   if(ev&&!HUB.gifts[td]&&GAME_IDS.some(gameOpen)){

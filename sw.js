@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : pages, cards/, packs/, images/, icônes (même origine),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v100';
+const V = 'booster-sim-v101';
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
@@ -12,7 +12,7 @@ const NET_TIMEOUT = 2500;   // PC éteint ou injoignable : on bascule vite sur l
 const withTimeout = (p, ms) => new Promise((ok, ko) => { const t = setTimeout(() => ko(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); ko(e); }); });
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'croupier-192.png', 'images/icones.webp'].map(f => new Request(f, { cache: 'reload' })))   /* reload : jamais une vieille copie du cache HTTP */
+  e.waitUntil(caches.open(V).then(c => c.addAll(['./', 'index.html', 'repliques.js', 'manifest.webmanifest', 'croupier-192.png', 'images/icones.webp'].map(f => new Request(f, { cache: 'reload' })))   /* reload : jamais une vieille copie du cache HTTP */
     .catch(() => {})));
 });
 self.addEventListener('activate', e => {
