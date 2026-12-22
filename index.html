@@ -1678,11 +1678,21 @@ function loadHub(){
     HUB={v:1,coins:old.length?old.reduce((a,s)=>a+(+s.coins||0),0):CFG_SHARED.startCoins,
       timer:{charges:Math.max(0,...sv.map(s=>(s.timer&&+s.timer.charges)||0)),lastRechargeAt:Date.now()},
       lastDaily:sv.some(s=>s.lastDaily===td)?td:'',dailyN:Math.max(0,...sv.map(s=>+s.dailyN||0)),
-      pact:false,prizes:[],tourn:{},gifts:{},merged:Date.now()};
+      pact:false,prizes:[],tourn:{},gifts:{},merged:Date.now(),startFix:0};
     saveHub();
   }
+  fixStart();
   hubDefaults();
   if(!HUB.timer||typeof HUB.timer!=='object')HUB.timer={charges:0,lastRechargeAt:Date.now()};
+}
+/* parties commencées avec 16 jeux et 16 pécules (du 21 au 22/12/2026) : les 15 pécules en trop sont retirés une seule fois (Norah).
+   HUB.startFix = montant retiré ; le remettre dans HUB.coins suffit pour annuler. */
+const START16=Date.UTC(2026,11,21,1,35);
+function fixStart(){
+  if(HUB.startFix!==undefined)return;
+  const n=(HUB.merged||0)>=START16?Math.max(0,Math.min(15*CFG_SHARED.startCoins,HUB.coins-CFG_SHARED.startCoins)):0;
+  HUB.startFix=n;HUB.coins-=n;saveHub();
+  if(n)setTimeout(()=>toast(`Erreur de caisse corrigée : -${n.toLocaleString('fr-FR')} 🪙 versés en trop au départ`),1500);
 }
 function promoDedup(){   // promos en double (même image) fusionnées : les exemplaires déjà gagnés passent sur la carte gardée
   GAME_IDS.forEach(g=>{const d=DATA.games&&DATA.games[g]&&DATA.games[g].sets&&DATA.games[g].sets.PR&&DATA.games[g].sets.PR.dup,sv=SAVES[g];if(!d||!sv)return;let ch=0;
