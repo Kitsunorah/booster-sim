@@ -33,7 +33,7 @@ MLP KAYOU 🌈 (cartes à collectionner)
 - Rainbow 002A : les SSR (15) et UR (19) ne sont dans aucune recette : elles s'achètent en boutique.
 - Cartes en paysage : détectées automatiquement au chargement de l'image (et mémorisées).
 - Les images viennent de data.mlpmerch.com (Blogger/Google) : il faut du réseau la première fois.
-- Mettre à jour les cartes : python3 fetch_kayou.py (4 requêtes) puis python3 inject_data.py kc.
+- Mettre à jour les cartes : python3 fetch_kayou.py [CLÉ] puis python3 inject_data.py kc.
 - Les cartes communes à plusieurs produits (ex. les R/SR Moon présentes dans Fun Moments et Rainbow) comptent comme une seule carte.
 
 
@@ -306,3 +306,6 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Coque visible en vitrine et en gros plan, pastille de note dans le classeur et la collection. Deux succès de la boutique. Une carte affichée en grand peut maintenant défiler sur téléphone (des boutons sortaient de l'écran).
 - 2026-12-22 : quatre tenues à gagner (images de Norah), chacune avec ses 8 expressions, son décor PC et téléphone à toute heure, son tapis et ses couleurs : Lapin blanc (collection lc_wonderland), Pilier de la Glycine (ua_piliers), Hôte du Grand Galop Gala (kc_princess), Exorciste infiltré (ua_jjk). Déclarées dans SKINS ; répliques dans repliques.js (tenues) et PET_STEPS.
   gen_mascotte.py reconnaît seul les manches colorées. gen_lumiere.py garde maintenant le paysage détaillé derrière les vitraux (SCENES), efface les feux d'artifice en journée (FEUX), et gère les plombs dorés (DORES) et les pièces claires (CLAIR). Service worker v108.
+- 2026-12-22 : veille MLP du lundi en intégration automatique (demande de Norah), pour le jeu de cartes et pour MLP Kayou.
+  python3 veille_mlp.py compare data.mlpmerch.com et MLP-DB au simulateur (mlp_series.json = séries déjà vues) ; set = ajouter un booster TCG, db = ajouter les promos et les textes de jeu, --noter = mémoriser. Série Kayou : SERIES de fetch_kayou.py, python3 fetch_kayou.py CLÉ, kc_recipes.json, inject_data.py kc, gen_kc_art_packs.py CLÉ, inject_data.py packart.
+  Corrigé : BP04 Hearth's Warming Eve sortait les GR de BP02 et BP03 (codes erronés sur la source). Ses 12 vraies GR sont ajoutées (BP04-GR01 à 12, code imprimé sur les cartes) et les ※GR portent leur code ※BP04-GR07 à 12 ; les cartes déjà gagnées suivent. Recettes BP03 et BP04 toujours supposées (celle de BP01). Service worker v109.

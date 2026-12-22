@@ -41,6 +41,7 @@ elif cmd=='game':
     for g in sys.argv[2:]:data['games'][g]=json.load(open(os.path.join(here,'games',g+'.json'),encoding='utf-8'));print('jeu',g,len(data['games'][g]['sets']),'sets')
 elif cmd=='kc':
     raw,sets=(json.load(open(os.path.join(here,f),encoding='utf-8')) for f in ('kayou_cards.json','kc_recipes.json'));out={}
+    connues=set(re.findall(r"'([^']+)'",re.search(r"const KC_RARITIES=.*?const O=\[(.*?)\]",d,re.S)[1]))
     for key,r in ((k,r) for k,r in sets.items() if not k.startswith('_')):
         cards=raw[r['source']]['cards'];have={}
         for c in cards:have[c['rar']]=have.get(c['rar'],0)+1
@@ -48,6 +49,8 @@ elif cmd=='kc':
         assert all(len(t['slots'])==r['packSize'] for t in r['types']),key+' : un type de pack n\'a pas le bon nombre de cartes'
         used={x for t in r['types'] for o in t['slots'] for x in o}
         assert not used-set(have),f'{key} : raretés absentes des cartes {used-set(have)}'
+        inconnues=set(have)-connues
+        if inconnues:print(f'KC {key} : ATTENTION, raretés à déclarer dans KC_RARITIES (template.html) : {inconnues}')
         back=next((c['back'] for c in cards if c['rar']=='R' and c['back']),None)
         out[key]={'name':r['name'],'short':r['short'],'colors':r['colors'],'boxPacks':r['boxPacks'],'packSize':r['packSize'],'types':r['types'],
                   'off':{x:n for x,n in have.items() if r.get('alias',{}).get(x,x) not in used},'est':r.get('est',0),'weights':r.get('weights',{}),'alias':r.get('alias',{}),

@@ -1635,7 +1635,7 @@ if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
       }else{
         // pas d'illustration officielle : on utilise la carte la plus rare du set
         const best=set.ids.map(i=>CARD[i]).filter(c=>!c.land).sort((a,b)=>TIERS.indexOf(b.t)-TIERS.indexOf(a.t))[0];
-        stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art" ${best?`style="background-image:url('cards/${fn(best.id)}.webp')"`:''}></div><div class="txt"><small>MY LITTLE PONY CARD GAME</small><strong>${esc(pk.name)}</strong><small>BOOSTER ${esc(k)} · ${pk.slots.length} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir${pk.assumed?' — taux estimés (recette de BP01)':''}</div>`;
+        stage.innerHTML=`<div class="pack" id="pack" style="--pc1:${cols[0]};--pc2:${cols[1]}"><div class="art" ${best?`style="background-image:url('${GAMES.mlp.imgs(best)[0]}')"`:''}></div><div class="txt"><small>MY LITTLE PONY CARD GAME</small><strong>${esc(pk.name)}</strong><small>BOOSTER ${esc(k)} · ${pk.slots.length} CARTES</small></div></div><div class="hint">Clique sur le booster pour l'ouvrir${pk.assumed?' — taux estimés (recette de BP01)':''}</div>`;
       }
     },
     renderRates(k){
@@ -1962,7 +1962,16 @@ function promoDedup(){   // promos en double (même image) fusionnées : les exe
       if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g===g&&e.id===o)e.id=n});grMove(g,o,n)});
     if(ch)persist(g)});
 }
-function hubDefaults(){promoDedup();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=(HUB.prizes||[]).filter(p=>!/perdus au rechargement/.test(p.label||''));HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
+function bp04Codes(){   // 22/12/2026 : six ※GR de BP04 portaient le code des GR ordinaires (erreur de la source) ; les exemplaires déjà gagnés suivent leur vrai code, une seule fois
+  const sv=SAVES.mlp;if(!sv||sv.bp04)return;
+  for(let i=7;i<=12;i++){const o='BP04-GR'+String(i).padStart(2,'0'),n='※'+o;
+    [sv.col,sv.ownedVariants,sv.fav].forEach(m=>{if(m&&m[o]!==undefined){m[n]=m[o];delete m[o]}});
+    (sv.chases||[]).forEach(x=>{if(x.id===o)x.id=n});
+    if(HUB&&Array.isArray(HUB.vit))HUB.vit.forEach(e=>{if(e.g==='mlp'&&e.id===o)e.id=n});
+    grMove('mlp',o,n)}
+  sv.bp04=1;persist('mlp');
+}
+function hubDefaults(){promoDedup();bp04Codes();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=(HUB.prizes||[]).filter(p=>!/perdus au rechargement/.test(p.label||''));HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
 /* ---------- contrat de l'âme : jauge commune à tous les jeux (boosters ouverts), paliers + cadeaux du démon ---------- */
 const SOUL_TIERS=[
  {n:5,coins:100,line:"Cinq petits boosters. Tu as signé si vite que je n'ai même pas eu le temps de lire les petites lignes à ta place."},
