@@ -54,10 +54,9 @@ NOUVEAUTÉS (v4)
 NOUVEAUTÉS (v5) — visuels de boosters
 - MLP (jeu de cartes) : vraies photos des sachets BP02 Discord!!!, BP03 Nightmare Night et BP04 Hearth's Warming Eve
   (packs/BP0x-a2.webp, redressées depuis les photos officielles Kayou/Asmodee, même silhouette que BP01).
-- Weiss Schwarz : il n'existe pas de photo officielle des sachets anglais. Chaque set a un sachet « improvisé »
-  (packs/ws/<set>.webp) fait à partir de l'image officielle de la boîte (en.ws-tcg.com) et de 3 cartes du set.
-  157 sets sur 159 (les deux sets de cartes PR gardent l'ancien visuel).
-- MLP Kayou : même principe avec les photos des boîtes (data.mlpmerch.com) et 3 belles cartes (packs/kc/<set>.webp).
+- Weiss Schwarz : il n'existe pas de photo officielle des sachets anglais. Sachets recomposés (packs/ws/<set>.webp) :
+  voir l'entrée du 2026-12-22 en fin de fichier.
+- MLP Kayou : sachets improvisés avec les photos des boîtes (data.mlpmerch.com) et 3 belles cartes (packs/kc/<set>.webp).
 - Pour remplacer un visuel par une vraie photo : mets un webp de même nom dans packs/ws/ ou packs/kc/.
   Pour un nouveau set : python3 gen_pack.py image_du_set.png packs/ws/CODE.webp "WEISS SCHWARZ" "Nom" "BOOSTER PACK" carte1 carte2 carte3
   puis relance inject_data.py packart (il liste automatiquement les visuels présents).
@@ -293,3 +292,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Hors ligne (sw.js) : les images de cards/, packs/ et images/ ont leur propre cache (booster-sim-fichiers), gardé d'une version à l'autre ; avant, chaque mise en ligne effaçait tout, préchargement compris. Chaque image est revérifiée une fois par version. Une page d'erreur du serveur n'est plus jamais gardée.
   Corrigé : tirage des Premium et Extra Boosters Weiss Schwarz (mélange inégal, les premières cartes de la liste sortaient jusqu'à 2,5 fois trop souvent) ; prix d'une display affiché dans la boutique (il ne tenait pas compte de la taille du box de chaque set) ; statistiques « attendu » après un changement de taux ; message si la partie ne peut plus s'enregistrer (stockage plein).
   Retirés : build.py (il aurait remis d'anciennes recettes Kayou et perdu les sets ajoutés depuis), pwa/ et gen_promo.py. kc_recipes.json contient maintenant les vraies recettes en ligne. Service worker v102.
+- 2026-12-22 : 167 sachets Weiss Schwarz refaits sur le modèle de Persona 30th (plus de « boîte + 3 cartes »). Tout est décrit dans ws_sachets.json, généré par gen_ws_art_packs.py.
+  Une grande photo de boîte existe sur le site officiel pour une bonne quarantaine de sets : illustration du fronton (mode display) ou de la face avant (mode face) remise à plat. Boîtes japonaises pour KNK_W86 et TSK_S82, bannières officielles pour HOL_WE44 et LNJ_WE39.
+  Les autres sets : visuel clé, affiche ou couverture de la licence pris sur son wiki (modes cover et affiche). CHOIX D'ILLUSTRATION SUPPOSÉ pour ceux-là : ce n'est pas le vrai sachet.
+  Nouveau set : ajouter sa ligne dans ws_sachets.json puis python3 gen_ws_art_packs.py CLÉ et python3 inject_data.py packart (ajouter aussi sa hauteur de cadrage dans DSP_YS, pour le fronton de la display ; grandes boîtes : fichiers BP-box_*.png et ID-box_*.png des fiches de en.ws-tcg.com/products/). gen_ws_packs.py ne sert plus que de secours, faute d'image. Service worker v103.
