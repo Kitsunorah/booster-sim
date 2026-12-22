@@ -1604,7 +1604,7 @@ function pools(k){
    ===================================================================== */
 let revealNextFn=null;                // balayage tactile : retourne la carte suivante
 let G=null,S=null,C=null;            // série courante, sa sauvegarde, sa config
-const SAVES={};
+const SAVES={},FRESH={};                // FRESH : jeux sans aucune sauvegarde au chargement (partie neuve)
 const DEFAULTS=id=>{const c=GCFG(id);return {
   version:3,
   col:{},ownedVariants:{},
@@ -1657,6 +1657,7 @@ function loadSave(id){
       return migrated;
     }catch(e){}
   }
+  FRESH[id]=1;
   const fresh=DEFAULTS(id);lsSet(g.storageKey,JSON.stringify(fresh));
   return fresh;
 }
@@ -1671,9 +1672,10 @@ let HUB=null;
 const saveHub=()=>{if(HUB)lsSet(HUB_KEY,JSON.stringify(HUB))};
 function loadHub(){
   try{HUB=JSON.parse(lsGet(HUB_KEY)||'null')}catch(e){HUB=null}
-  if(!HUB||typeof HUB.coins!=='number'){                 // première fois : on réunit les trois portefeuilles
+  if(!HUB||typeof HUB.coins!=='number'){                 // première fois : on réunit les anciens portefeuilles, sans compter le pécule de départ des jeux jamais lancés
     const sv=GAME_IDS.map(id=>SAVES[id]),d0=new Date(),td=d0.getFullYear()+'-'+(d0.getMonth()+1)+'-'+d0.getDate();
-    HUB={v:1,coins:sv.reduce((a,s)=>a+(+s.coins||0),0),
+    const old=GAME_IDS.filter(id=>!FRESH[id]).map(id=>SAVES[id]);
+    HUB={v:1,coins:old.length?old.reduce((a,s)=>a+(+s.coins||0),0):CFG_SHARED.startCoins,
       timer:{charges:Math.max(0,...sv.map(s=>(s.timer&&+s.timer.charges)||0)),lastRechargeAt:Date.now()},
       lastDaily:sv.some(s=>s.lastDaily===td)?td:'',dailyN:Math.max(0,...sv.map(s=>+s.dailyN||0)),
       pact:false,prizes:[],tourn:{},gifts:{},merged:Date.now()};
