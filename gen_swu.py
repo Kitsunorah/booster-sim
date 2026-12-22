@@ -47,7 +47,7 @@ def rar(c, era):
 
 
 out = {"meta": {"icon": "🌌", "short": "Star Wars Unlimited", "h1": "Star Wars: Unlimited — Booster Sim", "packLabel": "STAR WARS UNLIMITED",
-                "back": "STAR WARS UNLIMITED", "backImg": "images/swu-back.webp", "hasLocalImg": False,
+                "back": "STAR WARS UNLIMITED", "backImg": "images/swu-back.webp",
                 "footer": "Cartes : API swu-db.com, images swudb.com · Taux officiels FFG (Légendaire 1/8, Hyperspace 2/3, Hyperspace R/L 1/15, Showcase 1/288 ; Prestige 1/18 depuis A Lawless Time) ; répartition par slot ESTIMÉE · Star Wars © Lucasfilm, Star Wars: Unlimited © Fantasy Flight Games · Simulateur non officiel de fan, usage personnel",
                 "charExclude": ["Base", "Hyperspace Base"]},
        "rarities": {

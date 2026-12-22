@@ -928,23 +928,22 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <label class="sw"><input type="checkbox" id="optEcon"><span><b>Mode économie</b><br><span class="opt-sub" id="econInfo"></span></span></label>
       <label class="sw hidden" id="lblCase"><input type="checkbox" id="optCase"><span><b>Caisse / box scellé</b><br><span class="opt-sub" id="caseInfo"></span></span></label>
       <label class="sw"><input type="checkbox" id="optPity"><span><b>Compteur de malchance</b><br><span class="opt-sub" id="pityInfo"></span></span></label>
-      <label class="sw" id="lblLocal"><input type="checkbox" id="optLocal"><span><b>Images locales</b><br><span class="opt-sub">Charge les images depuis le dossier <code>images/</code> (voir <code>download_images.py</code>) ; retombe sur le site officiel si une image manque.</span></span></label>
       <label class="sw"><input type="checkbox" id="optBunny"><span><b>Commentaires du lièvre</b><br><span class="opt-sub">Le croupier réagit à chaque booster ouvert.</span></span></label>
       <div class="row hidden" id="rowBunnyBig" style="justify-content:flex-start;margin:0 0 8px"><span class="stats">Sur PC, il apparaît :</span>
         <select id="optBunnyBig" aria-label="Apparence du croupier pendant les tirages"><option value="1">En grand, avec ses expressions</option><option value="0">En petit, tête animée</option></select></div>
-      <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne (appareil, pas série).</span></span></label>
-      <div class="opt-sub">Ces réglages sont propres à la série affichée (🎴, 🦄 et 🌈 ont chacune leurs pièces, leur timer et leurs succès).</div>
+      <label class="sw" id="lblHaptic"><input type="checkbox" id="optHaptic"><span><b>Vibration</b><br><span class="opt-sub" id="hapticInfo">Petite vibration quand une belle carte ou un reflet se retourne.</span></span></label>
+      <div class="opt-sub">Les commentaires du lièvre et la vibration valent pour tous les jeux, sur cet appareil. Les autres réglages ci-dessus, la vente automatique et les taux se choisissent jeu par jeu.</div>
     </div>
     <div class="panel"><h3>🎨 Confort et apparence</h3>
       <div class="row" style="justify-content:flex-start;margin-bottom:6px"><span class="stats">Vente automatique des doublons :</span>
         <select id="autoSell"><option value="0">Désactivée</option><option value="1">Garder 1 exemplaire</option><option value="2">Garder 2 exemplaires</option><option value="3">Garder 3 exemplaires</option><option value="4">Garder 4 exemplaires</option></select></div>
       <div class="opt-sub" id="autoSellInfo" style="margin-bottom:12px"></div>
       <div class="row" style="justify-content:flex-start;margin-bottom:12px"><span class="stats">Thème :</span>
-        <select id="themeSel"><option value="auto">Assorti au croupier</option><option value="serie">Selon la série</option><option value="amoled">Noir pur</option><option value="ocean">Océan</option><option value="foret">Forêt</option><option value="rose">Rose</option></select>
+        <select id="themeSel"><option value="auto">Assorti au croupier</option><option value="serie">Selon le jeu</option><option value="amoled">Noir pur</option><option value="ocean">Océan</option><option value="foret">Forêt</option><option value="rose">Rose</option></select>
         <span class="stats">Dos des cartes :</span>
-        <select id="backSel"><option value="auto">Selon la série</option><option value="stars">Étoiles</option><option value="waves">Vagues</option><option value="check">Damier</option><option value="gold">Doré</option></select></div>
-      <div class="row" style="justify-content:flex-start"><button id="btnPre1">⬇ Précharger les images de ce set</button><button id="btnPreAll">⬇ Précharger toute la série</button></div>
-      <div class="opt-sub" id="preInfo" style="margin-top:8px">Seules les images de ton dossier (<code>cards/</code>, <code>images/</code>) restent disponibles sans réseau. Les images en ligne sont seulement chargées dans le cache du navigateur, sans garantie hors ligne.</div>
+        <select id="backSel"><option value="auto">Selon le jeu</option><option value="stars">Étoiles</option><option value="waves">Vagues</option><option value="check">Damier</option><option value="gold">Doré</option></select></div>
+      <div class="row" style="justify-content:flex-start"><button id="btnPre1">⬇ Précharger les images de ce set</button><button id="btnPreAll">⬇ Précharger tout le jeu</button></div>
+      <div class="opt-sub" id="preInfo" style="margin-top:8px">Les images déjà vues ou préchargées restent disponibles sans réseau, dans la limite d'environ 1 500 images de cartes en ligne (les plus anciennes laissent la place aux nouvelles).</div>
       <div class="opt-sub" style="margin-top:6px">Le thème et les dos de cartes sont propres à cet appareil.</div>
     </div>
     <div class="panel" id="ratePanel"><h3>🎚 Taux des belles cartes</h3>
@@ -952,19 +951,19 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <div class="row" style="justify-content:flex-start;margin:10px 0"><span class="stats">Chance globale :</span>
         <select id="luckSel"><option value="0.25">Plus rare (×0,25)</option><option value="1">Normal (×1)</option><option value="2">Généreux (×2)</option><option value="5">Dopamine (×5)</option></select></div>
       <div id="rateAdv" class="hidden">
-        <div class="opt-sub" style="margin:12px 0 6px"><b>Réglage fin par rareté</b> (série 🌈, raretés des slots à choix). Les curseurs vont de ×0,01 à ×10 et s'ajoutent à la chance globale.</div>
+        <div class="opt-sub" style="margin:12px 0 6px"><b>Réglage fin par rareté</b> (raretés des emplacements à choix du set). Les curseurs vont de ×0,01 à ×10 et s'ajoutent à la chance globale.</div>
         <div class="row" style="justify-content:flex-start"><select id="rateSet"></select><button id="rateReset">↺ Remettre ce set par défaut</button></div>
         <div id="rateRows"></div>
       </div>
     </div>
-    <div class="panel"><h3>📱 Téléphone</h3><div class="opt-sub" id="pwaInfo"></div><div class="opt-sub" id="imgDiag" style="margin-top:6px"></div>
+    <div class="panel"><h3>📱 Téléphone</h3><div class="opt-sub" id="pwaInfo"></div>
       <div class="opt-sub" style="margin-top:6px">Sur l'écran d'ouverture, balaie à gauche ou à droite pour retourner la carte suivante.</div></div>
     <div class="panel"><h3>Sauvegarde</h3>
       <div class="row" style="justify-content:flex-start">
         <button id="btnExp">💾 Exporter ma collection</button>
         <button id="btnImp">📂 Importer une sauvegarde</button>
         <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
-        <button id="btnReset" style="margin-left:20px">Réinitialiser cette série</button>
+        <button id="btnReset" style="margin-left:20px">Réinitialiser ce jeu</button>
       </div>
       <div class="row" style="justify-content:flex-start;margin-top:10px">
         <button id="btnCodeOut">📋 Copier un code de sauvegarde</button>
@@ -979,7 +978,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
           <button id="codeClose">Fermer</button>
         </div>
       </div>
-      <div class="opt-sub" style="margin-top:8px">L'export contient les trois séries ; l'import accepte aussi les anciens fichiers d'une seule série. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
+      <div class="opt-sub" style="margin-top:8px">L'export contient tous les jeux, avec les pièces, les clefs et la boutique ; l'import accepte aussi les anciens fichiers d'un seul jeu. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
     </div>
   </section>
 </main>
@@ -1005,7 +1004,6 @@ const CFG_SHARED = {
   godPackChance: 0.0005,
   timerMaxCharges: 10,
   timerIntervalMs: 300_000,       // 1 charge de booster gratuit toutes les 5 min (réserve de 10, demandé par Norah)
-  boxCharges: 5,                  // charges consommées par un lot (box) en mode gratuit (plafonné au stock max)
   variantUnlocksBase: true,       // posséder une variante compte aussi comme posséder la carte
   otherCardsVariantScale: 0.10,   // chance de variante des cartes autres que la meilleure du pack (1 = autant que la meilleure)
   shinyScale: 1,                  // chance de variante de chaque carte dans un « booster scintillant »
@@ -1182,14 +1180,13 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
     SETS[k]={k,name:D[k].n,n:`${D[k].n} (${k})`,ids,openable:true,x:D[k].x?1:0};
   });
   const remote=c=>{const im=c.raw[3];return !im?'':(im.startsWith('http')?im:IMG_BASE+im)};
-  const localU=c=>{const u=remote(c);return 'images/'+(u.includes('cardimages/')?u.split('cardimages/').pop():u.split('/').pop()).split('/').join('_')};
   const PCOL={Y:['#f2c230','#b9770e'],G:['#3fbf6a','#1b6b3a'],R:['#e5484d','#7f1727'],B:['#4a8dff','#23358f']};
   const cfg=GCFG('ws');
   const packSize=k=>SETS[k].x?cfg.exSize:(cfg.slots.c+cfg.slots.u+cfg.slots.r+cfg.slots.cl+cfg.slots.rnd);
   GAMES.ws={
     id:'ws',icon:'🎴',short:'Weiss Schwarz',h1:'WS Booster Sim',title:'Booster Sim — Weiss Schwarz',
     storageKey:'ws_sim_v2',legacy:['wsSim'],setStoreKey:'wsSimSet',
-    SETS,CARD,setKeys:keys,cfg,hasLocalImg:true,
+    SETS,CARD,setKeys:keys,cfg,
     footer:'Données : CCondeluci/WeissSchwarz-ENG-DB · Simulateur non officiel, probabilités approximatives · Images © Bushiroad',
     tierLabels:{c:'C',u:'U',r:'R',rr:'RR',top:'RR+/SP…'},tierOfR:tierWS,
     multiNoun:n=>`une display (${n} packs)`,boxTitle:n=>`Bilan de la display (${n} packs)`,
@@ -1204,7 +1201,7 @@ if(DATA&&DATA.ws&&Object.keys(DATA.ws).length){
     rarLabel:c=>esc(c.r),
     capExtra:()=>'',
     backHtml:()=>'<div class="face back"><img alt="" src="images/ws-back.webp"></div>',
-    imgs(c){const rem=remote(c);if(!rem)return[];return S.localImg?[localU(c),rem]:[rem]},
+    imgs(c){const rem=remote(c);if(!rem)return[];return[rem]},
     packSize,
     /* tirage d'un pack standard : renvoie [{card, bonus}] trié du moins rare au plus rare */
     draw(k,wantBonus){
@@ -1339,7 +1336,7 @@ if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
   GAMES.mlp={
     id:'mlp',icon:'🦄',short:'My Little Pony',h1:'MLP Booster Sim',title:'Booster Sim — My Little Pony',
     storageKey:'mlp_sim_v1',legacy:['mlpSim'],setStoreKey:'mlpSimSet',
-    SETS,CARD,setKeys:Object.keys(SETS),cfg,hasLocalImg:true,groups:true,
+    SETS,CARD,setKeys:Object.keys(SETS),cfg,groups:true,
     caseSize:640,slotPool,optW,                      // caisse scellée : 640 boosters (taille du tableau de taux)
     footer:'Données et images : oleg4016/MLP-DB · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
     tierLabels:{c:'C',u:'U/SPR/ER',r:'SR',rr:'GR/CR/RR/※GR/※ER',top:'※SPR/※CR/※RR'},tierOfR:tierMLP,
@@ -1360,9 +1357,9 @@ if(DATA&&DATA.mlp&&DATA.mlp.cards&&DATA.mlp.cards.length){
       return `<br>${esc(stats)}${ab?`<span class="ab">${esc(ab)}</span>`:''}`;
     },
     backHtml:c=>`<div class="face back"><img alt="" src="cards/${c.land?'back_scene':'back_main'}.webp"></div>`,
-    imgs(c){                                       // cartes de MLP-DB : fichiers du dossier cards/ ; BP03/BP04 : image du site (ou copie locale)
+    imgs(c){                                       // cartes de MLP-DB : fichiers du dossier cards/ ; BP03/BP04 : image du site
       const u=c.raw[IMG];if(!u)return['cards/'+fn(c.id)+'.webp'];
-      return S.localImg?['images/'+u.split('/').pop(),u]:[u];
+      return[u];
     },
     onImg(c,im){                                   // orientation des cartes sans type connu (BP03/BP04), détectée au chargement
       if(c.raw[LAND]!=null||!im.naturalWidth||landMapM[c.id]!==undefined)return;
@@ -1513,7 +1510,7 @@ function registerRecipeGame(id,def){
     id,icon:M.icon||'🃏',short:M.short||id,h1:M.h1||M.short||id,title:M.title||('Booster Sim — '+(M.short||id)),
     storageKey:M.storageKey||(id+'_sim_v1'),legacy:M.legacy||[],setStoreKey:M.setStoreKey||(id+'SimSet'),
     recipe:true,charExclude:M.charExclude||[],luckInfo:M.luckInfo,
-    SETS,CARD,setKeys:keys,cfg,hasLocalImg:M.hasLocalImg!==false,groups:false,
+    SETS,CARD,setKeys:keys,cfg,groups:false,
     caseSize:Math.max(...keys.map(k=>SETS[k].pk.boxPacks)),
     caseN:k=>SETS[k].pk.boxPacks,
     genCaseIds:genBox,rates,ordOf,
@@ -1532,7 +1529,7 @@ function registerRecipeGame(id,def){
     rarLabel:c=>RN[c.r]?`${esc(c.r)} — ${esc(RN[c.r])}`:esc(c.r),
     capExtra:()=>'',
     backHtml:()=>M.backImg?`<div class="face back"><img alt="" src="${esc(M.backImg)}"></div>`:`<div class="face back kcback">${esc(M.back||M.short||id)}</div>`,
-    imgs(c){const u=c.raw[3];if(!u)return[];const rem=sz(u,'s640');return S.localImg?['images/'+u.split('/').pop(),rem]:[rem]},
+    imgs(c){const u=c.raw[3];if(!u)return[];return[sz(u,'s640')]},
     onImg(c,im){                                   // orientation détectée au chargement (certaines cartes sont en paysage)
       if(!im.naturalWidth||landMap[c.id]!==undefined)return;
       const l=im.naturalWidth>im.naturalHeight?1:0;landMap[c.id]=l;
@@ -1589,7 +1586,7 @@ const KC_META={
   icon:'🌈',short:'MLP Kayou',h1:'MLP Kayou — Cartes à collectionner',title:'Booster Sim — MLP Kayou (cartes à collectionner)',
   storageKey:'kc_sim_v1',setStoreKey:'kcSimSet',landKey:'kc_land',imgResize:'/s1600/',packLabel:'MLP FRIENDSHIP ETERNAL',back:'MLP',backImg:'images/kc-back.webp',
   charExclude:['N','◇N','BASE','ST'],
-  caseNote:'Au lieu de tirages indépendants, tu ouvres un vrai box scellé (12 ou 20 packs selon le produit) : les recettes de ton tableau y sont respectées exactement (par exemple 8 packs de type A et 4 de type B). Le contenu restant s\'affiche sous le booster.',
+  caseNote:'Au lieu de tirages indépendants, tu ouvres un vrai box scellé (12 ou 20 packs selon le produit) : les recettes du produit y sont respectées exactement (par exemple 8 packs de type A et 4 de type B). Le contenu restant s\'affiche sous le booster.',
   footer:'Listes de cartes : data.mlpmerch.com · Taux : tableaux de probabilité officiels · Simulateur non officiel de fan, usage personnel · My Little Pony © Hasbro, cartes © KAYOU',
   tierLabels:{c:'N/BASE/ST/MTR/R',u:'SR/TR',r:'HR/SSR/LSR/FR/TGR/SCR',rr:'UR/SGR/CR/USR/XR/AR…',top:'UGR/ZR/SC/◇ZR/BP/OR'},
   txt:{boxName:'Box complet',boxDesc:'Ouvrir un box entier',rr1:'Obtenir une carte UR, SGR, CR, USR, XR (ou mieux)',top1:'Obtenir une ZR, SC, ◇ZR ou UGR',
@@ -1626,7 +1623,7 @@ const DEFAULTS=id=>{const c=GCFG(id);return {
   packs:0,boxes:0,tops:0,rrs:0,godPacks:0,variantsPulled:0,
   variantKinds:{},events:{bonus:0,shiny:0,coins:0},
   coins:c.startCoins,fav:{},ach:{},lastDaily:'',dailyN:0,sold:0,bought:0,
-  econ:false,localImg:false,log:[],
+  econ:false,log:[],
   timer:{charges:c.timerMaxCharges,lastRechargeAt:Date.now()},  // intervalle et stock max viennent toujours de CFG
   caseMode:false,cases:{},casesDone:0,pity:false,fused:0,
   chases:[],chaseDone:0,chaseHist:[],missions:null,missionAll:0,weekly:null,autoSell:0,
@@ -1937,7 +1934,6 @@ function bestVariantOf(id){
 }
 
 const tMax=()=>Math.max(1,C.timerMaxCharges|0),tInt=()=>Math.max(1000,C.timerIntervalMs);
-const boxNeed=()=>Math.min(Math.max(1,C.boxCharges|0),tMax());
 const fmtMs=ms=>{const m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);return m+':'+String(s).padStart(2,'0')};
 const timerRemaining=()=>Math.max(0,tInt()-(Date.now()-S.timer.lastRechargeAt));
 function syncTimer(now=Date.now()){
@@ -2124,7 +2120,6 @@ const updCoins=()=>{$('coins').textContent='🪙 '+S.coins+'  🗝️ '+HUB.keys
 function labels(){
   const noun=G.multiNoun(C.multi);
   if(S.econ)return {pack:`Ouvrir un booster (${C.packCost} 🪙)`,box:`Ouvrir ${noun} (${C.multiCost} 🪙)`};
-  const need=boxNeed();
   return {pack:S.timer.charges>=1?'Ouvrir un booster':`Prochain booster dans ${fmtMs(timerRemaining())}`,
           box:`Acheter ${noun} · ${C.multiCost} 🪙`};
 }
@@ -2133,7 +2128,7 @@ function updBtns(){
   const set=G.SETS[sel.value],ok=!!(set&&set.openable&&setOpen(G.id,sel.value)),L=labels();
   bp.textContent=L.pack;bb.textContent=L.box;
   if(S.econ){bp.disabled=bb.disabled=!ok;return}
-  const t=S.timer,need=boxNeed();
+  const t=S.timer;
   bp.disabled=!ok||t.charges<1;bb.disabled=!ok;
 }
 function updStats(){
@@ -2495,10 +2490,8 @@ function startOpen(n,opts={}){
     if(S.coins<cost){toast(`Pas assez de pièces (${cost} 🪙 nécessaires) — bonus quotidien, doublons, succès…`);return}
     S.coins-=cost;if(n!==1)crChange(cost);save();updStats();
   }else{
-    const need=n===1?1:boxNeed();
-    if(!consumeTimerCharge(need)){
-      toast(n===1?`Prochain booster gratuit dans ${fmtMs(timerRemaining())}`
-                 :`Un lot demande ${need} charge${need>1?'s':''} — tu en as ${S.timer.charges} (prochaine dans ${fmtMs(timerRemaining())})`);
+    if(!consumeTimerCharge()){                              // seul un booster à l'unité est gratuit : une display s'achète en pièces
+      toast(`Prochain booster gratuit dans ${fmtMs(timerRemaining())}`);
       return;
     }
     updateTimerBadge();
@@ -3030,14 +3023,13 @@ $('sellCur').onclick=()=>sellDupes(true);$('sellAll').onclick=()=>sellDupes(fals
    OPTIONS, SAUVEGARDE, EXPORT / IMPORT
    ===================================================================== */
 $('optEcon').onchange=e=>{S.econ=e.target.checked;save();updateTimerBadge();resetStage()};
-$('optLocal').onchange=e=>{S.localImg=e.target.checked;save();resetStage();refreshView()};
 $('btnExp').onclick=()=>{
   const out={format:'booster-sim-bundle',version:1,hub:HUB};
   GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
   const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   const d=new Date();a.download=`booster-sim-sauvegarde-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;
-  document.body.appendChild(a);a.click();a.remove();markExported();toast('Sauvegarde exportée (toutes les séries)');
+  document.body.appendChild(a);a.click();a.remove();markExported();toast('Sauvegarde exportée (tous les jeux)');
 };
 $('btnImp').onclick=()=>$('fileImp').click();
 /* ancien fichier d'une seule série : on devine la série d'après les identifiants de cartes (WS contient « | ») */
@@ -3059,7 +3051,7 @@ function applyImport(o){
   }else{
     if(!o||typeof o.col!=='object')throw 0;
     const id=detectGame(o)||G.id;
-    if(!GAMES[id]){toast('Cette sauvegarde concerne une série absente de ce fichier');return false}
+    if(!GAMES[id]){toast('Cette sauvegarde concerne un jeu absent du simulateur');return false}
     if(!confirm(`Remplacer la progression ${GAMES[id].icon} ${GAMES[id].short} par cette sauvegarde ?`))return false;
     SAVES[id]=migrateSave(id,o);bindHub(id);persist(id);
   }
@@ -3103,7 +3095,7 @@ $('btnCodeOut').onclick=async()=>{
   codeUI('out');$('codeTxt').value='Préparation du code…';
   try{
     const c=await makeSaveCode();$('codeTxt').value=c;
-    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (toutes les séries). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ».`;
+    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (tous les jeux). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ».`;
     markExported();
   }catch(e){$('codeTxt').value='';$('codeHelp').textContent='Impossible de créer le code : '+(e.message||e)}
 };
@@ -3114,7 +3106,7 @@ $('codeCopy').onclick=async()=>{
 };
 $('btnCodeIn').onclick=()=>{
   codeUI('in');$('codeTxt').value='';
-  $('codeHelp').textContent='Colle ici le code copié sur ton autre appareil. Il remplace la progression des séries qu\'il contient (après confirmation).';
+  $('codeHelp').textContent='Colle ici le code copié sur ton autre appareil. Il remplace la progression des jeux qu\'il contient (après confirmation).';
   $('codeTxt').focus();
 };
 $('codeApply').onclick=async()=>{
@@ -3125,7 +3117,7 @@ $('codeApply').onclick=async()=>{
 };
 $('codeClose').onclick=()=>{$('codeBox').classList.add('hidden');$('codeTxt').value=''};
 $('btnReset').onclick=()=>{
-  if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, pièces, succès) ? L'autre série n'est pas touchée.`)){
+  if(confirm(`Effacer TOUTE la progression ${G.icon} ${G.short} (cartes, boosters ouverts, succès, réglages) ? Les autres jeux, tes pièces, tes clefs et ta réserve de boosters ne sont pas touchés.`)){
     SAVES[G.id]=DEFAULTS(G.id);bindHub(G.id);persist(G.id);setGame(G.id);
   }
 };
@@ -3144,11 +3136,15 @@ function tab(w){hushBunny();
   document.querySelector('header').classList.toggle('notools',w==='ach'||w==='opt'||w==='vit');
   refreshView();
 }
+function econText(){                                      // le prix de la display dépend du set choisi
+  const noun=G.multiNoun(C.multi),iv=Math.round(tInt()/6000)/10;
+  $('econInfo').textContent=`Les boosters coûtent des pièces (${C.packCost} / ${noun} ${C.multiCost}). Décoché : boosters gratuits, un de plus toutes les ${iv} min (réserve de ${tMax()}, commune à tous les jeux) ; ${noun} s'achète toujours en pièces.`;
+}
 function refreshView(){
   if(curTab==='coll')renderColl();else if(curTab==='binder')renderBinder();
   else if(curTab==='shop')renderShop();else if(curTab==='ach')renderAch();
   else if(curTab==='vit')renderVit();else if(curTab==='stats')renderStats();
-  else if(curTab==='opt'){$('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;pwaStatus();imgDiag()}
+  else if(curTab==='opt'){econText();$('optEcon').checked=S.econ;pwaStatus()}
 }
 $('btnPack').onclick=()=>startOpen(1);
 $('btnBox').onclick=()=>buyDisplay();
@@ -3207,11 +3203,9 @@ function setGame(id){hushBunny();
   fillSel();
   filt='all';document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));
   bi=0;buildAch();
-  $('lblLocal').classList.toggle('hidden',!G.hasLocalImg);
   $('optTitle').textContent=`Options — ${G.icon} ${G.short}`;
-  const noun=G.multiNoun(C.multi),iv=Math.round(tInt()/6000)/10;
-  $('econInfo').textContent=`Les boosters coûtent des pièces (${C.packCost} / ${noun} ${C.multiCost}). Décoché : boosters gratuits soumis au timer (1 charge / ${iv} min, stock max ${tMax()} ; ${noun} consomme ${boxNeed()} charges).`;
-  $('optEcon').checked=S.econ;$('optLocal').checked=S.localImg;
+  econText();
+  $('optEcon').checked=S.econ;
   syncTimer();
   afterGameSwitch();
   updateTimerBadge();resetStage();renderLog();updStats();checkAch();tab(curTab);
@@ -3594,12 +3588,13 @@ function afterGameSwitch(){
 const LUCK_INFO={
   ws:"Dans le slot « rareté aléatoire », multiplie le poids des cartes RR et plus. Dans le slot Climax, multiplie le poids des CR face aux CC.",
   mlp:"Dans chaque slot pondéré, multiplie le poids des raretés plus hautes que la plus basse du slot (GR, CR, RR, ※…). Les slots à rareté fixe ne changent pas.",
-  kc:"Dans chaque slot à choix « A/B/C », multiplie la fréquence des raretés plus hautes que la plus basse du slot (ex. ZR, SC, ◇ZR face à UR). Les raretés fixes (3 R…) ne changent pas."
+  kc:"Dans chaque slot à choix « A/B/C », multiplie la fréquence des raretés plus hautes que la plus basse du slot (ex. ZR, SC, ◇ZR face à UR). Les raretés fixes (3 R…) ne changent pas.",
+  autre:"Dans chaque emplacement du booster où plusieurs raretés sont possibles, multiplie la fréquence de celles qui sont plus hautes que la plus basse. Les emplacements à rareté fixe ne changent pas."
 };
 const fmtMul=m=>'×'+(Math.round(m*100)/100).toString().replace('.',',');
 function initRatePanel(){
   const kc=!!G.recipe;
-  $('luckInfo').textContent=(LUCK_INFO[G.id]||G.luckInfo||LUCK_INFO.kc||'')+' Un box ou une caisse en cours est abandonné quand tu changes ce réglage.';
+  $('luckInfo').textContent=(LUCK_INFO[G.id]||G.luckInfo||LUCK_INFO.autre)+' Un box ou une caisse en cours est abandonné quand tu changes ce réglage.';
   const sv=String(S.luck>0?S.luck:1),so=$('luckSel');
   if(![...so.options].some(o=>o.value===sv)){const o=document.createElement('option');o.value=sv;o.textContent='Perso ('+fmtMul(+sv)+')';so.appendChild(o)}
   so.value=sv;
@@ -3720,8 +3715,7 @@ if(!navigator.vibrate)$('hapticInfo').textContent+=' (Ce navigateur ne la suppor
 function pwaStatus(){
   const el=$('pwaInfo'),https=/^https?:$/.test(location.protocol);
   el.textContent=!('serviceWorker' in navigator)?"Ce navigateur ne gère pas l'installation hors ligne.":
-    !https?"Ouvre la page depuis un serveur (et non en double-cliquant sur le fichier) pour pouvoir l'installer.":
-    !window.isSecureContext?"Le mode hors ligne demande une adresse HTTPS (par exemple « tailscale serve ») ou localhost. En simple http, tu peux seulement ajouter un raccourci à l'écran d'accueil.":
+    !https||!window.isSecureContext?"Pour jouer hors ligne, ouvre le jeu depuis son adresse en ligne (https).":
     navigator.serviceWorker.controller?'✔ Mode hors ligne actif : la page et les images déjà chargées restent disponibles sans réseau.':
     "Le cache hors ligne se met en place : recharge la page une fois. Ensuite, utilise « Ajouter à l'écran d'accueil » du navigateur.";
 }
@@ -3730,22 +3724,6 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 }
 pwaStatus();
 
-/* diagnostic : les images embarquées (cards/, packs/) sont-elles servies avec la page ? */
-async function imgDiag(){
-  const el=$('imgDiag');if(!el)return;
-  if(!GAMES.mlp){el.textContent='';return}
-  if(location.protocol==='file:'){el.textContent='🦄 Images du jeu de cartes : page ouverte en fichier local, impossible à tester (voir plus haut).';return}
-  const pk=Object.values(GAMES.mlp.SETS).find(s=>s.pk&&s.pk.artUrl);
-  const tests=[['cards/back_main.webp','cards/'],...(pk?[[pk.pk.artUrl,'packs/']]:[])];
-  const out=[];
-  for(const [u,label] of tests){
-    try{
-      const r=await fetch(u,{method:'HEAD',cache:'no-store'});
-      out.push(r.ok?`✔ ${label} (${r.status}, ${r.headers.get('content-type')||'?'})`:`✘ ${label} introuvable (code ${r.status})`);
-    }catch(e){out.push(`✘ ${label} injoignable`)}
-  }
-  el.textContent='🦄 Images du jeu de cartes : '+out.join(' · ')+(out.some(x=>x.startsWith('✘'))?' → le dossier cards/ (611 fichiers) et packs/ doivent être dans le même dossier que index.html, et le serveur lancé depuis ce dossier.':'');
-}
 /* =====================================================================
    v6 : set du jour, défis de la semaine, box animé, carte de pull, vente automatique,
         préchargement des images, progression globale, thèmes et dos de cartes
@@ -3922,7 +3900,7 @@ async function preloadImages(scope){
   const k=sel.value,out=$('preInfo');
   const ids=scope==='set'?(G.SETS[k]?G.SETS[k].ids:[]):[...new Set(Object.values(G.SETS).flatMap(s=>s.ids))];
   if(!ids.length)return;
-  if(scope==='all'&&ids.length>800&&!confirm(`Précharger ${ids.length} cartes de cette série ? Cela peut représenter beaucoup de données et de temps.`))return;
+  if(scope==='all'&&ids.length>800&&!confirm(`Précharger ${ids.length} cartes de ce jeu ? Cela peut représenter beaucoup de données et de temps.`))return;
   preBusy=true;
   const jobs=ids.map(i=>G.CARD[i]).filter(Boolean).map(c=>G.imgs(c));
   if(G.id==='mlp')jobs.push(['cards/back_main.webp'],['cards/back_scene.webp']);
@@ -3944,7 +3922,7 @@ async function preloadImages(scope){
   out.textContent=`Préchargement… 0 / ${total}`;
   await Promise.all(Array.from({length:6},worker));
   preBusy=false;
-  out.textContent=`✔ Terminé : ${same} image${same>1?'s':''} gardée${same>1?'s':''} pour le mode hors ligne (dossier du simulateur)${remote?` · ${remote} image${remote>1?'s':''} en ligne chargée${remote>1?'s':''} dans le cache du navigateur (non garanties hors ligne)`:''}${fail?` · ${fail} échec${fail>1?'s':''}`:''}.`;
+  out.textContent=`✔ Terminé : ${same} image${same>1?'s':''} du simulateur${remote?` · ${remote} image${remote>1?'s':''} en ligne`:''}, chargée${same+remote>1?'s':''} pour le mode hors ligne${fail?` · ${fail} échec${fail>1?'s':''}`:''}.`;
 }
 
 /* ---------- progression globale (onglet Stats) ---------- */
@@ -4166,12 +4144,6 @@ function gameDaySet(g){
 function promoPool(g){
   const G0=GAMES[g];
   return Object.values(G0.SETS).filter(s=>!s.openable&&/(^|\b)PR\b|Promo/i.test(s.k+' '+(s.name||s.n||''))).flatMap(s=>s.ids).map(id=>G0.CARD[id]).filter(Boolean);
-}
-function strengthOf(g){                                  // force de ta collection : part des cartes RR/top possédées
-  const G0=GAMES[g],sv=SAVES[g],best=Object.values(G0.CARD).filter(c=>c.t==='rr'||c.t==='top');
-  if(!best.length)return 0;
-  const own=best.filter(c=>(sv.col[c.id]||0)>0||(sv.ownedVariants[c.id]&&Object.values(sv.ownedVariants[c.id]).some(n=>n>0))).length;
-  return Math.min(1,own/best.length*3);
 }
 let hubTick=null;
 function showHub(page){hushBunny();
