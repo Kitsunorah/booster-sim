@@ -414,6 +414,10 @@ body:not([data-theme]){--bg:#12080d;--bg2:#43142a;--panel:#211018;--line:#4b2733
 body:not([data-theme])[data-skin=noel]{--bg:#110907;--bg2:#4a1717;--panel:#240f11;--line:#543329;--dim:#c4a59c;--hdr:#1d0b0dd9;--m1:#c02a33;--m2:#7a1119;--mb:#e07a62;--bar:linear-gradient(90deg,#c62c35,#2f7a4c 60%,var(--gold));--tb:#14301f;--tl:#3d7a55;--tt:#d3efd9}
 body:not([data-theme])[data-skin=nouvelan]{--bg:#0f0810;--bg2:#40183a;--panel:#1f101d;--line:#584230;--dim:#c0a9ae;--hdr:#180b17d9;--m1:#8c5a18;--m2:#5f3a0d;--mb:#dcab52;--bar:linear-gradient(90deg,#7a4a12,#c8901a 60%,#ffe9a8);--tb:#33210f;--tl:#7d5c2c;--tt:#ffe9b8}
 body:not([data-theme])[data-skin=velvet]{--bg:#070b1d;--bg2:#1a2b78;--panel:#101738;--line:#2d3b78;--dim:#a5b0d8;--hdr:#0a102dd9;--m1:#3858d4;--m2:#22378f;--mb:#839dff}
+body:not([data-theme])[data-skin=lapin]{--bg:#07110f;--bg2:#14493f;--panel:#0e1f1c;--line:#2c564d;--dim:#a5c3b9;--hdr:#091714d9;--m1:#c23a32;--m2:#7f1c1d;--mb:#e8c15a;--bar:linear-gradient(90deg,#b5302b,#2a8f80 60%,var(--gold))}
+body:not([data-theme])[data-skin=pilier]{--bg:#0d0816;--bg2:#3d2170;--panel:#1a1129;--line:#48356e;--dim:#baa9d6;--hdr:#120b1ed9;--m1:#7a48c4;--m2:#4a2788;--mb:#c39cf0}
+body:not([data-theme])[data-skin=gala]{--bg:#120a18;--bg2:#5b2561;--panel:#22132b;--line:#5a3b66;--dim:#cfb2d0;--hdr:#190e20d9;--m1:#b8468f;--m2:#6c2560;--mb:#f2a5cf;--bar:linear-gradient(90deg,#4458b8,#d163a8 60%,var(--gold))}
+body:not([data-theme])[data-skin=exorciste]{--bg:#07080d;--bg2:#1e2749;--panel:#10131d;--line:#353d55;--dim:#a8b0c4;--hdr:#0a0c13d9;--m1:#b3202f;--m2:#6b0f1c;--mb:#58b8ea;--bar:linear-gradient(90deg,#a81d2c,#3f8fd0 60%,#8fdcff)}
 /* thèmes choisis dans les Options (par appareil) : ils priment sur les couleurs de la tenue */
 body[data-theme=amoled]{--bg:#000;--bg2:#08080d;--panel:#0b0b10;--line:#1c1c26;--hdr:#000000e0}
 body[data-theme=ocean]{--bg:#061219;--bg2:#0d4a63;--panel:#0b1c26;--line:#173646;--dim:#86a9ba;--hdr:#071820cc}
@@ -434,6 +438,10 @@ body[data-skin]{--bord:url(images/comptoir/bord-base.webp)}
 body[data-skin=noel]{--bord:url(images/comptoir/bord-noel.webp)}
 body[data-skin=nouvelan]{--bord:url(images/comptoir/bord-nouvelan.webp)}
 body[data-skin=velvet]{--bord:url(images/comptoir/bord-velvet.webp)}
+body[data-skin=lapin]{--bord:url(images/comptoir/bord-lapin.webp)}
+body[data-skin=pilier]{--bord:url(images/comptoir/bord-pilier.webp)}
+body[data-skin=gala]{--bord:url(images/comptoir/bord-gala.webp)}
+body[data-skin=exorciste]{--bord:url(images/comptoir/bord-exorciste.webp)}
 #s_open{overflow-x:clip}
 .cptr{position:relative;max-width:1150px;margin:80px auto 24px}
 #stage{padding:39px 17px 24px}
@@ -513,6 +521,10 @@ body{--h-card:#1b0d18;--h-deep:#140a14;--h-dim:#c9b3bf;--h-or:#ffd9a0;--h-sc:#2a
 body[data-skin=noel]{--h-card:#1f0c0f;--h-deep:#160a0a;--h-sc:#331013;--h-door:#38141a}
 body[data-skin=nouvelan]{--h-card:#1b0d1c;--h-deep:#130a15;--h-sc:#2a1028;--h-door:#2c1636}
 body[data-skin=velvet]{--h-card:#0e1534;--h-deep:#0a0f28;--h-dim:#b3bde0;--h-sc:#131f55;--h-door:#1a2766;--h-vit:#1b2c78;--h-vit2:#0c1440}
+body[data-skin=lapin]{--h-card:#0d1c19;--h-deep:#091412;--h-dim:#b4cec5;--h-sc:#123a33;--h-door:#174a40;--h-vit:#5a1a1f;--h-vit2:#2b0c10}
+body[data-skin=pilier]{--h-card:#170f26;--h-deep:#100a1b;--h-dim:#c4b5de;--h-sc:#2b1a52;--h-door:#352065;--h-vit:#3c2472;--h-vit2:#1a0f38}
+body[data-skin=gala]{--h-card:#1e1027;--h-deep:#150b1c;--h-dim:#d6bdd8;--h-sc:#421c4c;--h-door:#4c2358;--h-vit:#5e2a68;--h-vit2:#2a1033}
+body[data-skin=exorciste]{--h-card:#0e111a;--h-deep:#090b12;--h-dim:#b5bccd;--h-sc:#18203a;--h-door:#1d2747;--h-vit:#4a1420;--h-vit2:#170a12}
 #hub{display:none}
 body[data-view=hub] #hub{display:block}
 body[data-view=hub]>header,body[data-view=hub]>main,body[data-view=hub]>footer,body[data-view=hub] #backupBar{display:none!important}
@@ -521,12 +533,21 @@ body[data-skin]{--decor:url(images/boutique-pc.webp)}
 body[data-skin=noel]{--decor:url(images/boutique-noel-pc.webp)}
 body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-pc.webp)}
 body[data-skin=velvet]{--decor:url(images/boutique-velvet-pc.webp)}
-@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}}
+body[data-skin=lapin]{--decor:url(images/boutique-lapin-pc.webp)}
+body[data-skin=pilier]{--decor:url(images/boutique-pilier-pc.webp)}
+body[data-skin=gala]{--decor:url(images/boutique-gala-pc.webp)}
+body[data-skin=exorciste]{--decor:url(images/boutique-exorciste-pc.webp)}
+@media(orientation:portrait){body[data-skin]{--decor:url(images/boutique-tel.webp)}body[data-skin=noel]{--decor:url(images/boutique-noel-tel.webp)}body[data-skin=nouvelan]{--decor:url(images/boutique-nouvelan-tel.webp)}body[data-skin=velvet]{--decor:url(images/boutique-velvet-tel.webp)}body[data-skin=lapin]{--decor:url(images/boutique-lapin-tel.webp)}body[data-skin=pilier]{--decor:url(images/boutique-pilier-tel.webp)}body[data-skin=gala]{--decor:url(images/boutique-gala-tel.webp)}body[data-skin=exorciste]{--decor:url(images/boutique-exorciste-tel.webp)}}
 /* lumière selon l'heure (LUM) : --dpc et --dtel = décor repeint de la tenue, posés par lumSync ; sans data-lum, c'est la nuit d'origine */
 body[data-skin][data-lum]{--decor:var(--dpc)}
 @media(orientation:portrait){body[data-skin][data-lum]{--decor:var(--dtel)}}
 /* Velvet Room : tapis et halo du croupier en bleu, comme le décor */
 body[data-skin=velvet]{--feutre:radial-gradient(ellipse at 50% 45%,#23409f,#172a72 55%,#0b1440)}body[data-skin=velvet] .demon{background:radial-gradient(closest-side,#5070e880,#2f3f8a4d 55%,transparent)}
+/* tenues à gagner : tapis et halo du croupier aux couleurs du décor */
+body[data-skin=lapin]{--feutre:radial-gradient(ellipse at 50% 45%,#1f6a5c,#114339 55%,#08241e)}body[data-skin=lapin] .demon{background:radial-gradient(closest-side,#d2574a80,#8a2a2a4d 55%,transparent)}
+body[data-skin=pilier]{--feutre:radial-gradient(ellipse at 50% 45%,#4a3a86,#2c2159 55%,#150f30)}body[data-skin=pilier] .demon{background:radial-gradient(closest-side,#a57be880,#5a38944d 55%,transparent)}
+body[data-skin=gala]{--feutre:radial-gradient(ellipse at 50% 45%,#8b4684,#5a2a5c 55%,#2c1232)}body[data-skin=gala] .demon{background:radial-gradient(closest-side,#f09ad080,#8a4a8f4d 55%,transparent)}
+body[data-skin=exorciste]{--feutre:radial-gradient(ellipse at 50% 45%,#2a3553,#161d33 55%,#0a0d18)}body[data-skin=exorciste] .demon{background:radial-gradient(closest-side,#4aa8e080,#7a1c2c4d 55%,transparent)}
 body::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--voile),var(--decor,none) center/cover no-repeat}
 body.lum-fond::before{transition:background-image 2s linear}@media(prefers-reduced-motion:reduce){body.lum-fond::before{transition:none}}
 /* voile : léger dans la boutique, plus dense et teinté par la couleur du jeu (ou du thème choisi) autour des cartes ; le thème AMOLED garde son noir pur */
@@ -535,6 +556,8 @@ body[data-view=hub]{--voile:linear-gradient(180deg,#0b071066,#0b071033 30%,#0b07
 /* une lueur descend des fenêtres : la bulle et la vitrine les cachent presque sur PC, c'est la pièce qui dit l'heure */
 body[data-view=hub][data-lum]{--voile:radial-gradient(ellipse 75% 95% at 50% 8%,var(--lueur),transparent),linear-gradient(180deg,#0b071040,#0b07100d 30%,#0b071033)}
 body[data-lum=aube]{--lueur:#ffb3b83d}body[data-lum=jour]{--lueur:#cfe6f53d}body[data-lum=couchant]{--lueur:#ff8a3d47}
+/* Gala sur téléphone : marbre clair derrière le titre et les boutons, donc un voile plus sombre */
+@media(orientation:portrait){body[data-view=hub][data-skin=gala]{--voile:linear-gradient(180deg,#1a0b22b8,#1a0b2261 45%,#1a0b2280)!important}}
 body[data-lum] .hub-scene{background:linear-gradient(180deg,color-mix(in srgb,var(--h-sc) 20%,transparent),color-mix(in srgb,var(--h-deep) 45%,transparent))}
 body[data-view=hub][data-tard]{--voile:linear-gradient(180deg,#0603099e,#06030973 30%,#060309b3)}
 body[data-theme=amoled]:not([data-view=hub])::before{display:none}
@@ -4900,7 +4923,19 @@ const SKINS=[{id:'noel',name:'Tenue de Noël',from:'12-01',to:'12-30',moods:mood
  {id:'nouvelan',name:'Tenue du Nouvel An',from:'12-31',to:'01-02',moods:moodSet('demon-nouvelan')},
  {id:'velvet',name:'Intendant de la Velvet Room',th:['p5_thieves','ws_seees','ws_it_team'],moods:moodSet('demon-velvet'),
   l:'Bienvenue dans la Velvet Room. Un lieu entre le rêve et la réalité, entre l\'esprit et la matière… et juste à côté de la caisse.',
-  won:'Les Voleurs Fantômes, le SEES, l\'Équipe d\'investigation : tu les as tous réunis. Un monsieur au très long nez m\'a fait livrer un uniforme bleu. Il attend dans ma garde-robe.'}];
+  won:'Les Voleurs Fantômes, le SEES, l\'Équipe d\'investigation : tu les as tous réunis. Un monsieur au très long nez m\'a fait livrer un uniforme bleu. Il attend dans ma garde-robe.'},
+ {id:'lapin',name:'Lapin blanc',th:['lc_wonderland'],moods:moodSet('demon-lapin'),
+  l:'En retard ! Je suis en retard ! … Non, tout va bien. C\'est ma boutique. Elle ouvre quand j\'arrive.',
+  won:'Alice, le Chapelier, le Chat, la Reine… et un lapin blanc. Le Pays des merveilles est au complet ! On m\'a livré une redingote rouge et une montre à gousset. Je me demande bien pourquoi moi.'},
+ {id:'pilier',name:'Pilier de la Glycine',th:['ua_piliers'],moods:moodSet('demon-pilier'),
+  l:'Un démon en tenue de pourfendeur. Ne le répète à personne. Surtout pas aux neuf autres.',
+  won:'Les neuf Piliers dans ton classeur, et aucun ne m\'a encore tranché la tête ! J\'ai glissé un haori aux glycines dans ma garde-robe. Ça sent bon. Ça pique un peu, aussi.'},
+ {id:'gala',name:'Hôte du Grand Galop Gala',th:['kc_princess'],moods:moodSet('demon-gala'),
+  l:'Bienvenue au Gala ! Le tapis est propre, les lustres brillent. Essuie tes sabots.',
+  won:'Quatre princesses réunies, et un carton d\'invitation doré à mon nom ! Enfin, à « Monsieur le croupier ». L\'habit de bal est dans ma garde-robe. Je suis déjà coiffé.'},
+ {id:'exorciste',name:'Exorciste infiltré',th:['ua_jjk'],moods:moodSet('demon-exorciste'),
+  l:'Personne ne soupçonne l\'exorciste. C\'est tout l\'intérêt de l\'uniforme.',
+  won:'Toute la classe de Gojo est chez toi ! L\'école m\'a envoyé un uniforme, sans vérifier ce que j\'étais. Leur sécurité m\'inquiète. Il est dans ma garde-robe.'}];
 const skinWon=s=>!!s.th&&s.th.every(id=>HUB.excl[id]);
 const skinAuto=()=>{const t=todayMD();return SKINS.find(s=>s.from&&(s.from<=s.to?t>=s.from&&t<=s.to:t>=s.from||t<=s.to))};
 const skinNow=()=>HUB.skin==='base'?undefined:SKINS.find(s=>s.id===HUB.skin&&skinWon(s))||skinAuto();
@@ -5131,7 +5166,7 @@ const PET_STEPS=[
  {u:4,m:'seducteur',l:['Continue, petite âme. Je pourrais y prendre goût.','Tu sais que je facture ce genre de choses, d\'habitude ?','Je ne ronronne pas. C\'est le plancher qui grince.']},
  {u:6,m:'surpris',l:['Encore ? Tu… tu n\'as pas des boosters à ouvrir ?','Hé ! Attention à la cravate !','Mes moustaches ! On ne touche pas aux moustaches !']},
  {u:9,m:'triste',l:['Bon. C\'était charmant. C\'était.','Je suis un démon millénaire, pas une peluche.','Tu comptes acheter quelque chose, ou seulement me décoiffer ?','On touche avec les yeux, petite âme.'],
-  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.',velvet:'Ce bleu ne se froisse pas. C\'est dans le contrat. Celui que tu as signé sans lire.'}},
+  s:{'':'Ce gilet est en soie. En soie. Tu comprends ?',noel:'Cette fourrure est blanche. Tes doigts, permets-moi d\'en douter.',nouvelan:'Chaque étoile de ce gilet est brodée à la main. Recule.',velvet:'Ce bleu ne se froisse pas. C\'est dans le contrat. Celui que tu as signé sans lire.',lapin:'Attention à la montre ! Elle retarde déjà bien assez toute seule.',pilier:'Doucement avec les glycines. Je suis le seul démon qu\'elles tolèrent, et encore.',gala:'Ces broderies ont pris quatre lunes. Une par princesse.',exorciste:'Ne touche pas aux lunettes. Sans elles, je redeviens suspect.'}},
  {u:12,m:'agace',l:['Ça suffit.','Mes oreilles ! PAS les oreilles !','Encore un doigt et j\'augmente le prix des displays.','Tu veux vraiment fâcher celui qui garde ton âme ?','Non. Non. Et non.']},
  {u:13,m:'agace',l:['Très bien. Je boude. Ne me parle plus.','C\'est terminé. La boutique est ouverte, le croupier est fermé.']}];
 let petHeat=0,petAt=0,petSulk=0,petLast='',petT=0,petHtml='',petPrev=null;   // petPrev : ce qu'il disait avant qu'on le touche
@@ -6059,9 +6094,9 @@ function hubSkinHtml(){
   const tile=(id,name,img,bg,body,o={})=>`<div class="sk${o.on?' on':''}${o.lock?' lock':''}" data-sk="${id}"><div class="sk-pic"${decor(bg)}><img src="${img}" alt="" loading="lazy">${o.on||o.tag?`<span class="sk-tag">${o.on?o.sel||'✓ Portée':o.tag}</span>`:''}</div><div class="sk-body"><b>${esc(name)}</b>${body}${id==='auto'?'':musTile(id)}</div></div>`;
   const wear=(id,l='Porter cette tenue')=>sel===id?'':`<button class="gold" data-wear="${id}">${l}</button>`;
   const won=SKINS.filter(s=>s.th).map(s=>{
-    if(skinWon(s))return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Gagnée en terminant ${s.th.length} collections.</div>${wear(s.id)}`,{on:sel===s.id});
+    if(skinWon(s))return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Gagnée en terminant ${s.th.length>1?s.th.length+' collections':'la collection « '+esc(THEMES.find(t=>t.id===s.th[0]).name)+' »'}.</div>${wear(s.id)}`,{on:sel===s.id});
     const ths=s.th.map(id=>THEMES.find(t=>t.id===id)),g=ths[0].g,n=ths.filter(t=>HUB.excl[t.id]).length;
-    return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ces ${ths.length} collections de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">Voir les collections</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
+    return tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Termine ${ths.length>1?`ces ${ths.length} collections`:'cette collection'} de ${esc(GAMES[g].short)} pour la gagner :</div>${ths.map(t=>{const p=themeProgress(t),ok=!!HUB.excl[t.id],m=t.m.length,v=ok?m:p?p.n:0;return `<div class="sk-need"><span>${ok?'🏅 ':''}${esc(t.name)}</span><span>${v} / ${m}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></div>`}).join('')}${gameOpen(g)?`<button data-skgo="${g}">${ths.length>1?'Voir les collections':'Voir la collection'}</button>`:`<div class="sub">${esc(GAMES[g].short)} est encore verrouillé.</div>`}`,{lock:1,tag:`🔒 ${n} / ${ths.length}`});
   }).join('');
   const sea=SKINS.filter(s=>s.from).map(s=>tile(s.id,s.name,s.moods.charmant,s.id,`<div class="sub">Du ${skinDay(s.from)} au ${skinDay(s.to)}, avec « Au fil des saisons ».</div>`,{on:sel==='auto'&&au===s,tag:'📅 De saison'})).join('');
   return `<div class="hub-card"><h3>👔 La garde-robe du croupier</h3><div class="sub">Choisis sa tenue : il la garde partout, au comptoir comme pendant les tirages. Chaque tenue peut avoir sa musique, prise parmi tes fichiers : elle reste sur cet appareil et n'est jamais envoyée. Sans elle, c'est le thème de la boutique.</div>${musCtl()}${lumCtl()}<div class="sk-grid">${
