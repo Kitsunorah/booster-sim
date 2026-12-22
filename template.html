@@ -24,6 +24,19 @@ header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px
 h1{font-size:17px;margin:0 8px 0 0}
 select,button,input[type=number]{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}
 select{max-width:min(420px,90vw)}
+/* liste des boosters avec icônes (PC, Chrome et Brave) ; .fini = collection finie */
+.fini{display:inline-flex;gap:2px;flex:none;filter:drop-shadow(0 0 5px #ffd25a88)}
+@supports(appearance:base-select){
+  #setSel.rich,#setSel.rich::picker(select){appearance:base-select}
+  #setSel.rich{align-items:center}#setSel.rich>button{all:unset;display:flex;min-width:0;flex:1;cursor:pointer}
+  #setSel.rich .ss-v{display:flex;align-items:center;gap:7px;min-width:0}#setSel.rich .ss-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #setSel.rich::picker(select){background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:5px;margin-top:4px;max-height:min(70vh,620px);box-shadow:0 18px 50px #000b;scrollbar-width:thin}
+  #setSel.rich option{display:flex;align-items:center;gap:7px;padding:5px 10px;min-height:0;border-radius:7px}#setSel.rich option::checkmark{display:none}
+  #setSel.rich option .fini{margin-left:auto;padding-left:10px}
+  #setSel.rich option:hover,#setSel.rich option:focus-visible{background:color-mix(in srgb,var(--txt) 12%,transparent);outline:0}
+  #setSel.rich option:checked{background:color-mix(in srgb,var(--gold) 20%,transparent);font-weight:600}
+  #setSel.rich optgroup{color:var(--dim);font-size:13px}#setSel.rich optgroup option{color:var(--txt);font-size:15px}
+}
 button{cursor:pointer}button:hover:not(:disabled){border-color:color-mix(in srgb,var(--line) 75%,var(--txt))}button:disabled{opacity:.4;cursor:default}
 button.main{background:linear-gradient(180deg,var(--m1),var(--m2));border-color:var(--mb);font-weight:600}
 .sp{flex:1}
@@ -746,7 +759,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .pk img{width:100%;max-width:96px;aspect-ratio:.62;object-fit:contain;filter:drop-shadow(0 6px 10px #000a)}
 .pk-ico{font-size:34px;height:90px;display:flex;align-items:center}
 .pk-n{font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pk-tag{position:absolute;top:4px;left:4px;font-size:10px;padding:1px 6px;border-radius:99px;background:#ffd25a;color:#2a1406;font-weight:700}
+.pk .fini{position:absolute;top:26px;right:4px;flex-direction:column;gap:9px;font-size:14px;padding:7px 3px;border-radius:99px;background:#12070ae0}.pk-tag{position:absolute;top:4px;left:4px;font-size:10px;padding:1px 6px;border-radius:99px;background:#ffd25a;color:#2a1406;font-weight:700}
 
 #confirmLB{position:fixed;inset:0;z-index:130;background:#05060bcc;display:flex;align-items:center;justify-content:center;padding:14px}
 #confirmLB .pk-box{background:var(--panel,#1b1f30);border:1px solid var(--gold,#ffd25a);border-radius:16px;padding:18px;box-shadow:0 20px 60px #000c}
@@ -2770,17 +2783,42 @@ function cardEl(c,variant=null,opts={}){
 
 /* ---- sélecteur de set ---- */
 const sel=$('setSel'),stage=$('stage');
+/* Collection finie : ⭐ toutes les cartes standard, plume en plus quand toutes les signées y sont aussi. 0, 1 ou 2, d'après ce qui est possédé maintenant. */
+function setMark(g,k){
+  const G0=GAMES[g],sv=SAVES[g],st=G0&&G0.SETS[k];if(!sv||!st||!st.ids.length)return 0;
+  const vb=G0.cfg.variantUnlocksBase,own=id=>(sv.col[id]||0)>0||(vb&&Object.values(sv.ownedVariants[id]||{}).some(n=>n>0));
+  return !st.ids.every(own)?0:(st.sg||[]).length&&st.sg.every(own)?2:1;
+}
+const MARK_TXT=['','Collection finie','Collection finie, cartes signées comprises'];
+const markHtml=m=>m?`<span class="fini" role="img" aria-label="${MARK_TXT[m]}" title="${MARK_TXT[m]}">${icoHtml('etoile')}${m>1?icoHtml('plume'):''}</span>`:'';
+/* Sur PC, Chrome et Brave savent mettre de vraies icônes dans une liste déroulante ; ailleurs (téléphone compris), liste du système avec des émojis. */
+const SEL_RICH=!!(window.CSS&&CSS.supports('appearance','base-select')&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+if(SEL_RICH)sel.classList.add('rich');
+function selMarks(){                                       // appelée aussi après chaque gain : ne touche qu'aux lignes qui changent
+  for(const o of sel.options){
+    const k=o.dataset.k,m=setMark(G.id,k),lk=!setOpen(G.id,k),n=G.SETS[k].n,sig=m+'|'+lk;if(o.dataset.m===sig)continue;o.dataset.m=sig;
+    if(SEL_RICH)o.innerHTML=`${lk?icoHtml('cadenas'):''}<span class="ss-n">${esc(n)}</span>${markHtml(m)}`;
+    else o.textContent=(lk?'🔒 ':'')+['','⭐ ','⭐🪶 '][m]+n;
+  }
+  selShow();
+}
+function selShow(){                                        // la ligne choisie, liste fermée
+  const o=sel.selectedOptions[0],m=o?+o.dataset.m[0]:0;sel.title=MARK_TXT[m];
+  const v=SEL_RICH&&sel.querySelector('.ss-v');if(v)v.innerHTML=o?o.innerHTML:'';
+}
 function fillSel(){
   sel.innerHTML='';
-  const add=(parent,k)=>{const o=document.createElement('option');o.value=k;o.textContent=(setOpen(G.id,k)?'':'🔒 ')+G.SETS[k].n;parent.appendChild(o)};
+  if(SEL_RICH)sel.innerHTML='<button type="button"><span class="ss-v"></span></button>';
+  const add=(parent,k)=>{const o=document.createElement('option');o.value=k;o.dataset.k=k;parent.appendChild(o)};
   if(G.groups){
     const mk=(label,ks)=>{if(!ks.length)return;const g=document.createElement('optgroup');g.label=label;ks.forEach(k=>add(g,k));sel.appendChild(g)};
     mk('Boosters',G.setKeys.filter(k=>G.SETS[k].openable));
     mk('Hors booster (boutique uniquement)',G.setKeys.filter(k=>!G.SETS[k].openable));
   }else G.setKeys.forEach(k=>add(sel,k));
   const l=lsGet(G.setStoreKey);if(l&&G.SETS[l])sel.value=l;
+  selMarks();
 }
-sel.onchange=()=>{lsSet(G.setStoreKey,sel.value);bi=0;resetStage();refreshView()};
+sel.onchange=()=>{selShow();lsSet(G.setStoreKey,sel.value);bi=0;resetStage();refreshView()};
 
 /* ---- boutons / stats ---- */
 const updCoins=()=>{$('coins').textContent='🪙 '+S.coins+'  🗝️ '+HUB.keys;const sc=$('shopCoins');if(sc)sc.textContent='🪙 '+S.coins+' pièces'};
@@ -2872,7 +2910,7 @@ function checkAch(){
     const ids=G.SETS[k].ids,n=ids.filter(isOwnedBase).length,p=ids.length?n/ids.length:0;
     if(p>best)best=p;if(ids.length&&n>=ids.length)done++;
   }
-  checkSetsDone();
+  checkSetsDone();selMarks();
   const x={uniq:uniqCount(),best,done,favs:Object.keys(S.fav).filter(i=>S.fav[i]).length};
   let any=false;
   ACH.forEach(([id,name,desc,rw,t])=>{
@@ -3075,7 +3113,7 @@ function resetStage(){
     stage.innerHTML=`<div class="lockpanel"><div class="big">🔒</div><b>${esc(set.name||set.n)}</b>${art&&typeof art==='string'?`<img src="${esc(art)}" alt="">`:''}<div class="sub">${free?'Choisis ton premier booster de ce jeu : il est offert par le démon.':'Ce booster est verrouillé. Le démon accepte une clef ou des pièces.'}</div>
       <div class="acts">${free?`<button class="main" id="ulFree">🎁 Choisir ce booster</button>`:`<button class="main" id="ulKey" ${HUB.keys<LOCK.setKeys?'disabled':''}>🗝️ ${LOCK.setKeys} clef</button><button id="ulCoin" ${HUB.coins<LOCK.setCoins?'disabled':''}>🪙 ${LOCK.setCoins.toLocaleString('fr-FR')} pièces</button>`}</div>
       <div class="sub" style="margin-top:8px">Tu as ${HUB.keys} 🗝️ et ${HUB.coins.toLocaleString('fr-FR')} 🪙. Les clefs se trouvent dans les boosters, les succès à thème et le bonus du jour.</div></div>`;
-    const done=()=>{const v=sel.value;fillSel();sel.value=v;resetStage();if(typeof updateTimerBadge==="function")updateTimerBadge()};
+    const done=()=>{const v=sel.value;fillSel();sel.value=v;selShow();resetStage();if(typeof updateTimerBadge==="function")updateTimerBadge()};
     if(free)$('ulFree').onclick=()=>{if(unlockSet(G.id,k,'free'))done()};
     else{$('ulKey').onclick=()=>{if(unlockSet(G.id,k,'key'))done()};$('ulCoin').onclick=()=>{if(unlockSet(G.id,k,'coins'))done()}}
     updStats();return;
@@ -3210,7 +3248,7 @@ function pendRestore(){
   const packs=P.packs.map(p=>({k:p.k,isGodPack:!!p.g,event:p.e,coins:p.c,pity:!!p.p,items:p.i.filter(x=>G.CARD[x[0]]).map(x=>({card:G.CARD[x[0]],variant:x[1]||null,bonus:!!x[2],pity:!!x[3]}))}));
   queue=packs;qi=Math.min(P.qi||0,packs.length-1);boxHits=[];boxAll=[];
   if(P.started===qi){queue[qi].resumed=1;queue[qi].resumeDone=(P.done||[]).slice()}
-  if(sel.value!==P.k&&G.SETS[P.k]){sel.value=P.k}
+  if(sel.value!==P.k&&G.SETS[P.k]){sel.value=P.k;selShow()}
   $('boxPanel').classList.add('hidden');showPack();return true;
 }
 function showPack(){
@@ -6581,7 +6619,7 @@ function pickSet(o,cb){
     lb.innerHTML=`<div class="pk-box" role="dialog" aria-modal="true"><button class="pk-x" aria-label="Fermer">✕</button><h3>${esc(o.title)}</h3><div class="sub">${esc(o.sub||'')}</div>
       ${o.any?`<div class="pk-games">${GAME_IDS.filter(gameOpen).map(x=>`<button data-pg="${x}" class="${x===g?'on':''}">${GAMES[x].icon} ${esc(GAMES[x].short)}</button>`).join('')}</div>`:''}
       ${ks.length>12?`<input class="pk-f" placeholder="Chercher un booster…" value="${esc(flt)}">`:''}
-      <div class="pk-grid${o.display?' dg':''}">${list.map(k=>`<button class="pk${k===pre?' pre':''}" data-pk="${esc(k)}" title="${esc(nm(k))}">${o.display?dispHtml(g,k,5,{cls:'mini'}):art.includes(k)?`<img src="packs/${g}/${encodeURIComponent(k)}.webp" alt="" loading="lazy">`:`<span class="pk-ico">${G0.icon}</span>`}<span class="pk-n">${esc(nm(k))}${o.display?`<br>${dispCost(g,k).toLocaleString('fr-FR')} 🪙`:''}</span>${k===pre&&tag?`<span class="pk-tag">${tag}</span>`:''}</button>`).join('')||'<div class="sub">Aucun booster débloqué ne correspond.</div>'}</div>
+      <div class="pk-grid${o.display?' dg':''}">${list.map(k=>`<button class="pk${k===pre?' pre':''}" data-pk="${esc(k)}" title="${esc(nm(k))}">${o.display?dispHtml(g,k,5,{cls:'mini'}):art.includes(k)?`<img src="packs/${g}/${encodeURIComponent(k)}.webp" alt="" loading="lazy">`:`<span class="pk-ico">${G0.icon}</span>`}<span class="pk-n">${esc(nm(k))}${o.display?`<br>${dispCost(g,k).toLocaleString('fr-FR')} 🪙`:''}</span>${markHtml(setMark(g,k))}${k===pre&&tag?`<span class="pk-tag">${tag}</span>`:''}</button>`).join('')||'<div class="sub">Aucun booster débloqué ne correspond.</div>'}</div>
       <div class="sub" style="margin-top:8px">Seuls les boosters débloqués sont proposés. ✕ ou Échap : le lot reste dans ta réserve.</div></div>`;
     lb.querySelector('.pk-x').onclick=close;
     lb.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{g=b.dataset.pg;draw()});
