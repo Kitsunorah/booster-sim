@@ -1257,9 +1257,9 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
       <div class="opt-sub" style="margin-top:6px">Sur l'écran d'ouverture, balaie à gauche ou à droite pour retourner la carte suivante.</div></div>
     <div class="panel"><h3>Sauvegarde</h3>
       <div class="row" style="justify-content:flex-start">
-        <button id="btnExp">💾 Exporter ma collection</button>
+        <button id="btnExp">💾 Télécharger ma sauvegarde (.txt)</button>
         <button id="btnImp">📂 Importer une sauvegarde</button>
-        <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
+        <input type="file" id="fileImp" accept=".txt,.json,text/plain,application/json" class="hidden">
         <button id="btnReset" style="margin-left:20px">Réinitialiser ce jeu</button>
       </div>
       <div class="row" style="justify-content:flex-start;margin-top:10px">
@@ -1275,7 +1275,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
           <button id="codeClose">Fermer</button>
         </div>
       </div>
-      <div class="opt-sub" style="margin-top:8px">L'export contient tous les jeux, avec les pièces, les clefs et la boutique ; l'import accepte aussi les anciens fichiers d'un seul jeu. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
+      <div class="opt-sub" style="margin-top:8px">Le fichier .txt contient tous les jeux, avec les pièces, les clefs et la boutique. Pour passer du PC au téléphone, envoie-le-toi (sur Discord par exemple), puis « Importer une sauvegarde » sur l'autre appareil. Les anciens fichiers .json marchent toujours. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
     </div>
   </section>
 </main>
@@ -3886,13 +3886,14 @@ $('sellCur').onclick=()=>sellDupes(true);$('sellAll').onclick=()=>sellDupes(fals
    OPTIONS, SAUVEGARDE, EXPORT / IMPORT
    ===================================================================== */
 $('optEcon').onchange=e=>{S.econ=e.target.checked;save();updateTimerBadge();resetStage()};
-$('btnExp').onclick=()=>{
-  const out={format:'booster-sim-bundle',version:1,hub:HUB};
-  GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
-  const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  const d=new Date();a.download=`booster-sim-sauvegarde-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;
-  document.body.appendChild(a);a.click();a.remove();markExported();toast('Sauvegarde exportée (tous les jeux)');
+$('btnExp').onclick=async()=>{                            // le fichier .txt contient le code de sauvegarde (compressé)
+  try{
+    const blob=new Blob([await makeSaveCode()],{type:'text/plain'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    const d=new Date();a.download=`booster-sim-sauvegarde-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.txt`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    markExported();toast('Sauvegarde téléchargée (tous les jeux)');
+  }catch(e){toast('Impossible de créer le fichier de sauvegarde')}
 };
 $('btnImp').onclick=()=>$('fileImp').click();
 /* ancien fichier d'une seule série : on devine la série d'après les identifiants de cartes (WS contient « | ») */
@@ -3921,13 +3922,12 @@ function applyImport(o){
   }
   return true;
 }
-$('fileImp').onchange=e=>{
+$('fileImp').onchange=async e=>{                          // .txt (code) ou ancien .json : reconnu au contenu, pas à l'extension
   const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=()=>{
-    try{
-      if(applyImport(JSON.parse(r.result))){toast('Sauvegarde importée');setGame(G.id)}
-    }catch(err){toast('Fichier de sauvegarde invalide')}
-  };r.readAsText(f);e.target.value='';
+  try{
+    const t=(await f.text()).trim();e.target.value='';
+    if(applyImport(/^BSIM\d:/.test(t)?await readSaveCode(t):JSON.parse(t))){toast('Sauvegarde importée');setGame(G.id)}
+  }catch(err){e.target.value='';toast('Fichier de sauvegarde invalide ou incomplet')}
 };
 /* ---- transfert par code (copier-coller entre deux appareils) : même contenu que l'export, compressé ---- */
 const CODE_PREFIX='BSIM1:',CODE_PREFIX_RAW='BSIM0:';
@@ -3959,7 +3959,7 @@ $('btnCodeOut').onclick=async()=>{
   codeUI('out');$('codeTxt').value='Préparation du code…';
   try{
     const c=await makeSaveCode();$('codeTxt').value=c;
-    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (tous les jeux). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ».`;
+    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (tous les jeux). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ». Trop long pour ta messagerie ? Prends plutôt le fichier .txt.`;
     markExported();
   }catch(e){$('codeTxt').value='';$('codeHelp').textContent='Impossible de créer le code : '+(e.message||e)}
 };
