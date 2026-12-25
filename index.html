@@ -2050,31 +2050,31 @@ function bp04Codes(){   // 22/12/2026 : six ※GR de BP04 portaient le code des 
 function hubDefaults(){promoDedup();bp04Codes();if(typeof HUB.soul!=='number'){HUB.soul=GAME_IDS.reduce((a,id)=>a+((SAVES[id]&&+SAVES[id].packs)||0),0);HUB.soulC={};SOUL_TIERS.filter(t=>t.n<=HUB.soul).forEach(t=>HUB.soulC[t.n]=1);HUB.soulT=Object.keys(HUB.soulC).length}HUB.prizes=(HUB.prizes||[]).filter(p=>!/perdus au rechargement/.test(p.label||''));HUB.tourn=HUB.tourn||{};HUB.gifts=HUB.gifts||{};HUB.keys=+HUB.keys||0;HUB.excl=HUB.excl||{};HUB.cal=HUB.cal||[]}
 /* ---------- contrat de l'âme : jauge commune à tous les jeux (boosters ouverts), paliers + cadeaux du démon ---------- */
 const SOUL_TIERS=[
- {n:5,coins:100,line:"Cinq petits boosters. Tu as signé si vite que je n'ai même pas eu le temps de lire les petites lignes à ta place."},
- {n:10,coins:200,line:"Dix boosters. Une broutille. Je note quand même, en tout petit, en bas du contrat."},
+ {n:5,coins:50,line:"Cinq petits boosters. Tu as signé si vite que je n'ai même pas eu le temps de lire les petites lignes à ta place."},
+ {n:10,coins:100,line:"Dix boosters. Une broutille. Je note quand même, en tout petit, en bas du contrat."},
  {n:15,promo:1,line:"Quinze. Tiens, une carte que personne ne trouve en booster. Je la gardais pour une âme qui le mérite… ou pour la première venue."},
  {n:25,keys:1,line:"Vingt-cinq. Tu ne sens rien ? C'est normal. On ne sent jamais rien, au début."},
- {n:35,coins:300,line:"Trente-cinq. Tu fredonnes en déchirant le plastique. C'est mon air préféré."},
+ {n:35,coins:150,line:"Trente-cinq. Tu fredonnes en déchirant le plastique. C'est mon air préféré."},
  {n:50,prize:1,line:"Cinquante boosters… Ton âme commence à avoir un joli reflet. Tiens, un booster qui brille, pour la route."},
  {n:75,promo:1,keys:1,line:"Soixante-quinze. Je t'ai vu sourire à une commune. Ne t'inquiète pas, ça arrive aux meilleures âmes."},
- {n:100,coins:800,keys:1,line:"Cent. Je t'ai réservé un tiroir à ton nom, dans mon arrière-boutique. Il est très… confortable."},
- {n:150,coins:1000,promo:1,line:"Cent cinquante. Les vendeurs d'en face ne te reconnaissent plus. Tu es à moi, maintenant, client fidèle."},
+ {n:100,coins:400,keys:1,line:"Cent. Je t'ai réservé un tiroir à ton nom, dans mon arrière-boutique. Il est très… confortable."},
+ {n:150,coins:500,promo:1,line:"Cent cinquante. Les vendeurs d'en face ne te reconnaissent plus. Tu es à moi, maintenant, client fidèle."},
  {n:200,prize:1,keys:1,line:"Deux cents. Tu ouvres tes boosters même en rêve, maintenant. Je le sais : j'y étais."},
  {n:275,promo:1,keys:1,line:"Deux cent soixante-quinze. Tu as rangé tes classeurs par ordre de rareté. Moi aussi, je range les âmes comme ça."},
- {n:350,coins:1500,keys:2,line:"Trois cent cinquante. Ton ombre traîne un peu derrière toi, non ? Elle vient souvent me rendre visite."},
+ {n:350,coins:750,keys:2,line:"Trois cent cinquante. Ton ombre traîne un peu derrière toi, non ? Elle vient souvent me rendre visite."},
  {n:425,prize:1,promo:1,line:"Quatre cent vingt-cinq. J'ai fait encadrer ta signature. Elle brille un peu, comme un reflet."},
  {n:500,prize:2,keys:2,line:"Cinq cents ! La moitié de ton âme m'appartient. Je l'ai encadrée. Elle est ravissante sous verre."},
- {n:625,coins:2500,promo:1,line:"Six cent vingt-cinq. Tes doigts connaissent le bruit de chaque emballage. Ferme les yeux : tu sais déjà ce qu'il y a dedans."},
- {n:750,coins:3000,keys:2,line:"Sept cent cinquante. Les autres âmes de ma collection commencent à te jalouser."},
+ {n:625,coins:1250,promo:1,line:"Six cent vingt-cinq. Tes doigts connaissent le bruit de chaque emballage. Ferme les yeux : tu sais déjà ce qu'il y a dedans."},
+ {n:750,coins:1500,keys:2,line:"Sept cent cinquante. Les autres âmes de ma collection commencent à te jalouser."},
  {n:875,promo:1,keys:2,line:"Huit cent soixante-quinze. Il paraît que tu rêves en cartes holographiques. Je le sais, je fournis les rêves aussi."},
  {n:1000,prize:3,keys:3,line:"Mille boosters. Ton nom brille en lettres de feu sur mon registre. Je n'ai plus rien à t'apprendre… presque."},
  {n:1250,prize:2,promo:1,line:"Mille deux cent cinquante. Ton âme pèse presque rien, maintenant. C'est plus pratique pour la ranger."},
- {n:1500,coins:6000,keys:3,line:"Mille cinq cents. Tu reviens chaque jour avant même que je n'ouvre. J'adore les âmes ponctuelles."},
- {n:1750,coins:8000,promo:1,line:"Mille sept cent cinquante. Les autres démons me demandent mon secret. Je leur montre ta photo."},
+ {n:1500,coins:3000,keys:3,line:"Mille cinq cents. Tu reviens chaque jour avant même que je n'ouvre. J'adore les âmes ponctuelles."},
+ {n:1750,coins:4000,promo:1,line:"Mille sept cent cinquante. Les autres démons me demandent mon secret. Je leur montre ta photo."},
  {n:2000,prize:3,keys:4,line:"Deux mille. Le contrat est presque rempli. Il ne reste plus qu'une signature… en bas, là, où c'est écrit très petit."},
  {n:2500,promo:2,keys:3,line:"Deux mille cinq cents. J'ai commandé une vitrine rien que pour toi. Tu y seras très bien, entre deux promos dorées."},
- {n:3000,coins:12000,keys:5,line:"Trois mille. Ton âme est entièrement à moi, et pourtant tu restes. C'est ce qui fait de toi ma cliente préférée."},
- {n:4000,coins:15000,prize:3,promo:1,line:"Quatre mille. Il ne reste de toi qu'une silhouette qui ouvre des boosters. C'est exactement ce que j'avais imaginé."},
+ {n:3000,coins:6000,keys:5,line:"Trois mille. Ton âme est entièrement à moi, et pourtant tu restes. C'est ce qui fait de toi ma cliente préférée."},
+ {n:4000,coins:7500,prize:3,promo:1,line:"Quatre mille. Il ne reste de toi qu'une silhouette qui ouvre des boosters. C'est exactement ce que j'avais imaginé."},
  {n:5000,promo:3,keys:6,line:"Cinq mille. Le contrat est rempli jusqu'à la dernière ligne. Reste quand même : la boutique serait bien vide sans toi."}];
 const SOUL_OLD=[10,25,50,100,200,350,500,750,1000,1500,2000,3000];   // anciens paliers : sert à reprendre les paliers déjà réclamés
 function soulInit(){if(HUB.soulC)return;HUB.soulC={};SOUL_OLD.slice(0,HUB.soulT||0).forEach(n=>HUB.soulC[n]=1)}   // paliers réclamés, par seuil (paliers intercalés en 2026-12)
@@ -2186,7 +2186,9 @@ function soulClaim(){
   beep([196,247,294,392,523]);renderHub();say(t.line+`<br><span class="sub">Reçu : ${soulGift(t)}</span>`,'','arrogant');
 }
 /* ---------- verrous : jeux et boosters à débloquer (clefs ou pièces) ---------- */
-var LOCK={setKeys:1,setCoins:1500,gameKeys:3,gameCoins:5000,keyChance:1/12,dailyKeyEvery:3};
+/* réglages choisis par Norah le 2026-12-25 ; un jeu coûte gameCoins, plus gameStep par jeu déjà ajouté au premier */
+var LOCK={setKeys:1,setCoins:1500,gameKeys:5,gameCoins:5000,gameStep:1000,keyChance:1/20,dailyKeyEvery:3};
+const gamePrice=()=>LOCK.gameCoins+LOCK.gameStep*Math.max(0,Object.keys(lockState().games).length-1);
 function lockState(){
   if(!HUB.lock){                                          // 1re fois : on garde ce que la joueuse a déjà commencé
     const L={games:{},sets:{}};
@@ -2215,8 +2217,9 @@ function unlockGame(g,how){
   const L=lockState(),first=!Object.keys(L.games).length;
   if(!first){
     if(how==='key'){if(HUB.keys<LOCK.gameKeys){toast(`Il te faut ${LOCK.gameKeys} 🗝️`);return false}HUB.keys-=LOCK.gameKeys}
-    else{if(HUB.coins<LOCK.gameCoins){toast(`Il te manque ${LOCK.gameCoins-HUB.coins} 🪙`);return false}HUB.coins-=LOCK.gameCoins}
+    else{const p=gamePrice();if(HUB.coins<p){toast(`Il te manque ${p-HUB.coins} 🪙`);return false}HUB.coins-=p}
   }
+  if(first)HUB.first=g;
   L.games[g]=1;L.sets[g]=L.sets[g]||{};jrState().g[g]=Date.now();saveHub();beep([330,440,554,659,880]);return true;
 }
 function gainKeys(n,why){HUB.keys+=n;saveHub();toast(`🗝️ +${n} clef${n>1?'s':''}${why?' — '+why:''}`);beep([880,1175,1568]);if(typeof updCoins==='function'&&S)updCoins()}
@@ -2884,6 +2887,15 @@ function buildAch(){
     ...(G.caseSize?[['case1',G.caseN?'Box vidé':'Caisse vidée',G.caseN?'Ouvrir tous les packs d\'un box scellé':'Ouvrir les '+G.caseSize+' boosters d\'une caisse scellée',800,s=>(s.casesDone||0)>=1]]:[])
   ];
 }
+/* succès d'un jeu : pleins dans le jeu de départ (HUB.first), moitié prix dans les autres */
+const ACH_OTHER=.5;
+function startGame(){                                     // parties d'avant ce réglage : le jeu ouvert en premier d'après le journal, sinon le plus joué ; sans date au journal = ouvert avant lui
+  if(HUB.first&&GAMES[HUB.first])return HUB.first;
+  const L=GAME_IDS.filter(g=>lockState().games[g]);if(!L.length)return null;
+  const J=jrState().g||{},at=g=>+J[g]||0,n=g=>(SAVES[g]&&+SAVES[g].packs)||0;
+  HUB.first=L.sort((a,b)=>at(a)===at(b)?n(b)-n(a):at(a)-at(b))[0];saveHub();return HUB.first;
+}
+const achRw=rw=>[null,G.id].includes(startGame())?rw:Math.round(rw*ACH_OTHER);
 const SET_DONE_COINS=200;
 function checkSetsDone(){                                 // annonce « Collection terminée » (qualité standard suffit)
   const first=!S.setsDone;if(first)S.setsDone={};
@@ -2914,7 +2926,7 @@ function checkAch(){
   const x={uniq:uniqCount(),best,done,favs:Object.keys(S.fav).filter(i=>S.fav[i]).length};
   let any=false;
   ACH.forEach(([id,name,desc,rw,t])=>{
-    if(!S.ach[id]&&t(S,x)){S.ach[id]=1;S.coins+=rw;any=true;toast(`🏆 ${name} — +${rw} 🪙`);beep([660,880,1100])}
+    if(!S.ach[id]&&t(S,x)){const n=achRw(rw);S.ach[id]=1;S.coins+=n;any=true;toast(`🏆 ${name} — +${n} 🪙`);beep([660,880,1100])}
   });
   if(any){save();updStats()}
   checkThemes(G.id);
@@ -2928,7 +2940,7 @@ function renderAch(){
   $('themeList').innerHTML=ths.length?ths.map(th=>{const p=themeProgress(th),ok=!!HUB.excl[th.id];return `<div class="theme ${ok?'ok':''}"><img src="images/promo/${th.id}.webp" alt="" data-th="${th.id}" loading="lazy"><div><b>${ok?'🏅':'🔒'} ${esc(th.name)} <span style="opacity:.7;font-weight:400">— ${p.n}/${p.m.length}</span></b><span class="sub" style="font-size:13px">${esc(th.desc)} · Récompense : carte promo exclusive + ${th.keys} 🗝️</span><div class="chips">${p.m.map(([l,o,a],i)=>a?`<span class="abs" title="Personnage absent du jeu : la collection se complétera le jour où il sortira">🔒 ${esc(l)} · absent du jeu</span>`:(o?`<span class="ok">✓ ${esc(l)}</span>`:`<button class="miss" data-wh="${th.id}|${i}" title="${esc(whereSummary(th,i))}">🔍 ${esc(l)}</button>`)).join('')}</div></div></div>`}).join(''):'<div class="sub">Pas encore de collection à thème pour ce jeu.</div>';
   $('themeList').querySelectorAll('[data-th]').forEach(im=>im.onclick=()=>{const th=THEMES.find(t=>t.id===im.dataset.th);if(HUB.excl[th.id])showPromo(th,false);else toast('Complète la collection pour révéler cette carte')});
   $('themeList').querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.wh.split('|');showWhere(THEMES.find(t=>t.id===id),+i)});
-  $('achList').innerHTML=ACH.map(([id,name,desc,rw])=>`<div class="a ${S.ach[id]?'ok':''}"><em>+${rw} 🪙</em><b>${S.ach[id]?'🏆':'🔒'} ${esc(name)}</b><span>${esc(desc)}</span></div>`).join('');
+  $('achList').innerHTML=ACH.map(([id,name,desc,rw])=>`<div class="a ${S.ach[id]?'ok':''}"><em>+${achRw(rw)} 🪙</em><b>${S.ach[id]?'🏆':'🔒'} ${esc(name)}</b><span>${esc(desc)}</span></div>`).join('');
 }
 
 /* ---- où trouver un personnage manquant d'une collection à thème ---- */
@@ -3911,7 +3923,7 @@ function applyImport(o){
     if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
     const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
     ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
-    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;delete HUB.jr;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
+    if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;delete HUB.jr;delete HUB.first;delete HUB.pay;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
     saveHub();
   }else{
     if(!o||typeof o.col!=='object')throw 0;
@@ -4188,6 +4200,21 @@ const MISSION_DEFS=[
   {id:'buy1',text:'Achète une carte en boutique',kind:'buy',target:1,reward:30},
   {id:'fuse1',text:'Réalise une fusion',kind:'fuse',target:1,reward:60}
 ];
+/* Pièces des missions du jour et des défis de la semaine : un seul jeu par jour et un seul par semaine, le premier où l'un d'eux est réussi.
+   Ailleurs, ils comptent toujours pour la promo et les succès. HUB.pay = {d:{k: jour, g: jeu}, w:{k: semaine, g: jeu}}. */
+function payGame(p){                                      // p : 'd' (jour) ou 'w' (semaine) ; null tant qu'aucun jeu n'est choisi
+  const k=p==='d'?todayStr():weekKey(),r=(HUB.pay||{})[p];if(r&&r.k===k)return r.g;
+  const g=GAME_IDS.find(g=>{const m=p==='d'?SAVES[g].missions:SAVES[g].weekly;return m&&(p==='d'?m.day:m.wk)===k&&Object.keys(m.done||{}).length});   // déjà commencé avant ce réglage
+  return g?paySet(p,g):null;
+}
+function paySet(p,g){(HUB.pay=HUB.pay||{})[p]={k:p==='d'?todayStr():weekKey(),g};saveHub();return g}
+const payOn=p=>[null,G.id].includes(payGame(p));
+const payWin=(p,n)=>{if(!payGame(p))paySet(p,G.id);if(!payOn(p))return '';S.coins+=n;return ` — +${n} 🪙`};
+const payTag=(p,n)=>payOn(p)?`+${n} 🪙`:'sans pièces';
+function payNote(p){
+  const g=payGame(p),q=p==='d'?'aujourd\'hui':'cette semaine';
+  return !g?`Les pièces vont au premier jeu où tu réussis ${p==='d'?'une mission':'un défi'} ${q}.`:g===G.id?`C'est ici que tu gagnes les pièces ${q}.`:`Les pièces ${p==='d'?'du jour':'de la semaine'} se gagnent dans ${GAMES[g].icon} ${esc(GAMES[g].short)}.`;
+}
 const MISSION_BY_ID=Object.fromEntries(MISSION_DEFS.map(d=>[d.id,d]));
 function seededRng(str){
   let h=1779033703^str.length;
@@ -4212,10 +4239,10 @@ function missionAdd(kind,n=1){
   m.ids.forEach(id=>{
     const d=MISSION_BY_ID[id];if(d.kind!==kind||m.done[id])return;
     m.prog[id]=(m.prog[id]||0)+n;changed=true;
-    if(m.prog[id]>=d.target){m.done[id]=1;S.coins+=d.reward;toast(`✅ Mission : ${d.text} — +${d.reward} 🪙`);beep([660,880])}
+    if(m.prog[id]>=d.target){const won=payWin('d',d.reward);m.done[id]=1;toast(`✅ Mission : ${d.text}${won}`);beep([660,880])}
   });
   if(changed&&!m.all&&m.ids.every(id=>m.done[id])){
-    m.all=1;S.coins+=ALL_BONUS;S.missionAll=(S.missionAll||0)+1;const mp=missionPromo();m.promo=mp?mp.id:null;if(mp)setTimeout(()=>showCardWin(mp,null,`Promo obtenue : ${mp.nm}`),400);toast(`🌟 Missions du jour terminées ! +${ALL_BONUS} 🪙`+(mp?` et la promo « ${mp.nm} »${mp.t==='top'?' ★':''}`:''));beep([784,988,1175]);
+    m.all=1;const won=payWin('d',ALL_BONUS);S.missionAll=(S.missionAll||0)+1;const mp=missionPromo();m.promo=mp?mp.id:null;if(mp)setTimeout(()=>showCardWin(mp,null,`Promo obtenue : ${mp.nm}`),400);toast(`🌟 Missions du jour terminées !${won}`+(mp?`${won?' et':' Tu gagnes'} la promo « ${mp.nm} »${mp.t==='top'?' ★':''}`:''));beep([784,988,1175]);
   }
   if(changed){save();updCoins();renderMissions()}
 }
@@ -4223,8 +4250,9 @@ function renderMissions(){
   const m=ensureMissions();
   $('missionsPanel').innerHTML=`<h3>🎯 Missions du jour ${G.icon}</h3>`+m.ids.map(id=>{
     const d=MISSION_BY_ID[id],pr=Math.min(m.prog[id]||0,d.target),done=!!m.done[id];
-    return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text)}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · +${d.reward} 🪙</span></div>`;
-  }).join('')+`<div class="opt-sub" style="margin-top:8px">${m.all?`Toutes les missions sont terminées (+${ALL_BONUS} 🪙${m.promo&&G.CARD[m.promo]?` et la promo « ${esc(G.CARD[m.promo].nm)} »`:''} récupérés). Reviens demain !`:`Terminer les 3 missions rapporte ${ALL_BONUS} 🪙 de plus${promoPool(G.id).length?' et une carte promo au hasard':''}. Elles changent chaque jour.`}</div>`+weeklyHtml();
+    return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text)}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · ${payTag('d',d.reward)}</span></div>`;
+  }).join('')+`<div class="opt-sub" style="margin-top:8px">${(()=>{const c=payOn('d'),pr=m.promo&&G.CARD[m.promo],L=m.all?[c&&`+${ALL_BONUS} 🪙`,pr&&`la promo « ${esc(pr.nm)} »`]:[c&&`${ALL_BONUS} 🪙 de plus`,promoPool(G.id).length&&'une carte promo au hasard'],t=L.filter(Boolean).join(' et ');
+    return m.all?`Toutes les missions sont terminées${t?` (${t})`:''}. Reviens demain !`:`${t?`Terminer les 3 missions rapporte ${t}. `:''}Elles changent chaque jour.`})()} ${payNote('d')}</div>`+weeklyHtml();
 }
 
 /* ---------- statistiques : crochets appelés pendant l'ouverture ---------- */
@@ -4646,10 +4674,10 @@ function weeklyAdd(kind,n=1){
   w.ids.forEach(id=>{
     const d=WEEKLY_BY_ID[id];if(d.kind!==kind||w.done[id])return;
     w.prog[id]=(w.prog[id]||0)+n;changed=true;
-    if(w.prog[id]>=d.target){w.done[id]=1;S.coins+=d.reward;toast(`📅 Défi de la semaine : ${d.text()} — +${d.reward} 🪙`);beep([660,880,1047])}
+    if(w.prog[id]>=d.target){const won=payWin('w',d.reward);w.done[id]=1;toast(`📅 Défi de la semaine : ${d.text()}${won}`);beep([660,880,1047])}
   });
   if(changed&&!w.all&&w.ids.every(id=>w.done[id])){
-    w.all=1;S.coins+=WEEK_BONUS;S.weeklyAll=(S.weeklyAll||0)+1;toast(`🏅 Défis de la semaine terminés ! +${WEEK_BONUS} 🪙`);beep([784,988,1175,1568]);
+    w.all=1;const won=payWin('w',WEEK_BONUS);S.weeklyAll=(S.weeklyAll||0)+1;toast(`🏅 Défis de la semaine terminés !${won}`);beep([784,988,1175,1568]);
   }
   if(changed){save();updCoins()}
 }
@@ -4657,8 +4685,8 @@ function weeklyHtml(){
   const w=ensureWeekly();
   return `<h3 style="margin-top:20px">📅 Défis de la semaine ${G.icon} <span class="stats">(${esc(w.wk)})</span></h3>`+w.ids.map(id=>{
     const d=WEEKLY_BY_ID[id],pr=Math.min(w.prog[id]||0,d.target),done=!!w.done[id];
-    return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text())}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · +${d.reward} 🪙</span></div>`;
-  }).join('')+`<div class="opt-sub" style="margin-top:8px">${w.all?`Tous les défis de la semaine sont terminés (+${WEEK_BONUS} 🪙 de bonus récupérés).`:`Terminer les 3 défis rapporte ${WEEK_BONUS} 🪙 de plus. Ils changent chaque lundi.`}</div>`;
+    return `<div class="mission ${done?'ok':''}"><span>${done?'✅':'⬜'} ${esc(d.text())}</span><span class="mbar"><i style="width:${pr/d.target*100}%"></i></span><span class="stats">${pr}/${d.target} · ${payTag('w',d.reward)}</span></div>`;
+  }).join('')+`<div class="opt-sub" style="margin-top:8px">${w.all?`Tous les défis de la semaine sont terminés${payOn('w')?` (+${WEEK_BONUS} 🪙 de bonus récupérés)`:''}.`:`${payOn('w')?`Terminer les 3 défis rapporte ${WEEK_BONUS} 🪙 de plus. `:''}Ils changent chaque lundi.`} ${payNote('w')}</div>`;
 }
 
 /* ---------- la display (couches de gen_display.py) : illustration du set sur le fronton, vrais sachets dans la boîte ---------- */
@@ -6397,7 +6425,7 @@ function renderHub(){
       const nb=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable).length;
       const art=GAME_ART[g];
       return `<div class="door locked" data-g="${g}">${art?`<div class="art ${art[1]?'contain':''}"><img src="${art[0]}" alt="${esc(G0.short)}" loading="lazy"></div>`:`<div class="ico">${G0.icon}</div>`}<b>${esc(G0.short)}</b><div class="sub">${all.length.toLocaleString('fr-FR')} cartes · ${nb} booster${nb>1?'s':''}</div><div class="lk">${firstPick?'Ton premier jeu est offert':'🔒 Verrouillé'}</div>
-        <div class="acts">${firstPick?`<button class="main" data-pick="${g}">✍️ Choisir ce jeu</button>`:`<button class="main" data-ugk="${g}" ${HUB.keys<LOCK.gameKeys?'disabled':''}>🗝️ ${LOCK.gameKeys} clefs</button><button data-ugc="${g}" ${HUB.coins<LOCK.gameCoins?'disabled':''}>🪙 ${LOCK.gameCoins.toLocaleString('fr-FR')}</button>`}</div></div>`;
+        <div class="acts">${firstPick?`<button class="main" data-pick="${g}">✍️ Choisir ce jeu</button>`:`<button class="main" data-ugk="${g}" ${HUB.keys<LOCK.gameKeys?'disabled':''}>🗝️ ${LOCK.gameKeys} clefs</button><button data-ugc="${g}" ${HUB.coins<gamePrice()?'disabled':''}>🪙 ${gamePrice().toLocaleString('fr-FR')}</button>`}</div></div>`;
     }
     const nOpen=openSetsOf(g).length,nAll=Object.keys(G0.SETS).filter(k=>G0.SETS[k].openable).length;
     const art=GAME_ART[g];
@@ -6494,14 +6522,14 @@ function gameMissionsHtml(){
     G=GAMES[g];S=SAVES[g];C=G.cfg;
     try{
       const m=ensureMissions(),w=ensureWeekly();
-      const row=(d,txt,pr,done)=>{const go=MISSION_GO[d.kind]||['open','Ouvrir'];return `<div class="mrow${done?' ok':''}"><span class="mt">${done?'✅':'⬜'} ${esc(txt)}</span><span class="mbar"><i style="width:${Math.min(100,pr/d.target*100)}%"></i></span><span class="sub">${Math.min(pr,d.target)}/${d.target} · +${d.reward} 🪙</span>${done?'<span></span>':`<button data-mgo="${g}|${go[0]}">${go[1]} →</button>`}</div>`};
-      const dm=m.ids.map(id=>{const d=MISSION_BY_ID[id],done=!!m.done[id];dAll++;if(done)dDone++;return row(d,d.text,m.prog[id]||0,done)}).join('');
-      const wm=w.ids.map(id=>{const d=WEEKLY_BY_ID[id];return row(d,d.text(),w.prog[id]||0,!!w.done[id])}).join('');
+      const row=(d,txt,pr,done,p)=>{const go=MISSION_GO[d.kind]||['open','Ouvrir'];return `<div class="mrow${done?' ok':''}"><span class="mt">${done?'✅':'⬜'} ${esc(txt)}</span><span class="mbar"><i style="width:${Math.min(100,pr/d.target*100)}%"></i></span><span class="sub">${Math.min(pr,d.target)}/${d.target} · ${payTag(p,d.reward)}</span>${done?'<span></span>':`<button data-mgo="${g}|${go[0]}">${go[1]} →</button>`}</div>`};
+      const dm=m.ids.map(id=>{const d=MISSION_BY_ID[id],done=!!m.done[id];dAll++;if(done)dDone++;return row(d,d.text,m.prog[id]||0,done,'d')}).join('');
+      const wm=w.ids.map(id=>{const d=WEEKLY_BY_ID[id];return row(d,d.text(),w.prog[id]||0,!!w.done[id],'w')}).join('');
       const nd=m.ids.filter(id=>m.done[id]).length;
       return `<div class="hub-card gm"><h3>${G.icon} ${esc(G.short)} <span class="sub">· ${nd}/3 du jour</span></h3><div class="mh">🎯 Missions du jour${m.all?' · toutes terminées ✨':''}</div>${dm}<div class="mh">📅 Défis de la semaine${w.all?' · tous terminés 🏅':''}</div>${wm}</div>`;
     }finally{[G,S,C]=sv}
   });
-  return `<div class="hub-card"><h3>🎯 Missions des jeux — ${dDone} / ${dAll} du jour</h3><div class="sub">Elles se valident toutes seules et rapportent des pièces. Finir les 3 missions du jour d'un jeu donne un bonus et une carte promo quand le jeu en a. Le bouton t'emmène directement au bon endroit.</div></div><div class="gm-grid">${cards.join('')}</div>`;
+  return `<div class="hub-card"><h3>🎯 Missions des jeux — ${dDone} / ${dAll} du jour</h3><div class="sub">Elles se valident toutes seules. Les pièces se gagnent dans un seul jeu par jour pour les missions, et un seul par semaine pour les défis : le premier où tu en réussis. Finir les 3 missions du jour d'un jeu donne toujours une carte promo quand le jeu en a. Le bouton t'emmène directement au bon endroit.</div></div><div class="gm-grid">${cards.join('')}</div>`;
 }
 /* ---------- page « Le contrat de l'âme » : tous les paliers, confidences relues, part de chaque jeu ---------- */
 function hubSoulHtml(){
