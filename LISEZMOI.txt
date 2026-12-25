@@ -1,4 +1,4 @@
-BOOSTER SIM — simulateur d'ouverture de boosters, 17 jeux dans une seule page
+BOOSTER SIM — simulateur d'ouverture de boosters, 18 jeux dans une seule page
 
 Utilisation : https://kitsunorah.github.io/booster-sim/ (appli installable, hors ligne pour les images déjà vues).
 Les images du MLP TCG sont dans cards/, les sachets dans packs/.
@@ -327,3 +327,7 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
   Recettes officielles : toutes sauf Ninja Age (Earth Scroll 1 : fiche officielle envoyée par Norah). Ninja Age : non publiée, SUPPOSÉE. Chapter Jin 3 : le tableau officiel oublie les MR, placées dans la ligne PU/◇UR/HR/BP/AR/ASP/◇ASP/SE (choix de Norah).
   Partage des emplacements « A/B/C » jamais publié : proportionnel au nombre de cartes, raretés hautes freinées (POIDS dans gen_nk.py, estimation).
   Sachets : gen_nk_packs.py remet à plat les photos officielles des boîtes et des sachets. Dos de carte (images/nk-back.webp) fourni par Norah. Les dos des cartes en paysage s'affichent maintenant en entier, couchés, dans tous les jeux concernés. Service worker v119.
+- 2026-12-25 : CookieRun: Braverse ajouté (jeu « crb », 🍪), version anglaise : 6 boosters (Brave Beginning → Festival Arena), 1 705 cartes, et 356 promos. Participe au tournoi.
+  python3 fetch_tcgcsv.py 90 DOSSIER, python3 gen_crb.py DOSSIER, python3 inject_data.py game crb. Images TCGplayer affichées directement (filigrane DEVSISTERS sur l'illustration).
+  Sûr : 9 cartes par booster et 28 boosters par display (fiches des boutiques). SUPPOSÉ : toute la répartition des raretés, Devsisters ne publie aucun taux (HIT dans gen_crb.py). Decks de démarrage écartés.
+  Sachets : gen_crb_packs.py (photos TCGplayer). Dos de carte (images/crb-back.webp) : image choisie par Norah. À venir : Legend of the Spirit Weapons (BS13), janvier 2027. Service worker v120.
