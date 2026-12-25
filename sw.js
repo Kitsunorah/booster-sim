@@ -1,12 +1,12 @@
 /* Cache hors ligne du simulateur : page et répliques (V, refait à chaque version), cards/, packs/ et images/ (FIX, gardé d'une version à l'autre),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v118';
+const V = 'booster-sim-v119';
 const FIX = 'booster-sim-fichiers';     // images du simulateur : gardées d'une version à l'autre, chacune revérifiée une fois par version
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
 const IMG_MAX = 1500;                   // nombre max d'images de cartes externes gardées (les plus anciennes partent)
-const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com', 'swudb.com', 'cdn.swu-db.com', 'limitlesstcg.nyc3.cdn.digitaloceanspaces.com', 'world.digimoncard.com', 'digimoncard.com', 'api.gatcg.com', 'www.dbs-cardgame.com', 'tcgplayer-cdn.tcgplayer.com'];
+const IMG_HOSTS = ['en.ws-tcg.com', 'www.fftcg.fr', 'fftcg.cdn.sewest.net', 'riftbound.org', 'blogger.googleusercontent.com', 'data.mlpmerch.com', 'cmsassets.rgpub.io', 'cards.lorcast.io', 'cdn.shopify.com', 'swudb.com', 'cdn.swu-db.com', 'limitlesstcg.nyc3.cdn.digitaloceanspaces.com', 'world.digimoncard.com', 'digimoncard.com', 'api.gatcg.com', 'www.dbs-cardgame.com', 'tcgplayer-cdn.tcgplayer.com', 'static-sg.kayouofficial.com'];
 let puts = 0;
 const trim = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(k => c.delete(k)))));
 const NET_TIMEOUT = 2500;   // PC éteint ou injoignable : on bascule vite sur le cache au lieu d'attendre le délai réseau
