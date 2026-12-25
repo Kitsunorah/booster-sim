@@ -4,9 +4,9 @@ Usage : python3 gen_nk.py [clé ...]   (sans clé : toutes les séries ; avec : 
 Une page par série : raretés, nombre de cartes et images (static-sg.kayouofficial.com, affichées directement, rien n'est copié ; filigrane KAYOU très pâle).
 Le site n'écrit pas les numéros : ils suivent l'ordre d'affichage. Une carte déjà connue (même image) garde son numéro, pour ne jamais casser une collection.
 
-Recettes : « Appearance Probability » du site pour heaven1, jin2, earth2, jin3, earth3. Celle d'earth1 (boîte de 20) n'est pas sur le site : elle vient de
-gamertagmythras.com, qui cite la fiche Kayou. Celle de ninja1 n'est PAS publiée : estimée (est=1).
-Le tableau de jin3 oublie les MR (8 cartes pourtant listées) : ajoutées ici à l'emplacement des raretés hautes (supposé).
+Recettes : « Appearance Probability » du site pour heaven1, jin2, earth2, jin3, earth3 ; earth1 (boîte de 20) : fiche officielle envoyée par Norah
+le 2026-12-25. Celle de ninja1 n'est PAS publiée : estimée (est=1).
+Le tableau de jin3 oublie les MR (8 cartes pourtant listées) : placées par Norah (2026-12-25) dans la ligne PU/◇UR/HR/BP/AR/ASP/◇ASP/SE.
 Kayou ne dit pas comment se partage un emplacement « A/B/C » : proportionnel au nombre de cartes, avec les raretés hautes freinées (POIDS, estimation).
 Nouvelle série : ajouter une ligne à SERIES, puis son sachet dans gen_nk_packs.py. inject_data.py ne vérifie pas les recettes : les contrôles sont ici."""
 import collections, html, json, os, re, sys, time, urllib.request
@@ -87,7 +87,7 @@ for k, (page, pre, name, cols, box, types, est) in SERIES.items():
     print(k, len(cards), dict(have)); time.sleep(1)
 out = {'meta': {'icon': '🍥', 'short': 'Naruto Kayou', 'h1': 'Naruto Kayou — Cartes à collectionner', 'title': 'Booster Sim — Naruto Kayou (cartes à collectionner)',
                 'packLabel': 'NARUTO SMRITI', 'back': 'NARUTO', 'backImg': 'images/nk-back.webp', 'charExclude': sorted(SCENES),
-                'footer': 'Cartes, images et recettes : kayouofficial.com · Recette Ninja Age, place des MR de Chapter Jin 3 et partage des emplacements « A/B/C » : estimations · Simulateur non officiel de fan, usage personnel · Naruto © Masashi Kishimoto / Shueisha, cartes © KAYOU'},
+                'footer': 'Cartes, images et recettes : kayouofficial.com · Recette Ninja Age et partage des emplacements « A/B/C » : estimations · Simulateur non officiel de fan, usage personnel · Naruto © Masashi Kishimoto / Shueisha, cartes © KAYOU'},
        'rarities': {r: {'tier': t, 'order': i, **({'foil': f} if f else {}), 'name': n} for i, (r, (t, f, n)) in enumerate(RAR.items(), 1)}, 'sets': sets}
 json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(sets), 'séries,', sum(len(s['cards']) for s in sets.values()), 'cartes')

@@ -2,7 +2,8 @@
 www.kayouofficial.com (une photo par série), remis à plat puis posés sur un sachet au format des autres (511×1010). Le haut et le bas,
 absents de la photo, prolongent l'image en flou.
 Usage : python3 gen_nk_packs.py [clé ...]   -> packs/nk/<clé>.webp ; sources gardées dans .nk_src/
-        python3 gen_nk_packs.py decor       -> images/games/nk.webp (bannière) et images/nk-back.webp (dos de carte)
+        python3 gen_nk_packs.py decor       -> images/games/nk.webp (bannière)
+        python3 gen_nk_packs.py dos IMAGE   -> images/nk-back.webp (dos de carte, image de Norah)
 Nouvelle série : ajouter une ligne à PACKS (photo, quatre coins de la face dans la photo : haut gauche, haut droit, bas droit, bas gauche)."""
 import os, sys, urllib.request
 import numpy as np
@@ -72,25 +73,16 @@ def porte():
     aplat(im, [(147, 161), (986, 92), (1115, 590), (306, 710)], 960, 484).resize((480, 242), Image.LANCZOS).save(os.path.join(HERE, 'images', 'games', 'nk.webp'), quality=86, method=6)
 
 
-def dos():
-    """images/nk-back.webp : dos de carte PROVISOIRE dessiné ici (spirale et rouleau), en attendant une image de Norah."""
-    S = 2; w, h = 480 * S, 670 * S; cx, cy = w / 2, h / 2
-    y, x = np.mgrid[0:h, 0:w].astype('float32'); dx, dy = x - cx, y - cy; r = np.hypot(dx, dy); t = np.arctan2(dy, dx)
-    f = np.clip(1 - r / (h * .62), 0, 1)[..., None]
-    c = np.array([22, 14, 16], 'float32') * (1 - f) + np.array([190, 72, 18], 'float32') * f
-    rayon = ((np.sin(t * 24) > 0) & (r > 200 * S))[..., None]; c = np.where(rayon, c * .86, c)
-    im = Image.fromarray(c.clip(0, 255).astype('uint8')); d = ImageDraw.Draw(im); OR = (240, 190, 96)
-    for m, e in ((14, 5), (26, 2)): d.rounded_rectangle((m * S, m * S, w - m * S, h - m * S), 22 * S, outline=OR, width=e * S)
-    R = 150 * S; d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(245, 232, 205), outline=OR, width=6 * S)
-    for a in np.linspace(0, 1, 2600):                      # spirale, plus épaisse vers l'extérieur
-        an = a * 3.1 * 2 * np.pi - np.pi / 2; q = (10 + 112 * a) * S; e = (6 + 7 * a) * S
-        px, py = cx + q * np.cos(an), cy + q * np.sin(an); d.ellipse((px - e, py - e, px + e, py + e), fill=(206, 52, 22))
-    from PIL import ImageFont
-    for txt, yy, sz in (('NARUTO', 92, 58), ('KAYOU', 560, 34)):
-        fn = ImageFont.truetype(gen_pack.FB, sz * S); d.text((cx - d.textlength(txt, font=fn) / 2, yy * S), txt, font=fn, fill=OR)
-    im.resize((480, 670), Image.LANCZOS).save(os.path.join(HERE, 'images', 'nk-back.webp'), quality=88, method=6)
+def dos(src):
+    """images/nk-back.webp : dos de carte, d'après l'image fournie par Norah (832x1248, un peu plus haute qu'une vraie carte)."""
+    im = Image.open(src).convert('RGB'); w, h = im.size
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((3, 3, w - 4, h - 4), 52, fill=255)
+    fond = Image.new('RGB', im.size, 'white'); fond.paste(im, (0, 0), m)             # coins et liseré remis en blanc
+    m = round(h * .014)                                    # un peu de marge en moins en haut et en bas, le reste en léger tassement
+    fond.crop((0, m, w, h - m)).resize((480, 670), Image.LANCZOS).save(os.path.join(HERE, 'images', 'nk-back.webp'), quality=90, method=6)
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['decor']: porte(); dos(); sys.exit()
+    if sys.argv[1:] == ['decor']: porte(); sys.exit()
+    if sys.argv[1:2] == ['dos']: dos(sys.argv[2]); sys.exit()
     for k in sys.argv[1:] or PACKS: make(k)
