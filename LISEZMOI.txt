@@ -330,4 +330,4 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 2026-12-25 : CookieRun: Braverse ajouté (jeu « crb », 🍪), version anglaise : 6 boosters (Brave Beginning → Festival Arena), 1 705 cartes, et 356 promos. Participe au tournoi.
   python3 fetch_tcgcsv.py 90 DOSSIER, python3 gen_crb.py DOSSIER, python3 inject_data.py game crb. Images TCGplayer affichées directement (filigrane DEVSISTERS sur l'illustration).
   Sûr : 9 cartes par booster et 28 boosters par display (fiches des boutiques). SUPPOSÉ : toute la répartition des raretés, Devsisters ne publie aucun taux (HIT dans gen_crb.py). Decks de démarrage écartés.
-  Sachets : gen_crb_packs.py (photos TCGplayer). Dos de carte (images/crb-back.webp) PROVISOIRE, dessiné : gen_crb_packs.py dos IMAGE pour mettre le vrai. À venir : Legend of the Spirit Weapons (BS13), janvier 2027. Service worker v120.
+  Sachets : gen_crb_packs.py (photos TCGplayer). Dos de carte (images/crb-back.webp) : image choisie par Norah. À venir : Legend of the Spirit Weapons (BS13), janvier 2027. Service worker v120.
