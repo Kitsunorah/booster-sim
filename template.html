@@ -61,7 +61,7 @@ main{padding:20px 12px 60px;max-width:1300px;margin:0 auto}
 /* ----- cartes ----- */
 #cards{display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center;align-items:center;max-width:1150px}
 .card{--cw:var(--cw0);width:var(--cw);aspect-ratio:var(--ar);perspective:900px;cursor:pointer;position:relative;transition:transform .12s ease-out}
-.card.tilting{z-index:8;transition:transform .05s}
+.card.tilting{z-index:8;transition:transform .16s ease-out}
 .card .inner{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;overflow:hidden}
@@ -225,7 +225,7 @@ label.sw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointe
 /* ----- lightbox ----- */
 #lb{position:fixed;inset:0;background:#05060bee;z-index:100;display:flex;overflow:auto;align-items:safe center;justify-content:center;gap:10px;padding:16px}
 #lb .lbc{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(92vw,620px)}
-#lbWrap{position:relative;display:inline-block;border-radius:12px;transition:transform .08s ease-out;line-height:0}
+#lbWrap{position:relative;display:inline-block;border-radius:12px;transition:transform .16s ease-out;line-height:0}
 #lb img{max-height:70vh;max-width:100%;border-radius:12px;box-shadow:0 20px 70px #000}
 #lbBox[data-t=top] #lbWrap{box-shadow:0 0 50px 8px var(--gold)}#lbBox[data-t=rr] #lbWrap{box-shadow:0 0 40px 4px var(--rr)}#lbBox[data-t=r] #lbWrap{box-shadow:0 0 30px var(--r)}
 #lbFb{width:min(80vw,360px);aspect-ratio:var(--ar);border-radius:12px;background:var(--panel);border:1px solid color-mix(in srgb,var(--line) 85%,var(--txt));padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;color:var(--dim)}
@@ -268,7 +268,7 @@ footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0
 /* gravée : stries fines + reflet */
 [data-variant=etched] .vfx{mix-blend-mode:screen;background:repeating-linear-gradient(45deg,rgba(255,255,255,.17) 0 2px,transparent 2px 6px),linear-gradient(120deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%)}
 /* noir : noir & blanc + vignette */
-[data-variant=noir] .front img,#lbBox[data-variant=noir] #lbImg{filter:grayscale(1) contrast(1.15) brightness(.95)}
+[data-variant=noir]:not(.fx) .front img,#lbBox[data-variant=noir]:not(.fx) #lbImg{filter:grayscale(1) contrast(1.15) brightness(.95)}
 [data-variant=noir] .vfx{background:radial-gradient(circle at 50% 40%,transparent 40%,rgba(0,0,0,.6) 100%)}
 /* sakura : voile rose, gros pétales à deux plans qui tombent en tournoyant */
 [data-variant=sakura] .vfx{overflow:hidden;background:linear-gradient(180deg,rgba(255,150,200,.30),rgba(255,190,220,.06) 45%,rgba(255,120,180,.28));box-shadow:inset 0 0 0 2px rgba(255,160,205,.85),inset 0 0 26px rgba(255,130,190,.55)}
@@ -278,7 +278,7 @@ footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0
 @keyframes petalA{from{background-position:0 0}to{background-position:-48px 170px}}
 @keyframes petalB{from{background-position:0 0}to{background-position:36px 120px}}
 /* négatif : couleurs inversées */
-[data-variant=negatif] .front img,#lbBox[data-variant=negatif] #lbImg{filter:invert(1) hue-rotate(180deg) saturate(1.2)}
+[data-variant=negatif]:not(.fx) .front img,#lbBox[data-variant=negatif]:not(.fx) #lbImg{filter:invert(1) hue-rotate(180deg) saturate(1.2)}
 [data-variant=negatif] .vfx{box-shadow:inset 0 0 0 2px rgba(125,255,176,.55)}
 /* cosmos : ciel nocturne sombre (nébuleuse violette/bleue), étoiles à croix scintillantes, étoile filante */
 [data-variant=cosmos] .vfx{overflow:hidden;background:radial-gradient(ellipse at 18% 22%,rgba(130,70,255,.6),transparent 55%),radial-gradient(ellipse at 82% 78%,rgba(30,110,255,.55),transparent 55%),radial-gradient(ellipse at 65% 12%,rgba(255,60,170,.28),transparent 45%),linear-gradient(rgba(6,3,28,.6),rgba(6,3,28,.6));box-shadow:inset 0 0 0 2px rgba(120,100,255,.8),inset 0 0 36px rgba(10,0,60,.85)}
@@ -292,7 +292,7 @@ footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0
 /* glitch : bandes RGB + saccades */
 [data-variant=glitch] .vfx{mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,0,80,.14) 0 2px,rgba(0,255,255,.14) 2px 4px);animation:glitchfx 3s steps(1) infinite}
 @keyframes glitchfx{0%,90%,100%{transform:none;opacity:.8}92%{transform:translate(-3px,0);opacity:1}94%{transform:translate(3px,1px)}96%{transform:translate(-2px,-1px)}}
-[data-variant=glitch] .front img,#lbBox[data-variant=glitch] #lbImg{animation:glitchimg 3s steps(1) infinite}
+[data-variant=glitch]:not(.fx) .front img,#lbBox[data-variant=glitch]:not(.fx) #lbImg{animation:glitchimg 3s steps(1) infinite}
 @keyframes glitchimg{0%,90%,100%{transform:none;filter:none}92%{transform:translate(-3px,1px) skewX(3deg);filter:hue-rotate(90deg)}94%{transform:translate(3px,-1px);filter:saturate(2)}96%{transform:translate(-1px,0)}}
 /* aurore : voile qui ondule */
 [data-variant=aurora] .vfx{mix-blend-mode:screen;opacity:.85;background:linear-gradient(120deg,rgba(0,255,170,.4),rgba(120,80,255,.4),rgba(255,80,200,.35),rgba(0,255,170,.4));background-size:300% 100%;animation:auroramove 5s linear infinite}
@@ -306,6 +306,29 @@ footer{color:color-mix(in srgb,var(--dim) 60%,#fff);text-shadow:0 1px 3px #000,0
 /* dorée : liseré or + reflet qui balaie */
 [data-variant=gold] .vfx{box-shadow:inset 0 0 0 3px rgba(255,215,0,.95),inset 0 0 22px rgba(255,200,0,.45);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%),linear-gradient(135deg,rgba(255,215,0,.30),transparent 55%,rgba(255,240,150,.25));background-size:250% 100%,100% 100%;animation:goldsweep 2.4s linear infinite}
 @keyframes goldsweep{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
+/* ===== nouveaux reflets et variantes (reflets.js, voir RFX) ; les règles ci-dessus ne servent plus que sans WebGL 2 ===== */
+.fx .vfx,.fx .front::before,.fx .front::after,#lbBox.fx #lbVfx,#lbBox.fx #lbWrap::after{display:none!important}
+#lbWrap{isolation:isolate}
+.rf{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.rf>*,.rf span>*{position:absolute;inset:0;width:100%;height:100%;display:block}.rf>svg{width:0;height:0}
+.rf img,#lb .rf img{object-fit:cover;max-width:none;max-height:none;border-radius:0;box-shadow:none}
+.rf .ma{mix-blend-mode:hard-light}.rf .ma.dx{opacity:.34}.rf .mo{mix-blend-mode:overlay}
+.rf .lu{background:radial-gradient(circle at var(--lx,40%) var(--ly,30%),#fff5 0,#fff1 26%,#0000 48%,#0003 100%);mix-blend-mode:soft-light;opacity:calc(.55 + .45*var(--k,0))}
+.rf .rel{mix-blend-mode:hard-light;opacity:.62}.fx[data-variant=gold] .rf .rel{opacity:.55}
+.rf .or{filter:url(#rfOr);opacity:.78}
+.fx[data-variant=noir] .front>img,#lbBox.fx[data-variant=noir] #lbImg{filter:grayscale(1) contrast(1.25) brightness(.72)}
+.rf .col{-webkit-mask:radial-gradient(circle at var(--lx,50%) var(--ly,40%),#000 8%,#0009 22%,#0000 42%);mask:radial-gradient(circle at var(--lx,50%) var(--ly,40%),#000 8%,#0009 22%,#0000 42%);filter:saturate(1.15) brightness(1.08)}
+.fx[data-variant=negatif] .front>img,#lbBox.fx[data-variant=negatif] #lbImg{filter:invert(1) hue-rotate(180deg) saturate(1.25) contrast(1.05)}
+.rf .pos{--b:calc(var(--lx,40%)*1.35);clip-path:polygon(calc(var(--b) - 17%) 0,calc(var(--b) + 17%) 0,calc(var(--b) - 18%) 100%,calc(var(--b) - 52%) 100%)}
+.fx[data-variant=cosmos] .front>img,#lbBox.fx[data-variant=cosmos] #lbImg{filter:brightness(.66) saturate(1.1) contrast(1.08)}
+.fx[data-variant=aurora] .front>img,#lbBox.fx[data-variant=aurora] #lbImg{filter:brightness(.8) saturate(1.05)}
+.fx[data-variant=neon] .front>img,#lbBox.fx[data-variant=neon] #lbImg{filter:brightness(.56) saturate(1.2) contrast(1.12)}
+.rf .rgb{background:#000;isolation:isolate}.rf .rgb img{mix-blend-mode:screen}
+.rf .r{filter:url(#rfR);transform:translate(calc(var(--dx,0)*6% + .9%),calc(var(--dy,0)*1.5%))}.rf .g{filter:url(#rfG)}.rf .bl{filter:url(#rfB);transform:translate(calc(var(--dx,0)*-6% - .9%),calc(var(--dy,0)*-1.5%))}
+.rf .s1,.rf .s2{opacity:0;filter:saturate(1.6) hue-rotate(20deg);animation:rfTr 4.2s steps(1) infinite}.rf .s2{filter:hue-rotate(-60deg) contrast(1.3);animation:rfTr2 5.3s steps(1) infinite}
+@keyframes rfTr{0%,71%,100%{opacity:0}72%{opacity:1;clip-path:inset(18% 0 74% 0);transform:translateX(7%)}74%{opacity:1;clip-path:inset(52% 0 33% 0);transform:translateX(-9%)}76%{opacity:1;clip-path:inset(40% 0 57% 0);transform:translateX(12%)}78%{opacity:0}}
+@keyframes rfTr2{0%,56%,100%{opacity:0}57%{opacity:1;clip-path:inset(66% 0 22% 0);transform:translateX(-6%)}59%{opacity:1;clip-path:inset(8% 0 86% 0);transform:translateX(9%)}61%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rf *{animation:none!important}}
 /* étiquettes et surprises */
 .newtag{position:absolute;left:4px;top:4px;z-index:9;font-size:10px;font-weight:800;background:#ff4d6d;color:#fff;padding:1px 7px;border-radius:99px;animation:pop .6s;box-shadow:0 2px 8px #0008}
 .bonus-tag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:9;font-size:10px;font-weight:800;background:#ff9ccf;color:#3a0f26;padding:1px 8px;border-radius:99px;white-space:nowrap}
@@ -1297,6 +1320,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button id="lbX">✕ Fermer</button>
 </div>
 <script src="repliques.js"></script>
+<script src="reflets.js"></script>
 <script type="application/json" id="donnees">/*DATA*/null</script>
 <script>
 const DATA = JSON.parse(document.getElementById('donnees').textContent);document.getElementById('donnees').remove();   // bien plus rapide à lire que du JavaScript
@@ -1359,6 +1383,7 @@ const CFG_RECIPE_DEFAULT = {
 const GCFG = id => Object.assign({}, CFG_SHARED, CFG_GAME[id] || CFG_RECIPE_DEFAULT);
 
 /* Variantes, de la moins rare à la plus rare : [clé, nom affiché, couleur, multiplicateur de revente, bonus de 1re découverte (🪙)] */
+if(!window.RFX)window.RFX={on:false,watch(){},zoom(){},copy:(a,b)=>b};   // reflets.js absent : anciens effets en CSS
 const VARIANTS=[
   ['holo','Holo','#7fe3ff',2,5],
   ['etched','Gravée','#e6e6e6',3,10],
@@ -2733,7 +2758,7 @@ function loadImg(im,c,fail){
 function addTilt(el,needFlip){
   const tiltAt=(x,y)=>{
     const r=el.getBoundingClientRect(),px=Math.min(1,Math.max(0,(x-r.left)/r.width)),py=Math.min(1,Math.max(0,(y-r.top)/r.height));
-    el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
+    el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');el._lum=[px,py];
     el.style.transform=`perspective(700px) rotateX(${(.5-py)*18}deg) rotateY(${(px-.5)*18}deg) scale(1.06)`;
     el.classList.add('tilting');
   };
@@ -2780,7 +2805,7 @@ function cardEl(c,variant=null,opts={}){
   const bk=el.querySelector('.back img');if(bk)bk.onerror=()=>bk.remove();
   if(S.fav[c.id])el.insertAdjacentHTML('beforeend','<span class="favmark">★</span>');
   if(opts.bonus)el.insertAdjacentHTML('beforeend','<span class="bonus-tag">🎁 BONUS</span>');
-  addTilt(el,true);
+  addTilt(el,true);RFX.watch(el);
   return el;
 }
 
@@ -2985,7 +3010,7 @@ function openLB(list,i,vars=[],forceBase=false){
   }
   $('lb').classList.remove('hidden');showLB();
 }
-function closeLB(){eyeZoomEnd();$('lb').classList.add('hidden')}
+function closeLB(){RFX.zoom(null);eyeZoomEnd();$('lb').classList.add('hidden')}
 function renderLBVariants(id){
   const box=$('lbVariants'),ownedMap=S.ownedVariants[id]||{},baseQty=S.col[id]||0;
   box.classList.remove('hidden');box.innerHTML='';
@@ -3013,7 +3038,7 @@ function showLB(){
   fb.innerHTML=`<b>${esc(c.nm)}</b><span>${esc(c.code)} · ${esc(c.r)}</span>`;
   const bad=()=>{wrap.classList.add('hidden');fb.classList.remove('hidden')};
   wrap.classList.remove('hidden');im.removeAttribute('src');
-  loadImg(im,c,bad);
+  loadImg(im,c,bad);RFX.zoom($('lbBox'),wrap,im);
   const curState=lbActiveVar?` · aperçu : ${esc(VLABEL[lbActiveVar]||lbActiveVar)} (${vars[lbActiveVar]?'possédée':'non possédée'})`:' · aperçu : standard';
   $('lbCap').innerHTML=`<b>${esc(c.nm)}</b><br>${esc(c.code)} · <span class="tag-${t}">${G.rarLabel(c)}</span>${n?` · base x${n}`:''}${vList?`<br>★ ${esc(vList)}`:''}${curState} · ${lbI+1}/${lbList.length}${G.capExtra(c)}`;
   renderLBVariants(id);
@@ -5740,7 +5765,7 @@ function vitEl(it,bare){                                  // bare : sans la coqu
   let el;
   if(it.th){
     el=document.createElement('div');el.className='card';el.dataset.t='top';el.dataset.foil='gold';el.style.setProperty('--ar','.716');
-    el.innerHTML=`<div class="inner"><div class="face front"><img alt="" src="images/promo/${it.th.id}.webp"></div></div>`;addTilt(el,true);
+    el.innerHTML=`<div class="inner"><div class="face front"><img alt="" src="images/promo/${it.th.id}.webp"></div></div>`;addTilt(el,true);RFX.watch(el);
   }else{el=asGame(it.g,()=>cardEl(it.c,it.v||null));el.style.setProperty('--ar',it.g==='mlp'||it.g==='kc'?'780/1075':'63/88');
     el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>el.classList.toggle('land',m.naturalWidth>m.naturalHeight)));
     if(!bare)grSlab(el,it.g,it.c,grOf(it.g,it.c.id,it.v))}
@@ -6043,8 +6068,8 @@ function gradeOpen(o={}){                                 // o : {tab:'pick'|'mi
     acts();talk('exam');beep([330,294]);el.style.pointerEvents='none';
     w.insertAdjacentHTML('beforeend','<div class="gr-lens"><div class="gr-gl"><div class="gr-z"></div><div class="gr-ok">✦</div></div></div>');
     const lens=w.querySelector('.gr-lens'),z=w.querySelector('.gr-z'),Z=2.5;
-    const fill=()=>{const f=el.querySelector('.front').cloneNode(true);f.querySelectorAll('.badge,.vbadge').forEach(b=>b.remove());z.replaceChildren(f);if(x.v)z.dataset.variant=x.v};
-    fill();el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>setTimeout(fill)));
+    const fill=()=>{const f=el.querySelector('.front').cloneNode(true);f.querySelectorAll('.badge,.vbadge').forEach(b=>b.remove());z.replaceChildren(RFX.copy(el,f));if(x.v)z.dataset.variant=x.v;z.classList.toggle('fx',el.classList.contains('fx'))};
+    fill();el.addEventListener('rfx',()=>setTimeout(fill,120));el.querySelectorAll('.front img').forEach(m=>m.addEventListener('load',()=>setTimeout(fill)));
     const go=(px,py,ms)=>{                                 // place la loupe sur un point de la carte (en %), l'image grossie suit
       const W=el.offsetWidth,H=el.offsetHeight,r=lens.offsetWidth/2;lens.style.setProperty('--lt',ms/1000+'s');
       z.style.width=W+'px';z.style.height=H+'px';lens.style.left=el.offsetLeft+px/100*W+'px';lens.style.top=el.offsetTop+py/100*H+'px';
@@ -6300,7 +6325,7 @@ function jrDraw(go){                                     // go : 1 ou -1, la feu
   const bk=box.querySelector('.jr-book'),now=[...bk.children];
   if(one){now.forEach(e=>e.animate([{opacity:0,transform:`translateX(${go*26}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'}));return}
   /* la feuille : l'ancienne page d'un côté, la nouvelle de l'autre ; dessous, l'ancienne page d'en face attend d'être recouverte */
-  const f=go>0,h=Math.max(at[0].h,now[0].offsetHeight),w=now[0].offsetWidth,lf=document.createElement('div'),cp=e=>{const c=e.cloneNode(true);c.querySelectorAll('[tabindex]').forEach(x=>x.removeAttribute('tabindex'));return c};
+  const f=go>0,h=Math.max(at[0].h,now[0].offsetHeight),w=now[0].offsetWidth,lf=document.createElement('div'),cp=e=>{const c=e.cloneNode(true);c.querySelectorAll('[tabindex]').forEach(x=>x.removeAttribute('tabindex'));return RFX.copy(e,c)};
   const ph=old[f?0:1];ph.classList.add('jr-ph');Object.assign(ph.style,{left:now[f?0:1].offsetLeft+'px',top:now[0].offsetTop+'px',width:w+'px',height:now[0].offsetHeight+'px'});
   lf.className='jr-lf';lf.setAttribute('aria-hidden','true');ph.setAttribute('aria-hidden','true');ph.inert=lf.inert=true;
   Object.assign(lf.style,{left:now[f?1:0].offsetLeft+'px',top:now[0].offsetTop+'px',width:w+'px',height:Math.min(h,now[0].offsetHeight)+'px',transformOrigin:f?'0 50%':'100% 50%'});

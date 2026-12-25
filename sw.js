@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : page et répliques (V, refait à chaque version), cards/, packs/ et images/ (FIX, gardé d'une version à l'autre),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v117';
+const V = 'booster-sim-v118';
 const FIX = 'booster-sim-fichiers';     // images du simulateur : gardées d'une version à l'autre, chacune revérifiée une fois par version
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
@@ -11,7 +11,7 @@ let puts = 0;
 const trim = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.slice(0, Math.max(0, ks.length - IMG_MAX)).map(k => c.delete(k)))));
 const NET_TIMEOUT = 2500;   // PC éteint ou injoignable : on bascule vite sur le cache au lieu d'attendre le délai réseau
 const withTimeout = (p, ms) => new Promise((ok, ko) => { const t = setTimeout(() => ko(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); ko(e); }); });
-const PAGE = 'index.html', CODE = [PAGE, 'repliques.js'];      // toujours lus depuis le réseau s'il répond : la page et ses répliques restent de la même version
+const PAGE = 'index.html', CODE = [PAGE, 'repliques.js', 'reflets.js'];      // toujours lus depuis le réseau s'il répond : la page, ses répliques et ses reflets restent de la même version
 const isFix = u => /\/(cards|packs|images)\//.test(new URL(u).pathname);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll([...CODE, 'manifest.webmanifest', 'croupier-192.png', 'images/icones.webp'].map(f => new Request(f, { cache: 'reload' })))   /* reload : jamais une vieille copie du cache HTTP */
