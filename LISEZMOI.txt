@@ -1,4 +1,4 @@
-BOOSTER SIM — simulateur d'ouverture de boosters, 16 jeux dans une seule page
+BOOSTER SIM — simulateur d'ouverture de boosters, 17 jeux dans une seule page
 
 Utilisation : https://kitsunorah.github.io/booster-sim/ (appli installable, hors ligne pour les images déjà vues).
 Les images du MLP TCG sont dans cards/, les sachets dans packs/.
@@ -322,3 +322,8 @@ NOUVEAUTÉS (v6.2) — code de sauvegarde et préparation des prochains jeux
 - 2026-12-25 : nouveaux reflets et variantes (choix de Norah, effet par effet). Les 8 reflets de rareté et les 11 variantes sont dessinés par reflets.js : un seul contexte WebGL 2 calcule la lumière, recopiée dans des calques posés sur l'illustration (jamais lue, donc valable aussi pour les images d'autres sites). Gravée, Dorée et Glitch utilisent en plus des filtres SVG.
   RFX.watch(el) habille une carte (appelé par cardEl), seulement une fois retournée et visible à l'écran ; RFX.zoom pour la carte en grand ; RFX.copy pour une copie d'élément. Au-delà de 24 cartes à l'écran, seule celle sous la souris s'anime (MAX_VIF). Reflet de rareté adouci sur les petites cartes.
   Sans WebGL 2, les anciens effets en CSS restent. Raretés et reflets : toujours FOIL_BY_RARITY ; taux des variantes inchangés. Service worker v118 (reflets.js est chargé avec la page).
+- 2026-12-25 : Naruto Kayou ajouté (jeu « nk », 🍥), cartes à collectionner de l'édition nord-américaine : 7 séries, 1 002 cartes, images du site officiel (static-sg.kayouofficial.com, affichées directement). Exclu du tournoi, comme MLP Kayou.
+  python3 gen_nk.py [clé] lit les pages de kayouofficial.com (raretés, images) et écrit games/nk.json, puis inject_data.py game nk. Les numéros suivent l'ordre du site ; une carte déjà connue garde le sien.
+  Recettes officielles : Heaven Scroll 1, Chapter Jin 2 et 3, Earth Scroll 2 et 3. Earth Scroll 1 : recette de la boîte de 20 citée par gamertagmythras.com, absente du site. Ninja Age : non publiée, SUPPOSÉE. Chapter Jin 3 : le tableau officiel oublie les MR, placées avec les raretés hautes (supposé).
+  Partage des emplacements « A/B/C » jamais publié : proportionnel au nombre de cartes, raretés hautes freinées (POIDS dans gen_nk.py, estimation).
+  Sachets : gen_nk_packs.py remet à plat les photos officielles des boîtes et des sachets. Dos de carte (images/nk-back.webp) provisoire, dessiné ici. Service worker v119.
