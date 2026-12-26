@@ -371,6 +371,25 @@ details summary{cursor:pointer;color:var(--dim)}
 #lbCap{max-width:560px}
 #lbCap .ab{display:block;margin-top:6px;font-size:13px;color:color-mix(in srgb,var(--dim) 40%,#fff);white-space:pre-line}
 
+/* ===== vœu au croupier ===== */
+.wish{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.wish.hidden{display:none}
+.wi-c{position:relative;width:62px;aspect-ratio:.716;padding:0;border:0;border-radius:6px;background:#0006;cursor:zoom-in;box-shadow:0 0 0 1px var(--gold),0 0 16px #ffb84a55}
+.wi-c img{width:100%;height:100%;object-fit:contain;border-radius:6px;display:block}
+.wi-c.no{display:grid;place-items:center;font-size:24px;border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:none;cursor:pointer}
+.wi-t{min-width:0}.wi-t h3{margin:0 0 3px}.wi-t .nm{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.wi-g{display:flex;align-items:center;gap:10px;margin:7px 0 4px}.wi-g b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold)}
+.wi-g .bar{flex:1;height:9px;margin:0;border-radius:99px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff1a}
+.wi-g .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a8541a,#ffd25a);box-shadow:0 0 10px #ffb84a;transition:width .6s ease-out}
+.wish.near{box-shadow:0 0 26px #ffb84a44}.wish.near .wi-g .bar i{animation:lum 2s ease-in-out infinite}
+.wi-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.wish{grid-template-columns:auto minmax(0,1fr);gap:10px 12px}.wi-b{grid-column:1/-1;justify-content:stretch}.wi-b button{flex:1}}
+.gr-c .wi-seal{position:absolute;right:-20px;bottom:-16px;z-index:12;width:78px;height:78px;border-radius:47% 53% 50% 50%/52% 48% 53% 47%;display:grid;place-items:center;font:italic 700 38px/1 Georgia,serif;color:#5a0c1f;text-shadow:0 1px 0 #ff9fb255;background:radial-gradient(circle at 36% 30%,#e8496a,#a3173a 52%,#6b0c25);box-shadow:inset 0 0 0 9px #8f1331,inset 0 0 0 11px #c93356,0 7px 16px #000b;transform:rotate(-14deg);animation:wiSeal .55s .35s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes wiSeal{from{opacity:0;transform:rotate(12deg) scale(2.6)}}
+@media(min-width:641px){#wishLB .gr-grid{grid-template-columns:repeat(auto-fit,minmax(130px,150px));justify-content:center;height:auto;max-height:min(440px,48vh)}}
+#wishLB .vl-c.on{border-color:#ffd25a;background:#ffd25a26}#wishLB .vl-c .own{color:#9be28a}
+@media(prefers-reduced-motion:reduce){.wish *{animation:none!important;transition:none!important}}
+
 /* ===== bonus : bandeau de sauvegarde, chasse, missions, stats, vitrine, fusion ===== */
 .backup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:8px 14px;background:#2a2410;border-bottom:1px solid #6a5a20;font-size:13px}
 .chase{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-color:var(--mb)}
@@ -795,13 +814,13 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #confirmLB h3{font:700 19px Georgia,serif;color:var(--gold,#ffd25a)}#confirmLB .sub{font-size:14px;line-height:1.5;opacity:.9}
 .cf-acts{display:flex;gap:10px;justify-content:center;margin-top:14px}.cf-acts button{min-width:120px}
 /* ===== partie du jour contre le croupier (plus haut ou plus bas) ===== */
-#duelLB,#tournLB,#visLB,#gradeLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-box{position:relative;width:min(860px,100%);outline:none}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .demon{max-width:none;margin:0 0 -22px}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{min-height:104px;box-sizing:border-box}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
-:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
+#duelLB,#tournLB,#visLB,#gradeLB,#wishLB{position:fixed;inset:0;z-index:110;background:radial-gradient(circle at 50% 22%,#3a1524f2,#0a0509f7 70%);display:flex;align-items:safe center;justify-content:center;padding:10px;overflow:auto;color:#f3e9ee}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-box{position:relative;width:min(860px,100%);outline:none}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-top{display:grid;grid-template-columns:min(230px,27vh) minmax(0,1fr);gap:18px;align-items:center;padding:0 26px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .demon{max-width:none;margin:0 0 -22px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .bubble{min-height:104px;box-sizing:border-box}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-x{position:absolute;top:4px;right:4px;z-index:3;background:#0006;border:1px solid #ffffff2a;border-radius:99px;width:40px;height:40px;padding:0;color:#fff;font-size:16px}
+:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-table{position:relative;z-index:1;overflow:hidden;padding:20px 18px 16px;border-radius:26px;border:9px solid #4a2416;border-top-color:#6b3821;border-bottom-color:#2f150c;background:var(--feutre,radial-gradient(ellipse at 50% 18%,#8c2340,#5c1229 58%,#3a0a1a));box-shadow:0 -6px 24px #0008,0 24px 50px #000a,inset 0 0 0 2px #d9a84466,inset 0 0 50px #0008}
 .du-play{display:flex;justify-content:center;gap:34px}
 .du-spot{width:min(158px,33vw,23vh);min-width:96px;aspect-ratio:5/7;position:relative;border-radius:10px;perspective:900px}
 .du-spot::before{content:"";position:absolute;inset:-6px;border:1px dashed #e8bd6a55;border-radius:14px}
@@ -835,10 +854,10 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .du-rule{margin:11px 0 0;text-align:center;font-size:13px;line-height:1.4;color:#f0d3db}
 .du-coin{position:absolute;top:-30px;z-index:4;font-size:24px;pointer-events:none;animation:duCoin 1.9s ease-in forwards}
 @keyframes duCoin{to{transform:translateY(720px) rotate(540deg);opacity:.2}}
-@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
-  :is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
+@media(max-width:640px){#duelLB,#tournLB{padding:6px}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-top{grid-template-columns:112px minmax(0,1fr);gap:8px;padding:0 48px 0 4px}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .demon{margin-bottom:-12px}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .bubble{font-size:14px;line-height:1.4;padding:10px 12px;min-height:118px}
+  :is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-table{padding:18px 10px 12px;border-width:6px;border-radius:20px}.du-acts{min-height:108px}.du-acts .res{font-size:19px}.du-acts button{padding:8px 14px;font-size:15px}.du-lad{gap:4px}.du-st{font-size:11px;padding:6px 1px}.du-st b{font-size:14px}.du-play{gap:28px}}
 @media(prefers-reduced-motion:reduce){.du-fl,.du-fl.sus{animation:none;transition:none}.du-coin{display:none}}
-@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB,#visLB,#gradeLB) .bubble{min-height:88px}:is(#duelLB,#tournLB,#visLB,#gradeLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
+@media(max-height:720px) and (min-width:641px){#duelLB,#tournLB{padding:4px}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-top{grid-template-columns:min(230px,22vh) minmax(0,1fr)}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .bubble{min-height:88px}:is(#duelLB,#tournLB,#visLB,#gradeLB,#wishLB) .du-table{padding:14px 18px 10px}.du-spot{width:20vh}.du-acts{margin:6px 0 4px;min-height:86px}.du-acts .res{font-size:20px}.du-acts button{min-height:42px}.du-rule{margin-top:7px}}
 /* ===== soirée du tournoi (samedi) : même table que la partie du jour ===== */
 #tournLB .du-top{grid-template-columns:min(190px,21vh) minmax(0,1fr)}#tournLB .bubble{min-height:88px}#tournLB .du-table{padding:14px 18px 12px}
 .tv-h{display:flex;justify-content:space-between;gap:12px;font:700 17px/1.3 Georgia,serif;color:#ffe9b8}.tv-h span:last-child{color:#ffd25a;text-align:right}
@@ -1077,7 +1096,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 #promoLB.vz .pcard .card.gd{width:86%;margin:20% auto 5%}#promoLB.vz .pcard .card.land.gd{width:90%;margin:16% auto 4%}
 .grn{position:absolute;right:3px;bottom:3px;z-index:7;min-width:1.7em;padding:2px 5px;border-radius:99px;background:linear-gradient(180deg,#8c2340,#4d0f22);color:#ffe9b8;box-shadow:0 0 0 1px #d9a844,0 2px 5px #000a;font:700 12px/1.3 Georgia,serif;text-align:center;pointer-events:none}.grn.g9{background:linear-gradient(180deg,#ffe9a3,#d79a24);color:#3a1220}.grn.g10{background:#16060c;color:#ffd25a;box-shadow:0 0 0 1.5px #ffd25a,0 0 10px #ffd25a}
 #lbCap .grl{display:inline-block;margin-top:5px;color:var(--gold);font-weight:700}
-#gradeLB .du-top{grid-template-columns:min(200px,23vh) minmax(0,1fr)}#gradeLB .bubble{min-height:92px}#gradeLB .du-table{padding:16px 18px 14px}
+:is(#gradeLB,#wishLB) .du-top{grid-template-columns:min(200px,23vh) minmax(0,1fr)}:is(#gradeLB,#wishLB) .bubble{min-height:92px}:is(#gradeLB,#wishLB) .du-table{padding:16px 18px 14px}
 .gr-play{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:22px;align-items:center;min-height:min(420px,50vh)}
 .gr-c{position:relative;width:min(250px,30vh,100%);margin:0 auto}.gr-c.ld{width:min(330px,100%)}
 .gr-c .card,.gr-c .card.land{width:100%;height:auto;margin:0;cursor:default}.gr-c .card.flipped[data-t]{animation:none}.gr-c :is(.favmark,.badge,.vbadge){display:none}
@@ -1096,15 +1115,15 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .gr-note{text-align:center;margin-bottom:10px}.gr-note b{display:block;font:700 62px/1 Georgia,serif;color:#ffd25a;text-shadow:0 3px 14px #000a;animation:promoIn .6s ease-out}.gr-note b small{font-size:24px;opacity:.75}.gr-note span{display:block;font:italic 700 17px/1.4 Georgia,serif;color:#fff3d6}
 .gr-note.g10 b{font-size:78px;text-shadow:0 0 30px #ffd25a}.gr-note.sm b{font-size:44px}
 .gr-inf{text-align:center;font-size:14px;line-height:1.5;color:#fff3d6}.gr-inf b{color:#ffd25a}.gr-inf .sub{display:block;margin-top:6px;font-size:13px;color:#f0d3db}
-#gradeLB .du-acts{min-height:62px;margin:12px 0 2px}#gradeLB .du-table.or{animation:grGold 1.6s ease-out}@keyframes grGold{0%,45%{box-shadow:0 0 0 4px #ffd25a,0 0 90px #ffd25a,inset 0 0 90px #ffd25a88}}
+:is(#gradeLB,#wishLB) .du-acts{min-height:62px;margin:12px 0 2px}:is(#gradeLB,#wishLB) .du-table.or{animation:grGold 1.6s ease-out}@keyframes grGold{0%,45%{box-shadow:0 0 0 4px #ffd25a,0 0 90px #ffd25a,inset 0 0 90px #ffd25a88}}
 .gr-tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.gr-tabs button,.gr-tabs select{min-height:38px;border-radius:99px;padding:5px 14px;font-size:14px;color:#f3e9ee;background:#00000055;border:1px solid #ffffff2a}.gr-tabs button.on{background:linear-gradient(180deg,#ffd76a,#c8901a);color:#2a1406;border-color:transparent;font-weight:700}
 .gr-tabs input{flex:1 1 150px;min-width:0;min-height:38px;box-sizing:border-box;padding:7px 13px;border-radius:99px;border:1px solid #ffffff33;background:#0006;color:inherit;font:inherit;font-size:14px}.gr-tabs select option{background:#241019}
 .gr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;height:min(410px,46vh);grid-auto-rows:max-content;align-content:start;overflow:auto;overscroll-behavior:contain;padding:3px;scrollbar-width:thin;scrollbar-color:#c99a46 transparent}
-#gradeLB .vl-c .im{flex:none}#gradeLB .vl-c{background:#00000040;border:1px solid #ffffff24;color:#f3e9ee}#gradeLB .vl-c:hover,#gradeLB .vl-c:focus-visible{border-color:#ffd25a}.vl-c .im{position:relative}.gr-grid .none{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.6;color:#f0d3db;padding:40px 10px}.vl-c .fee{color:#ffd25a;font-weight:700}
-@media(max-width:640px){#gradeLB{align-items:flex-start;padding:6px}#gradeLB .du-top{grid-template-columns:104px minmax(0,1fr)}#gradeLB .bubble{min-height:104px}#gradeLB .du-table{padding:12px 9px 10px}
+:is(#gradeLB,#wishLB) .vl-c .im{flex:none}:is(#gradeLB,#wishLB) .vl-c{background:#00000040;border:1px solid #ffffff24;color:#f3e9ee}:is(#gradeLB,#wishLB) .vl-c:hover,#gradeLB .vl-c:focus-visible{border-color:#ffd25a}.vl-c .im{position:relative}.gr-grid .none{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.6;color:#f0d3db;padding:40px 10px}.vl-c .fee{color:#ffd25a;font-weight:700}
+@media(max-width:640px){:is(#gradeLB,#wishLB){align-items:flex-start;padding:6px}:is(#gradeLB,#wishLB) .du-top{grid-template-columns:104px minmax(0,1fr)}:is(#gradeLB,#wishLB) .bubble{min-height:104px}:is(#gradeLB,#wishLB) .du-table{padding:12px 9px 10px}
   .gr-play{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0}.gr-c{width:min(178px,48vw)}.gr-c.ld{width:min(270px,74vw)}.gr-c.sl{padding:50px 0 14px}.gr-rows{gap:5px}.gr-r{padding:6px 10px;min-height:50px}.gr-r em{font-size:20px}.gr-r span{font-size:12px}.gr-note b{font-size:46px}.gr-note.g10 b{font-size:58px}
-  #gradeLB .du-acts button{flex:1 1 auto;white-space:normal}.gr-grid{grid-template-columns:repeat(3,minmax(0,1fr));height:52vh;gap:7px}}
-@media(prefers-reduced-motion:reduce){#gradeLB *,.gslab *{animation:none!important;transition:none!important}}
+  :is(#gradeLB,#wishLB) .du-acts button{flex:1 1 auto;white-space:normal}.gr-grid{grid-template-columns:repeat(3,minmax(0,1fr));height:52vh;gap:7px}}
+@media(prefers-reduced-motion:reduce){:is(#gradeLB,#wishLB) *,.gslab *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-game="ws" data-view="hub">
@@ -1165,6 +1184,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <div id="table" class="cptr"><div class="t-felt" aria-hidden="true"></div><div class="t-lum" id="tLum" aria-hidden="true"></div><div class="t-prop t-can" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-can b" aria-hidden="true"><img src="images/comptoir/bougie.webp" width="85" height="154" alt=""><img class="fl" src="images/comptoir/flamme.webp" width="72" height="104" alt=""></div><div class="t-prop t-lan" aria-hidden="true"><img src="images/comptoir/lanterne.webp" width="194" height="410" alt=""></div>
       <div id="disp"></div><div id="stage"></div><div class="t-bord" aria-hidden="true"></div></div>
     <div id="dim" aria-hidden="true"></div>
+    <div class="panel wish hidden" id="wishBar"></div>
     <div class="panel hidden" id="boxPanel"><h3 id="boxTitle">Bilan</h3><div class="hits" id="boxHits"></div><div class="opt-sub" id="boxTally" style="margin-top:10px"></div></div>
     <div class="panel"><h3>Dernières belles cartes</h3><div class="hits" id="log"><span class="stats">Rien pour l'instant…</span></div></div>
     <div class="panel" id="missionsPanel"></div>
@@ -1319,7 +1339,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
   <button class="nav" id="lbPrev">‹</button>
   <div class="lbc" id="lbBox">
     <div id="lbWrap"><img id="lbImg" alt=""><span class="vfx" id="lbVfx"></span></div><div id="lbFb" class="hidden"></div>
-    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbGr" class="hidden"></button><button id="lbSign" class="hidden">✍️ Revoir la signature</button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
+    <div id="lbCap"></div><div id="lbVariants" class="row hidden"></div><div class="row"><button id="lbFav"></button><button id="lbVit"></button><button id="lbGr" class="hidden"></button><button id="lbSign" class="hidden">✍️ Revoir la signature</button><button id="lbWish" class="hidden"></button><button id="lbChase"></button><button id="lbSell" class="hidden"></button></div>
   </div>
   <button class="nav" id="lbNext">›</button>
   <button id="lbX">✕ Fermer</button>
@@ -1354,7 +1374,8 @@ const CFG_GAME = {
     pityAfter: 30,                              // compteur de malchance (option) : carte « top » garantie après N boosters
     buy:  {c:6, u:12, r:35, rr:140, top:700},
     sell: {c:2, u:5,  r:14, rr:56,  top:280, sign:900},  // relevé le 2026-12-20 (Norah) : médiane ~46 🪙 par booster, comme les autres jeux ; sign = doublon signé
-    signed: {std:1/85, ex:1/45, rare:.2}        // cartes signées, par booster (ESTIMATION, environ 3 par carton de 256) ; ex = Premium/Extra Booster ; rare = part des SSP, SEC… quand le set en a
+    signed: {std:1/85, ex:1/45, rare:.2,       // cartes signées, par booster (ESTIMATION, environ 3 par carton de 256) ; ex = Premium/Extra Booster ; rare = part des SSP, SEC… quand le set en a
+             wish:{std:120, ex:60}}              // vœu au croupier : la signée choisie sort au plus tard à ce booster
   },
   mlp: {
     multi: 20,                                  // une display = 20 boosters
@@ -1991,7 +2012,7 @@ const DEFAULTS=id=>{const c=GCFG(id);return {
   econ:false,log:[],
   timer:{charges:c.timerMaxCharges,lastRechargeAt:Date.now()},  // intervalle et stock max viennent toujours de CFG
   caseMode:false,cases:{},casesDone:0,pity:false,fused:0,
-  chases:[],chaseDone:0,chaseHist:[],missions:null,missionAll:0,weekly:null,autoSell:0,
+  chases:[],chaseDone:0,chaseHist:[],wish:{},wishDone:0,missions:null,missionAll:0,weekly:null,autoSell:0,
   st:newSt()
 }};
 function migrateSave(id,raw){
@@ -2012,6 +2033,7 @@ function migrateSave(id,raw){
   m.chaseHist=Array.isArray(raw.chaseHist)?raw.chaseHist.slice(0,20):[];
   m.chases=Array.isArray(raw.chases)?raw.chases.filter(x=>x&&x.id).slice(0,3):(raw.chase&&raw.chase.id?[raw.chase]:[]);   // anciennes sauvegardes : une seule cible
   delete m.chase;
+  m.wish={};if(raw.wish&&typeof raw.wish==='object')for(const k in raw.wish){const w=raw.wish[k];if(w&&typeof w==='object')m.wish[k]={...w,n:Math.max(0,parseInt(w.n)||0)}}
   m.autoSell=Math.max(0,Math.min(4,parseInt(raw.autoSell)||0));
   if(raw.multis&&!raw.boxes)m.boxes=raw.multis;          // anciens fichiers MLP (avant l'unification)
   delete m.multis;
@@ -3062,6 +3084,7 @@ function showLB(){
   $('lbSign').classList.toggle('hidden',!c.sg||!isOwnedBase(id));
   {const b=$('lbGr'),own=grQty(G.id,id,lbActiveVar)>0,e=own&&grOf(G.id,id,lbActiveVar),fee=grFee(c);b.classList.toggle('hidden',!own);b.textContent=e?`🔍 Note ${grFr(e.n)} / 10 · voir la coque`:`🔍 Faire expertiser · ${fee?fee+' 🪙':'offert'}`;
     if(e)$('lbCap').insertAdjacentHTML('beforeend',`<br><span class="grl">🏅 ${grFr(e.n)} / 10 · ${GR_NM(e.n)}</span>`)}
+  {const b=$('lbWish'),on=wishIs(c);b.classList.toggle('hidden',!wishMax(c.set)||!c.sg||!setOpen(G.id,c.set));b.disabled=wishDue(c.set);b.textContent=on?'🕯️ Vœu confié (retirer)':'🕯️ En faire mon vœu'}
   const ch=$('lbChase'),isTarget=!!chaseGet(id);
   ch.classList.toggle('hidden',isOwnedBase(id)&&!isTarget||!G.SETS[sel.value]);
   ch.textContent=isTarget?'🎯 Cible actuelle (annuler)':'🎯 Chasser cette carte';
@@ -3086,6 +3109,7 @@ $('lbSell').onclick=()=>{const c=lbList[lbI],t=lbSellTarget(c);if(!t)return;
   const val=sellValue(c,t.v);if(t.v)S.ownedVariants[c.id][t.v]--;else S.col[c.id]--;
   S.coins+=val;S.sold=(S.sold||0)+1;save();toast(`Doublon vendu : +${val} 🪙`);beep([523,659]);missionAdd('sell',1);updStats();checkAch();showLB();refreshView()};
 $('lbChase').onclick=()=>{const c=lbList[lbI];if(chaseGet(c.id))clearChase(c.id);else setChase(c);showLB()};
+$('lbWish').onclick=()=>{const c=lbList[lbI];if(wishIs(c))wishDrop(c.set);else{wishSet(c);toast(`🕯️ Vœu confié au croupier : ${c.nm} (${c.r})`);beep([523,659,784])}showLB()};
 $('lbSign').onclick=()=>signScene(lbList[lbI],lbActiveVar,$('lbWrap'));
 addTilt($('lbWrap'),false);
 document.addEventListener('keydown',e=>{
@@ -3152,7 +3176,7 @@ function resetStage(){
   epoch++;revealNextFn=null;laid=null;stage.onclick=null;stage.style.minHeight='';$('table').classList.remove('near');
   queue=[];qi=0;boxHits=[];boxAll=[];cur=null;dispClear();$('boxPanel').classList.add('hidden');
   const k=sel.value,set=G.SETS[k];
-  updBtns();renderDayBar();
+  updBtns();renderDayBar();renderWish();
   $('ratesPanel').classList.toggle('hidden',!G.renderRates);
   if(G.renderRates)G.renderRates(k);
   if(!set){stage.innerHTML='<div class="hint">Aucun set disponible.</div>';return}
@@ -3307,13 +3331,14 @@ function showPack(){
   cur=queue[qi];
   if(!cur)return;
   const ep=epoch;
+  if(!cur.resumed)wishStart(cur);
   if(S.pending){if(S.pending.started!==qi){S.pending.qi=qi;S.pending.started=qi;S.pending.done=[]}save()}
   const RES=!!cur.resumed;if(RES&&cur.event==='coins')cur.coins=0;
   const EVT={bonus:['ev-bonus','🎁 CARTE BONUS ! (+1 carte)'],shiny:['ev-shiny','🌈 BOOSTER SCINTILLANT !'],coins:['ev-coins',`💰 PLUIE DE PIÈCES ! +${cur.coins} 🪙`]};
   const banner=cur.isGodPack?'<div class="god-banner">✨ GOD PACK ! ✨</div>'
     :(cur.event?`<div class="god-banner ${EVT[cur.event][0]}">${EVT[cur.event][1]}</div>`:'');
   const pityBanner=cur.pity?'<div class="god-banner ev-pity">🍀 COMPTEUR DE MALCHANCE : carte top garantie !</div>':'';
-  dispSync();
+  dispSync();renderWish();
   stage.innerHTML=`${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
   if(RES){}
   else if(cur.isGodPack){flash();S.godPacks=(S.godPacks||0)+1}
@@ -3346,6 +3371,7 @@ function showPack(){
     if(S.pending){const ix=cur.items.indexOf(item);if(ix>=0&&!S.pending.done.includes(ix))S.pending.done.push(ix)}
     statsFlip(item,cur);
     if(chaseGet(c.id))chaseHit(c,'pack');
+    if(wishIs(c)){cur.wished=c.id;wishHit(c)}
     boxAll.push({card:c,variant});
     if(variant)missionAdd('variant');
     if(t==='rr'||t==='top')missionAdd('rr');
@@ -3374,7 +3400,7 @@ function showPack(){
     if(ch){room(ch,1);
       el.dataset.busy=1;el.classList.add('charge-'+ch);if(item.card.sg)el.classList.add('charge-sign');beep(RISE[item.card.sg?'sign':ch],item.card.sg?.16:.1,.07);haptic('charge');
       const reveal=()=>{room(ch,-1);if(ch==='top'&&ep===epoch&&$('tLum').animate&&!CALM())$('tLum').animate([{filter:'brightness(3)'},{filter:'brightness(1)'}],{duration:900,easing:'ease-out'});doFlip(el,item)};
-      setTimeout(()=>{if(item.card.sg&&ep===epoch)signScene(item.card,item.variant,el,ok=>{item.seen=ok;reveal()});else reveal()},item.card.sg?2500:ch==='top'?1300:500);
+      setTimeout(()=>{if(item.card.sg&&ep===epoch)signScene(item.card,item.variant,el,ok=>{item.seen=ok;reveal()},wishIs(item.card));else reveal()},item.card.sg?2500:ch==='top'?1300:500);
     }else doFlip(el,item);
   };
   cur.items.forEach(item=>{
@@ -3435,17 +3461,17 @@ function showPack(){
    end(true) quand la scène a été vue, end(false) si l'image manque : la carte se retourne alors comme les autres belles cartes. */
 const NIB=[.007,.989],SG_LINES=[.13,.26,.39,.52,.64];     // pointe dans images/plume-or.webp ; hauteurs des lignes écrites
 {const p=new Image();p.src='images/plume-or.webp'}
-function signScene(c,variant,from,end=()=>{}){
+function signScene(c,variant,from,end=()=>{},wish=false){
   if($('sgn')){end(false);return}
   const url=G.imgs(c)[0],im=new Image();im.referrerPolicy='no-referrer';let go=0;
-  const start=ok=>{if(go)return;go=1;if(ok)signPlay(c,variant,from,im,end);else end(false)};
+  const start=ok=>{if(go)return;go=1;if(ok)signPlay(c,variant,from,im,end,wish);else end(false)};
   setTimeout(()=>start(false),2500);im.onerror=()=>start(false);im.onload=()=>start(true);if(url)im.src=url;else start(false);
 }
-function signPlay(c,variant,from,im,end){
+function signPlay(c,variant,from,im,end,wish){
   const calm=CALM(),W=500,H=698,o=document.createElement('div'),back=document.activeElement;
   o.id='sgn';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Carte signée : '+c.nm);
   o.innerHTML=`<div class="sg-w"><div class="sg-h"></div><img class="sg-q" src="images/plume-or.webp" alt=""></div><canvas class="sg-d"></canvas>
-    <div class="sg-t"><small>Carte signée</small><b>${esc(c.nm)}</b><span>${esc(c.code)} · ${esc(c.r)}${variant?' · ★ '+esc(VLABEL[variant]||variant):''}</span><i>${COARSE?'Touche l\'écran':'Clique'} pour la reprendre</i></div>`;
+    <div class="sg-t"><small>${wish?'Vœu exaucé':'Carte signée'}</small><b>${esc(c.nm)}</b><span>${esc(c.code)} · ${esc(c.r)}${variant?' · ★ '+esc(VLABEL[variant]||variant):''}</span><i>${COARSE?'Touche l\'écran':'Clique'} pour la reprendre</i></div>`;
   const w=o.querySelector('.sg-w'),q=o.querySelector('.sg-q'),dc=o.querySelector('.sg-d'),el=cardEl(c,variant),cv=document.createElement('canvas');
   el.querySelectorAll('.favmark').forEach(x=>x.remove());el.querySelectorAll('.front img').forEach(i=>i.loading='eager');w.insertBefore(el,q);document.body.appendChild(o);o.focus({preventScroll:true});
   let phase='in',alive=true,raf=0;const T=[],at=(ms,f)=>T.push(setTimeout(()=>{if(alive)f()},ms));
@@ -3553,7 +3579,8 @@ function bunnyFlip(cur,item,info){
   if(B.said>=1||cur.isGodPack)return;
   const tell=(l,m)=>{B.said++;B.until=Date.now()+bunny(bPick(l),m)};   // until : bunnyEnd attend la fin de cette réaction
   const c=item.card,nm='<b>'+esc(c.nm)+'</b>';
-  if(c.sg)tell([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`],'surpris');
+  if(cur.wished===c.id)tell(WISH_HIT.map(x=>x.replace(/\bN\b/g,()=>nm)),'heureux');
+  else if(c.sg)tell([`Une signature… ${nm} ! De l'encre véritable. Moi, d'habitude, c'est ton nom que je collectionne.`,`${nm}, signée ! Attention à tes doigts, l'encre a l'air encore fraîche.`,`Un autographe sur ${nm} ?! J'ai des contrats millénaires moins joliment paraphés.`],'surpris');
   else if(c.t==='top')tell([`Oh oh… ${nm} ! Voilà qui vaut bien un petit bout d'âme.`,`${nm} ?! Ne la lâche surtout pas.`,`Tiens donc, ${nm}. Mes fournisseurs sont généreux aujourd'hui.`],'surpris');
   else if(item.variant&&TOP_VARIANTS.includes(item.variant))tell([`Un reflet ${esc(VLABEL[item.variant])} ! Mes yeux brillent presque autant.`,`${esc(VLABEL[item.variant])}… Que c'est joli. Presque autant que ton contrat.`],'surpris');
 }
@@ -3563,6 +3590,7 @@ function bunnyEnd(cur){
   const nv=B.v.length,topV=B.v.some(v=>TOP_VARIANTS.includes(v));
   let t,m;
   if(cur.isGodPack){t=bPick(['Un God Pack… En mille ans de commerce, j\'en ai vu si peu. Signe ici, vite, avant que la chance ne tourne.','Que des variantes ! Tu es sûre de ne pas avoir triché ? Hm. Je ne dirai rien.']);m='surpris'}
+  else if(cur.wished){t=bPick(WISH_END);m='charmant'}
   else if(sgC){const sn='<b>'+esc(sgC.nm)+'</b>';t=bPick([`${sn}, signée. Range-la tout de suite, avant que je ne te propose un très mauvais marché.`,`Je vends des boosters depuis des siècles, et l'encre me fait toujours cet effet-là. ${sn}… magnifique.`,`Une signature contre une autre ? Non ? Dommage. ${sn} est à toi.`]);m='heureux'}
   else if(best===4&&nv){t=bPick([`${nm} ET des reflets ? Tu me ruines, petite âme. Continue.`,`Quel booster ! ${nm} et ${nv} reflet${nv>1?'s':''}. Je note ça dans ton dossier.`]);m='heureux'}
   else if(best===4){t=bPick([`${nm}, rien que ça. Je savais que tu reviendrais pour ce frisson.`,`Joli tirage. ${nm} te va à ravir.`,`${nm}… La dopamine, c'est bon, hein ? Un autre ?`]);m='heureux'}
@@ -4217,6 +4245,91 @@ function renderChaseBar(){
   b.querySelectorAll('[data-chs]').forEach(x=>x.onclick=()=>{if(confirm('Abandonner cette chasse ?'))clearChase(x.dataset.chs)});
 }
 
+/* ---------- vœu au croupier (Weiss Schwarz) ----------
+   Une carte signée choisie sort au plus tard au 120e booster du set, au 60e en Premium ou Extra (CFG_GAME.ws.signed.wish).
+   S.wish[set] = {id: carte voulue ou absent, n: boosters ouverts avec un vœu, last: dernier vœu exaucé {id, n}}. Un vœu par set, chacun son compteur.
+   Changer ou retirer la carte garde le compteur ; il ne revient à zéro que lorsque le vœu est exaucé.
+   Le compteur avance quand un booster s'ouvre, jamais à l'achat : dans une display, la carte garantie est glissée dans le bon booster au dernier moment.
+   Les chances normales ne changent pas, et rien n'annonce la carte si elle sort d'elle-même. */
+const wishMax=k=>{const s=G.SETS[k],o=C.signed&&C.signed.wish;return o&&s&&(s.sg||[]).length?(s.x?o.ex:o.std):0};
+const wishGet=k=>{const w=(S.wish||{})[k];return w&&w.id&&G.CARD[w.id]?w:null};
+const wishIs=c=>!!c.sg&&(wishGet(c.set)||{}).id===c.id;
+const wishDue=k=>{const w=wishGet(k);return !!(w&&S.pending&&S.pending.k===k&&w.n>=wishMax(k))};   // elle est dans le booster ouvert : trop tard pour changer d'avis
+const WISH_HIT=['Ton vœu, petite âme. N, comme promis. Je tiens toujours parole, c\'est ce qui me rend si dangereux.','N. Tu la voulais, la voilà. Ne me demande pas comment j\'ai fait.','Vœu exaucé ! N est à toi. Et regarde : pas une seule clause en petits caractères.'],
+  WISH_END=['Un vœu de moins dans mon registre. Tu en as bien un autre ?','Affaire conclue. J\'ai rarement rayé une ligne avec autant de plaisir.','Voilà ce que j\'appelle un client satisfait. Reviens me confier le suivant.'],
+  WISH_LINES={
+    pick:[['Une signature te fait rêver ? Montre-la-moi. Je m\'occupe du reste.','seducteur'],['Dis-moi laquelle. Les vœux, c\'est un peu ma spécialité.','charmant'],['Choisis bien. Enfin, choisis avec le cœur, c\'est plus amusant pour moi.','calcul']],
+    done:[['N. C\'est noté, et c\'est scellé. Maintenant, ouvre des boosters.','heureux'],['Excellent choix. N finira entre tes mains, tu as ma parole.','charmant'],['N, donc. Je connais quelqu\'un qui connaît quelqu\'un. Patience.','calcul']]
+  };
+function wishSet(c){const W=S.wish=S.wish||{},w=W[c.set]=W[c.set]||{n:0};if(wishDue(c.set))return false;w.id=c.id;delete w.last;save();renderWish();return true}
+function wishDrop(k){const w=wishGet(k);if(!w||wishDue(k))return;delete w.id;save();renderWish();toast('Vœu retiré. Ton compteur est gardé pour le prochain.')}
+function wishStart(pack){                                  // un booster s'ouvre : le compteur avance ; à l'échéance, la carte voulue y prend la place d'une petite carte
+  const w=wishGet(pack.k),N=wishMax(pack.k);if(!w||!N)return;
+  w.n=Math.min(N,w.n+1);
+  if(w.n<N||pack.items.some(i=>i.card.id===w.id))return;
+  const card=G.CARD[w.id],I=pack.items;let i=I.findIndex(x=>!x.bonus&&!x.variant);if(i<0)i=Math.max(0,I.findIndex(x=>!x.bonus));
+  I.splice(i,1);I.push({card,bonus:false,pity:true,variant:pickVariantForCard(card,{forceVariant:pack.isGodPack})});   // pity : hors des statistiques de tirage
+  S.st.sinceTop=Math.min(S.st.sinceTop||0,queue.length-1-qi);
+  if(S.pending&&S.pending.packs[qi])S.pending.packs[qi]=pendSer(pack);
+}
+function wishHit(c){
+  const w=S.wish[c.set],n=w.n;S.wish[c.set]={n:0,last:{id:c.id,n}};S.wishDone=(S.wishDone||0)+1;
+  toast(`🕯️ Vœu exaucé : ${c.nm} (${c.r})${n?`, en ${n} booster${n>1?'s':''}`:''} !`);save();renderWish();
+}
+function renderWish(){
+  const b=$('wishBar'),k=sel.value,N=wishMax(k);
+  if(!N||!setOpen(G.id,k)){b.classList.add('hidden');b.innerHTML='';return}
+  const w=wishGet(k),all=(S.wish||{})[k]||{n:0},c=w&&G.CARD[w.id],left=N-all.n,due=wishDue(k),L=all.last&&G.CARD[all.last.id];
+  b.className='panel wish'+(w&&left<=10?' near':'');
+  b.innerHTML=(c?`<button class="wi-c" aria-label="Voir ${esc(c.nm)} en grand"></button>`:'<button class="wi-c no" aria-label="Choisir une carte signée">✍️</button>')+
+    `<div class="wi-t"><h3>🕯️ Vœu au croupier</h3>`+(c
+      ?`<div class="nm"><b>${esc(c.nm)}</b> <span class="tag-top">${esc(c.r)}</span> <span class="stats">${esc(c.code)}</span></div>
+        <div class="wi-g"><div class="bar" role="progressbar" aria-label="Boosters ouverts depuis le vœu" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${all.n}"><i style="width:${all.n/N*100}%"></i></div><b>${all.n} / ${N}</b></div>
+        <div class="opt-sub">${due?'Elle est dans ce booster. Le croupier te regarde, l\'air de rien.':left<=1?'Garantie dans le prochain booster.':`Garantie dans ${left} boosters au plus tard. Elle peut sortir avant.`}</div>`
+      :`<div class="opt-sub">${L?`Vœu exaucé : <b>${esc(L.nm)}</b> (${esc(L.r)})${all.last.n?`, en ${all.last.n} booster${all.last.n>1?'s':''}`:''}. Tu peux en confier un autre.`:`Choisis une carte signée de ce set : elle sortira au plus tard au ${N}<sup>e</sup> booster.`}${all.n?` Ton compteur t'attend à ${all.n} / ${N}.`:''}</div>`)+
+    `</div><div class="wi-b">${c?`<button data-w="pick"${due?' disabled':''}>Changer</button><button data-w="drop"${due?' disabled':''}>Retirer</button>`:`<button class="main" data-w="pick">Faire un vœu</button>`}</div>`;
+  const t=b.querySelector('.wi-c');if(c){const im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';t.appendChild(im);loadImg(im,c,()=>im.remove())}   // pas vitThumb : appelée dès le chargement de la page
+  t.onclick=()=>c?openLB([c],0,[],true):wishOpen(k);
+  b.querySelector('[data-w=pick]').onclick=()=>wishOpen(k);
+  const d=b.querySelector('[data-w=drop]');if(d)d.onclick=()=>wishDrop(k);
+}
+function wishOpen(k){                                      // choisir la carte, puis le croupier scelle le vœu
+  const N=wishMax(k);if($('wishLB')||!N||wishDue(k))return;
+  hushBunny();
+  const lb=document.createElement('div');lb.id='wishLB';
+  lb.innerHTML=`<div class="du-box" role="dialog" aria-modal="true" aria-label="Vœu au croupier" tabindex="-1"><button class="du-x" aria-label="Fermer">✕</button>
+    <div class="du-top"><div class="demon"><img alt="Le croupier" width="648" height="864" draggable="false"></div><div class="bubble" aria-live="polite"></div></div>
+    <div class="du-table"><div class="gr-m"></div><div class="du-acts"></div></div></div>`;
+  document.body.appendChild(lb);
+  const q=s=>lb.querySelector(s),box=q('.du-box'),M=q('.gr-m');
+  const talk=(key,nm)=>{const x=pickLine(WISH_LINES[key]);q('.demon img').src=skinMoods()[x[1]];q('.demon').className='demon m-'+x[1];
+    q('.bubble').innerHTML=`<span class="who">Le démon lièvre</span>${x[0].replace(/\bN\b/g,()=>`<b>${esc(nm||'')}</b>`)}`;speak(q('.bubble'),x[1])};
+  const acts=(...B)=>{const a=q('.du-acts');a.innerHTML='';B.forEach(([t,f,cls])=>{const b=document.createElement('button');b.textContent=t;b.className=cls||'';b.onclick=f;a.appendChild(b)});if(!lb.contains(document.activeElement))box.focus({preventScroll:true})};
+  function pick(){
+    const w=wishGet(k),L=sgCards(G.SETS[k]).sort((a,b)=>isOwnedBase(a.id)-isOwnedBase(b.id)||G.cmp(a,b));   // celles qui manquent d'abord
+    M.innerHTML=`<div class="gr-inf" style="margin-bottom:10px"><b>${esc(G.SETS[k].name)}</b> · ${L.length} carte${L.length>1?'s':''} signée${L.length>1?'s':''}<span class="sub">Garantie au plus tard au ${N}<sup>e</sup> booster. Tes chances normales ne changent pas.</span></div><div class="gr-grid"></div>`;
+    L.forEach(c=>{const b=document.createElement('button'),own=isOwnedBase(c.id),on=w&&w.id===c.id;b.className='vl-c'+(on?' on':'');
+      b.innerHTML=`<span class="im"></span><span class="nm">${esc(c.nm)}</span><span>${esc(c.r)}</span>${on?'<span class="fee">vœu en cours</span>':own?'<span class="own">déjà à toi</span>':''}`;
+      b.querySelector('.im').appendChild(vitThumb({g:G.id,c,nm:c.nm}));b.onclick=()=>{if(wishSet(c))sealed(c)};q('.gr-grid').appendChild(b)});
+    acts(['Fermer',()=>close()]);talk('pick');
+  }
+  function sealed(c){
+    const n=S.wish[k].n,el=cardEl(c);el.classList.add('flipped');
+    M.innerHTML=`<div class="gr-play"><div class="gr-c"></div><div class="gr-i"><div class="gr-inf"><b style="font:700 22px/1.3 Georgia,serif">${esc(c.nm)}</b><br>${esc(c.code)} · ${esc(c.r)}<br><br>${N-n<=1?'Elle sera dans ton prochain booster de ce set.':`Elle sortira dans <b>${N-n} boosters</b> au plus tard, peut-être bien avant.`}<span class="sub">Le compteur avance à chaque booster ouvert dans ce set.${n?` Il reprend à ${n} / ${N}.`:''} Tu peux changer de carte quand tu veux sans le perdre.</span></div></div></div>`;
+    q('.gr-c').append(el);q('.gr-c').insertAdjacentHTML('beforeend','<span class="wi-seal" aria-hidden="true">V</span>');
+    acts(['C\'est noté',()=>close(),'gold'],['Une autre carte',()=>pick()]);talk('done',c.nm);
+    setTimeout(()=>{if(lb.isConnected){noise('lowpass',300,.12,.2);beep([392,523,659],.12);haptic('rr')}},CALM()?0:600);   // le sceau tombe
+  }
+  function close(){document.removeEventListener('keydown',key,true);lb.remove();voxStop();const b=$('wishBar').querySelector('[data-w=pick]');if(b)b.focus({preventScroll:true})}
+  function key(e){
+    if(e.key==='Escape')close();
+    else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled)')],i=f.indexOf(document.activeElement);f[i<0?(e.shiftKey?f.length-1:0):(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+    else{if(e.key.startsWith('Arrow'))e.stopPropagation();return}
+    e.preventDefault();e.stopPropagation();
+  }
+  q('.du-x').onclick=close;document.addEventListener('keydown',key,true);pick();
+}
+
 /* ---------- missions du jour ---------- */
 const ALL_BONUS=80;
 const MISSION_PROMO_STAR=0.05;   // missions du jour terminées : 1 promo au hasard (★ prestige : 5 %), si le jeu a des promos (Norah 2026-12-20)
@@ -4343,7 +4456,7 @@ function renderStats(){
     box(S.packs,'boosters ouverts')+box(st.cardsSeen||0,'cartes retournées')+box(S.variantsPulled||0,'cartes avec reflet')+
     box(S.tops||0,'cartes RR+/top')+box(S.godPacks||0,'God Packs')+
     box((S.events.bonus||0)+'/'+(S.events.shiny||0)+'/'+(S.events.coins||0),'bonus / scintillants / pluies')+
-    box(S.fused||0,'fusions')+box(S.chaseDone||0,'chasses réussies')+(G.caseSize?box(S.casesDone||0,'caisses terminées'):'')+
+    box(S.fused||0,'fusions')+box(S.chaseDone||0,'chasses réussies')+(G.id==='ws'?box(S.wishDone||0,'vœux exaucés'):'')+(G.caseSize?box(S.casesDone||0,'caisses terminées'):'')+
     `</div></div>`;
   // réel vs attendu pour le set affiché
   const o=st.sets[k];
