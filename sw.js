@@ -1,7 +1,7 @@
 /* Cache hors ligne du simulateur : page et répliques (V, refait à chaque version), cards/, packs/ et images/ (FIX, gardé d'une version à l'autre),
    + images de cartes déjà vues venant des bases WS / Kayou / Riftbound / Lorcana (cache séparé, plafonné).
    La page est rechargée depuis le réseau quand il est disponible, sinon depuis le cache. */
-const V = 'booster-sim-v122';
+const V = 'booster-sim-v123';
 const FIX = 'booster-sim-fichiers';     // images du simulateur : gardées d'une version à l'autre, chacune revérifiée une fois par version
 const IMG = 'booster-sim-img';          // gardé d'une version à l'autre
 const SON = 'booster-sim-son';          // musique de fond, gardée aussi d'une version à l'autre (nouveau morceau = nouveau nom de fichier)
@@ -16,16 +16,16 @@ const isFix = u => /\/(cards|packs|images)\//.test(new URL(u).pathname);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll([...CODE, 'manifest.webmanifest', 'croupier-192.png', 'images/icones.webp'].map(f => new Request(f, { cache: 'reload' })))   /* reload : jamais une vieille copie du cache HTTP */
     .catch(() => {}).then(() => c.put('installe', new Response(String(Date.now())))))
-    .then(() => caches.keys()).then(ks => Promise.all(ks.filter(k => !GARDES.includes(k)).map(k => garder(k).catch(() => {})))).then(() => self.skipWaiting()));
+    .then(() => caches.keys()).then(ks => Promise.all(ks.filter(k => k.startsWith('booster-sim-') && !GARDES.includes(k)).map(k => garder(k).catch(() => {})))).then(() => self.skipWaiting()));
 });
 /* anciens caches : leurs images déjà téléchargées (préchargement compris) passent dans FIX, avant qu'ils soient effacés à l'activation */
-const GARDES = [V, IMG, SON, FIX];
+const GARDES = [V, IMG, SON, FIX];        // seuls les caches booster-sim-* sont triés : l'appli jumelle, à la même adresse, garde les siens
 const garder = async k => {
   const old = await caches.open(k), fix = await caches.open(FIX);
   for (const r of await old.keys()) if (isFix(r.url) && !await fix.match(r)) { const m = await old.match(r); if (m) await fix.put(r, m); }
 };
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !GARDES.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('booster-sim-') && !GARDES.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 let depuis = 0;                         // date d'installation de cette version
 const perimee = async m => {            // copie plus vieille que cette version : à revérifier
