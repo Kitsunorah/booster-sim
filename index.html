@@ -639,6 +639,8 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .hub-pill b{color:#ffd25a}
 .ev-banner{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:16px;border:2px solid #d9b25a;background:radial-gradient(circle at 12% 20%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff1a 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff18 0 1.5px,transparent 2.5px),linear-gradient(100deg,#5a0f1f,#7a1b2b 45%,#173a2a);box-shadow:0 6px 24px #0008,inset 0 0 30px #0006}
 .ev-banner.lune{background:radial-gradient(circle at 12% 20%,#ffd25a33 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffd25a26 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffb3c426 0 2px,transparent 3px),linear-gradient(100deg,#7a1710,#a82a1a 45%,#12463a)}
+.ev-banner.minuit{background:radial-gradient(circle at 12% 20%,#ffe9a840 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffe9a833 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff26 0 1.5px,transparent 2.5px),linear-gradient(100deg,#111a4a,#24357e 50%,#6b4a14)}
+.ev-banner.minuit .ev-gauge i{background:linear-gradient(90deg,#34499c,#c8901a 55%,#ffe9a8)}
 .ev-banner img{width:74px;border-radius:6px;box-shadow:0 2px 10px #000a;cursor:pointer;flex:none}
 .ev-banner .ev-body{flex:1;min-width:0}.ev-banner h2{margin:0 0 2px;font:700 19px Georgia,serif;color:#ffe7a3;text-shadow:0 2px 4px #000}
 .ev-banner .ev-sub{font-size:13px;opacity:.9}.ev-gauge{position:relative;margin-top:8px;height:20px;border-radius:10px;background:#0008;border:1px solid #d9b25a88;overflow:hidden}
@@ -984,6 +986,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
 .jar-liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#ff5a78,#c8264f 26px,#6d0b26);box-shadow:0 0 16px #ff3d6e88;transition:height 1.5s cubic-bezier(.25,.8,.3,1)}
 .jar-liq::before{content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:8px;border-radius:50%;background:#ff9aad;opacity:.85;animation:jarSl 3.6s ease-in-out infinite}
 .jar.sea .jar-liq{background:linear-gradient(180deg,#ffe08a,#e0453a 30px,#8a1626 65%,#1f5a3c);box-shadow:0 0 16px #ffd25a77}.jar.sea .jar-liq::before{background:#fff3c4}.jar.sea.lune .jar-liq{background:linear-gradient(180deg,#ffe08a,#f0742e 30px,#b3241a 65%,#7a1710)}
+.jar.sea.minuit .jar-liq{background:linear-gradient(180deg,#fff0b8,#e0b04a 26px,#34499c 62%,#141c4e)}
 .jar.ok .jar-liq{background:linear-gradient(180deg,#fff0b0,#ffd25a 30px,#b87a14)}
 .jar-liq b{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffffff80;opacity:0;animation:jarBub 4.2s ease-in infinite}.jar-liq b:nth-child(1){left:42%}.jar-liq b:nth-child(2){left:62%;width:4px;height:4px;animation-delay:-1.5s;animation-duration:5.4s}.jar-liq b:nth-child(3){left:30%;width:3px;height:3px;animation-delay:-3s}
 @keyframes jarSl{50%{transform:rotate(3deg) scaleY(.7)}}@keyframes jarBub{12%{opacity:.8}85%{opacity:.6}100%{bottom:96%;opacity:0}}
@@ -2208,15 +2211,17 @@ function newsLines(n){
 }
 /* ---------- Événements saisonniers : carte exclusive après N boosters ouverts pendant la période ---------- */
 /* from/to = AAAA-MM-JJ inclus, n = boosters à ouvrir, ic = icône, fete = titre de la bannière, cadeau = titre de la carte gagnée, merci = phrase une fois obtenue, cls = couleurs (CSS .ev-banner et .jar).
+   Deux événements peuvent se chevaucher : chaque booster ouvert compte pour les deux.
    Nouvel An asiatique : une carte par an, à l'animal de l'année. Pour l'année suivante, ajouter une ligne lunaire<an> aux dates de LUNES, sa carte images/promo/lunaire<an>.webp et ses répliques (CAUSE.evenements). */
 const SEASONAL=[{id:'xmas2026',name:'Yuletide Soul Exchange',desc:'Événement de fin d\'année 2026 : 100 boosters ouverts entre le 20 décembre et le 1er janvier',from:'2026-12-20',to:'2027-01-01',n:100,keys:0,ic:'🎄',fete:'Événement de fin d\'année',cadeau:'Cadeau de fin d\'année !',merci:'Le démon te souhaite de joyeuses fêtes, petite âme.'},
+ {id:'nouvelan2027',name:'Midnight Soul Toast',desc:'Nouvel An 2027 : 30 boosters ouverts entre le 31 décembre et le 2 janvier',from:'2026-12-31',to:'2027-01-02',n:30,keys:0,ic:'🎉',cls:'minuit',fete:'Nouvel An 2027',cadeau:'Cadeau du Nouvel An !',merci:'Le démon lève son verre à ta santé, petite âme.'},
  {id:'lunaire2027',name:'Lunar Soul Fortune',desc:'Nouvel An asiatique 2027, année de la Chèvre : 88 boosters ouverts entre le 6 et le 20 février',from:'2027-02-06',to:'2027-02-20',n:88,keys:0,ic:'🏮',cls:'lune',fete:'Nouvel An asiatique, année de la Chèvre',cadeau:'Cadeau du Nouvel An asiatique !',merci:'Le démon te souhaite une année pleine de chance, petite âme.'}];
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const seaActive=()=>{const t=ymd();return SEASONAL.filter(s=>t>=s.from&&t<=s.to)};
 function seaGain(n){
   HUB.sea=HUB.sea||{};
   seaActive().forEach(s=>{if(HUB.excl[s.id])return;HUB.sea[s.id]=(HUB.sea[s.id]||0)+n;
-    if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>showPromo(s,true),1200)}});
+    if(HUB.sea[s.id]>=s.n){HUB.excl[s.id]=Date.now();saveHub();setTimeout(()=>promoSoon(s),1200)}});   // promoSoon : deux cartes gagnées avec le même booster se montrent l'une après l'autre
   saveHub();
 }
 /* cartes du croupier : récompense des cinq succès communs les plus durs (champ card de HUB_ACH).
