@@ -1330,7 +1330,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
           <button id="codeClose">Fermer</button>
         </div>
       </div>
-      <div class="opt-sub" style="margin-top:8px">Le fichier .txt contient tous les jeux, avec les pièces, les clefs et la boutique. Pour passer du PC au téléphone, envoie-le-toi (sur Discord par exemple), puis « Importer une sauvegarde » sur l'autre appareil. Les anciens fichiers .json marchent toujours. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
+      <div class="opt-sub" style="margin-top:8px">Le fichier .txt contient les deux applis : la boutique avec tous ses jeux, et Pokémon. Pour passer du PC au téléphone, ou l'inverse, envoie-le-toi (sur Discord par exemple), puis « Importer une sauvegarde » sur l'autre appareil, dans l'une ou l'autre appli : elle s'occupe des deux, et te demande pour chacune si tu veux remplacer la partie. Les anciens fichiers marchent toujours. La progression est enregistrée dans ce navigateur : exporte de temps en temps un fichier au cas où tu vides les données du navigateur.</div>
     </div>
   </section>
 </main>
@@ -3975,15 +3975,54 @@ $('sellCur').onclick=()=>sellDupes(true);$('sellAll').onclick=()=>sellDupes(fals
    OPTIONS, SAUVEGARDE, EXPORT / IMPORT
    ===================================================================== */
 $('optEcon').onchange=e=>{S.econ=e.target.checked;save();updateTimerBadge();resetStage()};
-$('btnExp').onclick=async()=>{                            // le fichier .txt contient le code de sauvegarde (compressé)
+/* L'appli jumelle (Pokémon) est à la même adresse, donc dans le même stockage : le fichier contient les deux parties, un code par ligne.
+   cle(id) : clé de stockage d'un jeu de la jumelle. build.py de pokemon-sim remplace cette ligne par la version miroir. */
+const JUM={nom:'les Archives de l’Hermine (Pokémon)',court:'Pokémon',ici:'la Boutique du Lièvre',pre:'PSIM',hub:'pokemon_sim_hub',meta:'pokemon_sim_meta',cle:id=>id==='pk'?'pk_sim_v1':''};
+function jumRead(){                                       // partie de la jumelle telle qu'elle est enregistrée ; null si elle n'a jamais été lancée ici
   try{
-    const blob=new Blob([await makeSaveCode()],{type:'text/plain'});
+    const hub=JSON.parse(lsGet(JUM.hub)||'null');if(!hub||typeof hub.coins!=='number')return null;
+    const o={format:'booster-sim-bundle',version:1,hub};let n=0;
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),id=k.replace(/_sim_v\d+$/,'');if(id!==k&&JUM.cle(id)===k){o[id]=JSON.parse(lsGet(k));n++}}
+    return n?o:null;
+  }catch(e){return null}
+}
+const savGames=o=>Object.keys(o).filter(id=>id!=='hub'&&o[id]&&typeof o[id].col==='object');
+function jumWrite(o){                                     // tout ou rien ; si la jumelle est ouverte, elle suit par l'événement « storage »
+  const w=savGames(o).filter(id=>JUM.cle(id)).map(id=>[JUM.cle(id),JSON.stringify(o[id])]);if(!w.length)throw 0;
+  if(o.hub&&typeof o.hub.coins==='number')w.unshift([JUM.hub,JSON.stringify(o.hub)]);
+  const old=w.map(([k])=>[k,localStorage.getItem(k)]);
+  try{w.forEach(([k,v])=>localStorage.setItem(k,v))}
+  catch(e){old.forEach(([k])=>localStorage.removeItem(k));old.forEach(([k,v])=>{if(v!==null)localStorage.setItem(k,v)});throw new Error('Le stockage de ce navigateur est plein : rien n’a été remplacé pour '+JUM.court+'.')}
+}
+$('btnExp').onclick=async()=>{                            // le fichier .txt contient les codes de sauvegarde (compressés) des deux applis
+  try{
+    const tw=jumRead(),txt=await makeSaveCode()+(tw?'\n'+await packSave(tw,JUM.pre):'');
+    const blob=new Blob([txt],{type:'text/plain'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    const d=new Date();a.download=`booster-sim-sauvegarde-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.txt`;
+    const d=new Date();a.download=`${tw?'sauvegarde-boutique-et-pokemon':'booster-sim-sauvegarde'}-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.txt`;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    markExported();toast('Sauvegarde téléchargée (tous les jeux)');
+    markExported();
+    if(tw){let m={};try{m=JSON.parse(lsGet(JUM.meta)||'{}')||{}}catch(e){}m.lastExport=Date.now();m.packsAtExport=savPacks(tw);delete m.snooze;lsSet(JUM.meta,JSON.stringify(m))}
+    toast(tw?'Sauvegarde téléchargée : les deux applis':`Sauvegarde téléchargée, sans ${JUM.court} : aucune partie trouvée dans ce navigateur`);
   }catch(e){toast('Impossible de créer le fichier de sauvegarde')}
 };
+const savPacks=o=>savGames(o).reduce((a,id)=>a+(+o[id].packs||0),0);
+function savAsk(nom,f,ici){                               // une question par appli : on peut ne remplacer que l'une des deux
+  const l=o=>o?`${savPacks(o).toLocaleString('fr-FR')} booster(s) ouvert(s)${o.hub&&typeof o.hub.coins==='number'?', '+Math.floor(o.hub.coins).toLocaleString('fr-FR')+' pièces':''}`:'aucune partie';
+  return confirm(`${nom[0].toUpperCase()+nom.slice(1)}\n\nDans la sauvegarde : ${l(f)}\nSur cet appareil : ${l(ici)}${ici&&savPacks(ici)>savPacks(f)?'\n\n⚠ La partie de cet appareil est plus avancée.':''}\n\nRemplacer la partie de cet appareil par celle de la sauvegarde ?`);
+}
+async function importText(t){                             // fichier ou code collé : une appli, l'autre, ou les deux
+  t=String(t||'').trim();
+  const own=CODE_PREFIX.slice(0,4),L=/^[BP]SIM\d:/.test(t)?await Promise.all(t.split(/(?=[BP]SIM\d:)/).map(async c=>[c.slice(0,4),await readSaveCode(c)])):[[own,JSON.parse(t)]];
+  L.forEach(([p,o])=>{if(p!==own&&!savGames(o).some(id=>JUM.cle(id)))throw 0});
+  const done=[];
+  for(const [p,o] of L){
+    if(p===own){if(applyImport(o)){done.push(JUM.ici);setGame(G.id)}}
+    else if(savAsk(JUM.nom,o,jumRead())){jumWrite(o);done.push(JUM.nom)}
+  }
+  if(done.length)toast('Sauvegarde importée : '+done.join(' et '));
+  return done.length;
+}
 $('btnImp').onclick=()=>$('fileImp').click();
 /* ancien fichier d'une seule série : on devine la série d'après les identifiants de cartes (WS contient « | ») */
 function detectGame(o){
@@ -3997,7 +4036,7 @@ function applyImport(o){
   if(o&&o.format==='booster-sim-bundle'){
     const ids=GAME_IDS.filter(id=>o[id]&&typeof o[id].col==='object');
     if(!ids.length)throw 0;
-    if(!confirm('Remplacer la progression de : '+ids.map(id=>GAMES[id].icon+' '+GAMES[id].short).join(', ')+' par cette sauvegarde ?'))return false;
+    if(!savAsk(JUM.ici,o,{hub:HUB,...SAVES}))return false;
     const sum=ids.reduce((a,id)=>a+(+o[id].coins||0),0);
     ids.forEach(id=>{SAVES[id]=migrateSave(id,o[id]);bindHub(id);persist(id)});
     if(o.hub&&typeof o.hub.coins==='number'){if(!o.hub.vit)delete HUB.vit;delete HUB.gr;delete HUB.jr;delete HUB.first;delete HUB.pay;Object.assign(HUB,o.hub);hubDefaults()}else HUB.coins=sum;
@@ -4015,28 +4054,31 @@ $('fileImp').onchange=async e=>{                          // .txt (code) ou anci
   const f=e.target.files[0];if(!f)return;
   try{
     const t=(await f.text()).trim();e.target.value='';
-    if(applyImport(/^BSIM\d:/.test(t)?await readSaveCode(t):JSON.parse(t))){toast('Sauvegarde importée');setGame(G.id)}
-  }catch(err){e.target.value='';toast('Fichier de sauvegarde invalide ou incomplet')}
+    await importText(t);
+  }catch(err){e.target.value='';toast(/stockage/.test(err&&err.message)?err.message:'Fichier de sauvegarde invalide ou incomplet')}
 };
 /* ---- transfert par code (copier-coller entre deux appareils) : même contenu que l'export, compressé ---- */
-const CODE_PREFIX='BSIM1:',CODE_PREFIX_RAW='BSIM0:';
+const CODE_PREFIX='BSIM1:';
 const b64u=bytes=>{let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=str=>{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 async function pipeBytes(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
 async function makeSaveCode(){
   const out={format:'booster-sim-bundle',version:1,hub:HUB};GAME_IDS.forEach(id=>{out[id]=SAVES[id]});
+  return packSave(out,CODE_PREFIX.slice(0,4));
+}
+async function packSave(out,pre){                         // pre : appli à qui est la partie ; 1 = compressé, 0 = brut
   const raw=new TextEncoder().encode(JSON.stringify(out));
-  if(typeof CompressionStream==='function'){try{return CODE_PREFIX+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
-  return CODE_PREFIX_RAW+b64u(raw);
+  if(typeof CompressionStream==='function'){try{return pre+'1:'+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
+  return pre+'0:'+b64u(raw);
 }
 async function readSaveCode(code){
   code=String(code||'').replace(/\s+/g,'');
   let bytes;
-  if(code.startsWith(CODE_PREFIX)){
+  if(/^[BP]SIM1:/.test(code)){
     if(typeof DecompressionStream!=='function')throw new Error('Ce navigateur ne sait pas lire ce code (trop ancien).');
-    bytes=await pipeBytes(unb64u(code.slice(CODE_PREFIX.length)),new DecompressionStream('deflate-raw'));
-  }else if(code.startsWith(CODE_PREFIX_RAW))bytes=unb64u(code.slice(CODE_PREFIX_RAW.length));
-  else throw new Error('Ce texte n\'est pas un code de sauvegarde Booster Sim.');
+    bytes=await pipeBytes(unb64u(code.slice(6)),new DecompressionStream('deflate-raw'));
+  }else if(/^[BP]SIM0:/.test(code))bytes=unb64u(code.slice(6));
+  else throw new Error('Ce texte n\'est pas un code de sauvegarde.');
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 const codeUI=mode=>{
@@ -4048,7 +4090,7 @@ $('btnCodeOut').onclick=async()=>{
   codeUI('out');$('codeTxt').value='Préparation du code…';
   try{
     const c=await makeSaveCode();$('codeTxt').value=c;
-    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères (tous les jeux). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ». Trop long pour ta messagerie ? Prends plutôt le fichier .txt.`;
+    $('codeHelp').textContent=`Code de ${c.length.toLocaleString('fr-FR')} caractères, pour cette appli seulement (le fichier .txt contient les deux). Copie-le, envoie-le-toi (mail, messagerie, note…), puis colle-le sur l'autre appareil avec « Coller un code ». Trop long pour ta messagerie ? Prends plutôt le fichier .txt.`;
     markExported();
   }catch(e){$('codeTxt').value='';$('codeHelp').textContent='Impossible de créer le code : '+(e.message||e)}
 };
@@ -4059,14 +4101,14 @@ $('codeCopy').onclick=async()=>{
 };
 $('btnCodeIn').onclick=()=>{
   codeUI('in');$('codeTxt').value='';
-  $('codeHelp').textContent='Colle ici le code copié sur ton autre appareil. Il remplace la progression des jeux qu\'il contient (après confirmation).';
+  $('codeHelp').textContent='Colle ici le code copié sur ton autre appareil. Il remplace la partie qu\'il contient, après confirmation.';
   $('codeTxt').focus();
 };
 $('codeApply').onclick=async()=>{
   try{
-    const o=await readSaveCode($('codeTxt').value);
-    if(applyImport(o)){toast('Sauvegarde importée');$('codeBox').classList.add('hidden');$('codeTxt').value='';setGame(G.id)}
-  }catch(e){toast(e&&e.message?e.message:'Code invalide ou incomplet')}
+    if(!/^\s*[BP]SIM\d:/.test($('codeTxt').value))throw new Error('Ce texte n\'est pas un code de sauvegarde.');
+    if(await importText($('codeTxt').value)){$('codeBox').classList.add('hidden');$('codeTxt').value=''}
+  }catch(e){toast(e&&e.message&&/navigateur|texte/.test(e.message)?e.message:'Code invalide ou incomplet')}
 };
 $('codeClose').onclick=()=>{$('codeBox').classList.add('hidden');$('codeTxt').value=''};
 $('btnReset').onclick=()=>{
