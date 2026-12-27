@@ -637,6 +637,10 @@ body[data-theme=amoled]:not([data-view=hub])::before{display:none}
 .hub-top .sp{flex:1}
 .hub-pill{background:color-mix(in srgb,var(--h-deep) 85%,transparent);border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .hub-pill b{color:#ffd25a}
+/* passage vers l'appli jumelle : son icône */
+.passage{flex:none;margin-left:auto;align-self:center;border-radius:12px;box-shadow:0 0 0 2px #d9b25a,0 2px 10px #000a;transition:transform .2s,box-shadow .2s}
+.passage img{display:block;width:42px;height:42px;border-radius:12px}
+.passage:hover,.passage:focus-visible{transform:translateY(-2px) scale(1.06);box-shadow:0 0 0 2px #ffe7a3,0 0 18px #ffd25a99}
 .ev-banner{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding:12px 16px;border-radius:16px;border:2px solid #d9b25a;background:radial-gradient(circle at 12% 20%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff1a 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff18 0 1.5px,transparent 2.5px),linear-gradient(100deg,#5a0f1f,#7a1b2b 45%,#173a2a);box-shadow:0 6px 24px #0008,inset 0 0 30px #0006}
 .ev-banner.lune{background:radial-gradient(circle at 12% 20%,#ffd25a33 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffd25a26 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffb3c426 0 2px,transparent 3px),linear-gradient(100deg,#7a1710,#a82a1a 45%,#12463a)}
 .ev-banner.minuit{background:radial-gradient(circle at 12% 20%,#ffe9a840 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffe9a833 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,#ffffff26 0 1.5px,transparent 2.5px),linear-gradient(100deg,#111a4a,#24357e 50%,#6b4a14)}
@@ -1142,7 +1146,7 @@ body:not([data-view=hub]) #notif~header{top:var(--notifH,0px)}
     <button id="hubDaily" class="gold">Bonus du jour</button>
     <button id="hubAmb" title="Musique">🎵</button>
   </div>
-  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="jour">✍️ Journal</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button></nav>
+  <nav class="hub-nav" id="hubNav"><button data-hp="home">🏠 Boutique</button><button data-hp="coll">📚 Ma collection</button><button data-hp="miss">🎯 Missions et succès</button><button data-hp="jour">✍️ Journal</button><button data-hp="cal">📅 Calendrier</button><button data-hp="back">🎲 Arrière-boutique</button><button data-hp="skin">👔 Garde-robe</button><a class="passage" href="../pokemon-sim/" title="Passer aux Archives de l’Hermine (Pokémon)"><img src="images/passage-hermine.webp" width="144" height="144" alt="Passer aux Archives de l’Hermine (Pokémon)" draggable="false"></a></nav>
   <div id="hubBanner"></div>
   <div class="hub-scene">
     <div class="dm-cell"><div class="demon"><img id="demonImg" draggable="false" src="images/demon-charmant.webp" width="648" height="864" alt="Le démon croupier à tête de lièvre, en gilet" decoding="async"></div><div id="hubVis"></div></div>
