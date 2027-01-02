@@ -573,6 +573,8 @@ body[data-room=rr] #bunny{filter:brightness(.7)}body[data-room=top] #bunny{filte
 @keyframes sealR{18%{transform:translateX(.8%) rotate(3deg)}100%{transform:translate(9%,24%) rotate(48deg);opacity:0}}
 .dsp.big{width:min(440px,84vw)}.boxanim{display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer}
 /* pendant l'ouverture, elle est posée au bord du tapis et se vide */
+.skips{margin-top:8px}.skips button{font-size:14px;padding:7px 12px}
+.skipfly{position:relative;width:150px;aspect-ratio:511/1010;margin:0 auto}.skipfly img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
 #disp{position:relative;width:210px;top:-62px;margin:0 auto -78px}#disp:empty{display:none}
 #disp .dsp-nm,.dsp.mini .dsp-nm{display:none}#disp .dsp-pl{font-size:4.6cqw}.dsp.mini .dsp-pl{display:none}
 .pk .dsp{width:100%;max-width:170px}.pk .dsp img{max-width:none;aspect-ratio:auto;filter:none}.pk-grid.dg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pk-grid.dg .pk{content-visibility:auto;contain-intrinsic-size:auto 200px}
@@ -3182,7 +3184,7 @@ function genPack0(k){
 }
 
 function resetStage(){
-  epoch++;revealNextFn=null;laid=null;stage.onclick=null;stage.style.minHeight='';$('table').classList.remove('near');
+  epoch++;skipping=false;revealNextFn=null;laid=null;stage.onclick=null;stage.style.minHeight='';$('table').classList.remove('near');
   queue=[];qi=0;boxHits=[];boxAll=[];cur=null;dispClear();$('boxPanel').classList.add('hidden');
   const k=sel.value,set=G.SETS[k];
   updBtns();renderDayBar();renderWish();
@@ -3336,24 +3338,125 @@ function pendRestore(){
   if(sel.value!==P.k&&G.SETS[P.k]){sel.value=P.k;selShow()}
   $('boxPanel').classList.add('hidden');showPack();return true;
 }
+function packStart(p){                                       // un booster s'ouvre : tout ce qui se compte, sans rien afficher d'autre que les gains
+  wishStart(p);
+  if(S.pending){if(S.pending.started!==qi){S.pending.qi=qi;S.pending.started=qi;S.pending.done=[]}save()}
+  if(p.isGodPack)S.godPacks=(S.godPacks||0)+1;
+  else if(p.event){S.events[p.event]=(S.events[p.event]||0)+1;if(p.event==='coins'){S.coins+=p.coins;toast(`💰 +${p.coins} 🪙`)}}
+  S.packs++;packStarted(p);save();updStats();
+  if(HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
+  if(p.isGodPack){HUB.lastBig={nm:p.items[p.items.length-1].card.nm,g:G.id,god:true,at:Date.now()};saveHub()}   // le God Pack est annoncé dès l'ouverture ; les autres belles cartes : dans flipGain
+  if(Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
+}
+function flipGain(p,item){                                   // une carte est retournée : tout ce qu'elle rapporte
+  const {card:c,variant}=item,t=c.t;
+  if(t==='top'){S.tops++;
+    wkTouch();HUB.wk.top++;                                 // seulement une fois retournée : sinon la boutique et les missions dévoilent la carte
+    if(!p.isGodPack&&(c.sg||!p.bigSg)){HUB.lastBig={nm:c.nm,g:G.id,god:false,at:Date.now()};if(c.sg)p.bigSg=1}saveHub()}
+  if(t==='top'||t==='rr'||variant){
+    if(t==='top'||t==='rr')S.rrs++;
+    S.log.unshift([c.code,c.nm,c.r,sel.value,variant||'']);
+    S.log=S.log.slice(0,30);
+    if(queue.length>1)boxHits.push({card:c,variant});
+  }
+  const info=grantCard(c,variant);item.neuf=info.newBase;item.tag=info.newBase||info.newVariant;
+  if(S.pending){const ix=p.items.indexOf(item);if(ix>=0&&!S.pending.done.includes(ix))S.pending.done.push(ix)}
+  statsFlip(item,p);
+  if(chaseGet(c.id))chaseHit(c,'pack');
+  if(wishIs(c)){p.wished=c.id;wishHit(c)}
+  boxAll.push({card:c,variant});
+  if(variant)missionAdd('variant');
+  if(t==='rr'||t==='top')missionAdd('rr');
+  if(item.tag)missionAdd('new');
+  if(info.firstKind)toast(`✨ Premier reflet « ${VLABEL[variant]} » ! +${info.bonus} 🪙`);
+  return info;
+}
+function packCount(p){statsPackDone(p);autoSellRun();checkAch();hubPackDone(p)}   // toutes ses cartes sont retournées
+const newTag=(el,item)=>{if(item.tag)el.insertAdjacentHTML('beforeend',`<span class="newtag">${item.variant?'NEW ★':'NEW'}</span>`)};
+const chargeOf=item=>{                                       // les cartes qui ont droit au suspense
+  const t=item.card.t;
+  if(item.variant&&TOP_VARIANTS.includes(item.variant))return 'top';
+  if(t==='top'||t==='rr')return t;
+  if(item.variant&&MID_VARIANTS.includes(item.variant))return 'rr';
+  return null;
+};
+/* ---------- display : aller à la prochaine nouvelle ou à la prochaine belle carte ----------
+   Les cartes passées sont retournées pour de bon (collection, missions, statistiques, succès), sans mise en scène.
+   On s'arrête sur la carte cherchée, encore face cachée : elle garde son suspense. God Pack, signée, carte chassée et vœu arrêtent toujours. */
+const RR_PARTOUT={ff:1,sve:1};                               // jeux où presque chaque booster contient une rare brillante : elle n'y compte pas comme belle carte
+const SKIP_TXT={neuf:['📚 Prochaine nouvelle','nouvelle carte'],belle:['⭐ Prochaine belle carte','belle carte']};
+let skipping=false;
+function skipStop(item,mode){
+  const c=item.card,v=item.variant;
+  if(c.sg||chaseGet(c.id)||wishIs(c))return true;
+  if(mode==='neuf')return !isOwnedBase(c.id)||!!v&&!((S.ownedVariants[c.id]||{})[v]>0);
+  return c.t==='rr'&&RR_PARTOUT[G.id]?!!v&&(TOP_VARIANTS.includes(v)||MID_VARIANTS.includes(v)):!!chargeOf(item);
+}
+function skipGain(p,item,T){                                 // carte passée : comptée, sans bruit ni réplique
+  const info=flipGain(p,item),B=p._b=p._b||{n:0,v:[],said:0};
+  if(item.tag)B.n++;if(item.variant)B.v.push(item.variant);
+  T.c++;if(item.tag)T.n++;if(chargeOf(item))T.b++;
+  return info;
+}
+function inView(el){                                         // défile juste assez pour voir el entre l'en-tête et le bas de l'écran ; offsetTop : sa place au repos, même pendant la distribution
+  const top=el.offsetParent.getBoundingClientRect().top+el.offsetTop,r={top,bottom:top+el.offsetHeight},h=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom)+10,y=r.top<h?r.top-h:r.bottom>innerHeight-10?Math.min(r.bottom-innerHeight+10,r.top-h):0;
+  if(y)window.scrollBy({top:y,behavior:CALM()?'auto':'smooth'});
+}
+function skipBtns(go){                                       // rangée de boutons, seulement dans une display
+  const r=document.createElement('div');r.className='row skips';
+  Object.keys(SKIP_TXT).forEach(m=>{const b=document.createElement('button');b.textContent=SKIP_TXT[m][0];b.dataset.skip=m;b.onclick=()=>go(m);r.appendChild(b)});
+  return r;
+}
+function skipRun(mode,T){                                    // part du booster qi, entièrement retourné, et avance jusqu'à la carte cherchée
+  const ep=epoch,q=queue,calm=CALM();if(skipping)return;skipping=true;
+  clearTimeout(bunnyNext);voxStop();revealNextFn=null;laid=null;$('table').classList.remove('near');stage.style.minHeight=stage.offsetHeight+'px';
+  stage.innerHTML='<div class="skipfly" id="skipFly"></div><div class="hint" id="skipN" role="status"></div>';
+  inView($('skipFly'));
+  const src=packSrc(G.id,q[qi].k)||`images/${G.id}-back.webp`;
+  const land=i=>{if(ep!==epoch||q!==queue)return;skipping=false;const p=q[qi];
+    if(i!==null){p.resumed=1;p.resumeDone=Array.from({length:i},(_,j)=>j);p.land={i,mode,T}}else p.god={T};
+    showPack()};
+  const step=()=>{
+    if(ep!==epoch||q!==queue)return;
+    qi++;const p=cur=q[qi],from=dispSync();
+    $('skipN').textContent=`Booster ${qi+1} / ${q.length}`;sndSlide(.16);
+    if(!calm&&$('skipFly').animate){
+      const im=document.createElement('img');im.src=src;im.alt='';$('skipFly').appendChild(im);
+      const r=im.getBoundingClientRect(),f=from&&from.width?from:r,x=f.left+f.width/2-r.left-r.width/2,y=f.top+f.height/2-r.top-r.height/2,z=f.width/(r.width||1);
+      im.animate([{transform:`translate(${x}px,${y}px) scale(${z})`,opacity:1},{transform:'none',opacity:1,offset:.55},{transform:'translateY(40px) scale(.9)',filter:'brightness(2.4)',opacity:0}],{duration:360,easing:'ease-out',fill:'forwards'}).onfinish=()=>im.remove();
+    }
+    if(p.isGodPack)return setTimeout(()=>land(null),calm?0:260);
+    packStart(p);T.p++;
+    let i=0;while(i<p.items.length&&!skipStop(p.items[i],mode))skipGain(p,p.items[i++],T);
+    updStats();renderLog();save();
+    if(i<p.items.length||qi===q.length-1)return setTimeout(()=>land(i),calm?0:260);
+    if(S.pending)S.pending.fin=qi;
+    statsPackDone(p);hubPackDone(p);setTimeout(step,calm?40:170);   // vente auto et succès : une seule fois, au booster d'arrivée (packCount)
+  };
+  step();
+}
+const skipNote=(T,miss)=>{                                   // ce qui a été passé en chemin
+  const s=n=>n>1?'s':'',L=[];
+  if(T.n)L.push(`${T.n} nouvelle${s(T.n)}`);if(T.b)L.push(`${T.b} belle${s(T.b)} carte${s(T.b)}`);
+  return (miss?`Plus aucune ${miss} dans cette display. `:'')+(T.c?`${T.c} carte${s(T.c)} passée${s(T.c)}${L.length?', dont '+L.join(' et '):''}.`:'');
+};
 function showPack(){
   cur=queue[qi];
   if(!cur)return;
   const ep=epoch;
-  if(!cur.resumed)wishStart(cur);
-  if(S.pending){if(S.pending.started!==qi){S.pending.qi=qi;S.pending.started=qi;S.pending.done=[]}save()}
-  const RES=!!cur.resumed;if(RES&&cur.event==='coins')cur.coins=0;
+  const RES=!!cur.resumed,LAND=cur.land;delete cur.land;   // LAND : arrivée d'un saut (skipRun), ce booster est déjà compté
+  if(!RES)packStart(cur);else if(S.pending){if(S.pending.started!==qi){S.pending.qi=qi;S.pending.started=qi;S.pending.done=[]}save()}
+  if(RES&&!LAND&&cur.event==='coins')cur.coins=0;
   const EVT={bonus:['ev-bonus','🎁 CARTE BONUS ! (+1 carte)'],shiny:['ev-shiny','🌈 BOOSTER SCINTILLANT !'],coins:['ev-coins',`💰 PLUIE DE PIÈCES ! +${cur.coins} 🪙`]};
   const banner=cur.isGodPack?'<div class="god-banner">✨ GOD PACK ! ✨</div>'
     :(cur.event?`<div class="god-banner ${EVT[cur.event][0]}">${EVT[cur.event][1]}</div>`:'');
   const pityBanner=cur.pity?'<div class="god-banner ev-pity">🍀 COMPTEUR DE MALCHANCE : carte top garantie !</div>':'';
   dispSync();renderWish();
   stage.innerHTML=`${banner}${pityBanner}<div id="cards"></div><div class="row" id="ctrl"></div><div class="hint" id="hint"></div>`;
-  if(RES){}
-  else if(cur.isGodPack){flash();S.godPacks=(S.godPacks||0)+1}
+  if(RES&&!LAND){}
+  else if(cur.isGodPack)flash();
   else if(cur.event){
-    S.events[cur.event]=(S.events[cur.event]||0)+1;
-    if(cur.event==='coins'){S.coins+=cur.coins;toast(`💰 +${cur.coins} 🪙`);beep([784,988,1175])}
+    if(cur.event==='coins')beep([784,988,1175]);
     else if(cur.event==='shiny'){flash();beep([659,880,1175])}
     else beep([659,784,988]);
   }
@@ -3365,43 +3468,19 @@ function showPack(){
     if(item.seen){const n=el.querySelector('.inner');n.style.transition='none';setTimeout(()=>n.style.transition='',60)}   // elle revient de sa mise en scène déjà retournée
     el.classList.add('flipped');flipped++;
     const t=c.t;beep(SND[t]);haptic(t,variant);
-    if(t==='top'){if(!item.seen)flash();S.tops++;
-      wkTouch();HUB.wk.top++;                               // seulement une fois retournée : sinon la boutique et les missions dévoilent la carte
-      if(!cur.isGodPack&&(c.sg||!cur.bigSg)){HUB.lastBig={nm:c.nm,g:G.id,god:false,at:Date.now()};if(c.sg)cur.bigSg=1}saveHub()}
+    if(t==='top'&&!item.seen)flash();
     if(c.sg&&item.seen)toast(`✍️ Carte signée ! ${c.nm} (${c.r})`);
     else if(c.sg){el.querySelector('.front').insertAdjacentHTML('beforeend','<i class="plume"></i>');beep(SND.sign,.13);setTimeout(()=>{if(ep===epoch){flash();toast(`✍️ Carte signée ! ${c.nm} (${c.r})`)}},420)}
-    if(t==='top'||t==='rr'||variant){
-      if(t==='top'||t==='rr')S.rrs++;
-      S.log.unshift([c.code,c.nm,c.r,sel.value,variant||'']);
-      S.log=S.log.slice(0,30);
-      if(queue.length>1)boxHits.push({card:c,variant});
-    }
-    const info=grantCard(c,variant);item.neuf=info.newBase;
-    if(S.pending){const ix=cur.items.indexOf(item);if(ix>=0&&!S.pending.done.includes(ix))S.pending.done.push(ix)}
-    statsFlip(item,cur);
-    if(chaseGet(c.id))chaseHit(c,'pack');
-    if(wishIs(c)){cur.wished=c.id;wishHit(c)}
-    boxAll.push({card:c,variant});
-    if(variant)missionAdd('variant');
-    if(t==='rr'||t==='top')missionAdd('rr');
-    if(info.newBase||info.newVariant)missionAdd('new');
+    const info=flipGain(cur,item);
     if(variant){
       beep([880,1109,1319],.08);
       if(TOP_VARIANTS.includes(variant))flash();
-      if(info.firstKind)toast(`✨ Premier reflet « ${VLABEL[variant]} » ! +${info.bonus} 🪙`);
     }
-    if(info.newBase||info.newVariant)el.insertAdjacentHTML('beforeend',`<span class="newtag">${variant?'NEW ★':'NEW'}</span>`);
+    newTag(el,item);
     bunnyFlip(cur,item,info);
     save();updStats();renderLog();
     near();
     if(flipped===cur.items.length)finish();
-  };
-  const chargeOf=item=>{
-    const t=item.card.t;
-    if(item.variant&&TOP_VARIANTS.includes(item.variant))return 'top';
-    if(t==='top'||t==='rr')return t;
-    if(item.variant&&MID_VARIANTS.includes(item.variant))return 'rr';
-    return null;
   };
   const flip=(el,item)=>{
     if(ep!==epoch||el.classList.contains('flipped')||el.dataset.busy)return;
@@ -3431,36 +3510,57 @@ function showPack(){
   const bNext=document.createElement('button');bNext.textContent='Retourner la suivante';
   bNext.onclick=()=>{const i=els.findIndex(e=>!e.classList.contains('flipped')&&!e.dataset.busy);if(i>=0)flip(els[i],cur.items[i])};
   $('ctrl').append(bNext,bAll);
+  const quiet=(el,item,T)=>{                                 // carte passée dans le booster affiché
+    if(el._deal){el._deal.cancel();el._deal=null}
+    skipGain(cur,item,T);el.classList.add('flipped');flipped++;newTag(el,item);
+  };
+  const me=cur,skip=(mode,T={p:0,c:0,n:0,b:0})=>{
+    if(ep!==epoch||cur!==me||skipping||me.out||els.some(e=>e.dataset.busy))return;
+    if(flipped===els.length){if(qi<queue.length-1){me.out=1;skipRun(mode,T)}return}
+    let i=0,n=0;
+    for(;i<els.length;i++){
+      if(els[i].classList.contains('flipped'))continue;
+      if(skipStop(cur.items[i],mode))break;
+      quiet(els[i],cur.items[i],T);n++;
+    }
+    if(n){sndFelt();save();updStats();renderLog()}
+    if(i<els.length){if(n)$('hint').textContent=skipNote(T);inView(els[i]);flip(els[i],cur.items[i]);return}
+    finish(qi<queue.length-1);
+    if(qi<queue.length-1){$('ctrl').innerHTML='';const go=()=>{if(ep===epoch&&cur===me&&!me.out&&!skipping){me.out=1;skipRun(mode,T)}};CALM()?go():setTimeout(go,520)}
+    else $('hint').textContent=skipNote(T,SKIP_TXT[mode][1]);
+  };
+  if(queue.length>1)$('ctrl').after(skipBtns(skip));
   $('hint').textContent=cur.isGodPack
     ?'Toutes les cartes de ce booster sont des variantes !'
     :(queue.length>1?`Booster ${qi+1} / ${queue.length} — n'importe quelle carte peut cacher un reflet !`:'Clique sur les cartes pour les retourner — la meilleure est en dernier, et n\'importe laquelle peut cacher un reflet ! (clic sur une carte retournée = zoom)');
   revealNextFn=()=>bNext.onclick();
   if(COARSE)$('hint').textContent+=' · Balaie l\'écran à gauche ou à droite pour retourner la suivante.';
-  if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++}});}
+  if(cur.resumeDone){cur.resumeDone.forEach(ix=>{const el=els[ix];if(el){el.classList.add('flipped');flipped++;newTag(el,cur.items[ix])}});}
   stage.style.minHeight='';dealCards(els.filter(e=>!e.classList.contains('flipped')),ep);near();
-  if(!RES){S.packs++;packStarted(cur);save();updStats();}if(!RES&&HUB){HUB.lastG=G.id;if(HUB.trial&&HUB.trial.g===G.id){HUB.trial=null;HUB.mysteryN=(HUB.mysteryN||0)+1}wkTouch();HUB.wk.g[G.id]=1;hubPackOpen();soulGain(1);seaGain(1)}
-  if(!RES&&cur.isGodPack){HUB.lastBig={nm:cur.items[cur.items.length-1].card.nm,g:G.id,god:true,at:Date.now()};saveHub()}   // le God Pack est annoncé dès l'ouverture ; les autres belles cartes : dans doFlip
-  if(!RES&&Math.random()<LOCK.keyChance)setTimeout(()=>gainKeys(1,'cachée dans ce booster !'),900);
+  if(cur.god){$('hint').textContent=skipNote(cur.god.T)+' '+$('hint').textContent;delete cur.god}
+  if(LAND){
+    const miss=LAND.i>=els.length,n=skipNote(LAND.T,miss&&SKIP_TXT[LAND.mode][1]);if(n)$('hint').textContent=`Booster ${qi+1} / ${queue.length} · ${n}`;
+    const show=()=>{if(ep!==epoch||!els[LAND.i].isConnected)return;if($('promoLB')){setTimeout(show,300);return}flip(els[LAND.i],cur.items[LAND.i])};   // une promo gagnée en chemin se regarde d'abord
+    if(!miss){inView(els[LAND.i]);setTimeout(show,CALM()?200:760)}   // le temps de poser les cartes, puis la sienne se retourne avec son suspense
+  }
   if(cur.resumeDone&&flipped===cur.items.length)setTimeout(()=>{if(ep===epoch)finish()},0);
-  function finish(){
+  function finish(pass){                                     // pass : un saut enchaîne sur le booster suivant, pas de commentaire sur celui-ci
     revealNextFn=null;
     $('ctrl').innerHTML='';
     const more=qi<queue.length-1;
     if(!more&&S.pending){S.pending=null;save()}
     const vu=S.pending&&S.pending.fin===qi;if(S.pending)S.pending.fin=qi;   // page rechargée entre deux boosters d'une display : celui-ci est déjà compté
-    bunnyEnd(cur);
+    if(!pass)bunnyEnd(cur);
     const b=document.createElement('button');b.className='main';
-    if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{qi++;layPack(true)}}
+    if(more){b.textContent=`Booster suivant (${qi+2}/${queue.length})`;b.onclick=()=>{if(cur.out||skipping)return;cur.out=1;qi++;layPack(true)}}
     else{
       b.textContent='Ouvrir un autre booster'+(S.econ?` (${C.packCost} 🪙)`:'');b.onclick=()=>startOpen(1);
       if(queue.length>1){S.boxes++;save();showBox()}
     }
     $('ctrl').appendChild(b);
     if(!more){const b2=document.createElement('button');b2.textContent=labels().box;b2.onclick=()=>buyDisplay();$('ctrl').appendChild(b2)}
-    if(!vu)statsPackDone(cur);
-    autoSellRun();
-    checkAch();
-    if(!vu)hubPackDone(cur);
+    if(!more){const r=stage.querySelector('.skips');if(r)r.remove()}
+    if(!vu)packCount(cur);else{autoSellRun();checkAch()}
   }
 }
 /* ---------- mise en scène d'une carte signée ----------
